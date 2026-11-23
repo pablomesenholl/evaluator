@@ -1,6 +1,108 @@
 # Accelerator run evaluator
 
-Score saved accelerator-agent exports for **precise FODO, vague FODO, DBA-COF, and DBA lattice tune matching**, record runner and OPALX metrics, and summarize end-to-end outcomes over a roster of attempts. The evaluator runs offline with Python 3.10+ and the standard library. The same command works for Codex and MiniMax. The scoring profiles are provisional.
+Score saved accelerator-agent exports for **precise FODO, vague FODO, DBA-COF, and DBA lattice tune matching**, record runner and OPALX metrics, and summarize end-to-end outcomes over a roster of attempts. Scoring runs offline with Python 3.10+ and the standard library. The same command works for Codex and MiniMax. The scoring profiles are provisional.
+
+## Launch a registered benchmark on WSL2
+
+Use a WSL2 Linux filesystem and an Ubuntu 24.04-style distribution with Python 3.12, Git, CA certificates, Bubblewrap and working user/PID namespaces. Install the OS tools with `sudo apt install bubblewrap git ca-certificates python3.12`. Install this evaluator with `python -m pip install .` in your evaluator environment. The scoring commands also work independently with Python 3.10+. Run the following commands from the evaluator checkout.
+
+### Prepare one runtime for the comparison
+
+Choose a reviewed accelerator-agent commit and a versioned runtime name. Build dependencies with the agent's usual `uv` tool. The following uses the committed lockfile and the distribution interpreter. Install into a fresh directory at its final absolute path because venv entry points contain absolute shebangs.
+
+```bash
+agent=$(realpath ../accelerator-agent)
+revision=$(git -C "$agent" rev-parse HEAD)
+benchmark=fodo-no-spacecharge-precise
+prompt="$agent/benchmarks/$benchmark/input-prompt.md"
+runtime=/opt/evaluator-runtimes/fodo-v1
+sudo install -d -o "$(id -un)" -g "$(id -gn)" "$runtime"
+mkdir "$runtime/bin"
+build=$(mktemp -d)
+for f in pyproject.toml uv.lock; do git -C "$agent" show "$revision:$f" > "$build/$f"; done
+UV_PROJECT_ENVIRONMENT="$runtime/venv" uv sync --project "$build" --python /usr/bin/python3.12 \
+  --locked --no-install-project --link-mode copy
+```
+
+Install reviewed runner binaries under `$runtime/bin` and any private runner libraries under `$runtime/lib`. For a standalone Codex release, copy its `codex` binary and the companion executables shipped in its release `bin` directory. For an npm-style MiniMax Code distribution, stage its compatible Node executable as `bin/node`, copy the installed `@minimax-ai/code` package **with its production dependencies** into `lib/mcode`, and link `bin/mcode` to `../lib/mcode/cli.js`. Adjust this layout for your installed distribution. Host-side installer shims can contain absolute paths into your home directory.
+
+The runtime is trusted input. Keep it dedicated to executables, libraries and their package resources. Keep the same immutable installation for both attempts and record its package versions when publishing a comparison. The launcher accepts a bundle name under `/opt/evaluator-runtimes`, checks mount paths and runtime symlinks, and rejects special files in the bundle. Inside the sandbox, `/agent/.venv` points to that venv and Python loads `postprocess` from the committed `/agent/src`. The source snapshot includes the workflow skills, two Magnus blueprints, postprocessor, simulation and reporting scripts, and project configuration. Git blobs supply the file bytes even with unrelated checkout edits. The agent can install its locked report compiler in a fresh temporary `/agent/.tools`.
+
+### Configure authentication and register the runs
+
+Authenticate the Magnus CLI to the intended backend before launch. Select a benchmark-scoped account and configure the registered OPALX blueprints there. The default credential selection binds `~/.magnus/config.json` read-only and adds `~/.codex/auth.json` for Codex. Supplying `credentials` replaces that list. Use runner-specific credential files for the same purpose. Host environment variables, Git credentials, runner histories and Docker sockets are excluded. Use valid credentials for the duration of the run. A client that requires in-place credential refresh may need a freshly authenticated account before launch.
+
+For Codex, use a login that stores credentials in `~/.codex/auth.json`. Save the following as `codex-launch.json`.
+
+```json
+{
+  "runtime": "fodo-v1",
+  "credentials": [".magnus/config.json", ".codex/auth.json"]
+}
+```
+
+By default the command runs `codex exec` in a new session, requests JSON events, selects the registered model, and sends the exact prompt on stdin. The inner Codex sandbox uses workspace-write with network access. Some Linux/WSL2 installations deny a nested Bubblewrap namespace. If you have explicitly chosen to rely on the outer sandbox alone, set `command` in the Codex config to the following array. The launcher always builds and tests its own Bubblewrap boundary first.
+
+```json
+["codex", "exec", "--skip-git-repo-check", "--json", "--dangerously-bypass-approvals-and-sandbox", "--model", "{model}", "-"]
+```
+
+For MiniMax, check the installed runner's headless command, model and authentication scheme. The following `minimax-launch.json` uses the positional prompt documented by MiniMax Code 0.7.7. Select the actual credential files created by your login. Its supported file-auth paths include the `cn` and `en` region variants of `auth.json` and `auth-state.json`.
+
+```json
+{
+  "runtime": "fodo-v1",
+  "credentials": [".magnus/config.json", ".minimax/auth/prod/cn/mcode-public/auth.json"],
+  "command": ["mcode", "exec", "--output-format", "json", "--model", "{model}", "{prompt}"],
+  "prompt_delivery": "argument"
+}
+```
+
+Use `stdin` for a runner that reads a prompt stream. Use `file` with a standalone `{prompt}` argument for a runner that accepts a filename. With `argument` the launcher substitutes the prompt bytes as one process argument, subject to Linux argument size and NUL restrictions. `--exec PROGRAM ARG ...` as the last launcher option overrides the configured vector. Commands and wrappers are operator-supplied. Select a fresh local session and the registered model. Command arguments are recorded, so keep secrets in credential files.
+
+Set `CODEX_MODEL` and `MINIMAX_MODEL` to your exact model IDs, then register both attempts using the same prompt and revision.
+
+```bash
+evaluator register pilot.json --id fodo-codex-01 --runner Codex --model "$CODEX_MODEL" \
+  --agent-revision "$revision" --benchmark "$benchmark" --prompt "$prompt"
+evaluator register pilot.json --id fodo-minimax-01 --runner MiniMax --model "$MINIMAX_MODEL" \
+  --agent-revision "$revision" --benchmark "$benchmark" --prompt "$prompt"
+```
+
+### Preflight, launch and retrieve evidence
+
+```bash
+common=(pilot.json --agent "$agent" --prompt "$prompt")
+evaluator launch "${common[@]}" --id fodo-codex-01 --config codex-launch.json --preflight --check-network
+evaluator launch "${common[@]}" --id fodo-minimax-01 --config minimax-launch.json --preflight --check-network
+
+evaluator launch "${common[@]}" --id fodo-codex-01 --config codex-launch.json
+evaluator launch "${common[@]}" --id fodo-minimax-01 --config minimax-launch.json
+```
+
+Preflight tests the mounts, write locations, runner executable lookup, Python imports and Magnus CLI. Adding `--check-network` probes GitHub with Git and lists Magnus blueprints using the supplied credentials. Preflight starts no model or simulation and writes diagnostics in a separate `.preflight-*` directory. A namespace failure, missing runtime or failed probe aborts execution. Inspect `stderr.log` and `launch.json` at the printed path. Each real launch claims its directory exactly once, including failures. Register a new ID for a retry.
+
+Under `benchmark-runs/<attempt-id>/` beside the roster, `output/<run-id>/simulations/` contains the agent's work. `launch.json` contains registration, configuration, launcher wall time, exit information and any recognized native session ID. `sandbox.json` records the Bubblewrap argv and probe. `stdout.log` and `stderr.log` contain the runner streams and probe diagnostics. `home/` preserves native runner state for capture. Protect the attempt directory as private account data. A force-killed launcher can leave the initial launch record and partial logs. Exit 0 means the runner exited successfully or preflight passed. Exit 1 means runner failure, exit 2 means a launch error, and exit 130 means interruption. Physics scoring is a separate step.
+
+For example, set `run` to the directory actually produced and `session` to its verified native ID. For Codex, select the matching rollout. For MiniMax, use `--runner minimax` and `--source "$attempt/home/.minimax/v2/sqlite/runtime-state.sqlite"`. Use `sessions` to identify native IDs and turns, especially if stdout lacked an identifier.
+
+```bash
+id=fodo-codex-01
+attempt="benchmark-runs/$id"
+run="$attempt/output/$RUN_ID"
+source_file=$(find "$attempt/home/.codex/sessions" -name "rollout-*-$session.jsonl" -print -quit)
+evaluator sessions --runner codex --source "$source_file" --run "$run"
+evaluator capture --runner codex --id "$id" --session-id "$session" \
+  --source "$source_file" --output "$attempt/usage.json"
+evaluator map --benchmark "$benchmark" --run "$run" --output "$attempt/artifacts.json"
+evaluator score --cohort pilot.json --id "$id" --run "$run" --artifacts "$attempt/artifacts.json" \
+  --telemetry "$attempt/usage.json" --save
+evaluator summarize pilot.json
+```
+
+For turn-level attribution, use the existing `bind` workflow with the same explicit native source, cohort, ID and mapping. When native evidence is missing, omit the relevant telemetry and retain the launcher logs. Launcher elapsed time includes preparation and checks and is recorded independently of native timing. A run that produced no scorable output can be reviewed and recorded with `evaluator fail`.
+
+**Isolation limits.** The filesystem boundary controls local visibility. Unrestricted networking includes GitHub, reachable host services and the Magnus backend. An agent can retrieve public benchmark material or transmit data accessible to it. Magnus job history and artifacts follow the account's backend permissions across sessions. Use dedicated backend accounts or projects and record the server-side access available to each runner. The operator, installed runtime, OS and registered source are trusted. Keep them stable during launch. Bubblewrap shares the host kernel and the launcher imposes no CPU, time, disk or remote job quota.
 
 ## Score the saved example
 

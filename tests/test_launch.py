@@ -1,0 +1,196 @@
+import argparse
+import contextlib
+import io
+import json
+from pathlib import Path
+import shutil
+import subprocess
+import tempfile
+import unittest
+from unittest.mock import patch
+
+from evaluator import launch, register, sandbox
+
+
+class LaunchTest(unittest.TestCase):
+    def setUp(self):
+        temp = tempfile.TemporaryDirectory()
+        self.addCleanup(temp.cleanup)
+        self.base = Path(temp.name)
+        self.repo = self.base / "checkout"
+        self.repo.mkdir()
+        self.git("init", "-q")
+        for name in ("AGENTS.md", "src/skills/workflow/SKILL.md", "tests/answer", "benchmarks/key"):
+            path = self.repo / name
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text(name)
+        self.git("add", ".")
+        self.git("-c", "user.name=Test", "-c", "user.email=t@example.org", "commit", "-qm", "snapshot")
+        self.revision = self.git("rev-parse", "HEAD").strip()
+        (self.repo / "AGENTS.md").write_text("dirty")
+        self.prompt = self.base / "prompt"
+        self.prompt.write_bytes(b"physics\r\n")
+        self.args = argparse.Namespace(id="one", cohort=self.base / "pilot.json", prompt=self.prompt,
+            agent_revision=self.revision, benchmark="fodo-no-spacecharge-precise", runner="Codex",
+            model="test", report=None, config=self.base / "config.json", argv=["true"],
+            preflight=False, check_network=False, agent=self.repo)
+        register.register(self.args)
+        self.args.config.write_text(json.dumps({"credentials": []}))
+        self.runtimes = self.base / "runtimes"
+        venv = self.runtimes / "default/venv/bin"
+        venv.mkdir(parents=True)
+        (self.runtimes / "default/bin").mkdir()
+        for exe, src in (("python", "/usr/bin/true"), ("magnus", "/usr/bin/true")):
+            (venv / exe).symlink_to(src)
+        runtime_patch = patch.object(sandbox, "RUNTIMES", self.runtimes)
+        runtime_patch.start()
+        self.addCleanup(runtime_patch.stop)
+        self.attempt = self.base / "benchmark-runs/one"
+
+    def git(self, *args):
+        return subprocess.check_output(["git", "-C", self.repo, *args], text=True)
+
+    def run_launch(self):
+        with contextlib.redirect_stdout(io.StringIO()):
+            return launch.launch(self.args)
+
+    def test_validation(self):
+        self.args.id = "missing"
+        with self.assertRaisesRegex(ValueError, "not registered"):
+            self.run_launch()
+        self.args.id = "one"
+        self.prompt.write_bytes(b"physics\n")
+        with self.assertRaisesRegex(ValueError, "SHA-256"):
+            self.run_launch()
+        self.prompt.write_bytes(b"physics\r\n")
+        roster = json.loads(self.args.cohort.read_bytes())
+        roster["attempts"][0]["agent_revision"] = "0" * 40
+        self.args.cohort.write_text(json.dumps(roster))
+        with self.assertRaises(ValueError):
+            self.run_launch()
+
+    def test_no_fallback(self):
+        self.args.preflight = True
+        with patch.object(launch, "execute", side_effect=OSError("no namespaces")) as execute:
+            with self.assertRaisesRegex(OSError, "no namespaces"):
+                self.run_launch()
+        execute.assert_called_once()
+        prefix = execute.call_args.args[0]
+        self.assertEqual(prefix[0], "/usr/bin/bwrap")
+        evidence, = self.attempt.parent.glob(".preflight-*/launch.json")
+        self.assertEqual(json.loads(evidence.read_text())["termination"], "infrastructure_failure")
+        self.assertFalse(self.attempt.exists())
+
+    def test_separate_attempts(self):
+        def mock_run(prefix, argv, delivery, attempt, preflight, check_network):
+            (attempt / "sandbox.status").write_text("runner_started\n7\n")
+            (attempt / "stdout.log").write_text('{"type":"thread.started","thread_id":"example"}\n')
+            (attempt / "output/run").mkdir()
+            return 7
+        with patch.object(launch, "execute", side_effect=mock_run):
+            self.assertEqual(self.run_launch(), 1)
+            with self.assertRaises(FileExistsError):
+                self.run_launch()
+            self.args.id = "two"
+            register.register(self.args)
+            self.assertEqual(self.run_launch(), 1)
+        for attempt in (self.attempt, self.attempt.with_name("two")):
+            record = json.loads((attempt / "launch.json").read_bytes())
+            self.assertEqual((record["termination"], record["runner_exit_code"]), ("runner_failed", 7))
+            self.assertEqual(record["session_id"], "example")
+            self.assertEqual((attempt / "source/AGENTS.md").read_text(), "AGENTS.md")
+            self.assertEqual((attempt / "source/input-prompt.md").read_bytes(), self.prompt.read_bytes())
+            self.assertFalse((attempt / "source/benchmarks").exists())
+            self.assertTrue((attempt / "output/run").is_dir())
+
+    def test_snapshot_symlink(self):
+        (self.repo / "src/skills/link").symlink_to(self.prompt)
+        self.git("add", ".")
+        self.git("-c", "user.name=Test", "-c", "user.email=t@example.org", "commit", "-qm", "link")
+        with self.assertRaisesRegex(ValueError, "unsupported snapshot"):
+            launch.snapshot(self.repo, self.git("rev-parse", "HEAD").strip(), self.base / "snapshot")
+
+    @unittest.skipUnless(shutil.which("bwrap"), "Linux Bubblewrap is not installed")
+    def test_bubblewrap_smoke(self):
+        previous = self.attempt.with_name("older") / "output/secret"
+        previous.parent.mkdir(parents=True)
+        previous.touch()
+        reference = Path(launch.__file__).resolve().parent / "references/fodo-precise.json"
+        self.args.argv = ["/usr/bin/python3", "-c", """
+import os, sys
+from pathlib import Path
+assert sys.stdin.buffer.read() == b'physics\\r\\n'
+assert Path('AGENTS.md').read_text() == 'AGENTS.md'
+assert Path('src/skills/workflow/SKILL.md').exists()
+assert not any(Path(p).exists() for p in sys.argv[1:])
+for path in ('/', '/agent', '/usr/bin', '/agent/input-prompt.md'):
+    assert os.statvfs(path).f_flag & os.ST_RDONLY
+for path in ('/agent/AGENTS.md', '/agent/input-prompt.md', '/outside'):
+    try:
+        with open(path, 'ab'):
+            pass
+    except PermissionError:
+        pass
+    except OSError as exc:
+        assert exc.errno == 30, exc  # EROFS
+    else:
+        raise AssertionError(path)
+p = Path('output/trial/simulations/mock')
+p.mkdir(parents=True)
+(p/'result').write_text('generated')
+print('runner output')
+print('runner error', file=sys.stderr)
+sys.exit(9)
+""", str(self.prompt), str(previous), str(reference), "/agent/tests", "/agent/benchmarks",
+                          "/var/run/docker.sock", str(self.attempt / "launch.json")]
+        self.assertEqual(self.run_launch(), 1)
+        self.assertEqual((self.attempt / "stdout.log").read_text().strip(), "runner output")
+        self.assertEqual((self.attempt / "stderr.log").read_text().strip(), "runner error")
+        self.assertEqual((self.attempt / "output/trial/simulations/mock/result").read_text(), "generated")
+        self.assertEqual(json.loads((self.attempt / "launch.json").read_bytes())["runner_exit_code"], 9)
+
+    def test_registration_conflict_and_runner_selection(self):
+        obj = json.loads(self.args.cohort.read_bytes())
+        obj["attempts"].append(obj["attempts"][0])
+        self.args.cohort.write_text(json.dumps(obj))
+        with self.assertRaisesRegex(ValueError, "duplicate attempt"):
+            self.run_launch()
+        for argv in (["codex", "exec", "--model", "wrong"], ["codex", "exec", "resume"],
+                     ["mcode", "exec"]):
+            self.args.argv = argv
+            with self.assertRaises(ValueError):
+                launch.command({}, self.args, obj["attempts"][0])
+
+    def test_reject_unapproved_mounts(self):
+        config = {"runtime": "../../secrets"}
+        self.args.config.write_text(json.dumps(config))
+        self.args.preflight = True
+        with self.assertRaisesRegex(ValueError, "bundle"):
+            self.run_launch()
+        self.args.config.write_text(json.dumps({"credentials": [".git-credentials"]}))
+        with self.assertRaisesRegex(ValueError, "unsupported credential"):
+            self.run_launch()
+        self.args.config.write_text(json.dumps({"credentials": []}))
+        (self.runtimes / "default/bin/leak").symlink_to(self.prompt)
+        with self.assertRaisesRegex(ValueError, "outside approved installation"):
+            self.run_launch()
+
+    @unittest.skipUnless(shutil.which("bwrap"), "Linux Bubblewrap is not installed")
+    def test_real_preflight_and_minimax_delivery(self):
+        self.args.id = "mini"
+        self.args.runner = "MiniMax"
+        register.register(self.args)
+        self.args.config.write_text(json.dumps({"prompt_delivery": "argument", "credentials": []}))
+        self.args.argv = ["missing-runner", "{prompt}"]
+        self.args.preflight = True
+        with self.assertRaisesRegex(ValueError, "sandbox or executable setup failed"):
+            self.run_launch()
+        self.args.argv = ["/usr/bin/python3", "-c",
+                          "import sys; assert sys.argv[1] == 'physics\\r\\n'; "
+                          "import json; print(json.dumps(dict(sessionId='mini-native')))", "{prompt}"]
+        self.assertEqual(self.run_launch(), 0)
+        self.args.preflight = False
+        self.assertEqual(self.run_launch(), 0)
+        record = json.loads((self.attempt.with_name("mini") / "launch.json").read_bytes())
+        self.assertEqual(record["session_id"], "mini-native")
+        self.assertEqual(record["runner_exit_code"], 0)

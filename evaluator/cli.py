@@ -207,8 +207,17 @@ def display(report):
 
 
 def main(argv=None):
-    parser = argparse.ArgumentParser(description="Evaluate saved accelerator-agent analysis exports offline.")
+    parser = argparse.ArgumentParser(description="Launch registered accelerator-agent attempts and evaluate saved analysis exports offline.")
     sub = parser.add_subparsers(dest="command", required=True)
+    launcher = sub.add_parser("launch", help="launch a registered attempt inside Bubblewrap")
+    launcher.add_argument("cohort", type=Path)
+    launcher.add_argument("--id", required=True)
+    launcher.add_argument("--agent", required=True, type=Path, help="accelerator-agent Git checkout")
+    launcher.add_argument("--prompt", required=True, type=Path)
+    launcher.add_argument("--config", type=Path, help="launcher JSON configuration")
+    launcher.add_argument("--preflight", action="store_true", help="test the sandbox without a model or consuming the ID")
+    launcher.add_argument("--check-network", action="store_true", help="also probe GitHub and Magnus before execution")
+    launcher.add_argument("--exec", dest="argv", nargs=argparse.REMAINDER, help="runner argv (last option)")
     mapper = sub.add_parser("map", help="build an artifact mapping for a benchmark run")
     mapper.add_argument("--run", type=Path, required=True, help="saved benchmark run directory")
     mapper.add_argument("--output", type=Path, help="new mapping file (default score-RUN/artifacts.json)")
@@ -267,6 +276,9 @@ def main(argv=None):
     summary.add_argument("--json", action="store_true")
     args = parser.parse_args(argv)
     try:
+        if args.command == "launch":
+            from .launch import launch
+            return launch(args)
         if args.command == "map":
             path = args.output or Path("score-" + args.run.resolve().name) / "artifacts.json"
             if path.resolve().is_relative_to(args.run.resolve()):
@@ -377,7 +389,7 @@ def main(argv=None):
         if args.save:
             register.record_claim(args.cohort, args.id, report["sources"].get("runner_record", {}), report)
     except INPUT_ERRORS as exc:
-        if args.command in ("map", "register", "capture", "fail", "bind", "sessions"):
+        if args.command in ("launch", "map", "register", "capture", "fail", "bind", "sessions"):
             print(f"{args.command}: {exc}", file=sys.stderr)
             return 2
         if args.command == "summarize":
