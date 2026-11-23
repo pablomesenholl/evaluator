@@ -4,7 +4,7 @@ Score saved accelerator-agent exports for **precise FODO, vague FODO, DBA-COF, a
 
 ## Launch a registered benchmark on WSL2
 
-Use a WSL2 Linux filesystem and an Ubuntu 24.04-style distribution with Python 3.12, Git, CA certificates, Bubblewrap and working user/PID namespaces. Install the OS tools with `sudo apt install bubblewrap git ca-certificates python3.12`. Install this evaluator with `python -m pip install .` in your evaluator environment. The scoring commands also work independently with Python 3.10+. Run the following commands from the evaluator checkout.
+Use a WSL2 Linux filesystem and an Ubuntu 24.04-style distribution with Python 3.12, Git, CA certificates, Bubblewrap and working user/PID namespaces. Install the OS tools with `sudo apt install bubblewrap git ca-certificates python3.12`. Run the following commands from the evaluator checkout using `python3 -m evaluator`. If you installed the package into an active Python environment with `python -m pip install .`, you can also use the `evaluator` executable. The scoring commands work with Python 3.10+.
 
 ### Prepare one runtime for the comparison
 
@@ -63,9 +63,9 @@ Use `stdin` for a runner that reads a prompt stream. Use `file` with a standalon
 Set `CODEX_MODEL` and `MINIMAX_MODEL` to your exact model IDs, then register both attempts using the same prompt and revision.
 
 ```bash
-evaluator register pilot.json --id fodo-codex-01 --runner Codex --model "$CODEX_MODEL" \
+python3 -m evaluator register pilot.json --id fodo-codex-01 --runner Codex --model "$CODEX_MODEL" \
   --agent-revision "$revision" --benchmark "$benchmark" --prompt "$prompt"
-evaluator register pilot.json --id fodo-minimax-01 --runner MiniMax --model "$MINIMAX_MODEL" \
+python3 -m evaluator register pilot.json --id fodo-minimax-01 --runner MiniMax --model "$MINIMAX_MODEL" \
   --agent-revision "$revision" --benchmark "$benchmark" --prompt "$prompt"
 ```
 
@@ -73,11 +73,11 @@ evaluator register pilot.json --id fodo-minimax-01 --runner MiniMax --model "$MI
 
 ```bash
 common=(pilot.json --agent "$agent" --prompt "$prompt")
-evaluator launch "${common[@]}" --id fodo-codex-01 --config codex-launch.json --preflight --check-network
-evaluator launch "${common[@]}" --id fodo-minimax-01 --config minimax-launch.json --preflight --check-network
+python3 -m evaluator launch "${common[@]}" --id fodo-codex-01 --config codex-launch.json --preflight --check-network
+python3 -m evaluator launch "${common[@]}" --id fodo-minimax-01 --config minimax-launch.json --preflight --check-network
 
-evaluator launch "${common[@]}" --id fodo-codex-01 --config codex-launch.json
-evaluator launch "${common[@]}" --id fodo-minimax-01 --config minimax-launch.json
+python3 -m evaluator launch "${common[@]}" --id fodo-codex-01 --config codex-launch.json
+python3 -m evaluator launch "${common[@]}" --id fodo-minimax-01 --config minimax-launch.json
 ```
 
 Preflight tests the mounts, write locations, runner executable lookup, Python imports and Magnus CLI. Adding `--check-network` probes GitHub with Git and lists Magnus blueprints using the supplied credentials. Preflight starts no model or simulation and writes diagnostics in a separate `.preflight-*` directory. A namespace failure, missing runtime or failed probe aborts execution. Inspect `stderr.log` and `launch.json` at the printed path. Each real launch claims its directory exactly once, including failures. Register a new ID for a retry.
@@ -91,13 +91,13 @@ id=fodo-codex-01
 attempt="benchmark-runs/$id"
 run="$attempt/output/$RUN_ID"
 source_file=$(find "$attempt/home/.codex/sessions" -name "rollout-*-$session.jsonl" -print -quit)
-evaluator sessions --runner codex --source "$source_file" --run "$run"
-evaluator capture --runner codex --id "$id" --session-id "$session" \
+python3 -m evaluator sessions --runner codex --source "$source_file" --run "$run"
+python3 -m evaluator capture --runner codex --id "$id" --session-id "$session" \
   --source "$source_file" --output "$attempt/usage.json"
-evaluator map --benchmark "$benchmark" --run "$run" --output "$attempt/artifacts.json"
-evaluator score --cohort pilot.json --id "$id" --run "$run" --artifacts "$attempt/artifacts.json" \
+python3 -m evaluator map --benchmark "$benchmark" --run "$run" --output "$attempt/artifacts.json"
+python3 -m evaluator score --cohort pilot.json --id "$id" --run "$run" --artifacts "$attempt/artifacts.json" \
   --telemetry "$attempt/usage.json" --save
-evaluator summarize pilot.json
+python3 -m evaluator summarize pilot.json
 ```
 
 For turn-level attribution, use the existing `bind` workflow with the same explicit native source, cohort, ID and mapping. When native evidence is missing, omit the relevant telemetry and retain the launcher logs. Launcher elapsed time includes preparation and checks and is recorded independently of native timing. A run that produced no scorable output can be reviewed and recorded with `evaluator fail`.
