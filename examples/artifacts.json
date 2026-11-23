@@ -1,0 +1,28 @@
+{
+  "analysis_root": "simulations/001-nominal/analysis/001-baseline",
+  "files": {
+    "statistics": "data/statistics.csv",
+    "statistics_metadata": "data/statistics.csv.metadata.json",
+    "snapshots": "data/snapshot_observables.csv",
+    "snapshots_metadata": "data/snapshot_observables.metadata.json",
+    "manifest": "manifest.json",
+    "envelope_figure": "figures/envelope_evolution.png",
+    "emittance_figure": "figures/emittance_evolution.png",
+    "distribution_figure": "figures/transverse_first_last.png"
+  },
+  "workflow_status": "completed",
+  "run_files": {
+    "study_record": "progress/study.md",
+    "final_report": "scientific-reports/build-v5/report.pdf",
+    "run_prompt": "prompt/input-prompt.md"
+  },
+  "opalx_timings": {
+    "001-nominal": "simulations/001-nominal/results/timing.dat"
+  },
+  "parser_chains": [
+    [
+      "simulations/001-nominal/progress/native-parser-1b7188d31c9a12a2.json"
+    ]
+  ],
+  "session_id": "01a1eb56-d88c-7c73-8acc-909fa393ab6f"
+}

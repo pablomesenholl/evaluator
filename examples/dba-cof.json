@@ -1,0 +1,42 @@
+{
+  "benchmark": "dba-cof",
+  "analysis_root": "analysis/002-comparison",
+  "dba_cases": {
+    "nominal": "007-nominal-fd",
+    "displaced": "008-displaced-fd"
+  },
+  "workflow_status": "completed",
+  "files": {
+    "nominal_orbit": "data/007-nominal-fd-validated.json",
+    "displaced_orbit": "data/008-displaced-fd-validated.json",
+    "comparison": "data/comparison.json",
+    "manifest": "manifest.json"
+  },
+  "run_files": {
+    "study_record": "progress/study.md",
+    "final_report": "scientific-reports/build-v2/report.pdf",
+    "run_prompt": "prompt/input-prompt.md"
+  },
+  "opalx_timings": {
+    "003-nominal": "simulations/003-nominal/progress/simulation-backend.log",
+    "004-displaced": "simulations/004-displaced/progress/simulation-backend.log",
+    "005-nominal-refined": "simulations/005-nominal-refined/progress/simulation-backend.log",
+    "006-displaced-refined": "simulations/006-displaced-refined/progress/simulation-backend.log",
+    "007-nominal-fd": "simulations/007-nominal-fd/progress/simulation-backend.log",
+    "008-displaced-fd": "simulations/008-displaced-fd/progress/simulation-backend.log"
+  },
+  "parser_chains": [
+    [
+      "simulations/001-nominal/progress/native-parser-323ac0815338b44b.json",
+      "simulations/003-nominal/progress/native-parser-15497ce38dbdca85.json",
+      "simulations/005-nominal-refined/progress/native-parser-a557869777a3b03d.json",
+      "simulations/007-nominal-fd/progress/native-parser-59a20393b0455ec0.json"
+    ],
+    [
+      "simulations/002-displaced/progress/native-parser-3bc2254e8d7a1731.json",
+      "simulations/004-displaced/progress/native-parser-abd3f332f1065db4.json",
+      "simulations/006-displaced-refined/progress/native-parser-abf8bf3215159099.json",
+      "simulations/008-displaced-fd/progress/native-parser-eabe8ce2a31a7a24.json"
+    ]
+  ]
+}
