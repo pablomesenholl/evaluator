@@ -6,6 +6,8 @@ import os
 from pathlib import Path
 import re
 import selectors
+import shlex
+import sys
 import signal
 import subprocess
 import tempfile
@@ -127,7 +129,21 @@ def session_id(attempt, runner):
                     return ident
 
 
-def launch(args):
+def launch_command(args, config, preflight=False):
+    argv = ["python3", "-m", "evaluator", "launch", str(args.cohort), "--id", args.id,
+            "--agent", str(args.agent), "--prompt", str(args.prompt)]
+    if config:
+        argv += ["--config", str(config)]
+    if preflight:
+        argv += ["--preflight", "--check-network"]
+    elif args.check_network:
+        argv.append("--check-network")
+    if getattr(args, "argv", None):
+        argv += ["--exec", *args.argv]
+    return shlex.join(argv)
+
+
+def inputs(args):
     cohort = args.cohort.resolve(strict=True)
     item = register.entry(cohort, args.id)
     if Path(args.id).name != args.id or args.id in ("", ".", ".."):
@@ -145,6 +161,11 @@ def launch(args):
     prompt = args.prompt.read_bytes()
     if digest(prompt) != item["prompt_sha256"]:
         raise ValueError("prompt SHA-256 differs from registration")
+    return cohort, item, runner, prompt
+
+
+def launch(args):
+    cohort, item, runner, prompt = inputs(args)
     root = cohort.parent / "benchmark-runs"
     root.mkdir(mode=0o700, exist_ok=True)
     sandbox.physical(root)
@@ -181,8 +202,20 @@ def launch(args):
         (source / "input-prompt.md").write_bytes(prompt)
         (source / "output").mkdir()
         (source / ".tools").mkdir()
-        prefix = sandbox.arguments(attempt, config, runner, (repo, cohort, root, Path(__file__).resolve().parent))
-        (source / ".venv").symlink_to(sandbox.RUNTIMES / config.get("runtime", "default") / "venv")
+        runtime = sandbox.runtime_path(config)
+        manifest = runtime / "prepared.json"
+        record["runtime"] = str(runtime)
+        if manifest.exists():
+            prepared = json_object(sandbox.physical(manifest).read_bytes())
+            if (prepared["agent_revision"] != item["agent_revision"] or prepared["runner"] != runner or
+                    prepared["lock_sha256"] != digest((source / "uv.lock").read_bytes())):
+                raise ValueError("prepared runtime conflicts with registration or lockfile; run prepare")
+            record["prepared"] = prepared
+        elif runtime.name.startswith("prepared-"):
+            raise ValueError("runtime preparation incomplete; rerun prepare")
+        prefix = sandbox.arguments(attempt, config, runner,
+                                   (repo, cohort, root, Path(__file__).resolve().parent), runtime)
+        (source / ".venv").symlink_to(runtime / "venv")
         register.write_json(attempt / "sandbox.json", dict(bubblewrap=prefix, probe=sandbox.PROBE))
         register.write_json(evidence, record, replace=True)
         code = execute(prefix, argv, delivery, attempt, args.preflight, args.check_network)
@@ -190,6 +223,8 @@ def launch(args):
         status = (attempt / "sandbox.status").read_text().splitlines()
         if status == ["preflight_ok"] and code == 0:
             record["termination"] = "preflight_ok"
+            print(f"Preflight passed. Evidence in {attempt}")
+            print(launch_command(args, args.config))
         elif status[:1] == ["runner_started"]:
             record["termination"] = "runner_failed"
             if len(status) == 2:
@@ -197,6 +232,9 @@ def launch(args):
                 if code == 0 and status[1] == "0":
                     record["termination"] = "runner_exited"
         else:
+            with (attempt / "stderr.log").open("rb") as log:
+                log.seek(max(0, log.seek(0, 2) - 1500))
+                print(log.read().decode(errors="replace"), file=sys.stderr)
             raise ValueError(f"sandbox or executable setup failed (exit {code}), see {attempt}/stderr.log")
         return 0 if record["termination"] in ("runner_exited", "preflight_ok") else 1
     except KeyboardInterrupt:

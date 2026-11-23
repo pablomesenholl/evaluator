@@ -6,29 +6,34 @@ Score saved accelerator-agent exports for **precise FODO, vague FODO, DBA-COF, a
 
 Use a WSL2 Linux filesystem and an Ubuntu 24.04-style distribution with Python 3.12, Git, CA certificates, Bubblewrap and working user/PID namespaces. Install the OS tools with `sudo apt install bubblewrap git ca-certificates python3.12`. Run the following commands from the evaluator checkout using `python3 -m evaluator`. If you installed the package into an active Python environment with `python -m pip install .`, you can also use the `evaluator` executable. The scoring commands work with Python 3.10+.
 
-### Prepare one runtime for the comparison
+### First benchmark from a checkout
 
-Choose a reviewed accelerator-agent commit and a versioned runtime name. Build dependencies with the agent's usual `uv` tool. The following uses the committed lockfile and the distribution interpreter. Install into a fresh directory at its final absolute path because venv entry points contain absolute shebangs.
+Use a WSL terminal in this repository. Install `uv`, the runner CLI and the distribution Python 3.12 interpreter. Log in to the runner and Magnus on the host. Set `CODEX_MODEL` in your shell to your exact model ID. Each registered attempt identifies one runner, model, prompt and source commit.
 
 ```bash
-agent=$(realpath ../accelerator-agent)
-revision=$(git -C "$agent" rev-parse HEAD)
+agent=../accelerator-agent
 benchmark=fodo-no-spacecharge-precise
 prompt="$agent/benchmarks/$benchmark/input-prompt.md"
-runtime=/opt/evaluator-runtimes/fodo-v1
-sudo install -d -o "$(id -un)" -g "$(id -gn)" "$runtime"
-mkdir "$runtime/bin"
-build=$(mktemp -d)
-for f in pyproject.toml uv.lock; do git -C "$agent" show "$revision:$f" > "$build/$f"; done
-UV_PROJECT_ENVIRONMENT="$runtime/venv" uv sync --project "$build" --python /usr/bin/python3.12 \
-  --locked --no-install-project --link-mode copy
+mkdir -p pilots/fodo
+cohort=pilots/fodo/pilot.json
+id=fodo-codex-01
+python3 -m evaluator register "$cohort" --id "$id" --runner Codex --model "$CODEX_MODEL" \
+  --agent-revision "$(git -C "$agent" rev-parse HEAD)" --benchmark "$benchmark" --prompt "$prompt"
+python3 -m evaluator prepare "$cohort" --id "$id" --agent "$agent" --prompt "$prompt"
 ```
 
-Install reviewed runner binaries under `$runtime/bin` and any private runner libraries under `$runtime/lib`. For a standalone Codex release, copy its `codex` binary and the companion executables shipped in its release `bin` directory. For an npm-style MiniMax Code distribution, stage its compatible Node executable as `bin/node`, copy the installed `@minimax-ai/code` package **with its production dependencies** into `lib/mcode`, and link `bin/mcode` to `../lib/mcode/cli.js`. Adjust this layout for your installed distribution. Host-side installer shims can contain absolute paths into your home directory.
+For MiniMax use a separate ID, `--runner MiniMax` and its exact model ID. For the **existing pilot**, resume directly with this command:
 
-The runtime is trusted input. Keep it dedicated to executables, libraries and their package resources. Keep the same immutable installation for both attempts and record its package versions when publishing a comparison. The launcher accepts a bundle name under `/opt/evaluator-runtimes`, checks mount paths and runtime symlinks, and rejects special files in the bundle. Inside the sandbox, `/agent/.venv` points to that venv and Python loads `postprocess` from the committed `/agent/src`. The source snapshot includes the workflow skills, two Magnus blueprints, postprocessor, simulation and reporting scripts, and project configuration. Git blobs supply the file bytes even with unrelated checkout edits. The agent can install its locked report compiler in a fresh temporary `/agent/.tools`.
+```bash
+python3 -m evaluator prepare benchmark-runs/fodo-pilot/pilot.json --id fodo-codex-01 \
+  --agent ../accelerator-agent --prompt ../accelerator-agent/benchmarks/fodo-no-spacecharge-precise/input-prompt.md
+```
 
-### Configure authentication and register the runs
+Run the preflight command printed by `prepare`. It uses the generated configuration, exercises the headless runner, checks the Python and Magnus installations and probes GitHub and Magnus. With the default Codex settings it also runs a harmless command through the inner sandbox. A passing preflight prints the evidence directory and the command that starts the actual benchmark. Running that last command is the point where model usage and simulation jobs can begin.
+
+Preparation installs locked dependencies in a per-user bundle under `~/.local/share/evaluator/runtimes`. It uses the committed project metadata and the system Python 3.12 interpreter. It stages the installed standalone Codex release or the active MCode release with its Node runtime. Rerun the same command after a failed download. Use `--offline` if all locked distributions are cached. A completed matching bundle can be reused. Explicit configurations can still select an existing bundle from the user directory or from `/opt/evaluator-runtimes`. Run outputs go under `benchmark-runs/<id>/` beside the cohort.
+
+### Manual runner configuration and registration
 
 Authenticate the Magnus CLI to the intended backend before launch. Select a benchmark-scoped account and configure the registered OPALX blueprints there. The default credential selection binds `~/.magnus/config.json` read-only and adds `~/.codex/auth.json` for Codex. Supplying `credentials` replaces that list. Use runner-specific credential files for the same purpose. Host environment variables, Git credentials, runner histories and Docker sockets are excluded. Use valid credentials for the duration of the run. A client that requires in-place credential refresh may need a freshly authenticated account before launch.
 
@@ -80,7 +85,7 @@ python3 -m evaluator launch "${common[@]}" --id fodo-codex-01 --config codex-lau
 python3 -m evaluator launch "${common[@]}" --id fodo-minimax-01 --config minimax-launch.json
 ```
 
-Preflight tests the mounts, write locations, runner executable lookup, Python imports and Magnus CLI. Adding `--check-network` probes GitHub with Git and lists Magnus blueprints using the supplied credentials. Preflight starts no model or simulation and writes diagnostics in a separate `.preflight-*` directory. A namespace failure, missing runtime or failed probe aborts execution. Inspect `stderr.log` and `launch.json` at the printed path. Each real launch claims its directory exactly once, including failures. Register a new ID for a retry.
+Preflight tests the mounts, write locations, configured runner, Python imports and Magnus CLI. A custom executable receives a lookup check. Adding `--check-network` probes GitHub with Git and lists Magnus blueprints using the supplied credentials. Preflight starts no model or simulation and writes diagnostics in a separate `.preflight-*` directory. A namespace failure, missing runtime or failed probe aborts execution. Inspect `stderr.log` and `launch.json` at the printed path. Each real launch claims its directory exactly once, including failures. Register a new ID for a retry.
 
 Under `benchmark-runs/<attempt-id>/` beside the roster, `output/<run-id>/simulations/` contains the agent's work. `launch.json` contains registration, configuration, launcher wall time, exit information and any recognized native session ID. `sandbox.json` records the Bubblewrap argv and probe. `stdout.log` and `stderr.log` contain the runner streams and probe diagnostics. `home/` preserves native runner state for capture. Protect the attempt directory as private account data. A force-killed launcher can leave the initial launch record and partial logs. Exit 0 means the runner exited successfully or preflight passed. Exit 1 means runner failure, exit 2 means a launch error, and exit 130 means interruption. Physics scoring is a separate step.
 

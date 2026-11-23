@@ -8,6 +8,7 @@ import sysconfig
 
 
 RUNTIMES = Path("/opt/evaluator-runtimes")
+USER_RUNTIMES = Path.home() / ".local/share/evaluator/runtimes"
 SYSTEM = [Path("/usr/bin"), Path("/usr/lib64"), Path("/usr/lib/git-core"),
           Path("/usr/lib") / (sysconfig.get_config_var("MULTIARCH") or "multiarch-unavailable"),
           Path("/usr/lib") / Path("/usr/bin/python3").resolve().name, Path("/usr/share/fonts"),
@@ -22,12 +23,21 @@ def physical(path):
     return path
 
 
-def arguments(attempt, config, runner, protected):
-    """Only trusted OS paths, a dedicated runtime and selected auth files enter."""
+def runtime_path(config):
     name = config.get("runtime", "default")
     if not re.fullmatch(r"[a-zA-Z0-9_-]+", name):
-        raise ValueError("runtime must name one bundle under /opt/evaluator-runtimes")
-    runtime = physical(RUNTIMES / name)
+        raise ValueError("runtime must name one bundle using letters, digits, hyphens or underscores")
+    local = USER_RUNTIMES
+    runtime = local / name
+    if not (runtime.exists() or runtime.is_symlink()):
+        runtime = RUNTIMES / name
+    if not (runtime.exists() or runtime.is_symlink()):
+        raise ValueError(f"missing runtime {name!r} under {local} or {RUNTIMES}")
+    return physical(runtime)
+
+
+def arguments(attempt, config, runner, protected, runtime):
+    """Only trusted OS paths, a dedicated runtime and selected auth files enter."""
     if not runtime.is_dir():
         raise ValueError(f"missing runtime directory: {runtime}")
     args = ["/usr/bin/bwrap", "--unshare-all", "--share-net", "--die-with-parent",
@@ -45,7 +55,7 @@ def arguments(attempt, config, runner, protected):
             raise ValueError(f"mount overlaps protected data: {path}")
         args.extend(["--ro-bind", str(path), str(dest or path)])
 
-    if any(p == RUNTIMES or p.is_relative_to(runtime) for p in mountpoints):
+    if any(p == runtime.parent or p.is_relative_to(runtime) for p in mountpoints):
         raise ValueError(f"unexpected mount in runtime bundle {runtime}")
     for path in SYSTEM:
         if path.exists():
@@ -131,13 +141,31 @@ with os.fdopen(int(fd), 'w', buffering=1) as status:
     for name in (command[0], 'magnus', '.venv/bin/python'):
         if not shutil.which(name):
             sys.exit(f'missing executable in sandbox: {name}')
-    subprocess.run(['.venv/bin/python', '-c', 'import magnus, postprocess, numpy, scipy, pandas, h5py, matplotlib'],
-                   check=True)
-    subprocess.run(['magnus', '--help'], check=True, stdout=subprocess.DEVNULL)
+    def check(label, argv, remedy):
+        try:
+            subprocess.run(argv, check=True, timeout=60, stdout=subprocess.DEVNULL)
+        except (OSError, subprocess.SubprocessError) as exc:
+            sys.exit(f'{label} failed: {exc}. {remedy}')
+        print(f'{label} passed', file=sys.stderr)
+
+    check('Python dependencies', ['.venv/bin/python', '-c',
+          'import magnus, postprocess, numpy, scipy, pandas, h5py, matplotlib, pypdfium2'],
+          'Run prepare for this revision and inspect the import error above')
+    check('Magnus CLI', ['magnus', '--help'], 'Verify the installed Magnus entry point')
+    if mode == 'preflight':
+        runner = Path(command[0]).name
+        if runner in ('codex', 'mcode'):
+            check('Runner startup', [command[0], 'exec', '--help'], 'Check the staged runner installation')
+        else:
+            print('Custom runner: checked executable lookup only', file=sys.stderr)
+        if runner == 'codex' and '--sandbox' in command and 'workspace-write' in command:
+            check('Codex workspace-write sandbox', [command[0], 'sandbox', '-c',
+                  'sandbox_mode="workspace-write"', '-c', 'sandbox_workspace_write.network_access=true',
+                  '--', '/bin/true'], 'Inspect the nested sandbox diagnostic before choosing a policy')
     if network == 'online':
-        for check in (['git', 'ls-remote', '--exit-code', 'https://github.com/git/git', 'HEAD'],
-                      ['magnus', 'list']):
-            subprocess.run(check, check=True, timeout=60, stdout=subprocess.DEVNULL)
+        check('GitHub', ['git', 'ls-remote', '--exit-code', 'https://github.com/git/git', 'HEAD'],
+              'Check DNS, certificates and internet connectivity')
+        check('Magnus backend', ['magnus', 'list'], 'Verify the Magnus login and backend address')
     if mode == 'preflight':
         print('preflight_ok', file=status)
     else:

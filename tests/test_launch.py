@@ -9,7 +9,8 @@ import tempfile
 import unittest
 from unittest.mock import patch
 
-from evaluator import launch, register, sandbox
+from evaluator import launch, prepare, register, sandbox
+from evaluator.cli import main
 
 
 class LaunchTest(unittest.TestCase):
@@ -42,6 +43,9 @@ class LaunchTest(unittest.TestCase):
         (self.runtimes / "default/bin").mkdir()
         for exe, src in (("python", "/usr/bin/true"), ("magnus", "/usr/bin/true")):
             (venv / exe).symlink_to(src)
+        local_patch = patch.object(sandbox, "USER_RUNTIMES", self.base / "user-runtimes")
+        local_patch.start()
+        self.addCleanup(local_patch.stop)
         runtime_patch = patch.object(sandbox, "RUNTIMES", self.runtimes)
         runtime_patch.start()
         self.addCleanup(runtime_patch.stop)
@@ -145,7 +149,7 @@ sys.exit(9)
                           "/var/run/docker.sock", str(self.attempt / "launch.json")]
         self.assertEqual(self.run_launch(), 1)
         self.assertEqual((self.attempt / "stdout.log").read_text().strip(), "runner output")
-        self.assertEqual((self.attempt / "stderr.log").read_text().strip(), "runner error")
+        self.assertIn("runner error", (self.attempt / "stderr.log").read_text())
         self.assertEqual((self.attempt / "output/trial/simulations/mock/result").read_text(), "generated")
         self.assertEqual(json.loads((self.attempt / "launch.json").read_bytes())["runner_exit_code"], 9)
 
@@ -194,3 +198,92 @@ sys.exit(9)
         record = json.loads((self.attempt.with_name("mini") / "launch.json").read_bytes())
         self.assertEqual(record["session_id"], "mini-native")
         self.assertEqual(record["runner_exit_code"], 0)
+
+    def test_prepare_retry_reuse_and_conflict(self):
+        (self.repo / "uv.lock").write_text("fixture")
+        self.git("add", "uv.lock")
+        self.git("-c", "user.name=Test", "-c", "user.email=t@example.org", "commit", "-qm", "lock")
+        self.args.id = "prep"
+        self.args.agent_revision = self.git("rev-parse", "HEAD").strip()
+        self.args.offline = True
+        register.register(self.args)
+        with patch.object(prepare, "distribution", return_value=("1", {})), patch.object(
+                prepare, "install", side_effect=[OSError("interrupted"), None]) as install:
+            with self.assertRaisesRegex(OSError, "interrupted"):
+                prepare.prepare(self.args)
+            self.assertFalse(list(sandbox.USER_RUNTIMES.glob("*/prepared.json")))
+            with contextlib.redirect_stdout(io.StringIO()):
+                prepare.prepare(self.args)
+                prepare.prepare(self.args)
+            self.assertEqual(install.call_count, 2)
+            manifest, = sandbox.USER_RUNTIMES.glob("*/prepared.json")
+            data = json.loads(manifest.read_bytes())
+            data["lock_sha256"] = "wrong"
+            manifest.write_text(json.dumps(data))
+            with self.assertRaisesRegex(ValueError, "conflicting manifest"):
+                prepare.prepare(self.args)
+
+    def test_missing_codex_companion(self):
+        binary = self.base / "codex"
+        shutil.copy2("/usr/bin/true", binary)
+        with patch.object(prepare, "executable", return_value=binary):
+            with self.assertRaisesRegex(ValueError, "missing .*codex-exec-server"):
+                prepare.distribution("codex")
+
+    @unittest.skipUnless(shutil.which("bwrap"), "Linux Bubblewrap is not installed")
+    def test_dependency_probe_blocks_missing_pdfium(self):
+        fake = self.runtimes / "default/venv/bin/python"
+        fake.unlink()
+        fake.write_text("#!/bin/sh\ncase \"$2\" in *pypdfium2*) echo 'missing pypdfium2' >&2; exit 1;; esac\n")
+        fake.chmod(0o755)
+        self.args.preflight = True
+        with self.assertRaisesRegex(ValueError, "sandbox or executable setup failed"):
+            self.run_launch()
+        log, = self.attempt.parent.glob(".preflight-*/stderr.log")
+        self.assertIn("missing pypdfium2", log.read_text())
+
+    @unittest.skipUnless(shutil.which("bwrap"), "Linux Bubblewrap is not installed")
+    def test_registered_cli_scoring_rehearsal(self):
+        run_id = self.args.benchmark + "-synthetic"
+        mock = """
+import json, shutil, sys
+from pathlib import Path
+run = Path('output') / sys.argv[1]
+analysis = run / 'simulations/001/analysis/001-final'
+(analysis / 'data').mkdir(parents=True)
+(analysis / 'data/history.csv').write_text(
+    's_m,num_particles,rms_x_mm,rms_y_mm,emit_x_mm_mrad,emit_y_mm_mrad\\n' +
+    ''.join(f'{i/1000},10000,100,100,0.2,0.2\\n' for i in range(2001)))
+(analysis / 'manifest.json').write_text(json.dumps(dict(run_id=run.name, simulation_id='001',
+    status='completed', definition='OPALX-reported normalized RMS emittance and centered transverse RMS sizes',
+    conversions={'emittance_m_to_mm_mrad':1e6}, data=['data/history.csv'])))
+(run / 'prompt').mkdir()
+shutil.copy('input-prompt.md', run / 'prompt/input-prompt.md')
+with (Path.home() / 'rollout.jsonl').open('w') as f:
+    for kind, payload in [('session_meta', {'id':'fixture-session'}), ('event_msg',
+            {'type':'token_count','info':{'total_token_usage':{'input_tokens':15}}})]:
+        print(json.dumps(dict(type=kind,payload=payload,timestamp='2026-01-01T00:00:00Z')), file=f)
+"""
+        args = self.args
+        roster = str(args.cohort)
+        attempt = self.attempt.with_name("rehearsal")
+        run = str(attempt / "output" / run_id)
+        mapping = str(attempt / "mapping.json")
+        usage = str(attempt / "usage.json")
+        with contextlib.redirect_stdout(io.StringIO()) as log:
+            self.assertEqual(main(["register", roster, "--id", "rehearsal", "--model", args.model,
+                "--runner", "Codex", "--benchmark", args.benchmark, "--agent-revision", self.revision,
+                "--prompt", str(self.prompt)]), 0)
+            self.assertEqual(main(["launch", roster, "--id", "rehearsal", "--agent", str(self.repo),
+                "--prompt", str(self.prompt), "--config", str(args.config),
+                "--exec", "/usr/bin/python3", "-c", mock, run_id]), 0)
+            self.assertEqual(main(["capture", "--id", "rehearsal", "--runner", "codex", "--session-id",
+                "fixture-session", "--source", str(attempt / "home/rollout.jsonl"), "--output", usage]), 0)
+            self.assertEqual(main(["map", "--run", run, "--output", mapping]), 0)
+            self.assertEqual(main(["score", "--cohort", roster, "--id", "rehearsal", "--run", run,
+                "--artifacts", mapping, "--telemetry", usage, "--save"]), 1, log.getvalue())
+            self.assertEqual(main(["summarize", roster]), 0)
+        report = json.loads((self.base / "rehearsal.score.json").read_bytes())
+        self.assertEqual(report["attempt_id"], "rehearsal")
+        self.assertEqual(report["metrics"]["values"]["input_tokens"], 15)
+        self.assertIsNone(report["metrics"]["values"]["output_tokens"])
