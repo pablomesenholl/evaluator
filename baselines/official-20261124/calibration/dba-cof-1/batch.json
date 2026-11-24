@@ -1,0 +1,19 @@
+{
+  "study": "dba-cof-1",
+  "image": "opalx@sha256:1aebe286fc6699e9707caf0361c174189e03ce9cde800f6ef15d84fc16d80be0",
+  "sources_sha256": "acef793093638d0414332c36dcb5e1b221bef9c8d44fb688b5662262e0442390",
+  "scripts_sha256": {
+    "calibrate.py": "d495dd4018e9d556307cf36c6dd9aea3349e6a8b9c00744f7d4e8a6482ddcdc2",
+    "analytic.py": "7560a44bf302189377e2befc3acb9f3394e60219087d8e7d5ef4312ada273ac4",
+    "reference_calibration.py": "3f0742bdd713be637e529b64fb785b5c565910740f323735887c3aac6369b8d2"
+  },
+  "scorer_sha256": {},
+  "inputs_sha256": {
+    "baseline-nominal": "36f7bf6a836f3f2bf0833be87d741de2e4aa6b11dca50d5d8b98f738174a9e50",
+    "baseline-displaced": "7015d77e0d19c4f874e8c111edad2c96d1d9a08c7595722cadb22bf1f7e3d2c3",
+    "double-fd-nominal": "b2c252aedba48227874ac78a412f1dba044df72b48909211d20ed40bed23dd8c",
+    "double-fd-displaced": "c8d3d1bf8862e89d020f7caaa8570f2166736dffbf6ba32901f66d0ed25ec6ee",
+    "half-dt-nominal": "9bc5ebd6442773c83ed45d74812a29eb91f0092f5492dafe4cbabdf3a1f61dff",
+    "half-dt-displaced": "cdfe2d8b511f50d974d9ba6f2bf7dd3d9b6031b4d8aee23dc47eac6563d69dc9"
+  }
+}

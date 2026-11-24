@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "benchmark": "dba-lattice",
-  "status": "provisional",
+  "status": "reviewed-v1",
   "provenance": {
     "dba-lattice/model/machine.json": "dbb7ca03a7ec857cf53b8c5a1735fb5073489d91e5a4dd5966eaaa8808b04362",
     "dba-lattice/model/cell.json": "19ff08956edc1dd10edf9413d15f719c0a9a72149e943581b0d41d17aedfa858",
@@ -48,5 +48,13 @@
     "circumference_m": 26.236495210087448,
     "drift_length_m": 1.039177049644023,
     "g_m2": 2.81364535956628
+  },
+  "calibration": {
+    "version": "official-v1",
+    "reviewed_on": "2026-11-24",
+    "study": "dba-lattice",
+    "report_sha256": "b5027fa4ef05adcc8e6af3cd2ae9427f2bb3b779d02989d094e64b1bfb6c87b3",
+    "batch_sha256": "6c9c917c8d50d66b55f7580e34e6e9b159536f6dd20518040205f9dcfa94a58c",
+    "scope": "Independent hard-edge zero-current analytic model and native OPALX checks."
   }
 }

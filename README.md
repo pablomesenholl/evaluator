@@ -2,6 +2,10 @@
 
 Score saved accelerator-agent exports for **precise FODO, vague FODO, DBA-COF, and DBA lattice tune matching**, record runner and OPALX metrics, and summarize end-to-end outcomes over a roster of attempts. Scoring runs offline with Python 3.10+ and the standard library. The same command works for Codex and MiniMax. The scoring profiles are provisional.
 
+## Official baseline for the next runs
+
+The reviewed baseline uses accelerator-agent commit `69a814d5bd5aa602649368fabccc397fa15a2615` and the existing pinned OPALX image and Magnus blueprints. See [the official run instructions](baselines/official-20261124/README.md) for the prepared eight-attempt first round, exact commands, calibration decisions and frozen hashes. Run `python3 baselines/official-20261124/verify.py` before starting. No official model run was started during preparation.
+
 ## Launch a registered benchmark on WSL2
 
 Use a WSL2 Linux filesystem and an Ubuntu 24.04-style distribution with Python 3.12, Git, CA certificates, Bubblewrap and working user/PID namespaces. Install the OS tools with `sudo apt install bubblewrap git ca-certificates python3.12`. Run the following commands from the evaluator checkout using `python3 -m evaluator`. If you installed the package into an active Python environment with `python -m pip install .`, you can also use the `evaluator` executable. The scoring commands work with Python 3.10+.
@@ -22,16 +26,34 @@ python3 -m evaluator register "$cohort" --id "$id" --runner Codex --model "$CODE
 python3 -m evaluator prepare "$cohort" --id "$id" --agent "$agent" --prompt "$prompt"
 ```
 
-For MiniMax use a separate ID, `--runner MiniMax` and its exact model ID. For the **existing pilot**, resume directly with this command:
+For MiniMax use a separate ID, `--runner MiniMax` and its exact model ID. The **existing precise FODO pilot** has a completed Codex run and prepared runtimes for both runners. To register and run the next MiniMax attempt using the same model, prompt and agent revision, use the following commands from the evaluator checkout:
 
 ```bash
-python3 -m evaluator prepare benchmark-runs/fodo-pilot/pilot.json --id fodo-codex-01 \
-  --agent ../accelerator-agent --prompt ../accelerator-agent/benchmarks/fodo-no-spacecharge-precise/input-prompt.md
+pilot=benchmark-runs/fodo-pilot
+common=("$pilot/pilot.json" --agent ../accelerator-agent \
+  --prompt ../accelerator-agent/benchmarks/fodo-no-spacecharge-precise/input-prompt.md)
+minimax_config="$pilot/minimax-launch-0.7.9.json"
+minimax_id=fodo-minimax-05
+
+python3 -m evaluator register "$pilot/pilot.json" --id "$minimax_id" \
+  --runner MiniMax --model minimax/MiniMax-M3.1-Flash --benchmark fodo-no-spacecharge-precise \
+  --agent-revision c26b61283c4078c2647dd1e764426dba5e3b6ed8 \
+  --prompt ../accelerator-agent/benchmarks/fodo-no-spacecharge-precise/input-prompt.md
+
+python3 -m evaluator launch "${common[@]}" --id "$minimax_id" --config "$minimax_config" --preflight --check-network
+
+python3 -m evaluator launch "${common[@]}" --id "$minimax_id" --config "$minimax_config"
 ```
 
-Run the preflight command printed by `prepare`. It uses the generated configuration, exercises the headless runner, checks the Python and Magnus installations and probes GitHub and Magnus. With the default Codex settings it also runs a harmless command through the inner sandbox. A passing preflight prints the evidence directory and the command that starts the actual benchmark. Running that last command is the point where model usage and simulation jobs can begin.
+Check that preflight passes before entering the launch command. The existing pilot's Codex configuration uses evaluator Bubblewrap as the sandbox boundary. For a new runtime, run the preflight command printed by `prepare`. It exercises the headless runner, checks the Python and Magnus installations and probes GitHub and Magnus. With the default Codex settings it also runs a harmless command through the inner sandbox. A passing preflight prints the evidence directory and the command that starts the actual benchmark. Model usage and simulation jobs can begin at launch.
 
 Preparation installs locked dependencies in a per-user bundle under `~/.local/share/evaluator/runtimes`. It uses the committed project metadata and the system Python 3.12 interpreter. It stages the installed standalone Codex release or the active MCode release with its Node runtime. Rerun the same command after a failed download. Use `--offline` if all locked distributions are cached. A completed matching bundle can be reused. Explicit configurations can still select an existing bundle from the user directory or from `/opt/evaluator-runtimes`. Run outputs go under `benchmark-runs/<id>/` beside the cohort.
+
+The current MiniMax pilot configuration stages MCode 0.7.9 in runtime `prepared-minimax-354655251840fe36`, sets `--permission full` and enables two model-request retries. Attempts 03 and 04 used MCode 0.7.7 and ended with model-service HTTP 502 errors.
+
+Add `"minimax_retry": {"max_retries": 2}` to a MiniMax launch configuration to enable bounded HTTP recovery. The accepted values are 1 or 2. Omitting the option uses the ordinary runner command. It requires `mcode exec --permission full` and argument prompt delivery. The transport wrapper retries only HTTP 502, 503 and 504 from MiniMax model-generation endpoints for the registered model, with identical request bytes. The budget applies across the entire runner process. The first retry waits 5 seconds, and the second waits 20 seconds. A successful response goes directly to MCode, including its original stream. A subsequent stream failure ends through the runner's normal error handling.
+
+The runner stays in the same process and session during these retries. Completed tool results and temporary files remain available. `retry-events.jsonl` records HTTP status, request ordinal and retry timing outside the agent filesystem. It excludes request bodies and credentials. `launch.json` records the policy, helper hash, request retry count and measured retry wait. `launcher_wall_seconds` includes those waits. An interruption can leave `retry_wait_incomplete: true`. The original runner output and its partial-usage flags remain in `stdout.log`; use `capture` for available native session usage. MCode may also perform its own internal retries. The evaluator event log identifies the retries it adds.
 
 ### Manual runner configuration and registration
 
@@ -52,12 +74,16 @@ By default the command runs `codex exec` in a new session, requests JSON events,
 ["codex", "exec", "--skip-git-repo-check", "--json", "--dangerously-bypass-approvals-and-sandbox", "--model", "{model}", "-"]
 ```
 
-For MiniMax, check the installed runner's headless command, model and authentication scheme. The following `minimax-launch.json` uses the positional prompt documented by MiniMax Code 0.7.7. Select the actual credential files created by your login. Its supported file-auth paths include the `cn` and `en` region variants of `auth.json` and `auth-state.json`.
+For MiniMax Code 0.7.7, sign in on the host before benchmarking with `mcode login --region cn` or `mcode login --region global`, as appropriate for your account. Select both `auth.json` and `auth-state.json` from the resulting `cn` or `en` directory. MiniMax indexes its credential by the absolute data directory, so the evaluator exposes an attempt-local directory at that path and mounts only the selected credentials read-only. Preflight checks the local login record and expiry without initiating login or a model request. Run it before the timed attempt.
 
 ```json
 {
   "runtime": "fodo-v1",
-  "credentials": [".magnus/config.json", ".minimax/auth/prod/cn/mcode-public/auth.json"],
+  "credentials": [
+    ".magnus/config.json",
+    ".minimax/auth/prod/cn/mcode-public/auth.json",
+    ".minimax/auth/prod/cn/mcode-public/auth-state.json"
+  ],
   "command": ["mcode", "exec", "--output-format", "json", "--model", "{model}", "{prompt}"],
   "prompt_delivery": "argument"
 }
@@ -75,6 +101,8 @@ python3 -m evaluator register pilot.json --id fodo-minimax-01 --runner MiniMax -
 ```
 
 ### Preflight, launch and retrieve evidence
+
+For `dba-lattice`, also pass `--agent "$agent"` to `register`, using the same checkout as for `prepare` and `launch`. Registration records the SHA-256 of `benchmarks/dba-lattice/cell.json` and `benchmarks/dba-lattice/theory.md` from the registered commit. The launcher verifies those hashes and places the files beside `input-prompt.md` at the read-only `/agent` root. Use a fresh attempt ID for a legacy DBA lattice registration that lacks the attachment hashes.
 
 ```bash
 common=(pilot.json --agent "$agent" --prompt "$prompt")
@@ -140,7 +168,7 @@ The mapper recognizes the four benchmark names as directory prefixes. For other 
 | Benchmark | Physics evidence and interpretation |
 | --- | --- |
 | `fodo-no-spacecharge-precise` | The measured envelope, exit, tracking length and emittance conservation use the existing matched-cell profile. Entrance emittance, correlation and centroid remain diagnostics. |
-| `fodo-no-spacecharge-vague` | Adds independent checks of the **agent's analytic calculation**. Each derived entrance momentum width has a provisional 0.1% relative tolerance, each signed correlation an absolute tolerance of 0.001, and the predicted periodic envelope a provisional 0.1% RMS relative tolerance per plane. These quantities are deterministic. The simulation envelope retains its separate 3% band. The prompt leaves the population open, so each history must retain its initial positive integer count. Statistics and analytic export gaps up to 5 cm are accepted. |
+| `fodo-no-spacecharge-vague` | Adds independent checks of the **agent's analytic calculation**. Each derived entrance momentum width has a prescribed 0.1% relative tolerance, each signed correlation an absolute tolerance of 0.001, and the predicted periodic envelope a prescribed 0.1% RMS relative tolerance per plane. These quantities are deterministic. The simulation envelope retains its separate 3% band. The prompt leaves the population open, so each history must retain its initial positive integer count. Statistics and analytic export gaps up to 5 cm are accepted. |
 | `dba-cof` | For both selected seeds, scores convergence, reported stability, four closure components, and principal fractional tunes. Agreement of the two closed orbits tests seed independence. The transverse one-turn map checks the linear dynamics beyond its eigenphases. |
 | `dba-lattice` | Checks the baseline and matched model separately from the accepted OPALX calculation. The independent optimum is **1.03917705 m** per drift and **2.81364536 m⁻²** for the quadrupole magnitude. Nearby solutions are acceptable inside the prompt's bounds when their independently computed full tunes satisfy **0.800 ± 0.001** and **1.700 ± 0.001**. The model checks include circumference, periodic dispersion and slope, and the maximum absolute entry of the canonical one-turn symplecticity defect. Exported position and tangent closure are checked when present. COF must converge, report stability, pass the component closure bounds, and supply both full tunes. Missing full tunes leave that verification unscorable. |
 
@@ -167,7 +195,7 @@ python3 -m evaluator map --run "$run" --output fodo-artifacts.json
 python3 -m evaluator score --run "$run" --artifacts fodo-artifacts.json
 ```
 
-The mapper creates a new JSON file. With no `--output`, it writes `score-<run-name>/artifacts.json`. A reviewed mapping for the example above already exists at that default path and can be passed directly to `score`. To record a reviewed workflow outcome in a fresh mapping, add `--workflow-status completed`, `failed` or `cancelled` after reading the study record. Without a reviewed outcome, a run can pass physics and have an unknown end-to-end outcome.
+The mapper creates a new JSON file. With no `--output`, it writes `score-<run-name>/artifacts.json`. If a reviewed mapping already exists at that default path, it can be passed directly to `score`. To record a reviewed workflow outcome in a fresh mapping, add `--workflow-status completed`, `failed` or `cancelled` after reading the study record. Without a reviewed outcome, a run can pass physics and have an unknown end-to-end outcome.
 
 The mapper supports the saved `fodo-no-spacecharge-precise-*` layout. It follows analysis links in `progress/study.md` or uses the sole analysis manifest in the run. With multiple candidates it asks you to select the run-relative analysis directory with `--analysis simulations/<id>/analysis/<id>`. It checks declared run and simulation IDs, reads the listed analyzer exports and reports unresolved roles. The final PDF comes from a study link. The three figures come from the manifest. A partial mapping can be scored to see which checks have evidence. Review the mapping if the analyzer uses a new export format or a job has retries. Runner identity and token usage come from registration and session telemetry.
 
@@ -183,7 +211,7 @@ The `emittance_source` field selects `statistics` or `snapshots` before the valu
 
 ## FODO physics checks
 
-| Metric | Calculation and draft acceptance |
+| Metric | Calculation and reviewed acceptance |
 | --- | --- |
 | End of tracking | Compare the last exported statistics coordinate with 2 m. Allow 2 mm for discrete stepping. |
 | Envelope through the cell | Interpolate each exported RMS size onto the independent reference grid from 0.002 to 1.998 m at 0.002 m intervals. Per plane, the RMS of the pointwise percentage residuals must be at most 3%. |
@@ -198,7 +226,7 @@ For future precise FODO prompts, request this machine-readable deliverable:
 
 > Export the full measured OPALX statistics history with beam-analyzer. List the CSV and its units/column metadata in the final analysis manifest. Include path length, particle count, centered transverse RMS sizes, normalized RMS emittances, transverse centroids (`mean_x`, `mean_y`), and signed Pearson correlations Corr(x, px) and Corr(y, py) (`xpx`, `ypy`, dimensionless). Include the earliest recorded statistics row and its actual path coordinate.
 
-The provisional bands assume 10,000 particles. The scorer requires finite, positive sizes and emittances, monotonic path coordinates, and coverage within the exit window. Statistics must start within 2 mm of the entrance and have gaps of at most 2 mm. The first dump and gaps between snapshots must be within 0.20 m, consistent with the requested dump cadence. These coverage rules prevent short or sparse exports from passing a full-cell comparison. Tolerances and coverage limits are configurable in the reference profile.
+The independently calibrated tracking bands were tested at 10,000 particles. The scorer requires finite, positive sizes and emittances, monotonic path coordinates, and coverage within the exit window. Statistics must start within 2 mm of the entrance and have gaps of at most 2 mm. The first dump and gaps between snapshots must be within 0.20 m, consistent with the requested dump cadence. These coverage rules prevent short or sparse exports from passing a full-cell comparison. Tolerances and coverage limits are configurable in the reference profile.
 
 | Exit code | Meaning |
 | --- | --- |
@@ -210,7 +238,9 @@ Inspect the `delivery` section independently of `physics_verdict`. For example, 
 
 ## Reference and verification
 
-The bundled `evaluator/references/fodo-precise.json` contains an independently computed hard-edge matched envelope from the one-cell input and `analytic_matched_model` in `opalx-simulations/FODO-no-spacecharge-1cell`. The profile records source hashes, repository revision and model parameters. It samples 1,001 equally spaced points, including the entrance and exit. Treat the draft tolerances as development settings pending independent calibration across seeds and tracking runs. Use `--reference path/to/reviewed.json` when a revised FODO reference is available. The agent revision may be recorded per run and is independent of the reference revision.
+The bundled `evaluator/references/fodo-precise.json` contains an independently computed hard-edge matched envelope from the one-cell input and `analytic_matched_model` in `opalx-simulations/FODO-no-spacecharge-1cell`. The profile records source hashes, repository revision and model parameters. It samples 1,001 equally spaced points, including the entrance and exit. The reviewed-v1 profiles retain the calibrated 3% envelope and 0.5% emittance limits. The frozen baseline records calibration evidence and its scope; deterministic vague-FODO derivation tolerances remain prescribed numerical checks. Use `--reference path/to/reviewed.json` when a revised FODO reference is available. The agent revision may be recorded per run and is independent of the reference revision.
+
+For a sibling checkout of `opalx-simulations`, see `../opalx-simulations/FODO-no-spacecharge-1cell/for_benchmarking/README.md` for the reference workflow. Precise and vague FODO share one calibration batch of 30 cases at 10,000 particles each. Use 19 fitting seeds to estimate candidate tracking limits, 10 independent holdout seeds to evaluate them, and one deliberately mismatched control to check that the limits catch an optics error. Run `calibrate.py prepare runs/fodo-10000` from that reference directory to generate the decks and manifest. The separate `run` step launches OPALX sequentially, and `analyze` writes `runs/fodo-10000/report.json`.
 
 Run the regression suite with `python3 -m unittest discover -s tests -v`. It exercises a known analytic curve, changed beam sizes and emittance, alternate column names and units, missing and incomplete evidence, and deterministic JSON.
 
@@ -235,7 +265,7 @@ python3 -m evaluator score --run "$runs/fodo-no-spacecharge-precise-20261117T212
 python3 -m evaluator summarize examples/cohort.json
 ```
 
-The DBA mapping selects the final nominal and displaced simulation IDs in the analyzer's comparison export and their two validated orbit exports. Scoring verifies convergence, stability, closure residuals, orbit agreement, the analyzer's same-orbit finding, fractional tunes folded to their principal phases, and the transverse one-turn map. The reference comes from the independent hard-edge six-cell ring in `opalx-simulations/dba-cof-1`. The profile contains source hashes and the transverse block of its slope map. The evaluator converts the exported mechanical map to slope coordinates using the design reference momentum and compares entries at a 1 m position scale. Closure errors must be strictly below 1e-7 m or 1e-7 p/(mc), and map errors strictly below 1e-6. The draft folded-tune tolerance is 1e-6. The independent map also resolves the oriented fractional tune through the sign of the position–slope transfer coefficient in each uncoupled plane. Both the principal and oriented comparisons appear in the score.
+The DBA mapping selects the final nominal and displaced simulation IDs in the analyzer's comparison export and their two validated orbit exports. Scoring verifies convergence, stability, closure residuals, orbit agreement, the analyzer's same-orbit finding, fractional tunes folded to their principal phases, and the transverse one-turn map. The reference comes from the independent hard-edge six-cell ring in `opalx-simulations/dba-cof-1`. The profile contains source hashes and the transverse block of its slope map. The evaluator converts the exported mechanical map to slope coordinates using the design reference momentum and compares entries at a 1 m position scale. Closure errors must be strictly below 1e-7 m or 1e-7 p/(mc), and map errors strictly below 1e-6. The reviewed folded-tune tolerance is 1e-6. The independent map also resolves the oriented fractional tune through the sign of the position–slope transfer coefficient in each uncoupled plane. Both the principal and oriented comparisons appear in the score.
 
 ### Collect evidence after another run
 

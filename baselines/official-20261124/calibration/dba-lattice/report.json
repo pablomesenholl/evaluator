@@ -1,0 +1,55 @@
+{
+  "passed": true,
+  "machines": {
+    "baseline": {
+      "status": "pass",
+      "native_sha256": "ee658e444fea8a8c70ff043263dc3dbed8a35d8f550bc453115fe6010e319538",
+      "converged": true,
+      "stability": "STABLE",
+      "residual": [
+        -1.7579626575016537e-13,
+        3.056570098878551e-16,
+        0,
+        0
+      ],
+      "native_full_tunes": {
+        "horizontal": 0.7701075687713322,
+        "vertical": 1.689536396825231
+      },
+      "native_diagnostic": "Uncoupled planar phase winding; validate DT and FDSTEP convergence.",
+      "analytic_full_tunes": [
+        0.770107569132853,
+        1.6895363970202109
+      ],
+      "native_minus_analytic": [
+        -3.615208132856651e-10,
+        -1.9497981007532417e-10
+      ]
+    },
+    "matched": {
+      "status": "pass",
+      "native_sha256": "eba33cd93a0bd83900e33c0f935dc2350d60aba6d52f7306e09882d9ba7ccec6",
+      "converged": true,
+      "stability": "STABLE",
+      "residual": [
+        -1.2415365366523342e-13,
+        -3.2389384444530577e-16,
+        0,
+        0
+      ],
+      "native_full_tunes": {
+        "horizontal": 0.7999999993910629,
+        "vertical": 1.6999999998415989
+      },
+      "native_diagnostic": "Uncoupled planar phase winding; validate DT and FDSTEP convergence.",
+      "analytic_full_tunes": [
+        0.8,
+        1.7
+      ],
+      "native_minus_analytic": [
+        -6.089371229478502e-10,
+        -1.584010700383942e-10
+      ]
+    }
+  }
+}

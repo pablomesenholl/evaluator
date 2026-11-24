@@ -1,0 +1,426 @@
+{
+  "passed": false,
+  "profiles_sha256": [
+    "c133b86fc005f8c7471369c4639c195a6384d51472a242d63bda24c4d700dbe7",
+    "3258a436bd51c1d467827c5f2f2ed89e84656750180c0a48904a2466ea98d9fa"
+  ],
+  "scorer_sha256": "46911547d6ab567150f40fa0e9e9146381d2ad22907aa29d60a2e43046d2839b",
+  "populations": {
+    "10000": {
+      "cases": {
+        "fit": {
+          "1101": {
+            "sha256": "e081290d0f3d0fc6adeaa40d42429757eff73129dc8a63853bae6afce22dcb5c",
+            "metrics_pct": {
+              "envelope_curve_x": 2.6595041003863376,
+              "exit_size_x": 2.54111758636783,
+              "envelope_curve_y": 1.8099923983303645,
+              "exit_size_y": 1.9010465997485084,
+              "peak_emittance_drift_x": 0.0221073979469244,
+              "peak_emittance_drift_y": 0.1316578951455316
+            },
+            "envelope_pct": 2.6595041003863376,
+            "emittance_pct": 0.1316578951455316
+          },
+          "1102": {
+            "sha256": "4226fdaa247bd4dee7de5f068a37dd05901c1b146aef207efa94847ad29f2d78",
+            "metrics_pct": {
+              "envelope_curve_x": 1.1673007934304516,
+              "exit_size_x": 0.6854995770860696,
+              "envelope_curve_y": 1.6014595803303582,
+              "exit_size_y": 1.9099682557661992,
+              "peak_emittance_drift_x": 0.01992553939682562,
+              "peak_emittance_drift_y": 0.11389546164040087
+            },
+            "envelope_pct": 1.9099682557661992,
+            "emittance_pct": 0.11389546164040087
+          },
+          "1103": {
+            "sha256": "fa611421508f4c7bad4c79a02f8073d05f9d327b66cd1eefbdd123d2120b79b9",
+            "metrics_pct": {
+              "envelope_curve_x": 0.6323142986115539,
+              "exit_size_x": 0.4985946046509743,
+              "envelope_curve_y": 2.7091314281033783,
+              "exit_size_y": 2.60993836755971,
+              "peak_emittance_drift_x": 0.03302018198676482,
+              "peak_emittance_drift_y": 0.0519102635430535
+            },
+            "envelope_pct": 2.7091314281033783,
+            "emittance_pct": 0.0519102635430535
+          },
+          "1104": {
+            "sha256": "300dcba6946e413ea60e852b11cdddf55d5e396f9fa24850c78a136756df4637",
+            "metrics_pct": {
+              "envelope_curve_x": 1.6388791504467455,
+              "exit_size_x": 1.3134291976201231,
+              "envelope_curve_y": 2.570243809262244,
+              "exit_size_y": 2.3706907345364265,
+              "peak_emittance_drift_x": 0.15106006576752762,
+              "peak_emittance_drift_y": 0.1419063704691359
+            },
+            "envelope_pct": 2.570243809262244,
+            "emittance_pct": 0.15106006576752762
+          },
+          "1105": {
+            "sha256": "80497e39039c80809f709e74f9d0944203c9f411e6068d519898a672317c2f0a",
+            "metrics_pct": {
+              "envelope_curve_x": 0.25623176988578195,
+              "exit_size_x": 0.4087731328165321,
+              "envelope_curve_y": 1.6156392614920556,
+              "exit_size_y": 1.6994449108779714,
+              "peak_emittance_drift_x": 0.07578359589210937,
+              "peak_emittance_drift_y": 0.09124748000648442
+            },
+            "envelope_pct": 1.6994449108779714,
+            "emittance_pct": 0.09124748000648442
+          },
+          "1106": {
+            "sha256": "16f3196a74e043c0cfb40d72f20e2edc0b58e1ffa81709dcc5273e90a81a4dc4",
+            "metrics_pct": {
+              "envelope_curve_x": 1.1709792712996476,
+              "exit_size_x": 1.2012391288708266,
+              "envelope_curve_y": 1.6031201294879094,
+              "exit_size_y": 1.9103117909558636,
+              "peak_emittance_drift_x": 0.08003950566890516,
+              "peak_emittance_drift_y": 0.09039686042302542
+            },
+            "envelope_pct": 1.9103117909558636,
+            "emittance_pct": 0.09039686042302542
+          },
+          "1107": {
+            "sha256": "ffbdb4e9caae083d037422259da05f448f69586cd1fe5e73d4d8a651b4813e54",
+            "metrics_pct": {
+              "envelope_curve_x": 1.0405318069740255,
+              "exit_size_x": 0.5201295538422043,
+              "envelope_curve_y": 2.7700024360441593,
+              "exit_size_y": 2.8872411372564573,
+              "peak_emittance_drift_x": 0.06658142970819014,
+              "peak_emittance_drift_y": 0.10379412548982003
+            },
+            "envelope_pct": 2.8872411372564573,
+            "emittance_pct": 0.10379412548982003
+          },
+          "1108": {
+            "sha256": "7ce8797e862dec941760821ddb6a91b82241b7ce95738f043b1a4cb50499d198",
+            "metrics_pct": {
+              "envelope_curve_x": 1.1752793875972505,
+              "exit_size_x": 1.1089259920128698,
+              "envelope_curve_y": 1.8409881240397938,
+              "exit_size_y": 2.191780425462573,
+              "peak_emittance_drift_x": 0.08640573036844401,
+              "peak_emittance_drift_y": 0.11798141339431911
+            },
+            "envelope_pct": 2.191780425462573,
+            "emittance_pct": 0.11798141339431911
+          },
+          "1109": {
+            "sha256": "8c804678fc48b33a435893fb5126bd0ac84e5086e9f9f318cd4a69bf6e23f3d7",
+            "metrics_pct": {
+              "envelope_curve_x": 1.5757792064537561,
+              "exit_size_x": 1.3030949658375957,
+              "envelope_curve_y": 1.1140615158147145,
+              "exit_size_y": 1.513155611885816,
+              "peak_emittance_drift_x": 0.1163576412404499,
+              "peak_emittance_drift_y": 0.07701255009209262
+            },
+            "envelope_pct": 1.5757792064537561,
+            "emittance_pct": 0.1163576412404499
+          },
+          "1110": {
+            "sha256": "c9f13c018fb6cf438c57c591c66e349a4f7bd5a525fab00fcd4e1d180ff19e1a",
+            "metrics_pct": {
+              "envelope_curve_x": 1.4533291757999367,
+              "exit_size_x": 1.2538015982081843,
+              "envelope_curve_y": 1.3762819901675019,
+              "exit_size_y": 1.6649070828996946,
+              "peak_emittance_drift_x": 0.054596588770516874,
+              "peak_emittance_drift_y": 0.04184311958621567
+            },
+            "envelope_pct": 1.6649070828996946,
+            "emittance_pct": 0.054596588770516874
+          },
+          "1111": {
+            "sha256": "e8267e515ff653fc684237f37fe775e0ea079050caf89e8bc4b0b6de82cb03a3",
+            "metrics_pct": {
+              "envelope_curve_x": 0.17098887314308653,
+              "exit_size_x": 0.17676177995940173,
+              "envelope_curve_y": 1.2384470923519781,
+              "exit_size_y": 0.9436728216638897,
+              "peak_emittance_drift_x": 0.023950274851203268,
+              "peak_emittance_drift_y": 0.10186279153134858
+            },
+            "envelope_pct": 1.2384470923519781,
+            "emittance_pct": 0.10186279153134858
+          },
+          "1112": {
+            "sha256": "e0eea7e2deb1b5af43016473c5ab482d72ec5c034eb5fbe9c3896e432eed07d9",
+            "metrics_pct": {
+              "envelope_curve_x": 0.22536018170916847,
+              "exit_size_x": 0.06407935351829806,
+              "envelope_curve_y": 1.5460005055557184,
+              "exit_size_y": 1.5197249235534882,
+              "peak_emittance_drift_x": 0.09587495598528673,
+              "peak_emittance_drift_y": 0.09337949630647824
+            },
+            "envelope_pct": 1.5460005055557184,
+            "emittance_pct": 0.09587495598528673
+          },
+          "1113": {
+            "sha256": "75fca28625255b3fb14833b4ff9999299857453109829ad71fdf04a5baefd456",
+            "metrics_pct": {
+              "envelope_curve_x": 1.0038438751869054,
+              "exit_size_x": 0.45782421017809954,
+              "envelope_curve_y": 1.4083290022967785,
+              "exit_size_y": 1.484163842444583,
+              "peak_emittance_drift_x": 0.10571282299975948,
+              "peak_emittance_drift_y": 0.02813142234145971
+            },
+            "envelope_pct": 1.484163842444583,
+            "emittance_pct": 0.10571282299975948
+          },
+          "1114": {
+            "sha256": "0969b05ccdf1a06efcc1d9e8e04b48cf3a5089f50e5dec97bd2204da6a138d64",
+            "metrics_pct": {
+              "envelope_curve_x": 2.248359320662892,
+              "exit_size_x": 1.683127095694631,
+              "envelope_curve_y": 0.4041977420772157,
+              "exit_size_y": 0.31795096033211745,
+              "peak_emittance_drift_x": 0.018838845921353986,
+              "peak_emittance_drift_y": 0.024505087715143148
+            },
+            "envelope_pct": 2.248359320662892,
+            "emittance_pct": 0.024505087715143148
+          },
+          "1115": {
+            "sha256": "c49251207c477194dff0b2bb8b64364c9ae8fbd744ac0f62cf86ed6046d472c2",
+            "metrics_pct": {
+              "envelope_curve_x": 1.3534007207190055,
+              "exit_size_x": 1.2358177036888272,
+              "envelope_curve_y": 1.319386136904212,
+              "exit_size_y": 1.2317222191135409,
+              "peak_emittance_drift_x": 0.060239957347607564,
+              "peak_emittance_drift_y": 0.09313225402132197
+            },
+            "envelope_pct": 1.3534007207190055,
+            "emittance_pct": 0.09313225402132197
+          },
+          "1116": {
+            "sha256": "85f045f64928fb2866bf5c32bbd073c4e88aabc5f7aaead080bf15d3ea772881",
+            "metrics_pct": {
+              "envelope_curve_x": 1.7120998255942799,
+              "exit_size_x": 1.73114306453954,
+              "envelope_curve_y": 0.8251718188428789,
+              "exit_size_y": 1.442853436336097,
+              "peak_emittance_drift_x": 0.092840883778611,
+              "peak_emittance_drift_y": 0.05659192075377906
+            },
+            "envelope_pct": 1.73114306453954,
+            "emittance_pct": 0.092840883778611
+          },
+          "1117": {
+            "sha256": "684d7cb01412065636c3bec24273ae2699ce555c71f7c244ba9ae13bba6781fd",
+            "metrics_pct": {
+              "envelope_curve_x": 0.48366374204665935,
+              "exit_size_x": 0.11354801216296154,
+              "envelope_curve_y": 1.157927031251192,
+              "exit_size_y": 1.1998438334506742,
+              "peak_emittance_drift_x": 0.11836882428750695,
+              "peak_emittance_drift_y": 0.10327958274749527
+            },
+            "envelope_pct": 1.1998438334506742,
+            "emittance_pct": 0.11836882428750695
+          },
+          "1118": {
+            "sha256": "880766fefe874d25d406e9310971f5b146be2840363eb1e430a5abfed5f48840",
+            "metrics_pct": {
+              "envelope_curve_x": 1.1871438390859164,
+              "exit_size_x": 0.29342033768576437,
+              "envelope_curve_y": 2.2617950599531644,
+              "exit_size_y": 2.2734145203443066,
+              "peak_emittance_drift_x": 0.031152281485224975,
+              "peak_emittance_drift_y": 0.05151702692161031
+            },
+            "envelope_pct": 2.2734145203443066,
+            "emittance_pct": 0.05151702692161031
+          },
+          "1119": {
+            "sha256": "0106f9583019638bc832b51fe530db03b796def013e7a162aad4e2afc70fc544",
+            "metrics_pct": {
+              "envelope_curve_x": 1.2173757846391422,
+              "exit_size_x": 0.6470756666464339,
+              "envelope_curve_y": 1.28500704770464,
+              "exit_size_y": 1.2785625020249265,
+              "peak_emittance_drift_x": 0.0656064653588917,
+              "peak_emittance_drift_y": 0.09634562854834439
+            },
+            "envelope_pct": 1.28500704770464,
+            "emittance_pct": 0.09634562854834439
+          }
+        },
+        "holdout": {
+          "2101": {
+            "sha256": "802e60e7c6bd10345269cede3d57e0050d339fce504ae016201845cadeb6efae",
+            "metrics_pct": {
+              "envelope_curve_x": 1.2881872441381979,
+              "exit_size_x": 0.9339703845815082,
+              "envelope_curve_y": 2.1337986770115087,
+              "exit_size_y": 2.289164725082964,
+              "peak_emittance_drift_x": 0.09291054355948791,
+              "peak_emittance_drift_y": 0.05903824788202616
+            },
+            "envelope_pct": 2.289164725082964,
+            "emittance_pct": 0.09291054355948791
+          },
+          "2102": {
+            "sha256": "da154df631f81a87571d837ecba0edd78cbf2b05bd6c3fe5e9796c5867a9b5c5",
+            "metrics_pct": {
+              "envelope_curve_x": 0.2322328618511282,
+              "exit_size_x": 0.3368763709830909,
+              "envelope_curve_y": 1.590792555714055,
+              "exit_size_y": 1.0793879923737304,
+              "peak_emittance_drift_x": 0.06255707217306394,
+              "peak_emittance_drift_y": 0.037068997320033326
+            },
+            "envelope_pct": 1.590792555714055,
+            "emittance_pct": 0.06255707217306394
+          },
+          "2103": {
+            "sha256": "024fa50f3c0f1a202291ade2513b5d15370379c1dfc3aa379d57b3e7f744f4cd",
+            "metrics_pct": {
+              "envelope_curve_x": 1.974427215840285,
+              "exit_size_x": 1.8692463625855849,
+              "envelope_curve_y": 1.2550763473868054,
+              "exit_size_y": 1.3522047974674747,
+              "peak_emittance_drift_x": 0.05298182531794371,
+              "peak_emittance_drift_y": 0.08107606152403246
+            },
+            "envelope_pct": 1.974427215840285,
+            "emittance_pct": 0.08107606152403246
+          },
+          "2104": {
+            "sha256": "9bc36db4abf1a638e9d0a659dd9f52fdc7ae585705163abf1b91375c95267e37",
+            "metrics_pct": {
+              "envelope_curve_x": 0.82376394234545,
+              "exit_size_x": 0.009423569203221452,
+              "envelope_curve_y": 1.5760231812327445,
+              "exit_size_y": 2.069094390405252,
+              "peak_emittance_drift_x": 0.059844341930337386,
+              "peak_emittance_drift_y": 0.07580693665314442
+            },
+            "envelope_pct": 2.069094390405252,
+            "emittance_pct": 0.07580693665314442
+          },
+          "2105": {
+            "sha256": "b4df4a916e1f437e539c18f311f803ae577d20baeadebc0f62e02bdd589d59a9",
+            "metrics_pct": {
+              "envelope_curve_x": 0.2721474961030079,
+              "exit_size_x": 0.605738530976804,
+              "envelope_curve_y": 1.0365569650668447,
+              "exit_size_y": 1.0831101416232765,
+              "peak_emittance_drift_x": 0.05333610784121756,
+              "peak_emittance_drift_y": 0.11417222646468161
+            },
+            "envelope_pct": 1.0831101416232765,
+            "emittance_pct": 0.11417222646468161
+          },
+          "2106": {
+            "sha256": "06aef3886bb26ffcdaf0b9879c97ad93ff0ebb9ae1efe0b7cd5c039ae78a0c71",
+            "metrics_pct": {
+              "envelope_curve_x": 0.1907730543463653,
+              "exit_size_x": 0.041173409268230377,
+              "envelope_curve_y": 1.3858012546908978,
+              "exit_size_y": 1.9570069873797895,
+              "peak_emittance_drift_x": 0.053376056275533657,
+              "peak_emittance_drift_y": 0.058512140596822526
+            },
+            "envelope_pct": 1.9570069873797895,
+            "emittance_pct": 0.058512140596822526
+          },
+          "2107": {
+            "sha256": "298c1a82ff34c14656141592bdb093d5449575ae87409fabe2f706f2bf2f05ae",
+            "metrics_pct": {
+              "envelope_curve_x": 1.4033882251580454,
+              "exit_size_x": 1.7645754726614564,
+              "envelope_curve_y": 2.003445090001376,
+              "exit_size_y": 2.4969233385659826,
+              "peak_emittance_drift_x": 0.08006577125931891,
+              "peak_emittance_drift_y": 0.11408438548032862
+            },
+            "envelope_pct": 2.4969233385659826,
+            "emittance_pct": 0.11408438548032862
+          },
+          "2108": {
+            "sha256": "6d6c2448f82606784851cda5e42477fcb7708e26b2829c6d914e83d0f39f9c25",
+            "metrics_pct": {
+              "envelope_curve_x": 1.3578624829850223,
+              "exit_size_x": 0.7523352382867163,
+              "envelope_curve_y": 1.903436674422604,
+              "exit_size_y": 2.0773406473004026,
+              "peak_emittance_drift_x": 0.028955218225812374,
+              "peak_emittance_drift_y": 0.06634144278141463
+            },
+            "envelope_pct": 2.0773406473004026,
+            "emittance_pct": 0.06634144278141463
+          },
+          "2109": {
+            "sha256": "4617c1f9e4ad097f33a6b290fc042f34eacbd81e63150686d90ac80931f6c989",
+            "metrics_pct": {
+              "envelope_curve_x": 0.6184186885370812,
+              "exit_size_x": 0.5741660952246475,
+              "envelope_curve_y": 2.497080544107073,
+              "exit_size_y": 2.3326471095061048,
+              "peak_emittance_drift_x": 0.16687114564619687,
+              "peak_emittance_drift_y": 0.12864012333091424
+            },
+            "envelope_pct": 2.497080544107073,
+            "emittance_pct": 0.16687114564619687
+          },
+          "2110": {
+            "sha256": "ddd557e1bd1e8ea1ad2fad65477d7d2ef3c8e868cb5a6dfa7aca14000fe42119",
+            "metrics_pct": {
+              "envelope_curve_x": 0.5767007487501385,
+              "exit_size_x": 0.26740591943460035,
+              "envelope_curve_y": 0.6837654871854285,
+              "exit_size_y": 1.1881408134253504,
+              "peak_emittance_drift_x": 0.033375105135280414,
+              "peak_emittance_drift_y": 0.062249773905964645
+            },
+            "envelope_pct": 1.1881408134253504,
+            "emittance_pct": 0.062249773905964645
+          }
+        },
+        "control": {
+          "3101": {
+            "sha256": "2ddc33d33fab98d047eacf1e46b0ff2863cebac8447b3770e263346dcd760c89",
+            "metrics_pct": {
+              "envelope_curve_x": 42.614088482429075,
+              "exit_size_x": 6.289249045302499,
+              "envelope_curve_y": 1.102608623560109,
+              "exit_size_y": 1.5829181991724686,
+              "peak_emittance_drift_x": 0.03464805702566576,
+              "peak_emittance_drift_y": 0.058687510395727394
+            },
+            "envelope_pct": 42.614088482429075,
+            "emittance_pct": 0.058687510395727394
+          }
+        }
+      },
+      "candidate_upper_limits_pct": {
+        "envelope_pct": 2.8872411372564573,
+        "emittance_pct": 0.15106006576752762
+      },
+      "provisional_thresholds_pct": {
+        "envelope_pct": 3,
+        "emittance_pct": 0.5
+      },
+      "provisional_joint_holdout_passes": 10,
+      "joint_holdout_passes": 9,
+      "holdout_total": 10,
+      "joint_holdout_95pct_exact_interval": [
+        0.5549838829718047,
+        0.9974714214555382
+      ],
+      "control_rejected": true
+    }
+  }
+}

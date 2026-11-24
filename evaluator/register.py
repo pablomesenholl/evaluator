@@ -6,9 +6,48 @@ from contextlib import closing
 import json
 import os
 from pathlib import Path
+import re
+import subprocess
 import tempfile
 
 from .artifacts import digest, json_object
+
+
+def git(repo, *argv):
+    result = subprocess.run(["git", "--no-replace-objects", "-C", repo, *argv],
+                            capture_output=True, env={"PATH": os.defpath, "GIT_CONFIG_NOSYSTEM": "1",
+                                                       "GIT_CONFIG_GLOBAL": "/dev/null"})
+    if result.returncode:
+        raise ValueError(result.stderr.decode(errors="replace").strip())
+    return result.stdout
+
+
+def verify_revision(repo, revision):
+    if not re.fullmatch(r"(?:[0-9a-f]{40}|[0-9a-f]{64})", revision):
+        raise ValueError("register the full Git commit hash")
+    if git(repo, "rev-parse", "--verify", revision + "^{commit}").decode().strip() != revision:
+        raise ValueError("registered revision must identify an available commit")
+
+
+def prompt_attachments(benchmark, repo, revision):
+    if benchmark != "dba-lattice":
+        return {}
+    if repo is None:
+        raise ValueError("register dba-lattice with --agent to pin its prompt attachments")
+    verify_revision(repo, revision)
+    attachments = {}
+    for name in ("cell.json", "theory.md"):
+        path = f"benchmarks/dba-lattice/{name}".encode()
+        entry = git(repo, "ls-tree", "-z", revision, "--", path)
+        header, _, found = entry.partition(b"\t")
+        if not header.startswith(b"100644 blob ") or found != path + b"\0":
+            raise ValueError(f"registered DBA lattice revision needs a regular committed {name}")
+        attachments[name] = git(repo, "cat-file", "blob", header.split()[2])
+    return attachments
+
+
+def attachment_hashes(attachments):
+    return {name: digest(contents) for name, contents in attachments.items()}
 
 
 def write_json(path, data, *, replace=False):
@@ -51,6 +90,9 @@ def register(args):
                agent_revision=args.agent_revision, prompt_sha256=digest(args.prompt.read_bytes()), report=report)
     if not all(isinstance(v, str) and v.strip() for v in new.values()):
         raise ValueError("empty registration field")
+    attachments = prompt_attachments(args.benchmark, getattr(args, "agent", None), args.agent_revision)
+    if attachments:
+        new["prompt_attachments_sha256"] = attachment_hashes(attachments)
     # Serialize concurrent read/modify/replace operations across processes.
     with closing(sqlite3.connect(path.with_name(path.name + ".lock"), timeout=30)) as lock:
         lock.execute("BEGIN IMMEDIATE")

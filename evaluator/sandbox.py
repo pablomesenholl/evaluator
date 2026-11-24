@@ -1,10 +1,14 @@
 """Construct the WSL2 mount namespace. Mount destinations are launcher-owned."""
 
+import base64
+import hashlib
+import json
 import os
 from pathlib import Path
 import re
 import stat
 import sysconfig
+import time
 
 
 RUNTIMES = Path("/opt/evaluator-runtimes")
@@ -15,6 +19,7 @@ SYSTEM = [Path("/usr/bin"), Path("/usr/lib64"), Path("/usr/lib/git-core"),
           Path("/usr/share/fontconfig"), Path("/usr/share/git-core"),
           Path("/usr/share/zoneinfo"), Path("/etc/fonts")]
 CERT = "/etc/ssl/certs/ca-certificates.crt"
+MINIMAX_AUTH = re.compile(r"\.minimax/auth/prod/(cn|en)/mcode-public/(auth(?:-state)?\.json)")
 
 
 def physical(path):
@@ -34,6 +39,27 @@ def runtime_path(config):
     if not (runtime.exists() or runtime.is_symlink()):
         raise ValueError(f"missing runtime {name!r} under {local} or {RUNTIMES}")
     return physical(runtime)
+
+
+def check_minimax_login(data_dir, region):
+    auth_dir = data_dir / "auth" / "prod" / region / "mcode-public"
+    # MCode file-backed OAuth keys the account by the absolute auth root.
+    account = hashlib.sha256(f"{data_dir / 'auth'}\0mcode-public".encode()).digest()
+    account = base64.urlsafe_b64encode(account).decode().rstrip("=")
+    key = f"com.minimax.mcode.oauth.prod.{region}\0{account}"
+    login_region = "global" if region == "en" else "cn"
+    try:
+        credentials = json.loads((auth_dir / "auth.json").read_bytes())
+        record = credentials["records"][key]
+        state = json.loads((auth_dir / "auth-state.json").read_bytes())
+        if (state["status"] == "authenticated" and state["region"] == region and
+                state["generation"] == record["generation"] and
+                type(record["expiresAtMs"]) is int and record["expiresAtMs"] > (time.time() + 30) * 1000 and
+                isinstance(record["accessToken"], str) and record["accessToken"]):
+            return
+    except (KeyError, TypeError, ValueError):
+        pass
+    raise ValueError(f"MiniMax login unavailable or expiring. On the host run mcode login --region {login_region}, then preflight.")
 
 
 def arguments(attempt, config, runner, protected, runtime):
@@ -105,21 +131,37 @@ def arguments(attempt, config, runner, protected, runtime):
     credentials = config.get("credentials", defaults)
     if not isinstance(credentials, list):
         raise ValueError("credentials must be a list of HOME-relative filenames")
+    minimax_files = set()
+    minimax_data = Path.home() / ".minimax"
     for rel in credentials:
-        allowed = (rel == ".magnus/config.json" or
-                   (runner == "codex" and rel == ".codex/auth.json") or
-                   (runner == "minimax" and re.fullmatch(
-                       r"\.minimax/auth/prod/(cn|en)/mcode-public/auth(-state)?\.json", rel)))
+        match = MINIMAX_AUTH.fullmatch(rel) if runner == "minimax" and isinstance(rel, str) else None
+        allowed = rel == ".magnus/config.json" or (runner == "codex" and rel == ".codex/auth.json") or match
         if not allowed:
             raise ValueError(f"unsupported credential file {rel!r}")
         path = Path.home() / rel
         if not path.is_file() or path.stat().st_nlink != 1:
             raise ValueError(f"expected a regular, single-link credential file at {path}")
-        readonly(path, "/home/runner/" + rel)
+        if match:
+            minimax_files.add(match.groups())
+        else:
+            readonly(path, "/home/runner/" + rel)
     env = {"HOME": "/home/runner", "CODEX_HOME": "/home/runner/.codex", "LANG": "C.UTF-8",
            "PATH": f"{runtime}/bin:{runtime}/venv/bin:/usr/bin:/bin",
            "SSL_CERT_FILE": CERT, "GIT_SSL_CAINFO": CERT, "USER": "runner",
            "PYTHONPATH": "/agent/src", "VIRTUAL_ENV": str(runtime / "venv")}
+    if minimax_files:
+        region = min(minimax_files)[0]
+        if minimax_files != {(region, "auth.json"), (region, "auth-state.json")}:
+            raise ValueError("select both MiniMax auth files from exactly one login region")
+        state = attempt / "home/.minimax"
+        state.mkdir(mode=0o700)
+        # Preserve the path used by OAuth while exposing only this attempt's data.
+        args += ["--bind", str(state), str(minimax_data)]
+        for _, name in sorted(minimax_files):
+            path = minimax_data / "auth" / "prod" / region / "mcode-public" / name
+            readonly(path)
+        check_minimax_login(minimax_data, region)
+        env["MINIMAX_DATA_DIR"] = str(minimax_data)
     for key, value in env.items():
         args += ["--setenv", key, value]
     return args + ["--chdir", "/agent", "--remount-ro", "/", "--"]
@@ -128,9 +170,10 @@ def arguments(attempt, config, runner, protected, runtime):
 # Executed by the distro Python inside the namespace, before any runner starts.
 # The private status descriptor is closed in the model subprocess by Popen.
 PROBE = """
-import os, shutil, subprocess, sys, tempfile
+import json, os, shutil, subprocess, sys, tempfile
 from pathlib import Path
-fd, mode, delivery, network, *command = sys.argv[1:]
+fd, mode, delivery, network, retry, retry_fd, *command = sys.argv[1:]
+retry = json.loads(retry)
 with os.fdopen(int(fd), 'w', buffering=1) as status:
     for path in ('/', '/agent', '/agent/input-prompt.md', os.environ['VIRTUAL_ENV']):
         if not os.statvfs(path).f_flag & os.ST_RDONLY:
@@ -162,6 +205,10 @@ with os.fdopen(int(fd), 'w', buffering=1) as status:
             check('Codex workspace-write sandbox', [command[0], 'sandbox', '-c',
                   'sandbox_mode="workspace-write"', '-c', 'sandbox_workspace_write.network_access=true',
                   '--', '/bin/true'], 'Inspect the nested sandbox diagnostic before choosing a policy')
+        if retry:
+            check('MiniMax retry transport', ['node', '--import', '/evaluator-minimax-retry.mjs',
+                  '-e', 'if (typeof fetch !== "function") process.exit(1)'],
+                  'Verify the prepared Node runtime and retry helper')
     if network == 'online':
         check('GitHub', ['git', 'ls-remote', '--exit-code', 'https://github.com/git/git', 'HEAD'],
               'Check DNS, certificates and internet connectivity')
@@ -172,7 +219,13 @@ with os.fdopen(int(fd), 'w', buffering=1) as status:
         prompt = open('input-prompt.md', 'rb') if delivery == 'stdin' else subprocess.DEVNULL
         if delivery == 'argument':
             command[command.index('{prompt}')] = os.fsdecode(Path('input-prompt.md').read_bytes())
-        child = subprocess.Popen(command, stdin=prompt)
+        env = dict(os.environ)
+        if retry:
+            env.update(EVALUATOR_MINIMAX_RETRY=json.dumps(retry), EVALUATOR_RETRY_FD=retry_fd)
+            command = ['node', '--import', '/evaluator-minimax-retry.mjs',
+                       str(Path(shutil.which(command[0])).resolve()), *command[1:]]
+        child = subprocess.Popen(command, stdin=prompt, env=env,
+                                 pass_fds=(int(retry_fd),) if retry else ())
         print('runner_started', file=status)
         code = child.wait()
         print(code, file=status)

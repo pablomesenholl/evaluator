@@ -90,7 +90,7 @@ def install(runtime, project, files, offline):
 
 
 def prepare(args):
-    cohort, item, runner, _ = launch.inputs(args)
+    cohort, item, runner, _, _ = launch.inputs(args)
     with tempfile.TemporaryDirectory() as temporary:
         project = Path(temporary)
         launch.snapshot(args.agent.resolve(strict=True), item["agent_revision"], project)

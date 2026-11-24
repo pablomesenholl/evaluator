@@ -1,11 +1,14 @@
 import argparse
+import base64
 import contextlib
 import io
+import hashlib
 import json
 from pathlib import Path
 import shutil
 import subprocess
 import tempfile
+import time
 import unittest
 from unittest.mock import patch
 
@@ -113,6 +116,110 @@ class LaunchTest(unittest.TestCase):
         self.git("-c", "user.name=Test", "-c", "user.email=t@example.org", "commit", "-qm", "link")
         with self.assertRaisesRegex(ValueError, "unsupported snapshot"):
             launch.snapshot(self.repo, self.git("rev-parse", "HEAD").strip(), self.base / "snapshot")
+
+    def test_minimax_login_checks_path_and_expiry(self):
+        data = self.base / ".minimax"
+        auth = data / "auth/prod/cn/mcode-public"
+        auth.mkdir(parents=True)
+        host_key = hashlib.sha256(f"{data / 'auth'}\0mcode-public".encode()).digest()
+        account = base64.urlsafe_b64encode(host_key).decode().rstrip("=")
+        key = f"com.minimax.mcode.oauth.prod.cn\0{account}"
+        record = {"accessToken": "fixture", "generation": 1, "expiresAtMs": int(time.time() * 1000) + 60_000}
+        (auth / "auth-state.json").write_text(json.dumps({"status": "authenticated", "region": "cn", "generation": 1}))
+        credentials = auth / "auth.json"
+        credentials.write_text(json.dumps({"records": {key: record}}))
+        sandbox.check_minimax_login(data, "cn")
+        credentials.write_text(json.dumps({"records": {"different-home": record}}))
+        with self.assertRaisesRegex(ValueError, "mcode login --region cn"):
+            sandbox.check_minimax_login(data, "cn")
+        record["expiresAtMs"] = 0
+        credentials.write_text(json.dumps({"records": {key: record}}))
+        with self.assertRaisesRegex(ValueError, "mcode login --region cn"):
+            sandbox.check_minimax_login(data, "cn")
+
+    @unittest.skipUnless(shutil.which("bwrap") and shutil.which("node"), "Bubblewrap and Node.js are required")
+    def test_minimax_request_retry_inside_sandbox(self):
+        runtime = self.runtimes / "default"
+        binary = runtime / "bin/node"
+        shutil.copy2(shutil.which("node"), binary.with_name("node-real"))
+        binary.write_text('#!/bin/sh\nexec "$0-real" --import "$(dirname "$0")/gateway.mjs" "$@"\n')
+        binary.chmod(0o755)
+        (runtime / "bin/gateway.mjs").write_text("""
+let requests = 0;
+globalThis.fetch = async (url, opts) => {
+    if (opts.body !== JSON.stringify({model:'test', messages:['physics\\r\\n']})) throw Error('prompt changed');
+    return new Response('result', {status: ++requests === 2 ? 502 : 200});
+};
+""")
+        cli = runtime / "bin/mcode"
+        cli.write_text("""
+import {appendFileSync, readFileSync} from 'node:fs';
+if (process.argv.includes('--help')) process.exit(0);
+const prompt = process.argv.at(-1);
+if (prompt !== readFileSync('/agent/input-prompt.md','utf8')) throw Error('prompt mismatch');
+const options = {method:'POST', body:JSON.stringify({model:'test',messages:[prompt]})};
+const url = 'https://agent.minimax.cn/mavis/api/v1/llm/v1/messages';
+if ((await fetch(url, options)).status !== 200) process.exit(4);
+appendFileSync('/agent/output/submissions', 'one mock simulation\\n');
+if ((await fetch(url, options)).status !== 200) process.exit(4);
+console.log(JSON.stringify({type:'exec.result', sessionId:'same-native-session',status:'succeeded'}));
+""")
+        cli.chmod(0o755)
+        self.args.id = "mini-retry"
+        self.args.runner = "MiniMax"
+        register.register(self.args)
+        self.args.argv = ["mcode", "exec", "--permission", "full", "--model", "test", "{prompt}"]
+        self.args.config.write_text(json.dumps({"credentials": [], "prompt_delivery": "argument",
+                                               "minimax_retry": {"max_retries": 1}}))
+        self.assertEqual(self.run_launch(), 0)
+        attempt = self.attempt.with_name("mini-retry")
+        self.assertEqual((attempt / "output/submissions").read_text(), "one mock simulation\n")
+        record = json.loads((attempt / "launch.json").read_bytes())
+        self.assertEqual(record["termination"], "runner_exited")
+        self.assertEqual(record["session_id"], "same-native-session")
+        self.assertEqual(record["request_retries"], 1)
+        self.assertGreaterEqual(record["retry_wait_seconds"], 5)
+        self.assertGreaterEqual(record["launcher_wall_seconds"], record["retry_wait_seconds"])
+        events = [json.loads(line) for line in (attempt / "retry-events.jsonl").read_text().splitlines()]
+        self.assertEqual([e["status"] for e in events if e["type"] == "response"], [200, 200])
+
+    @unittest.skipUnless(shutil.which("bwrap"), "Linux Bubblewrap is not installed")
+    def test_dba_lattice_prompt_attachments(self):
+        directory = self.repo / "benchmarks/dba-lattice"
+        directory.mkdir()
+        for name, data in (("cell.json", b'{"cells":6}\n'), ("theory.md", b"canonical coordinates\r\n")):
+            (directory / name).write_bytes(data)
+        self.git("add", "benchmarks/dba-lattice")
+        self.git("-c", "user.name=Test", "-c", "user.email=t@example.org", "commit", "-qm", "attachments")
+        self.args.agent_revision = self.git("rev-parse", "HEAD").strip()
+        self.args.id = "dba"
+        self.args.benchmark = "dba-lattice"
+        with contextlib.redirect_stdout(io.StringIO()):
+            self.assertEqual(main(["register", str(self.args.cohort), "--id", self.args.id,
+                                   "--runner", self.args.runner, "--model", self.args.model,
+                                   "--agent-revision", self.args.agent_revision, "--benchmark", self.args.benchmark,
+                                   "--agent", str(self.repo), "--prompt", str(self.prompt)]), 0)
+        expected = {name: launch.digest((directory / name).read_bytes()) for name in ("cell.json", "theory.md")}
+        (directory / "cell.json").write_text("uncommitted change")
+        self.args.argv = ["/usr/bin/python3", "-c", r"""
+import os, sys
+from pathlib import Path
+assert sys.stdin.buffer.read() == b'physics\r\n'
+assert Path('cell.json').read_bytes() == b'{"cells":6}\n'
+assert Path('theory.md').read_bytes() == b'canonical coordinates\r\n'
+assert all(os.statvfs(p).f_flag & os.ST_RDONLY for p in ('cell.json', 'theory.md'))
+assert not Path('benchmarks').exists()
+"""]
+        self.assertEqual(self.run_launch(), 0)
+        attempt = self.attempt.with_name("dba")
+        self.assertEqual(json.loads((attempt / "launch.json").read_bytes())["prompt_attachments_sha256"], expected)
+
+        roster = json.loads(self.args.cohort.read_bytes())
+        roster["attempts"][-1]["prompt_attachments_sha256"]["cell.json"] = "0" * 64
+        self.args.cohort.write_text(json.dumps(roster))
+        self.args.preflight = True
+        with self.assertRaisesRegex(ValueError, "attachment SHA-256"):
+            self.run_launch()
 
     @unittest.skipUnless(shutil.which("bwrap"), "Linux Bubblewrap is not installed")
     def test_bubblewrap_smoke(self):

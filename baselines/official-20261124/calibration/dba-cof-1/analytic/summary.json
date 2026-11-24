@@ -1,0 +1,11 @@
+{
+  "model": "exact hard-edge linear optics; no OPALX tracking",
+  "selected_k1_m2": 2.84,
+  "qx_principal": 0.2298924308671466,
+  "qy_principal": 0.31046360297978914,
+  "circumference_m": 25.766370614359175,
+  "periodic_dispersion_m": 9.33746009422883,
+  "periodic_dispersion_slope": -2.22044604925031e-16,
+  "stable_samples": 822,
+  "determinant_error": 3.1086244689504383e-15
+}

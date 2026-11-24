@@ -16,4 +16,4 @@ evaluator = "evaluator.cli:main"
 packages = ["evaluator"]
 
 [tool.setuptools.package-data]
-evaluator = ["references/*.json"]
+evaluator = ["references/*.json", "minimax_retry.mjs"]

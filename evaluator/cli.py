@@ -246,6 +246,7 @@ def main(argv=None):
         reg.add_argument("--" + flag, required=True)
     reg.add_argument("--benchmark", choices=automap.BENCHMARKS, required=True)
     reg.add_argument("--prompt", type=Path, required=True, help="benchmark prompt to hash")
+    reg.add_argument("--agent", type=Path, help="accelerator-agent Git checkout (required for dba-lattice)")
     reg.add_argument("--report", help="score report path relative to the roster (default ID.score.json)")
     for name in ("sessions", "bind"):
         selector = sub.add_parser(name, help="list candidate turns" if name == "sessions" else "freeze benchmark turns")

@@ -4,7 +4,6 @@ from datetime import datetime, timezone
 import json
 import os
 from pathlib import Path
-import re
 import selectors
 import shlex
 import sys
@@ -25,19 +24,8 @@ FILES = ("AGENTS.md", "pyproject.toml", "uv.lock", ".python-version",
 
 
 def snapshot(repo, revision, target):
-    def git(*argv):
-        result = subprocess.run(["git", "--no-replace-objects", "-C", repo, *argv],
-                                capture_output=True, env={"PATH": os.defpath, "GIT_CONFIG_NOSYSTEM": "1",
-                                                         "GIT_CONFIG_GLOBAL": "/dev/null"})
-        if result.returncode:
-            raise ValueError(result.stderr.decode(errors="replace").strip())
-        return result.stdout
-
-    if not re.fullmatch(r"(?:[0-9a-f]{40}|[0-9a-f]{64})", revision):
-        raise ValueError("register the full Git commit hash")
-    if git("rev-parse", "--verify", revision + "^{commit}").decode().strip() != revision:
-        raise ValueError("registered revision must identify an available commit")
-    tree = git("ls-tree", "-rz", revision, "--", *FILES)
+    register.verify_revision(repo, revision)
+    tree = register.git(repo, "ls-tree", "-rz", revision, "--", *FILES)
     for record in tree.rstrip(b"\0").split(b"\0"):
         if not record:
             continue
@@ -49,7 +37,7 @@ def snapshot(repo, revision, target):
             raise ValueError(f"unsupported snapshot entry {path}")
         dest = target / path
         dest.parent.mkdir(parents=True, exist_ok=True)
-        dest.write_bytes(git("cat-file", "blob", oid))
+        dest.write_bytes(register.git(repo, "cat-file", "blob", oid))
         dest.chmod(0o755 if mode == b"100755" else 0o644)
     if not (target / "AGENTS.md").is_file():
         raise ValueError("registered revision lacks AGENTS.md")
@@ -84,32 +72,51 @@ def command(config, args, item):
     return argv, delivery
 
 
-def execute(prefix, argv, delivery, attempt, preflight, check_network):
+def retry_policy(config, runner, argv, delivery, model):
+    policy = config.get("minimax_retry")
+    if policy is None:
+        return {}
+    if (runner != "minimax" or not isinstance(policy, dict) or set(policy) != {"max_retries"} or
+            type(policy["max_retries"]) is not int or not 1 <= policy["max_retries"] <= 2):
+        raise ValueError("minimax_retry requires max_retries of 1 or 2 for MiniMax")
+    if (argv[:2] != ["mcode", "exec"] or delivery != "argument" or argv[-1] != "{prompt}" or
+            ["--permission", "full"] not in [argv[i:i+2] for i in range(len(argv))]):
+        raise ValueError("MiniMax retries require mcode exec --permission full and argument prompt delivery")
+    return dict(max_retries=policy["max_retries"], model=model.removeprefix("minimax/"))
+
+
+def execute(prefix, argv, delivery, attempt, preflight, check_network, retry=None):
     mode = "preflight" if preflight else "run"
     with (attempt / "sandbox.status").open("xb") as status, (attempt / "stdout.log").open("xb") as out, (
             attempt / "stderr.log").open("xb") as err:
         read_fd, write_fd = os.pipe()
+        retry_read_fd, retry_write_fd = os.pipe()
         with os.fdopen(read_fd, "rb") as reader, os.fdopen(write_fd, "wb") as writer:
-            full = prefix + ["/usr/bin/python3", "-I", "-c", sandbox.PROBE, str(write_fd),
-                             mode, delivery, "online" if check_network else "offline", *argv]
-            with subprocess.Popen(full, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE,
+            with os.fdopen(retry_read_fd, "rb") as retry_reader, os.fdopen(retry_write_fd, "wb") as retry_writer, (
+                    attempt / "retry-events.jsonl").open("xb") as retry_events:
+                full = prefix + ["/usr/bin/python3", "-I", "-c", sandbox.PROBE, str(write_fd),
+                                 mode, delivery, "online" if check_network else "offline",
+                                 json.dumps(retry or {}), str(retry_write_fd), *argv]
+                with subprocess.Popen(full, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE,
                                   stderr=subprocess.PIPE, env={"PATH": os.defpath},
-                                  pass_fds=(write_fd,)) as proc, selectors.DefaultSelector() as streams:
-                writer.close()
-                try:
-                    for src, dst in ((proc.stdout, out), (proc.stderr, err), (reader, status)):
-                        streams.register(src, selectors.EVENT_READ, dst)
-                    while streams.get_map():
-                        for key, _ in streams.select():
-                            chunk = os.read(key.fd, 65536)
-                            if chunk:
-                                key.data.write(chunk)
-                            else:
-                                streams.unregister(key.fd)
-                    return proc.wait()
-                finally:
-                    if proc.poll() is None:
-                        proc.kill()
+                                  pass_fds=(write_fd, retry_write_fd)) as proc, selectors.DefaultSelector() as streams:
+                    writer.close()
+                    retry_writer.close()
+                    try:
+                        for src, dst in ((proc.stdout, out), (proc.stderr, err), (reader, status),
+                                         (retry_reader, retry_events)):
+                            streams.register(src, selectors.EVENT_READ, dst)
+                        while streams.get_map():
+                            for key, _ in streams.select():
+                                chunk = os.read(key.fd, 65536)
+                                if chunk:
+                                    key.data.write(chunk)
+                                else:
+                                    streams.unregister(key.fd)
+                        return proc.wait()
+                    finally:
+                        if proc.poll() is None:
+                            proc.kill()
 
 
 def session_id(attempt, runner):
@@ -161,11 +168,14 @@ def inputs(args):
     prompt = args.prompt.read_bytes()
     if digest(prompt) != item["prompt_sha256"]:
         raise ValueError("prompt SHA-256 differs from registration")
-    return cohort, item, runner, prompt
+    attachments = register.prompt_attachments(item["benchmark"], args.agent, item["agent_revision"])
+    if register.attachment_hashes(attachments) != item.get("prompt_attachments_sha256", {}):
+        raise ValueError("prompt attachment SHA-256 differs from registration; check the registered attempt")
+    return cohort, item, runner, prompt, attachments
 
 
 def launch(args):
-    cohort, item, runner, prompt = inputs(args)
+    cohort, item, runner, prompt, attachments = inputs(args)
     root = cohort.parent / "benchmark-runs"
     root.mkdir(mode=0o700, exist_ok=True)
     sandbox.physical(root)
@@ -188,9 +198,10 @@ def launch(args):
     previous = signal.signal(signal.SIGTERM, interrupt)
     try:
         config = json_object(args.config.read_bytes()) if args.config else {}
-        if set(config) - {"command", "prompt_delivery", "runtime", "credentials"}:
+        if set(config) - {"command", "prompt_delivery", "runtime", "credentials", "minimax_retry"}:
             raise ValueError("unknown launch configuration field")
         argv, delivery = command(config, args, item)
+        retry = retry_policy(config, runner, argv, delivery, item["model"])
         record.update(command=argv, prompt_delivery=delivery, config=config)
         for name in ("home", "output", "source"):
             (attempt / name).mkdir(mode=0o700)
@@ -200,6 +211,9 @@ def launch(args):
         repo = args.agent.resolve(strict=True)
         snapshot(repo, item["agent_revision"], source)
         (source / "input-prompt.md").write_bytes(prompt)
+        for name, contents in attachments.items():
+            with (source / name).open("xb") as attachment:
+                attachment.write(contents)
         (source / "output").mkdir()
         (source / ".tools").mkdir()
         runtime = sandbox.runtime_path(config)
@@ -215,10 +229,16 @@ def launch(args):
             raise ValueError("runtime preparation incomplete; rerun prepare")
         prefix = sandbox.arguments(attempt, config, runner,
                                    (repo, cohort, root, Path(__file__).resolve().parent), runtime)
+        if retry:
+            helper = Path(__file__).with_name("minimax_retry.mjs").resolve(strict=True)
+            prefix[-3:-3] = ["--ro-bind", str(helper), "/evaluator-minimax-retry.mjs"]
+            record["minimax_retry"] = dict(retry, helper_sha256=digest(helper.read_bytes()),
+                                           scope="runner_process", delays_seconds=[5, 20][:retry["max_retries"]])
         (source / ".venv").symlink_to(runtime / "venv")
         register.write_json(attempt / "sandbox.json", dict(bubblewrap=prefix, probe=sandbox.PROBE))
         register.write_json(evidence, record, replace=True)
-        code = execute(prefix, argv, delivery, attempt, args.preflight, args.check_network)
+        execution = (prefix, argv, delivery, attempt, args.preflight, args.check_network)
+        code = execute(*execution, retry=retry) if retry else execute(*execution)
         record["sandbox_exit_code"] = code
         status = (attempt / "sandbox.status").read_text().splitlines()
         if status == ["preflight_ok"] and code == 0:
@@ -244,6 +264,19 @@ def launch(args):
         record.update(termination="infrastructure_failure", error=str(exc))
         raise
     finally:
+        retries = attempt / "retry-events.jsonl"
+        if retries.is_file():
+            events = []
+            for line in retries.read_text().splitlines():
+                try:
+                    events.append(json.loads(line))
+                except ValueError:
+                    record["retry_log_incomplete"] = True
+            record["request_retries"] = sum(e["type"] == "request_retry" for e in events)
+            record["retry_wait_seconds"] = sum(e.get("elapsed_ms", 0) for e in events
+                                               if e["type"] == "wait_finished") / 1000
+            record["retry_wait_incomplete"] = (sum(e["type"] == "retry_wait" for e in events) !=
+                                                sum(e["type"] == "wait_finished" for e in events))
         if (attempt / "stdout.log").is_file():
             record["session_id"] = session_id(attempt, runner)
         signal.signal(signal.SIGTERM, previous)

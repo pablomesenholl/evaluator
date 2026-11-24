@@ -1,0 +1,222 @@
+{
+  "passed": true,
+  "settings_passing_both_starts": [
+    "double-fd",
+    "half-dt"
+  ],
+  "settings": {
+    "baseline": {
+      "nominal": {
+        "passed": false,
+        "native_sha256": "bbc89bbab7ad77ce30ed9b8413d35e38ab78478545aca62ccceba16a58cdc0be",
+        "coordinates": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "residual": [
+          -3.008296459071636e-13,
+          5.958777373034676e-11,
+          0.0,
+          0.0
+        ],
+        "converged": true,
+        "stability": "UNSTABLE",
+        "native_fractional_modes": [
+          {
+            "tune": null,
+            "complement": null
+          },
+          {
+            "tune": 0.3104636031748038,
+            "complement": 0.6895363968251962
+          }
+        ],
+        "max_native_folded_tune_error": null,
+        "max_map_oriented_tune_error": 1.1640044483840484e-09,
+        "max_slope_map_error": 1.0278390583096098e-08
+      },
+      "displaced": {
+        "passed": true,
+        "native_sha256": "90600bcc22e70a5adcbe4c940363187aef44863a05f71492a766b12c517b2875",
+        "coordinates": [
+          -9.985948075580264e-13,
+          1.1272696565223637e-11,
+          -2.366566420851203e-18,
+          9.953489986536796e-16
+        ],
+        "residual": [
+          1.0817372825639926e-12,
+          -4.127255499644669e-11,
+          -7.279030564746761e-20,
+          -1.9769551538456162e-15
+        ],
+        "converged": true,
+        "stability": "STABLE",
+        "native_fractional_modes": [
+          {
+            "tune": 0.22989243034310983,
+            "complement": 0.7701075696568902
+          },
+          {
+            "tune": 0.31046360317432214,
+            "complement": 0.6895363968256778
+          }
+        ],
+        "max_native_folded_tune_error": 5.240367861869544e-10,
+        "max_map_oriented_tune_error": 6.651885708919281e-10,
+        "max_slope_map_error": 1.1011494049917303e-08
+      },
+      "difference_between_starts": [
+        9.985948075580264e-13,
+        -1.1272696565223637e-11,
+        2.366566420851203e-18,
+        -9.953489986536796e-16
+      ],
+      "passed": false
+    },
+    "double-fd": {
+      "nominal": {
+        "passed": true,
+        "native_sha256": "0a791e26a0cdd5f7efa07802cb38ab68c5f42aa8016137e5621a54e2d9154a1d",
+        "coordinates": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "residual": [
+          -3.008296459071636e-13,
+          5.958777373034676e-11,
+          0.0,
+          0.0
+        ],
+        "converged": true,
+        "stability": "STABLE",
+        "native_fractional_modes": [
+          {
+            "tune": 0.229892432340623,
+            "complement": 0.7701075676593769
+          },
+          {
+            "tune": 0.3104636037600458,
+            "complement": 0.6895363962399542
+          }
+        ],
+        "max_native_folded_tune_error": 1.4734763964519004e-09,
+        "max_map_oriented_tune_error": 1.4707232098842837e-09,
+        "max_slope_map_error": 1.8993157741009625e-08
+      },
+      "displaced": {
+        "passed": true,
+        "native_sha256": "39f0560373def2f8f2c327dd4124d2d1a7e072841843253a494365663cdfc599",
+        "coordinates": [
+          4.314786908151894e-14,
+          -6.927035490522882e-13,
+          -5.0638569179963935e-18,
+          1.9869846578061555e-15
+        ],
+        "residual": [
+          -1.3915513387527363e-13,
+          -5.056344543865669e-12,
+          3.2016084533564416e-19,
+          -4.034415831682127e-15
+        ],
+        "converged": true,
+        "stability": "STABLE",
+        "native_fractional_modes": [
+          {
+            "tune": 0.22989243225634193,
+            "complement": 0.7701075677436581
+          },
+          {
+            "tune": 0.3104636037598077,
+            "complement": 0.6895363962401924
+          }
+        ],
+        "max_native_folded_tune_error": 1.389195314338565e-09,
+        "max_map_oriented_tune_error": 1.4056356079095167e-09,
+        "max_slope_map_error": 2.211397998053144e-08
+      },
+      "difference_between_starts": [
+        -4.314786908151894e-14,
+        6.927035490522882e-13,
+        5.0638569179963935e-18,
+        -1.9869846578061555e-15
+      ],
+      "passed": true
+    },
+    "half-dt": {
+      "nominal": {
+        "passed": true,
+        "native_sha256": "9a905787c1a47a77a2977a5257fefab283332c33715107114936e8a0e43c20af",
+        "coordinates": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "residual": [
+          3.280766696705149e-14,
+          1.2400607760243245e-11,
+          0.0,
+          0.0
+        ],
+        "converged": true,
+        "stability": "STABLE",
+        "native_fractional_modes": [
+          {
+            "tune": 0.22989243126880063,
+            "complement": 0.7701075687311993
+          },
+          {
+            "tune": 0.3104636031745962,
+            "complement": 0.6895363968254038
+          }
+        ],
+        "max_native_folded_tune_error": 4.0165401560265934e-10,
+        "max_map_oriented_tune_error": 4.1822278973313587e-10,
+        "max_slope_map_error": 1.4213199506230012e-08
+      },
+      "displaced": {
+        "passed": true,
+        "native_sha256": "f777f5f63e6b1511271467ea870dc3c8f849fb05e1a0cda14a3a8d69f0ba74ab",
+        "coordinates": [
+          -4.5336477263817027e-13,
+          1.9329092326211436e-11,
+          -2.36858722308767e-18,
+          9.96414724920003e-16
+        ],
+        "residual": [
+          4.942603720409912e-13,
+          6.565489828001315e-12,
+          -7.357160926546043e-20,
+          -1.978939095892745e-15
+        ],
+        "converged": true,
+        "stability": "STABLE",
+        "native_fractional_modes": [
+          {
+            "tune": 0.22989243038571366,
+            "complement": 0.7701075696142863
+          },
+          {
+            "tune": 0.3104636031745123,
+            "complement": 0.6895363968254877
+          }
+        ],
+        "max_native_folded_tune_error": 4.814329490621105e-10,
+        "max_map_oriented_tune_error": 5.836330307928961e-10,
+        "max_slope_map_error": 1.2088073764182639e-08
+      },
+      "difference_between_starts": [
+        4.5336477263817027e-13,
+        -1.9329092326211436e-11,
+        2.36858722308767e-18,
+        -9.96414724920003e-16
+      ],
+      "passed": true
+    }
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "benchmark": "dba-cof",
+  "status": "provisional",
+  "provenance": {
+    "repository": "opalx-simulations",
+    "directory": "dba-cof-1",
+    "revision": "14eff7e606dc230284e6802d8c431b44ab2500bf",
+    "sha256": {
+      "summary.json": "311c5438241a7a2bf5f3e19ce86c796fd62cd9e75f68d9a3d3a95a8183b0e77a",
+      "ring-slope-map.txt": "b26bce10a309d96b0077f2d42102e15314bb1412eff314a85643e39ac81e5367"
+    }
+  },
+  "slope_map": [
+    [
+      0.12600375219119825,
+      -7.676481077646269,
+      0.0,
+      0.0
+    ],
+    [
+      0.12819976294860982,
+      0.12600375219119797,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      -0.3708313362019167,
+      -1.633690996301095
+    ],
+    [
+      0.0,
+      0.0,
+      0.5279358961048857,
+      -0.37083133620191705
+    ]
+  ],
+  "principal_tunes": [
+    0.2298924308671466,
+    0.31046360297978914
+  ],
+  "design_p_mc": 490.23677597553325,
+  "map_tolerance": 1e-06,
+  "closure_position_m": 1e-07,
+  "closure_momentum_mc": 1e-07,
+  "tune_tolerance": 1e-06
+}

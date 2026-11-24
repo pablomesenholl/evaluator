@@ -1,0 +1,15 @@
+{
+  "study": "dba-lattice",
+  "image": "opalx@sha256:1aebe286fc6699e9707caf0361c174189e03ce9cde800f6ef15d84fc16d80be0",
+  "sources_sha256": "1417a05830d32550c5678fa5d748ce409e841b335cb45f35079a48a194df2917",
+  "scripts_sha256": {
+    "calibrate.py": "8ef48f4d3c590a411c1d3c951294493ac271c4d6270dc3cc26dfdbf68a9b81a5",
+    "analytic.py": "bc9f4edf86ed89d74d19ee9813c21402d3bddbfbf3cc702a1da1ead4db80b9de",
+    "reference_calibration.py": "3f0742bdd713be637e529b64fb785b5c565910740f323735887c3aac6369b8d2"
+  },
+  "scorer_sha256": {},
+  "inputs_sha256": {
+    "baseline": "b1820f2447bfbd194c016736d81ec71284f6a13a1aabe3cf079192c8083e8fa3",
+    "matched": "f1e00a23a5151bf40cdf9deeeafed0f3eccbd09887a99bbbd60fe74f5f38e022"
+  }
+}
