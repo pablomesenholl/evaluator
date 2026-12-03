@@ -1,0 +1,76 @@
+{
+  "scope": "All original inputs/native parses and executed COF jobs. A higher-layer validation failure is not a parser failure or an executed simulation.",
+  "inputs": [
+    {
+      "path": "simulations/001-matched/inputs/main.in",
+      "sha256": "7bb24edfb67b5b8e4fd40dae1071c4f2ac8b2c03c7989de55e0bde6bd66616ee",
+      "executed": true,
+      "retrieved_sha256": "7bb24edfb67b5b8e4fd40dae1071c4f2ac8b2c03c7989de55e0bde6bd66616ee",
+      "cof_statement_count": 1,
+      "cof_statements": [
+        "orbit: COF, LINE=LATTICE, BEAM=BEAM1, DT=2e-11, MAXSTEPS=150000,\n    MAXPATH=35, TIMEINTEGRATOR=\"DOP853\", X=0, PX=0, Y=0, PY=0,\n    FDSTEP={3e-5,2.1914469268005741e-06,3e-5,2.1914469268005741e-06},\n    SCALES={1,0.073048230893352467,1,0.073048230893352467},\n    XTOL=1e-8, PTOL=1e-9, MAXIT=20, OUTPUT=\"closed-orbit.json\";"
+      ]
+    }
+  ],
+  "cof_results": [
+    {
+      "simulation": "001-matched",
+      "path": "simulations/001-matched/results/closed-orbit.json",
+      "sha256": "a5fad6377d3ae38330b775f353f502968f402d8aee35cc788a70988b6ff7c682",
+      "job_id": "b03d61be5abe7188",
+      "converged": true,
+      "stability": "STABLE",
+      "coordinates": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "residual": [
+        -1.3601916312515995e-13,
+        -1.3673019908853033e-15,
+        0,
+        0
+      ],
+      "full_tunes": {
+        "horizontal": 0.7999999994278759,
+        "vertical": 1.69999999984162
+      },
+      "dt_s": 2.0000000000000005e-11
+    }
+  ],
+  "parser_results": [
+    {
+      "path": "simulations/001-matched/progress/native-parser-0f506a0a1f028641.json",
+      "sha256": "ad3722107dca9c10da35b2f0a4cc5f6ce0e7f019ee1b3b32c695069075d9ca09",
+      "job_id": "0f506a0a1f028641",
+      "success": true,
+      "input_digest": "84355437864c5f2763567002999433b38850d948a8ba6045c872097c038514e0"
+    }
+  ],
+  "validation_records": [
+    {
+      "simulation": "001-matched",
+      "path": "simulations/001-matched/progress/validation.md",
+      "sha256": "bbb919d524809034f2594263010ba13e67ddd1df59f1e85af1b69b391c9bcbcc",
+      "decision": "passed"
+    }
+  ],
+  "submission_sources": [
+    {
+      "path": "simulations/001-matched/progress/parser-cli.log",
+      "sha256": "3604507dd7ffa6506050e3e29fd7c282509c875e3c523e29a3929b55528c434e",
+      "job_ids": [
+        "0f506a0a1f028641"
+      ]
+    },
+    {
+      "path": "simulations/001-matched/progress/simulation-cli.log",
+      "sha256": "4dea7be07278ff063b73d65657968949c82afbe71f67745c6bcb80723fd89d10",
+      "job_ids": [
+        "b03d61be5abe7188"
+      ]
+    }
+  ],
+  "selected_simulation": "001-matched"
+}

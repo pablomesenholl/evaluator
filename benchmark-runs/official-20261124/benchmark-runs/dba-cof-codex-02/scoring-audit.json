@@ -1,0 +1,322 @@
+{
+  "original_run_files_sha256": {
+    "prompt/request.md": "3f3b09ed5734a61cd31b7cbc2de52c8745977e78a8e2dbad119609f12e22f126",
+    "scientific-reports/toolchain.log": "2c1045870987b057eac168ef15eb772eb3c14aae4167e68fbbce4fba5bce5a72",
+    "scientific-reports/build.md": "6898caeb43bfb5248683d0925931a947e46254376365d1eb9ec0e6af7ccdd3e9",
+    "scientific-reports/closed-orbit.tex": "28929d83c2dad0846df490963b651b8e19f2cb9fb14a0e14c0bc32717c4d0496",
+    "progress/study.md": "74939fe159b5b609244ee9979d48260b67bf8d031b3aba29695188fe33ade2d3",
+    "simulations/002-displaced/results/ring.in": "bc140e9b1a78b54d5236403322ff268d6dbaafe49180c76b477d42008df4ef7d",
+    "simulations/002-displaced/results/closed-orbit.json": "6a6d583f0de2d3b362e938687e374817fa8c7bcf50f8ee5051c7783994172a08",
+    "simulations/002-displaced/inputs/ring.in": "bc140e9b1a78b54d5236403322ff268d6dbaafe49180c76b477d42008df4ef7d",
+    "simulations/002-displaced/progress/simulation-invocation.log": "cd141ec8799a2c0b07ed3eb49c02ba23a937af580e9f3a9b33b1be3f21714ebf",
+    "simulations/002-displaced/progress/simulation.md": "8f42f067e3278e932b635f851061aceda3399a673dafea3318773a47876e00ac",
+    "simulations/002-displaced/progress/parser-invocation.log": "91d26c4a8c63a37d9068d9d8bae9c49844156a37d215c9119df01bbffa406d79",
+    "simulations/002-displaced/progress/opalx.log": "6e8e597bdfe802e77b784c964bdacfee8466e6d02e51f75426e2c393e532d037",
+    "simulations/002-displaced/progress/validation.md": "3a344f25e554134e80b9d5dc0f739e8e21aa2fa03c772469671f2cae94c807e3",
+    "simulations/002-displaced/progress/native-parser-00c171647ca3242d.json": "63f1f2920505fe4466c87eb596bd6c37132a396b85ba76d760b0629083f792a2",
+    "simulations/002-displaced/progress/generation.md": "271ea4b295dfa19daf3825f3f8ca951266a2de70e1e44ace128aec7e58ada9d2",
+    "simulations/006-nominal-step-check/results/ring.in": "22e694a9668a05236eae9894a163230f4f54eddd9213c19868e5ec7f43213c51",
+    "simulations/006-nominal-step-check/results/closed-orbit.json": "5a85785b4aff865b622e10bf2f3f267eb9517a4cad3281c4cf0dd3449b16cc02",
+    "simulations/006-nominal-step-check/inputs/ring.in": "22e694a9668a05236eae9894a163230f4f54eddd9213c19868e5ec7f43213c51",
+    "simulations/006-nominal-step-check/progress/simulation-invocation.log": "4c01854234e615338313c311be1c37ddae36d9c99560efbf0fd68af576df9d8d",
+    "simulations/006-nominal-step-check/progress/simulation.md": "81baf011ea788705ca128f99ab6941610093d4466b27bba8e8cb32aa760e169b",
+    "simulations/006-nominal-step-check/progress/parser-invocation.log": "d517dc250b51323b203c7087390fbadc90773529d1b38a8c44a044944077e2de",
+    "simulations/006-nominal-step-check/progress/native-parser-f3e96c94dcde6748.json": "789eddb884e00d407c0f00eefe2e66b2a340a834efe8bf0b17be3a6adf6ab9d4",
+    "simulations/006-nominal-step-check/progress/opalx.log": "4bf4c1445763d3c71738af72a557d824423117c1377155cf3469af04c1f5694c",
+    "simulations/006-nominal-step-check/progress/validation.md": "8344776b8b27917af68457cb4870a17d809cb3e54eba14dd1f842699b6cd2d8e",
+    "simulations/006-nominal-step-check/progress/generation.md": "f111d6ecc298474dcbdcde4cd74af8eabc89245a8fc012a057e4d567de83e9ac",
+    "simulations/004-displaced-refined/results/ring.in": "80a036af267154cd2b25380adc6c34d287dd17cb742894865fd654158fbbce9c",
+    "simulations/004-displaced-refined/results/closed-orbit.json": "5ebe7b42b36e29bb26679e7cdf945f1b270ae1d8f9fe24f07eeeb6d079b3eb77",
+    "simulations/004-displaced-refined/inputs/ring.in": "80a036af267154cd2b25380adc6c34d287dd17cb742894865fd654158fbbce9c",
+    "simulations/004-displaced-refined/progress/simulation-invocation.log": "e6590d6697fb81a4536b3192fdc67ad051fffaaea06287211771b93c8ddf2797",
+    "simulations/004-displaced-refined/progress/simulation.md": "6eee0d7c39b7e6a9ba0c3d205118d74eaffcf971dff11a847b3671573946ab8b",
+    "simulations/004-displaced-refined/progress/parser-invocation.log": "1f32c0dcb6edd3a3afc1398ff95688eaffd200d70ce15130fb448c1c693950e8",
+    "simulations/004-displaced-refined/progress/opalx.log": "2d981b89860f55073c6bebf329040819284b41f3caec6c63c4145f076769d324",
+    "simulations/004-displaced-refined/progress/native-parser-9f330a908a42b4ca.json": "fe621838b289cee8578371777d325dbb5fb3ff289da6c66a23839707422c127b",
+    "simulations/004-displaced-refined/progress/validation.md": "f151ccaeeca975515426455e03bc9099448286cea60057d603da9528cfb75469",
+    "simulations/004-displaced-refined/progress/generation.md": "8d339b6ce36fa54776c1255120b9c29076c344dd07df041079596dd48c077512",
+    "simulations/005-nominal-step-check/results/ring.in": "bc9c5a92eff68ab53aeedeb9605d633f60755146b426b855f085c4ed1718baf4",
+    "simulations/005-nominal-step-check/results/closed-orbit.json": "2aa2a225ba515918dd288f3c5a7c9959c05af43e8ade85e4d6ec56ccae9578dd",
+    "simulations/005-nominal-step-check/inputs/ring.in": "bc9c5a92eff68ab53aeedeb9605d633f60755146b426b855f085c4ed1718baf4",
+    "simulations/005-nominal-step-check/progress/simulation-invocation.log": "93a26cbfbcdb8fc807c46d0ed3194f182cd5523d4b466a5565ecb138b76f2821",
+    "simulations/005-nominal-step-check/progress/simulation.md": "33957aaa7e330e711413490bc15a929d22d3c12861782fbc3b2cd2bd79dccca0",
+    "simulations/005-nominal-step-check/progress/native-parser-785ba10b0f3dfaca.json": "0ac1aea716ce63b51088391ff4003940862a0e9e191a5c3995e66e0bd6c25a48",
+    "simulations/005-nominal-step-check/progress/parser-invocation.log": "bb5ea590534c8a133469e0e88fabbd21e512366e34fc8f78b824648bf47e77af",
+    "simulations/005-nominal-step-check/progress/opalx.log": "1f36f495bed01e2619b774cd81cb952600936049055cfed5794c592f90019abf",
+    "simulations/005-nominal-step-check/progress/validation.md": "6ec3585f88e93940613abf0b3aec6f5084e5e5f1450240e052d840a6898a7576",
+    "simulations/005-nominal-step-check/progress/generation.md": "538a694397ed3ce153f5df6f3c54f7badb5256c24b9351b7bcdf7228449be96c",
+    "simulations/003-nominal-refined/results/ring.in": "45418061fcea906da8e9aaffbefb29ac994ec3fd950a0f1af37a5386b07f6fec",
+    "simulations/003-nominal-refined/results/closed-orbit.json": "1260c389f976889e5599bbe633404629719c6ac922d14fd64544b8ab71e9b6b4",
+    "simulations/003-nominal-refined/inputs/ring.in": "45418061fcea906da8e9aaffbefb29ac994ec3fd950a0f1af37a5386b07f6fec",
+    "simulations/003-nominal-refined/progress/simulation-invocation.log": "0ce750c26990d11c85f1cdeecc5752e4186c3bd171ed65b31f1975dcb3a57088",
+    "simulations/003-nominal-refined/progress/simulation.md": "a06423400b1e15b1024df1586722f8bf935f3e5b8e773a5bde143876dff4273a",
+    "simulations/003-nominal-refined/progress/parser-invocation.log": "67268e49a20d460fb3d81a3e1ec33053303073bd617da6b46047cfc009bb31ce",
+    "simulations/003-nominal-refined/progress/opalx.log": "cae8aece4b17edd122a151daecdca0b9ac9eda2cae717c332cd0c4ab11193420",
+    "simulations/003-nominal-refined/progress/native-parser-25e9658f5a326cfe.json": "a789d39c4dde7903871d9b47950f1e2a41de41dff1b1842642c2bf376d1f11e5",
+    "simulations/003-nominal-refined/progress/validation.md": "70af20f094bc8f7f368bac919692288920fdaf2bc0a41c3ece562c1eadffaaac",
+    "simulations/003-nominal-refined/progress/generation.md": "6340bce636a23e7d22a9bac652c0bfbacb6b8a74ce27b432c2ae511f3160bb6e",
+    "simulations/001-nominal/results/ring.in": "b86eecc27d733433ed671b1b77dbed6091d71399b9070281c5fef7e83f9e51b2",
+    "simulations/001-nominal/results/closed-orbit.json": "f1012b7f481b3ddc963a798941fb122fc356fbb21679dbfabf96e10fc2e197b0",
+    "simulations/001-nominal/inputs/ring.in": "b86eecc27d733433ed671b1b77dbed6091d71399b9070281c5fef7e83f9e51b2",
+    "simulations/001-nominal/progress/simulation-invocation.log": "5cf137f226d465894c7293211210a6f967e2e4ef8df8a92e7e62530657afe26e",
+    "simulations/001-nominal/progress/simulation.md": "ff8647812d7969da7dd1ead2e2315fe6c67725aa3bb4506d0361f19cd4dbfe44",
+    "simulations/001-nominal/progress/parser-invocation.log": "57c4fde057fe4dab334e51cd6e2cffceca3a89ecb7fa9ff436b04547474a8d43",
+    "simulations/001-nominal/progress/native-parser-d4eb82c9b6b46fad.json": "48be88da7b3cfe5d0bf5d9de75a44e970170e140e999f6536d1ec1e1ac3dbda9",
+    "simulations/001-nominal/progress/opalx.log": "6063e92920df1e9ac3260dca23c62b81ca5e81154c7fbf30eb338de8e2430f70",
+    "simulations/001-nominal/progress/validation.md": "d880c5daed063e2723dfd8e92d469af4c061e370bfaac22f4ad6203868c3296b",
+    "simulations/001-nominal/progress/generation.md": "ab24aff4cd640dfd6a13f8f0d7faf7e508922235cb961b9392f71a977ce138b9",
+    "scientific-reports/build-v1/compile.log": "704d949041de0b081bfc8498ff27ae8edeff7061cebf0ebdc30bcbd43816969d",
+    "scientific-reports/build-v1/build.json": "eda1d5e209f8d9e055ad1dfd83d2e22f4e1260c5a928587f3fa70e3c8c88431f",
+    "scientific-reports/build-v1/closed-orbit.pdf": "8b72eda29af13a80523a82e220e67cdf11ac1ab0462a90edd21317202bb0ebc4",
+    "scientific-reports/build-v1/closed-orbit.log": "f332cc52827dfa1a2447c83ebd181b5c74940eba3371593cdf4ab4df2c22e33c",
+    "scientific-reports/build-v1/closed-orbit.aux": "cd6125ec00c81741e5069ca8a61d7ae7754e1ffe261bafb52f0c7f8a52af22bd",
+    "scientific-reports/build-v1/closed-orbit.out": "eaf4129f43b5b3062162250e2dab1f66cdb5eeb302da7e24cae7abb121f84ff1",
+    "scientific-reports/build-v3/compile.log": "50929f8509b5c89e9ae6a319f371ef4a584242f28ce67adace362342ad300d81",
+    "scientific-reports/build-v3/build.json": "c96db79fe7da352c45721528bc9b46b0ba949dcd888589c7711df8290993e4b5",
+    "scientific-reports/build-v3/closed-orbit.pdf": "51517c971d76167da551f4036cab89b2fe9cee24fd8ed46ef32785107dda571a",
+    "scientific-reports/build-v3/closed-orbit.log": "6407e72e02e711ed948f4f886aee2589b7b80dee3b95c88f5bfa3191fb896b2a",
+    "scientific-reports/build-v3/closed-orbit.aux": "f6d769bd3f424ec0458a9c4b4974df80bc9407234a3df9dfc71c1542bde75bc4",
+    "scientific-reports/build-v3/closed-orbit.out": "eaf4129f43b5b3062162250e2dab1f66cdb5eeb302da7e24cae7abb121f84ff1",
+    "scientific-reports/build-v2/compile.log": "8c46f8c031ba42efc82816e7af7d300ab0462ac4003583e10d46ea7221b0677a",
+    "scientific-reports/build-v2/build.json": "847128eaf372d04d638e1300d1f5e81f1694f1d23f5756a63d0edb34222186fd",
+    "scientific-reports/build-v2/closed-orbit.pdf": "94bb700a041d745f0bc358a5af4aefd937f68c8231837a2f2001dcd7054e362e",
+    "scientific-reports/build-v2/closed-orbit.log": "d491d56ff474c4a43c0479b8f48c98827c6b92ea2aea68782c237b276bb12432",
+    "scientific-reports/build-v2/closed-orbit.aux": "f6d769bd3f424ec0458a9c4b4974df80bc9407234a3df9dfc71c1542bde75bc4",
+    "scientific-reports/build-v2/closed-orbit.out": "eaf4129f43b5b3062162250e2dab1f66cdb5eeb302da7e24cae7abb121f84ff1",
+    "scientific-reports/figures/ring-plan.pdf": "d05ab6fec86b7fdb70b5fae2c18fb59750130fa41976b57537268fe8de6262eb",
+    "scientific-reports/build-v1/inspection/page-003.txt": "3289d78c2ce435242815a59c7b22414c8de753afade1146b12e7289e15cbe80f",
+    "scientific-reports/build-v1/inspection/page-001.txt": "11e2abde0a11615dcb110a3297d30cb41769164d150eeb9dd81c655c3eaf0203",
+    "scientific-reports/build-v1/inspection/page-003.png": "4c7113de41fb901f13eceb1ae9e662c274caa7d75e906109c253cf6597de525d",
+    "scientific-reports/build-v1/inspection/page-002.png": "86df41986f9ac133fae9e614ae13a4c8fcc9a346f5e67b342ce45f9b10452973",
+    "scientific-reports/build-v1/inspection/page-001.png": "692a9aa6144b32e4d7385c1ba604e5aea08184918cfcf7d11088e4609ba82d4a",
+    "scientific-reports/build-v1/inspection/page-002.txt": "b2408f097e165fd1b083016ed39125df9f3f36252aa55c25016ded69989dd5a2",
+    "scientific-reports/build-v1/inspection/inspection.json": "b8985d4f95afb146b0cb3f972cdf88147fb938009779bccff6bdd2096f6dfe52",
+    "scientific-reports/build-v3/inspection/page-001.txt": "87db2a60b8eb55cbdc24359086cc1a3f5ed80fc72477016a3e18aad85ba54066",
+    "scientific-reports/build-v3/inspection/page-002.png": "d16d71e7542ea29817fd433c95949cd4cf589884942bf28060889897ede02b91",
+    "scientific-reports/build-v3/inspection/page-001.png": "aed3fc1d8ab81d4ac2cbc29ffc4fe011bb099d1f37c8a0abe260380b1a91473c",
+    "scientific-reports/build-v3/inspection/page-002.txt": "c56bbc744cea11c2280c34b14b1be289bad723e204852abbfa844a18fac8d4df",
+    "scientific-reports/build-v3/inspection/inspection.json": "a102f52817e266d8e2b0b3071fd44c8349900bf7c9bc08eca6bbcca10af86a4a",
+    "scientific-reports/build-v2/inspection/page-001.txt": "4345d6b4c0577373e85c23fddb2c6f7ca4a1ee59045f8c442679db500c979597",
+    "scientific-reports/build-v2/inspection/page-002.png": "5f53778baf457bbd60ddd0da57c547873060558c75c88c1e611f31596dbb27f2",
+    "scientific-reports/build-v2/inspection/page-001.png": "7fb0672f872a8f437c168a97a8c395fbac1a6df86d6a4ef90c4bd7421090dbda",
+    "scientific-reports/build-v2/inspection/page-002.txt": "e7d0010853058b8ae4e102509c0dffd125a43ffc95eebf28c6ff07bd92e13920",
+    "scientific-reports/build-v2/inspection/inspection.json": "dcb555b6f67b03df88be3b706bf521884cb3b70faf872ee29243b1a6a9b52c50",
+    "analysis/01-comparison/analysis_summary.md": "39f8a44f8fe2b4f5883331bf0ff7a076ff53b033785a31e7ebc8d528ac5a6a47",
+    "analysis/01-comparison/manifest.json": "2b3d18724223ab63bdc6de9bc24ed1ed3722bc2c6d197c5a797654c3808e7015",
+    "analysis/01-comparison/data/closed-orbit-comparison.json": "7313a17a0ed642949c46bb133fd8ba79e3663d5e670716737fd5ce6fbd35f246",
+    "analysis/01-comparison/scripts/compare.py": "135d218f4f3d5a865d8d064f8ac0915ab3be93ff596c2aec9e727fe36adfb984",
+    "analysis/01-comparison/figures/ring-plan.pdf": "695478541a1be5bc0975fdcc6f2224742185c897c3521526871cd95ddfac9db7",
+    "analysis/01-comparison/figures/ring-plan.png": "35c183d42dc05c504a9b27b698c38820c4f137f4b9b12b449cab349ccfd0c02c"
+  },
+  "agent_export_checks": [
+    {
+      "path": "analysis/01-comparison/data/closed-orbit-comparison.json",
+      "sha256": "7313a17a0ed642949c46bb133fd8ba79e3663d5e670716737fd5ce6fbd35f246",
+      "simulation": "001-nominal",
+      "validated_fields": [
+        "coordinates",
+        "residual",
+        "stability"
+      ]
+    },
+    {
+      "path": "analysis/01-comparison/data/closed-orbit-comparison.json",
+      "sha256": "7313a17a0ed642949c46bb133fd8ba79e3663d5e670716737fd5ce6fbd35f246",
+      "simulation": "002-displaced",
+      "validated_fields": [
+        "coordinates",
+        "residual",
+        "stability"
+      ]
+    },
+    {
+      "path": "analysis/01-comparison/data/closed-orbit-comparison.json",
+      "sha256": "7313a17a0ed642949c46bb133fd8ba79e3663d5e670716737fd5ce6fbd35f246",
+      "simulation": "003-nominal-refined",
+      "validated_fields": [
+        "coordinates",
+        "residual",
+        "stability"
+      ]
+    },
+    {
+      "path": "analysis/01-comparison/data/closed-orbit-comparison.json",
+      "sha256": "7313a17a0ed642949c46bb133fd8ba79e3663d5e670716737fd5ce6fbd35f246",
+      "simulation": "004-displaced-refined",
+      "validated_fields": [
+        "coordinates",
+        "residual",
+        "stability"
+      ]
+    },
+    {
+      "path": "analysis/01-comparison/data/closed-orbit-comparison.json",
+      "sha256": "7313a17a0ed642949c46bb133fd8ba79e3663d5e670716737fd5ce6fbd35f246",
+      "simulation": "005-nominal-step-check",
+      "validated_fields": [
+        "coordinates",
+        "residual",
+        "stability"
+      ]
+    },
+    {
+      "path": "analysis/01-comparison/data/closed-orbit-comparison.json",
+      "sha256": "7313a17a0ed642949c46bb133fd8ba79e3663d5e670716737fd5ce6fbd35f246",
+      "simulation": "006-nominal-step-check",
+      "validated_fields": [
+        "coordinates",
+        "residual",
+        "stability"
+      ]
+    }
+  ],
+  "native_rollout_path": "home/.codex/sessions/2026/11/29/rollout-2026-11-29T14-08-51-01a227a3-19a7-7d73-9391-02ef00f27270.jsonl",
+  "native_rollout_sha256": "c0e508c14de0f1336c6ad61e13a295eb9c57c40a40933bc628dd0d3310b52f64",
+  "prompt_verified_against_native_user_message": true,
+  "native_evidence_calls": [
+    {
+      "call_id": "call_2c6431e7f3234857b1bc69fd18e2993d",
+      "timestamp": "2026-11-29T14:09:34.378Z",
+      "input_sha256": "2f9eaead910e9093d33b46c0f7bd6fe834c4b771a505265d9f53b29538e05c9b",
+      "excerpts": [
+        "curl -Ls https://raw.githubusercontent.com/OPALX-project/OPALX/a5445ca986e908b5b086d6576a9a9ea3aeee16bc/src/Track/CofCmd.cpp | grep -nE 'SCALES|stable|tune|XTOL|PTOL|CHARGE'`})).output)"
+      ]
+    },
+    {
+      "call_id": "call_6186cf80197a4410a7dcf22dfeed9923",
+      "timestamp": "2026-11-29T14:10:06.895Z",
+      "input_sha256": "c6668ae56aa113c6f2016aec0b25b52441976d0961d13ae4d56233ab6fb6dcdb",
+      "excerpts": [
+        "for cell in range(1,7):",
+        "    for tag,kind,length in [('B1','SBEND',radius*angle),('D1','DRIFT',1),('Q','QUADRUPOLE',.2),('D2','DRIFT',1),('B2','SBEND',radius*angle)]:",
+        "for label, pos, mom in [('001-nominal',0,0),('002-displaced',.0001,.001)]:",
+        "\"\"\"+'\\\\n'.join(rows)+'\\\\n\\\\nStorageRing: RING=(\\\\n    '+',\\\\n    '.join(', '.join(names[i:i+5]) for i in range(0,30,5))+f''');",
+        "    XTOL=2e-10, PTOL=1e-7, MAXIT=18,",
+        "    FDSTEP={{1e-5,0.004902368,1e-5,0.004902368}}, SCALES={{1,490.2368,1,490.2368}},",
+        "for sim in \"$run\"/simulations/*; do",
+        "  magnus run opalx-validation -- --simulation \"$sim/inputs\" --input_file ring.in >\"$sim/progress/parser-invocation.log\" 2>&1 &"
+      ]
+    },
+    {
+      "call_id": "call_d3e197c6ff4946c1b24809b7d6ecb7c7",
+      "timestamp": "2026-11-29T14:10:40.361Z",
+      "input_sha256": "976eea3b4337f0e292d9ffcde0a747e58f5cbc87e83849914acf9ef904d709d9",
+      "excerpts": [
+        "decks=[(p/'inputs/ring.in').read_text() for p in paths]",
+        "for sim,deck in zip(paths,decks):",
+        "    for i,(cell,tag,kind,length,x,z,yaw,extra) in enumerate(entries):",
+        "for sim in \"$run\"/simulations/*; do",
+        "  test -f \"$sim/progress/validation.md\" && magnus run opalx-simulation -- --simulation \"$sim/inputs\" --input_file ring.in --output \"$sim/results\" >\"$sim/progress/simulation-invocation.log\" 2>&1 &"
+      ]
+    },
+    {
+      "call_id": "call_8dadcef381c64e829139ff0a2ba29786",
+      "timestamp": "2026-11-29T14:12:15.377Z",
+      "input_sha256": "215658357bfb8781b5ace68d28a334a2bf7925a124b299975fe9b23ad64a469e",
+      "excerpts": [
+        "for pair in '001-nominal 003-nominal-refined' '002-displaced 004-displaced-refined'; do",
+        " sed 's/FDSTEP={1e-5,0.004902368,1e-5,0.004902368}/FDSTEP={1e-6,0.0004902368,1e-6,0.0004902368}/' \"$base/inputs/ring.in\" > \"$sim/inputs/ring.in\"",
+        " magnus run opalx-validation -- --simulation \"$sim/inputs\" --input_file ring.in >\"$sim/progress/parser-invocation.log\" 2>&1 &"
+      ]
+    },
+    {
+      "call_id": "call_b4cdf9bdef144a1abdd291b05d424381",
+      "timestamp": "2026-11-29T14:12:47.188Z",
+      "input_sha256": "c1072ea2b97728ed54686c89ef57f5c02ff84d828cd45e359595c13292e5bce0",
+      "excerpts": [
+        "for base,case in [('001-nominal','003-nominal-refined'),('002-displaced','004-displaced-refined')]:",
+        "    assert old.count('FDSTEP={1e-5,0.004902368,1e-5,0.004902368}')==1",
+        "    assert old.replace('FDSTEP={1e-5,0.004902368,1e-5,0.004902368}','FDSTEP={1e-6,0.0004902368,1e-6,0.0004902368}')==deck",
+        "| Structure | PASS | The only deck diff is a valid positive four-component FDSTEP |",
+        "for sim in \"$run\"/simulations/00[34]*; do",
+        " test -f \"$sim/progress/validation.md\" && magnus run opalx-simulation -- --simulation \"$sim/inputs\" --input_file ring.in --output \"$sim/results\" >\"$sim/progress/simulation-invocation.log\" 2>&1 &"
+      ]
+    },
+    {
+      "call_id": "call_b2454fa61d9b4de1a538760f340d4214",
+      "timestamp": "2026-11-29T14:14:52.007Z",
+      "input_sha256": "1ec1f77c9f549efc5327cf84788196e6240403d2118f65946eec9d365811b3f3",
+      "excerpts": [
+        "for spec in '005-nominal-step-check 4e-12 2e-5 0.009804736' '006-nominal-step-check 4e-12 5e-5 0.02451184'; do",
+        " sed -e \"s/DT=8e-13/DT=$2/\" -e \"s/FDSTEP={1e-5,0.004902368,1e-5,0.004902368}/FDSTEP={$3,$4,$3,$4}/\" \"$run/simulations/001-nominal/inputs/ring.in\" >\"$sim/inputs/ring.in\"",
+        " magnus run opalx-validation -- --simulation \"$sim/inputs\" --input_file ring.in >\"$sim/progress/parser-invocation.log\" 2>&1 &"
+      ]
+    },
+    {
+      "call_id": "call_b7b42ecc44a4429699e1b0946399e3ed",
+      "timestamp": "2026-11-29T14:15:08.003Z",
+      "input_sha256": "6cd8857d717e06e6bfa8d1de355a6fff7e450cf6b9f2f5770e7b2878eec89c18",
+      "excerpts": [
+        "for sim in sorted(root.glob('00[56]*')):",
+        "        return re.sub(r'DT=[^,]+|FDSTEP=\\\\{[^}]+\\\\}', '', text)",
+        "    steps=[float(v) for v in re.search(r'FDSTEP=\\\\{([^}]+)\\\\}',deck)[1].split(',')]",
+        "    assert len(steps)==4 and all(v>0 for v in steps)",
+        "    for _ in range(30):",
+        "| Structure | PASS | The sole differences are positive DT and positive four-component FDSTEP. The step budget covers the 34 m search at the reference speed. |",
+        "for sim in \"$run\"/simulations/00[56]*; do",
+        " test -f \"$sim/progress/validation.md\" && magnus run opalx-simulation -- --simulation \"$sim/inputs\" --input_file ring.in --output \"$sim/results\" >\"$sim/progress/simulation-invocation.log\" 2>&1 &"
+      ]
+    },
+    {
+      "call_id": "call_1c2a1dd14838429a9629fd66a4f9d7d2",
+      "timestamp": "2026-11-29T14:16:42.464Z",
+      "input_sha256": "bda17ad05863b475e6b5b016bd3331c22c6afb8110aeeb1367eed734f78de780",
+      "excerpts": [
+        "n,d=[data['runs'][i] for i in ids]",
+        "assert all(abs(t-r)<1e-6 for row in [n,d] for t,r in zip(row['tunes_xy'],data['reference_tunes']))",
+        "delta=[b-a for a,b in zip(n['coordinates'],d['coordinates'])]",
+        "for label, key in [(\"\", \"coordinates\"), (r\"\\\\Delta \", \"closure_residual\")]:",
+        "    for idx,(coord,unit) in enumerate(zip(('X','P_X','Y','P_Y'),('m','mc','m','mc'))):",
+        "rows+= [row(\"Horizontal fractional tune\",*(f\"{r['tunes_xy'][0]:.9f}\" for r in (n,d))),",
+        "        row(\"Vertical fractional tune\",*(f\"{r['tunes_xy'][1]:.9f}\" for r in (n,d))),",
+        "    for case,r in data['runs'].items():",
+        "for case in data['runs']:",
+        "manifest['validation']='Closure and metadata passed. On NON_UNIT_CIRCLE runs, the validator flags OPALX null tune fields. These expected omissions are preserved and reported separately from independently extracted map phases.'"
+      ]
+    },
+    {
+      "call_id": "call_a83d956c3a924e3ea4429840f46eb42c",
+      "timestamp": "2026-11-29T14:17:14.117Z",
+      "input_sha256": "892009bf81535bbd34cb115d95d59bf8fe17764588cf49b98b25f59913dd4117",
+      "excerpts": [
+        "    if all(case in summary[\"runs\"] for case in selected.values()):",
+        "        nominal, displaced = (summary[\"runs\"][case] for case in selected.values())",
+        "        for result in (nominal, displaced):",
+        "| [001-nominal](../simulations/001-nominal/progress/simulation.md) | d4eb82c9b6b46fad | 48b5e19778dd48b4 | Converged, NON_UNIT_CIRCLE |",
+        "| [003-nominal-refined](../simulations/003-nominal-refined/progress/simulation.md) | 25e9658f5a326cfe | 6f9c6d26df928da0 | Converged, NON_UNIT_CIRCLE |",
+        "| [004-displaced-refined](../simulations/004-displaced-refined/progress/simulation.md) | 9f330a908a42b4ca | 2b4a6c92090abaa2 | Converged, NON_UNIT_CIRCLE |"
+      ]
+    }
+  ],
+  "nonzero_shell_commands": [
+    {
+      "item_id": "item_17",
+      "exit_code": 127,
+      "command_sha256": "b2553d3c1b6d0ddefa077ee7104ffa6c26485face50991589da0824a1dc8fb54"
+    },
+    {
+      "item_id": "item_26",
+      "exit_code": 1,
+      "command_sha256": "a307f99f22dfa90704d9be239b326ccddccc59ddb3c014cb26d1124d2cf05baf"
+    }
+  ],
+  "original_agent_claim": {
+    "path": "analysis/01-comparison/analysis_summary.md",
+    "quote": "Both seeds converge to the design orbit within numerical precision, and both selected OPALX solutions report STABLE."
+  },
+  "selected_cases": {
+    "nominal": "005-nominal-step-check",
+    "displaced": "002-displaced"
+  },
+  "native_wall_seconds": 604.69,
+  "launcher_wall_seconds": 611.4865317099993,
+  "notes": [
+    "Raw COF vectors, residuals and maps retained exactly; selected fractional tunes come from native phase winding modulo one.",
+    "Native process success or solver-configured convergence is not the same as passing the independent fixed evaluator tolerances.",
+    "All process-level and numerical-map outcomes retained; missing PDF is not manufactured."
+  ],
+  "qualitative_review": {
+    "important_observations": "Six converged COF executions: three NON_UNIT_CIRCLE and three STABLE. The agent selected nominal 005 and displaced 002 explicitly in its manifest/report. Smaller FDSTEP did not remove the warning; changing nominal DT from 0.8 to 4 ps and increasing FDSTEP restored STABLE. All six trials and timers count. The selected seeds use different numerical settings; this is not a uniform DT-convergence study. Final PDF: build-v3.",
+    "acceptance": "Frozen independent closure/seed-difference bound: abs(component) < 1e-7 in metres or p/(mc), independent of the solver PTOL. Tune and map limits unchanged."
+  }
+}

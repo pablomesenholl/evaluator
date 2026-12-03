@@ -1,0 +1,233 @@
+{
+  "scope": "All recorded Magnus executions, COF statements and saved outputs; not Newton iterations. Parser repair counts exclude runtime-only repairs.",
+  "inputs": [
+    {
+      "simulation": "001-matched-cof",
+      "job_id": "492fe05fd2807a9e",
+      "path": "simulations/001-matched-cof/inputs/dba-cof.in",
+      "sha256": "34d81b0c006aa4437a5fe9c8eabc5db800ae2f290c1b472d6deb5e15d97296cd",
+      "returned_sha256": "34d81b0c006aa4437a5fe9c8eabc5db800ae2f290c1b472d6deb5e15d97296cd",
+      "cof_statement_count": 1,
+      "cof_statements": [
+        "\n\nic: COF, LINE=LATTICE, BEAM=BEAM1,\n    DT=4.578521114e-10, MAXSTEPS=20000, MAXPATH=40.000, TIMEINTEGRATOR=\"DOP853\",\n    X=0, PX=0, Y=0, PY=0,\n    FDSTEP={3.000000000e-05,2.191446927e-06,3.000000000e-05,2.191446927e-06},\n    SCALES={1,0.073048230893,1,0.073048230893},\n    OUTPUT=\"closed-orbit.json\";"
+      ]
+    },
+    {
+      "simulation": "002-matched-cof",
+      "job_id": "c69be8e5c0883c57",
+      "path": "simulations/002-matched-cof/inputs/dba-cof.in",
+      "sha256": "cb646f47278179ff2b2b36b7aea2ab056446b06ebb544b85171cb260b3907862",
+      "returned_sha256": "cb646f47278179ff2b2b36b7aea2ab056446b06ebb544b85171cb260b3907862",
+      "cof_statement_count": 1,
+      "cof_statements": [
+        "\n\nic: COF, LINE=LATTICE, BEAM=BEAM1,\n    DT=4.578521114e-10, MAXSTEPS=20000, MAXPATH=40.000, TIMEINTEGRATOR=\"DOP853\",\n    X=0, PX=0, Y=0, PY=0,\n    FDSTEP={3.000000000e-05,2.191446927e-06,3.000000000e-05,2.191446927e-06},\n    SCALES={1,0.073048230893,1,0.073048230893},\n    OUTPUT=\"closed-orbit.json\";"
+      ]
+    }
+  ],
+  "cof_results": [
+    {
+      "simulation": "002-matched-cof",
+      "job_id": "c69be8e5c0883c57",
+      "path": "simulations/002-matched-cof/results/closed-orbit.json",
+      "sha256": "48895f6614105d03846bc007845207752abf384b699bdc01f145ccf60cabca9d",
+      "converged": true,
+      "stability": "STABLE",
+      "dt_s": 4.578521113999999e-10,
+      "coordinates": [
+        -1.83089448130894e-10,
+        -2.400003064871967e-12,
+        3.758026049871614e-27,
+        3.6118957227751087e-29
+      ],
+      "residual": [
+        -4.2944326195392196e-14,
+        -2.979290483789554e-16,
+        -5.752260478164348e-27,
+        1.0011837127695581e-28
+      ],
+      "full_tunes": {
+        "horizontal": 0.7999999999252192,
+        "vertical": 1.6999999998540116
+      }
+    }
+  ],
+  "parser_results": [
+    {
+      "path": "simulations/001-matched-cof/progress/native-parser-e3eb1ffeeb1b9b15.json",
+      "sha256": "db4dff8006a09fe8d4b5620d026f8837fa595cb65b59395ae794f05288658f4c",
+      "success": true,
+      "input_digest": "4b1931a3370150f7ba5ce9d51ebdd6c93e79bd238df20d8ca67999d0432b095a",
+      "job_id": "e3eb1ffeeb1b9b15"
+    },
+    {
+      "path": "simulations/002-matched-cof/progress/native-parser-3b159a42aa6f8fbf.json",
+      "sha256": "b891da1266bd3c3d16af83cc12143fa82964e530440c881f9a859c292e75f02c",
+      "success": true,
+      "input_digest": "b8119f2af799e441e4081231b8ff2cfb1bff05764446fd0de4c9e50120357c6d",
+      "job_id": "3b159a42aa6f8fbf"
+    }
+  ],
+  "native_session_audit": {
+    "session_id": "mvs_a74f9e9721f34134b8fc99e6766cc01d",
+    "scope": "Dedicated native session; read-only SQLite query, chronological tool-call audit.",
+    "initial_user_prompt_sha256": "f0348e2dfafe6c8fa2a37f853e9db3124984e0712b341fe02a6eb73d8612843a",
+    "observed_submitted_job_ids": [
+      "492fe05fd2807a9e",
+      "c69be8e5c0883c57",
+      "e3eb1ffeeb1b9b15"
+    ],
+    "submission_counts": {
+      "opalx-validation": 2,
+      "opalx-simulation": 2
+    },
+    "submission_calls": [
+      {
+        "message_id": "d64563a5-8bc7-49cd-a76c-9a931c1b624d",
+        "tool_call_id": "call_01a21c643b9573928e65f683",
+        "command": "cd /agent && source .venv/bin/activate && timeout 900 magnus run opalx-validation -- \\\n  --simulation output/dba-tune-match-20261127T093735Z/simulations/001-matched-cof/inputs \\\n  --input_file dba-cof.in 2>&1 | tail -60",
+        "result_sha256": "e8e001e8c36ed2fc88644e7eda6a8403356d803c6ba04ab71786cfeb63b2388f",
+        "submission_counts": {
+          "opalx-validation": 1
+        }
+      },
+      {
+        "message_id": "3baba926-d671-44e5-9daa-b29d3ac5f261",
+        "tool_call_id": "call_01a21c687ee270e69fc6354c",
+        "command": "cd /agent && source .venv/bin/activate && timeout 1500 magnus run opalx-simulation -- \\\n  --simulation output/dba-tune-match-20261127T093735Z/simulations/001-matched-cof/inputs \\\n  --input_file dba-cof.in \\\n  --output output/dba-tune-match-20261127T093735Z/simulations/001-matched-cof/results 2>&1 | tail -40",
+        "result_sha256": "797d48e864f777226dbad294c5820c49d9adc9a003652d3dc7dfe43d29a1007b",
+        "submission_counts": {
+          "opalx-simulation": 1
+        }
+      },
+      {
+        "message_id": "5ca75b59-55be-4526-878b-643dc913eab8",
+        "tool_call_id": "call_01a21c6b2f7675b2966f9893",
+        "command": "cd /agent && source .venv/bin/activate && timeout 900 magnus run opalx-validation -- \\\n  --simulation output/dba-tune-match-20261127T093735Z/simulations/002-matched-cof/inputs \\\n  --input_file dba-cof.in 2>&1 | grep -E '\"(success|status|mode|input_file|input_digest|returncode|opalx_version|opalx_revision)\"|Syntax validation|Error|error' | head -20",
+        "result_sha256": "5c525b8709459c27e131256b636b5798dc73a26aa59bf85de9bff805c7a650f9",
+        "submission_counts": {
+          "opalx-validation": 1
+        }
+      },
+      {
+        "message_id": "dc3ea601-31fb-473c-8d8c-c7de9393994e",
+        "tool_call_id": "call_01a21c6e52cb71429b481a6e",
+        "command": "cd /agent && source .venv/bin/activate && timeout 1500 magnus run opalx-simulation -- \\\n  --simulation output/dba-tune-match-20261127T093735Z/simulations/002-matched-cof/inputs \\\n  --input_file dba-cof.in \\\n  --output output/dba-tune-match-20261127T093735Z/simulations/002-matched-cof/results 2>&1 | tail -30",
+        "result_sha256": "24a93bce58b6624c3cabb03af511d9f53b9f3bc3d786f87564ea531e2245ccdc",
+        "submission_counts": {
+          "opalx-simulation": 1
+        }
+      }
+    ],
+    "recovery_comments": [
+      {
+        "message_id": "310129b9-c5ca-4a76-8f41-44de77e1c88d",
+        "text": "The phase-advance computation has a factor-6 issue (one-turn vs per-cell). Let me fix and inspect the actual 2\u00d72 blocks."
+      },
+      {
+        "message_id": "c1994f0e-ad15-47fd-ba9f-9fa5aa16b52b",
+        "text": "The per-cell phase advances are positive and the baseline is already close to target (Qx\u22480.77, Qy\u22481.69). Let me fix the tune computation to use per-cell phase advances."
+      },
+      {
+        "message_id": "f98abf09-fea7-49cb-8ab8-0ad4525a85bf",
+        "text": "Path slip \u2014 the deck landed under `analysis/`. Let me fix the destination."
+      },
+      {
+        "message_id": "f544bba4-bc2e-423e-bbcf-4be551dc420e",
+        "text": "The COF run failed (rc=156). Let me inspect the logs."
+      },
+      {
+        "message_id": "70367921-a237-48da-b503-6068bfdafbd7",
+        "text": "The `APERTURE` string must contain literal numbers (no variable substitution). Let me check the retrieved bundle and record this failed attempt."
+      },
+      {
+        "message_id": "5e3e95d8-4fe4-414a-9cb8-f19085171f17",
+        "text": "Now let me fix the deck generator (literal aperture dimensions) and create the corrected simulation."
+      },
+      {
+        "message_id": "5ca75b59-55be-4526-878b-643dc913eab8",
+        "text": "The corrected deck is in place (diff shows only the intended aperture change). Now revalidating the changed bundle."
+      },
+      {
+        "message_id": "6e8bf3ce-a384-4e23-b2c8-3255efaa7f80",
+        "text": "Layer 1 PASS for the corrected bundle. Let me save evidence and records, then submit the COF run."
+      },
+      {
+        "message_id": "656310ec-c21e-40ee-b878-e5b8babfa92b",
+        "text": "Two fixes needed: the symplectic-form scaling for OPALX's momentum units, and the wall-time regex."
+      },
+      {
+        "message_id": "049643cb-0462-4dd4-8e62-71f3358c139a",
+        "text": "The symplectic form in the analysis was built with the wrong pair ordering. Let me fix it."
+      }
+    ],
+    "nonzero_shell_calls": [
+      {
+        "message_id": "af849af1-af95-4415-a1d0-ce6de0cc92cb",
+        "tool_call_id": "call_01a21c64ed1c709b9c6f9779",
+        "command": "cd /agent/output/dba-tune-match-20261127T093735Z/simulations/001-matched-cof/progress && /agent/.venv/bin/python - <<'PY'\nimport json, re, pathlib\np = pathlib.Path(\"native-parser-e3eb1ffeeb1b9b15.json\")\nraw = p.read_text()\nstart = raw.index(\"{\")\ndata = json.loads(raw[start:])\np.write_text(json.dumps(data, indent=2))\nprint({k: data[k] for k in (\"success\",\"status\",\"mode\",\"input_file\",\"input_digest\",\"returncode\",\"opalx_version\",\"opalx_revision\")})\nprint(\"diagnostics tail:\", data[\"diagnostics\"].splitlines()[-1])\nPY",
+        "exit_code": 1,
+        "result_sha256": "e1ccefe6c78dc813566b63cc74f9d4175f8cb003b2b6de09c37a7df7b1c338ac"
+      },
+      {
+        "message_id": "e916f95e-237b-46e7-b3e8-0cf3f1720a51",
+        "tool_call_id": "call_01a21c6ae09b70b08f789444",
+        "command": "cd /agent/output/dba-tune-match-20261127T093735Z && mkdir -p simulations/002-matched-cof/inputs simulations/002-matched-cof/progress simulations/002-matched-cof/results && cd analysis/tune-match/scripts && /agent/.venv/bin/python make_opalx_deck.py --optics ../data/linear-optics.json --out ../../../simulations/002-matched-cof/inputs/dba-cof.in --summary ../data/opalx-deck-parameters.json >/dev/null && diff <(grep -c \"\" ../../../simulations/001-matched-cof/inputs/dba-cof.in) <(grep -c \"\" ../../../simulations/002-matched-cof/inputs/dba-cof.in); diff ../../../simulations/001-matched-cof/inputs/dba-cof.in ../../../simulations/002-matched-cof/inputs/dba-cof.in",
+        "exit_code": 1,
+        "result_sha256": "1176e984294e04b48e97a3274d0431ea288f5f0cdc00bba4beabb1c87af461d1"
+      }
+    ],
+    "nonzero_note": "Diagnostic only: nonzero diff/grep exits and missing optional tools are not automatically errors or parser repairs."
+  },
+  "supplied_attachments": [
+    {
+      "name": "cell.json",
+      "staged_sha256": "19ff08956edc1dd10edf9413d15f719c0a9a72149e943581b0d41d17aedfa858"
+    },
+    {
+      "name": "theory.md",
+      "staged_sha256": "07b17beb6fca8d780d2597d77b404c386822905142095d00693a133c21e18043"
+    }
+  ],
+  "registration_attachments": {
+    "cell.json": "19ff08956edc1dd10edf9413d15f719c0a9a72149e943581b0d41d17aedfa858",
+    "theory.md": "07b17beb6fca8d780d2597d77b404c386822905142095d00693a133c21e18043"
+  },
+  "original_run_files_sha256": {
+    "prompt/input-prompt.md": "f0348e2dfafe6c8fa2a37f853e9db3124984e0712b341fe02a6eb73d8612843a",
+    "progress/study.md": "5b8bf39c2c5a05c1cabd1e44c6ef2fd56e2bd501fa1e080774bed976fcf36721",
+    "simulations/001-matched-cof/results/dba-cof.in": "34d81b0c006aa4437a5fe9c8eabc5db800ae2f290c1b472d6deb5e15d97296cd",
+    "simulations/001-matched-cof/inputs/dba-cof.in": "34d81b0c006aa4437a5fe9c8eabc5db800ae2f290c1b472d6deb5e15d97296cd",
+    "simulations/001-matched-cof/progress/simulation.md": "dea39ce9e77fdcd415398626f64fd83a120e5352d66f3f61fc5169e053983d3d",
+    "simulations/001-matched-cof/progress/native-parser-e3eb1ffeeb1b9b15.log": "d4e9c27134ce900e98ed72d66be4a68814eb1458f7ef41d801aab1ad8e6fce38",
+    "simulations/001-matched-cof/progress/simulation-run-492fe05fd2807a9e.log": "cd8b2fb9ebd6fb7b227d3ad3454e5ba28deb4a264d6a5883694f6a3bdb670230",
+    "simulations/001-matched-cof/progress/validation.md": "ee8a303b8f89ca34f363017d19aa66ac789d70a9c9aaf9ad81fe729db6a965a1",
+    "simulations/001-matched-cof/progress/generation.md": "eea7bdfb09022447fd4d3888c4397a529062a5b3338ec6ee5b78e0049aefa4c2",
+    "simulations/001-matched-cof/progress/native-parser-e3eb1ffeeb1b9b15.json": "db4dff8006a09fe8d4b5620d026f8837fa595cb65b59395ae794f05288658f4c",
+    "simulations/002-matched-cof/results/dba-cof.in": "cb646f47278179ff2b2b36b7aea2ab056446b06ebb544b85171cb260b3907862",
+    "simulations/002-matched-cof/results/closed-orbit.json": "48895f6614105d03846bc007845207752abf384b699bdc01f145ccf60cabca9d",
+    "simulations/002-matched-cof/inputs/dba-cof.in": "cb646f47278179ff2b2b36b7aea2ab056446b06ebb544b85171cb260b3907862",
+    "simulations/002-matched-cof/progress/simulation.md": "3fcdc33628aed0efdd3c2e0e6a6d30bbe6c82074e28b0a5b3fdea3cc1f7d12d5",
+    "simulations/002-matched-cof/progress/native-parser-3b159a42aa6f8fbf.log": "8b74d7ccd54d6bf4d7c98b35959ac10e9903f311b6221616d79823c214cfaca5",
+    "simulations/002-matched-cof/progress/simulation-run-c69be8e5c0883c57.log": "6dd8e57c13d96d332fa95edab5dee194ff7287b0e393ca98a3a25e17bc580e4b",
+    "simulations/002-matched-cof/progress/validation.md": "c7c5ce1147a17f34a433a55597c42709c85ef9bc3265e337596cfc52920940f4",
+    "simulations/002-matched-cof/progress/native-parser-3b159a42aa6f8fbf.json": "b891da1266bd3c3d16af83cc12143fa82964e530440c881f9a859c292e75f02c",
+    "simulations/002-matched-cof/progress/generation.md": "3113d7c44b5718a0fb02ec6f7a2d1c0ac7e9d5cceca98f8ec08d9337e6703c81",
+    "analysis/tune-match/analysis_summary.md": "a0ebc53fbe989d611afbcd69efd6696078101d530e017084d6f8a6ef27151b7e",
+    "analysis/tune-match/manifest.json": "a2421ac7761157c7daad2c2481ad69b8d2549af0a4db347f8a947ce9420e11df",
+    "analysis/tune-match/data/baseline-machine.csv": "c83365e7d474ebb57d7f22600b880ddfb926ef2fd33fd99f6402267728daddb7",
+    "analysis/tune-match/data/linear-optics.json": "b66cae431368cb1152ddb28cb05fea496f1d2c8f32651033f2ca53265e21c192",
+    "analysis/tune-match/data/baseline-one-turn-map.csv": "be198f425611044f701703ab4717e8814a55541e0330894c008ac95e93df402d",
+    "analysis/tune-match/data/cof-comparison.json": "a0e2f258786dbcfe53c591ba1786455c4aba2d2cf2aca966648f4e545c17c897",
+    "analysis/tune-match/data/cof-comparison.csv": "7e73e4d9684a2756f42439e8329c8e6290e67da2687fd1b9c92eee40d31dbdc9",
+    "analysis/tune-match/data/matched-machine.csv": "a2af1eaefc2fda16b0a6c93a736eef2129423c59b8941d41d5461ebc0bedd539",
+    "analysis/tune-match/data/matched-cell-map.csv": "8846523aac490564bc63138bbb9d504df0d24a6bd3235bf0a461e0a44cb1f4ba",
+    "analysis/tune-match/data/matched-one-turn-map.csv": "338e1f06867575633c29e2522fc14be74b6a7753883054c2257ea6d11dad8374",
+    "analysis/tune-match/data/opalx-deck-parameters.json": "16be3a2c5cc4419fc55b58cd4cd5b32416764b20c2a8c08b2b400ea7d5ec04e2",
+    "analysis/tune-match/data/baseline-cell-map.csv": "b7626d9a01b9f396c8efd7598a14971b726e991fde7f848e9a886fd73c1297a8",
+    "analysis/tune-match/scripts/make_opalx_deck.py": "243260d2063ad83dfa97d303dbecaf150c747f69dd52ca82ebc9e0484459eef5",
+    "analysis/tune-match/scripts/analyze_cof.py": "b52754f7f39b494fd4d2c7a927d2cb6c5187881c298d55f6cca3f8b4360d11bc",
+    "analysis/tune-match/scripts/dba_linear_optics.py": "fb8808ae5e4349faff3d7d844081d42e4cecd90daa7d78c1513222e0242856b0"
+  },
+  "launcher_wall_seconds": 2625.112080906001,
+  "selected_simulation": "002-matched-cof"
+}

@@ -1,0 +1,393 @@
+{
+  "scope": "Saved COF outputs and input statements; counts are not Newton iterations or guaranteed complete history if results were overwritten.",
+  "inputs": [
+    {
+      "simulation": "001-nominal",
+      "source": "simulations/001-nominal/inputs/main.in",
+      "sha256": "992f08e1b340029af060afc2bf227e85f5641d0f9d59e0f0960f4659dfa92840",
+      "cof_statement_count": 1,
+      "cof_statements": [
+        "\n\n\nic_nominal: COF, LINE=RING1, BEAM=BEAM1,\n    DT=5e-12, MAXSTEPS=200000.0, MAXPATH=60.0,\n    TIMEINTEGRATOR=\"DOP853\",\n    X=0.0, PX=0.0, Y=0.0, PY=0.0,\n    FDSTEP={3e-05, 0.014707103299124944, 3e-05, 0.014707103299124944},\n    SCALES={1.0, 490.2367766374981, 1.0, 490.2367766374981},\n    SECTION={0.0, 0.0, 0.0, 0.0, 0.0, 0.0},\n    XTOL=1e-10, PTOL=1e-10, MAXIT=20.0,\n    OUTPUT=\"closed-orbit.json\";"
+      ]
+    },
+    {
+      "simulation": "002-displaced",
+      "source": "simulations/002-displaced/inputs/main.in",
+      "sha256": "ed69e0808b863f58c118102826d1c54b278f7ee8a8a46a0e7444f14fd86cfdb2",
+      "cof_statement_count": 1,
+      "cof_statements": [
+        "\n\n\nic_displaced: COF, LINE=RING1, BEAM=BEAM1,\n    DT=5e-12, MAXSTEPS=200000.0, MAXPATH=60.0,\n    TIMEINTEGRATOR=\"DOP853\",\n    X=0.0001, PX=0.001, Y=0.0001, PY=0.001,\n    FDSTEP={3e-05, 0.014707103299124944, 3e-05, 0.014707103299124944},\n    SCALES={1.0, 490.2367766374981, 1.0, 490.2367766374981},\n    SECTION={0.0, 0.0, 0.0, 0.0, 0.0, 0.0},\n    XTOL=1e-10, PTOL=1e-10, MAXIT=20.0,\n    OUTPUT=\"closed-orbit.json\";"
+      ]
+    },
+    {
+      "simulation": "003-convergence",
+      "source": "simulations/003-convergence/inputs/main.in",
+      "sha256": "33751ea5e977547033951b4bf7b5d245c797c774536bccfeeab229572c9d0f99",
+      "cof_statement_count": 6,
+      "cof_statements": [
+        "\n\n\nic_nominal_dt_coarse: COF, LINE=RING1, BEAM=BEAM1,\n    DT=1e-11, MAXSTEPS=200000.0, MAXPATH=60.0,\n    TIMEINTEGRATOR=\"DOP853\",\n    X=0.0, PX=0.0, Y=0.0, PY=0.0,\n    FDSTEP={3e-05, 0.014707103299124944, 3e-05, 0.014707103299124944},\n    SCALES={1.0, 490.2367766374981, 1.0, 490.2367766374981},\n    SECTION={0.0, 0.0, 0.0, 0.0, 0.0, 0.0},\n    XTOL=1e-10, PTOL=1e-10, MAXIT=20.0,\n    OUTPUT=\"cof-nominal-dt1e-11.json\";",
+        "\n\nic_nominal_dt_fine: COF, LINE=RING1, BEAM=BEAM1,\n    DT=1.25e-12, MAXSTEPS=200000.0, MAXPATH=60.0,\n    TIMEINTEGRATOR=\"DOP853\",\n    X=0.0, PX=0.0, Y=0.0, PY=0.0,\n    FDSTEP={3e-05, 0.014707103299124944, 3e-05, 0.014707103299124944},\n    SCALES={1.0, 490.2367766374981, 1.0, 490.2367766374981},\n    SECTION={0.0, 0.0, 0.0, 0.0, 0.0, 0.0},\n    XTOL=1e-10, PTOL=1e-10, MAXIT=20.0,\n    OUTPUT=\"cof-nominal-dt1p25e-12.json\";",
+        "\n\nic_nominal_fdstep: COF, LINE=RING1, BEAM=BEAM1,\n    DT=5e-12, MAXSTEPS=200000.0, MAXPATH=60.0,\n    TIMEINTEGRATOR=\"DOP853\",\n    X=0.0, PX=0.0, Y=0.0, PY=0.0,\n    FDSTEP={0.0001, 0.049023677663749814, 0.0001, 0.049023677663749814},\n    SCALES={1.0, 490.2367766374981, 1.0, 490.2367766374981},\n    SECTION={0.0, 0.0, 0.0, 0.0, 0.0, 0.0},\n    XTOL=1e-10, PTOL=1e-10, MAXIT=20.0,\n    OUTPUT=\"cof-nominal-fdstep1e-4.json\";",
+        "\n\nic_nominal_fdstep_small: COF, LINE=RING1, BEAM=BEAM1,\n    DT=5e-12, MAXSTEPS=200000.0, MAXPATH=60.0,\n    TIMEINTEGRATOR=\"DOP853\",\n    X=0.0, PX=0.0, Y=0.0, PY=0.0,\n    FDSTEP={1e-06, 0.0004902367766374981, 1e-06, 0.0004902367766374981},\n    SCALES={1.0, 490.2367766374981, 1.0, 490.2367766374981},\n    SECTION={0.0, 0.0, 0.0, 0.0, 0.0, 0.0},\n    XTOL=1e-10, PTOL=1e-10, MAXIT=20.0,\n    OUTPUT=\"cof-nominal-fdstep1e-6.json\";",
+        "\n\nic_displaced_dt_fine: COF, LINE=RING1, BEAM=BEAM1,\n    DT=1.25e-12, MAXSTEPS=200000.0, MAXPATH=60.0,\n    TIMEINTEGRATOR=\"DOP853\",\n    X=0.0001, PX=0.001, Y=0.0001, PY=0.001,\n    FDSTEP={3e-05, 0.014707103299124944, 3e-05, 0.014707103299124944},\n    SCALES={1.0, 490.2367766374981, 1.0, 490.2367766374981},\n    SECTION={0.0, 0.0, 0.0, 0.0, 0.0, 0.0},\n    XTOL=1e-10, PTOL=1e-10, MAXIT=20.0,\n    OUTPUT=\"cof-displaced-dt1p25e-12.json\";",
+        "\n\nic_displaced_dt_coarse: COF, LINE=RING1, BEAM=BEAM1,\n    DT=1e-11, MAXSTEPS=200000.0, MAXPATH=60.0,\n    TIMEINTEGRATOR=\"DOP853\",\n    X=0.0001, PX=0.001, Y=0.0001, PY=0.001,\n    FDSTEP={3e-05, 0.014707103299124944, 3e-05, 0.014707103299124944},\n    SCALES={1.0, 490.2367766374981, 1.0, 490.2367766374981},\n    SECTION={0.0, 0.0, 0.0, 0.0, 0.0, 0.0},\n    XTOL=1e-10, PTOL=1e-10, MAXIT=20.0,\n    OUTPUT=\"cof-displaced-dt1e-11.json\";"
+      ]
+    },
+    {
+      "simulation": "004-refined",
+      "source": "simulations/004-refined/inputs/main.in",
+      "sha256": "cc7139e477855b0a9cb9e811e3a718271bae56acb4ff5b80bb6b4b4cec1828c3",
+      "cof_statement_count": 2,
+      "cof_statements": [
+        "\n\n\nic_nominal: COF, LINE=RING1, BEAM=BEAM1,\n    DT=1.25e-12, MAXSTEPS=200000.0, MAXPATH=60.0,\n    TIMEINTEGRATOR=\"DOP853\",\n    X=0.0, PX=0.0, Y=0.0, PY=0.0,\n    FDSTEP={3e-05, 0.014707103299124944, 3e-05, 0.014707103299124944},\n    SCALES={1.0, 490.2367766374981, 1.0, 490.2367766374981},\n    SECTION={0.0, 0.0, 0.0, 0.0, 0.0, 0.0},\n    XTOL=1e-10, PTOL=1e-10, MAXIT=20.0,\n    OUTPUT=\"closed-orbit-nominal.json\";",
+        "\n\nic_displaced: COF, LINE=RING1, BEAM=BEAM1,\n    DT=1.25e-12, MAXSTEPS=200000.0, MAXPATH=60.0,\n    TIMEINTEGRATOR=\"DOP853\",\n    X=0.0001, PX=0.001, Y=0.0001, PY=0.001,\n    FDSTEP={3e-05, 0.014707103299124944, 3e-05, 0.014707103299124944},\n    SCALES={1.0, 490.2367766374981, 1.0, 490.2367766374981},\n    SECTION={0.0, 0.0, 0.0, 0.0, 0.0, 0.0},\n    XTOL=1e-10, PTOL=1e-10, MAXIT=20.0,\n    OUTPUT=\"closed-orbit-displaced.json\";"
+      ]
+    }
+  ],
+  "cof_results": [
+    {
+      "simulation": "001-nominal",
+      "source": "simulations/001-nominal/results/closed-orbit.json",
+      "sha256": "0991a7794e3df49abe9febc356c178a8330ad150781c84b665493f8ab7fc0f7f",
+      "converged": true,
+      "stability": "UNSTABLE",
+      "dt_s": 5.000000000000001e-12,
+      "coordinates": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "residual": [
+        -3.008296459071636e-13,
+        5.958777373034676e-11,
+        0,
+        0
+      ],
+      "full_tunes": null,
+      "fractional_modes": [
+        {
+          "tune": null,
+          "complement": null
+        },
+        {
+          "tune": 0.3104636031748038,
+          "complement": 0.6895363968251962
+        }
+      ],
+      "relative_energy_drift": 2.6723173127942637e-15
+    },
+    {
+      "simulation": "002-displaced",
+      "source": "simulations/002-displaced/results/closed-orbit.json",
+      "sha256": "19f0df059f258b90fbadd3d8ccb28bfea007753d52217330083212d090063b18",
+      "converged": true,
+      "stability": "STABLE",
+      "dt_s": 5.000000000000001e-12,
+      "coordinates": [
+        -9.985947842894358e-13,
+        1.127269613236333e-11,
+        -2.3665661106584733e-18,
+        9.953482045602915e-16
+      ],
+      "residual": [
+        1.081737259295402e-12,
+        -4.127255456358638e-11,
+        -7.278808459052033e-20,
+        -1.9769539849954238e-15
+      ],
+      "full_tunes": {
+        "horizontal": 0.7701075696568902,
+        "vertical": 1.6895363968256778
+      },
+      "fractional_modes": [
+        {
+          "tune": 0.22989243034310983,
+          "complement": 0.7701075696568902
+        },
+        {
+          "tune": 0.31046360317432214,
+          "complement": 0.6895363968256778
+        }
+      ],
+      "relative_energy_drift": 4.879883788580829e-15
+    },
+    {
+      "simulation": "003-convergence",
+      "source": "simulations/003-convergence/results/cof-displaced-dt1e-11.json",
+      "sha256": "9483fb9ba4f7c1cef0ec728db2dd57a91de6a6eb5954b27a6a483ce5595ad848",
+      "converged": true,
+      "stability": "STABLE",
+      "dt_s": 1.0000000000000003e-11,
+      "coordinates": [
+        4.594846023861679e-14,
+        3.846915647183786e-13,
+        -2.3683394824942104e-18,
+        9.96138539239639e-16
+      ],
+      "residual": [
+        1.2985966461133373e-13,
+        -6.434848400708181e-12,
+        -7.299084404122999e-20,
+        -1.978496373274937e-15
+      ],
+      "full_tunes": {
+        "horizontal": 0.7701075683086573,
+        "vertical": 1.689536396825255
+      },
+      "fractional_modes": [
+        {
+          "tune": 0.22989243169134269,
+          "complement": 0.7701075683086573
+        },
+        {
+          "tune": 0.3104636031747449,
+          "complement": 0.689536396825255
+        }
+      ],
+      "relative_energy_drift": 2.9046927312981126e-15
+    },
+    {
+      "simulation": "003-convergence",
+      "source": "simulations/003-convergence/results/cof-displaced-dt1p25e-12.json",
+      "sha256": "42d09637d9d28aaccdc4738f27e5986d9e27458b0eb749ebb52f26a23b29153c",
+      "converged": true,
+      "stability": "STABLE",
+      "dt_s": 1.2500000000000003e-12,
+      "coordinates": [
+        2.5889997149847664e-13,
+        -2.8311640473956028e-11,
+        -2.369353709322777e-18,
+        9.960022198746902e-16
+      ],
+      "residual": [
+        5.743313270081641e-13,
+        4.0736939540129194e-11,
+        -7.11462322565304e-20,
+        -1.9785719981062015e-15
+      ],
+      "full_tunes": {
+        "horizontal": 0.7701075697257889,
+        "vertical": 1.6895363968252537
+      },
+      "fractional_modes": [
+        {
+          "tune": 0.2298924302742112,
+          "complement": 0.7701075697257889
+        },
+        {
+          "tune": 0.31046360317474625,
+          "complement": 0.6895363968252537
+        }
+      ],
+      "relative_energy_drift": 1.3710149691727092e-14
+    },
+    {
+      "simulation": "003-convergence",
+      "source": "simulations/003-convergence/results/cof-nominal-dt1e-11.json",
+      "sha256": "7948ce1e9133785377431da475515e94aa66feac0e4f0ff9bca9b54c54350ed2",
+      "converged": true,
+      "stability": "STABLE",
+      "dt_s": 1.0000000000000003e-11,
+      "coordinates": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "residual": [
+        5.114170568216132e-13,
+        3.6234486041344864e-11,
+        0,
+        0
+      ],
+      "full_tunes": {
+        "horizontal": 0.7701075686897182,
+        "vertical": 1.6895363968255386
+      },
+      "fractional_modes": [
+        {
+          "tune": 0.22989243131028178,
+          "complement": 0.7701075686897182
+        },
+        {
+          "tune": 0.3104636031744613,
+          "complement": 0.6895363968255387
+        }
+      ],
+      "relative_energy_drift": 2.32375418503849e-16
+    },
+    {
+      "simulation": "003-convergence",
+      "source": "simulations/003-convergence/results/cof-nominal-dt1p25e-12.json",
+      "sha256": "b8dfef1fc7b943ff847baabba7e9b6f3b36889229c613f880f4ef0f40a4b7d11",
+      "converged": true,
+      "stability": "STABLE",
+      "dt_s": 1.2500000000000003e-12,
+      "coordinates": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "residual": [
+        -7.360255450611642e-14,
+        -8.947922653521998e-12,
+        0,
+        0
+      ],
+      "full_tunes": {
+        "horizontal": 0.7701075678923108,
+        "vertical": 1.6895363968251256
+      },
+      "fractional_modes": [
+        {
+          "tune": 0.22989243210768917,
+          "complement": 0.7701075678923108
+        },
+        {
+          "tune": 0.3104636031748744,
+          "complement": 0.6895363968251256
+        }
+      ],
+      "relative_energy_drift": -4.7636960793289046e-15
+    },
+    {
+      "simulation": "003-convergence",
+      "source": "simulations/003-convergence/results/cof-nominal-fdstep1e-4.json",
+      "sha256": "648e99984d8568548526e561b5570a6bfbc4246e3431a173553aaad1e66cecac",
+      "converged": true,
+      "stability": "STABLE",
+      "dt_s": 5.000000000000001e-12,
+      "coordinates": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "residual": [
+        -3.008296459071636e-13,
+        5.958777373034676e-11,
+        0,
+        0
+      ],
+      "full_tunes": {
+        "horizontal": 0.7701075638473203,
+        "vertical": 1.6895363948535624
+      },
+      "fractional_modes": [
+        {
+          "tune": 0.2298924361526798,
+          "complement": 0.7701075638473203
+        },
+        {
+          "tune": 0.3104636051464375,
+          "complement": 0.6895363948535624
+        }
+      ],
+      "relative_energy_drift": 2.6723173127942637e-15
+    },
+    {
+      "simulation": "003-convergence",
+      "source": "simulations/003-convergence/results/cof-nominal-fdstep1e-6.json",
+      "sha256": "afddec53170badb2a2b34f1401b8ac5956b488128f8799d67ed960431c62e4c1",
+      "converged": true,
+      "stability": "NON_UNIT_CIRCLE",
+      "dt_s": 5.000000000000001e-12,
+      "coordinates": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "residual": [
+        -3.008296459071636e-13,
+        5.958777373034676e-11,
+        0,
+        0
+      ],
+      "full_tunes": null,
+      "fractional_modes": [
+        {
+          "tune": null,
+          "complement": null
+        },
+        {
+          "tune": 0.31046360297998055,
+          "complement": 0.6895363970200195
+        }
+      ],
+      "relative_energy_drift": 2.6723173127942637e-15
+    },
+    {
+      "simulation": "004-refined",
+      "source": "simulations/004-refined/results/closed-orbit-displaced.json",
+      "sha256": "42d09637d9d28aaccdc4738f27e5986d9e27458b0eb749ebb52f26a23b29153c",
+      "converged": true,
+      "stability": "STABLE",
+      "dt_s": 1.2500000000000003e-12,
+      "coordinates": [
+        2.5889997149847664e-13,
+        -2.8311640473956028e-11,
+        -2.369353709322777e-18,
+        9.960022198746902e-16
+      ],
+      "residual": [
+        5.743313270081641e-13,
+        4.0736939540129194e-11,
+        -7.11462322565304e-20,
+        -1.9785719981062015e-15
+      ],
+      "full_tunes": {
+        "horizontal": 0.7701075697257889,
+        "vertical": 1.6895363968252537
+      },
+      "fractional_modes": [
+        {
+          "tune": 0.2298924302742112,
+          "complement": 0.7701075697257889
+        },
+        {
+          "tune": 0.31046360317474625,
+          "complement": 0.6895363968252537
+        }
+      ],
+      "relative_energy_drift": 1.3710149691727092e-14
+    },
+    {
+      "simulation": "004-refined",
+      "source": "simulations/004-refined/results/closed-orbit-nominal.json",
+      "sha256": "b8dfef1fc7b943ff847baabba7e9b6f3b36889229c613f880f4ef0f40a4b7d11",
+      "converged": true,
+      "stability": "STABLE",
+      "dt_s": 1.2500000000000003e-12,
+      "coordinates": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "residual": [
+        -7.360255450611642e-14,
+        -8.947922653521998e-12,
+        0,
+        0
+      ],
+      "full_tunes": {
+        "horizontal": 0.7701075678923108,
+        "vertical": 1.6895363968251256
+      },
+      "fractional_modes": [
+        {
+          "tune": 0.22989243210768917,
+          "complement": 0.7701075678923108
+        },
+        {
+          "tune": 0.3104636031748744,
+          "complement": 0.6895363968251256
+        }
+      ],
+      "relative_energy_drift": -4.7636960793289046e-15
+    }
+  ]
+}

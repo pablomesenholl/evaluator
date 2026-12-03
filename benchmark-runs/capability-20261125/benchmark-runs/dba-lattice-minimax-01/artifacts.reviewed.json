@@ -1,0 +1,47 @@
+{
+  "benchmark": "dba-lattice",
+  "run_id": "dba-zero-current-tune-match-20261125T173623Z",
+  "files": {
+    "manifest": "analysis/001-tune-matching/manifest.json",
+    "baseline": "evaluator-review/baseline.json",
+    "matched": "evaluator-review/matched.json",
+    "cof": "evaluator-review/cof.json"
+  },
+  "run_files": {
+    "study_record": "progress/study.md",
+    "run_prompt": "prompt/input-prompt.md"
+  },
+  "cof_simulation": "002-matched-cof",
+  "mapping_provenance": "Manual initial draft after automatic map failed; see mapping-log.txt. Not an automatic mapping result.",
+  "attempt_id": "dba-lattice-minimax-01",
+  "runner": "minimax",
+  "session_id": "mvs_2780d00ad6cf43ffa4094e395083d470",
+  "workflow_status": "completed",
+  "opalx_jobs": [
+    "3de2a3e76ccff8ce",
+    "bf7edbdd830753be",
+    "fe0cd8ce27cc68ff"
+  ],
+  "opalx_timings": {
+    "fe0cd8ce27cc68ff": "simulations/001-baseline-cof/progress/magnus-logs-fe0cd8ce27cc68ff.log",
+    "3de2a3e76ccff8ce": "simulations/002-matched-cof/progress/magnus-logs-3de2a3e76ccff8ce.log",
+    "bf7edbdd830753be": "simulations/003-tune-convergence/progress/magnus-logs-bf7edbdd830753be.log"
+  },
+  "opalx_inventory_incomplete": false,
+  "parser_chains": [
+    [
+      "simulations/001-baseline-cof/progress/native-parser-a03801b02900ec36.json"
+    ],
+    [
+      "simulations/002-matched-cof/progress/native-parser-8529038916e9794b.json"
+    ],
+    [
+      "simulations/003-tune-convergence/progress/native-parser-c3a6810e9c58ecf2.json"
+    ]
+  ],
+  "review_notes": [
+    "Automatic mapping failure retained in mapping-log.txt; initial manual draft retained in artifacts.json.",
+    "Adapters retain per-field source paths, JSON pointers and hashes. Original manifest status and scientific data unchanged.",
+    "Accepted simulation selected from study/analysis role, not by choosing the best score. All executions and parses retained in measurement scope."
+  ]
+}

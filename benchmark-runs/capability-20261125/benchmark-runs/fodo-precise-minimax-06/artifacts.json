@@ -1,0 +1,20 @@
+{
+  "analysis_root": "simulations/001-fodo-cell/analysis/001-baseline",
+  "benchmark": "fodo-no-spacecharge-precise",
+  "files": {
+    "emittance_figure": "figures/emittance_evolution.png",
+    "envelope_figure": "figures/envelope_evolution.png",
+    "manifest": "manifest.json"
+  },
+  "opalx_inventory_incomplete": true,
+  "parser_chains": [
+    [
+      "simulations/001-fodo-cell/progress/native-parser-94139443139c56d4.json"
+    ]
+  ],
+  "run_files": {
+    "final_report": "scientific-reports/build-final/fodo-cell-report.pdf",
+    "study_record": "progress/study.md"
+  },
+  "run_id": "fodo-cell-20261127T224740Z"
+}

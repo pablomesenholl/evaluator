@@ -1,0 +1,13 @@
+{
+  "analysis_root": "simulations/001-main/analysis/001-analytic-compare",
+  "benchmark": "fodo-no-spacecharge-vague",
+  "files": {
+    "manifest": "manifest.json"
+  },
+  "opalx_inventory_incomplete": true,
+  "run_files": {
+    "run_prompt": "prompt/input-prompt.md",
+    "study_record": "progress/study.md"
+  },
+  "run_id": "fodo-cell-250mev-20261126T214309Z"
+}

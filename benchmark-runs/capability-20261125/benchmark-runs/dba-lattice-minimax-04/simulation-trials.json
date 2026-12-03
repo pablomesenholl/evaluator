@@ -1,0 +1,291 @@
+{
+  "scope": "All recorded Magnus executions, COF statements and saved outputs; not Newton iterations. Parser repair counts exclude runtime-only repairs.",
+  "inputs": [
+    {
+      "simulation": "001-matched-cof",
+      "job_id": "3d0aebb578c5f72a",
+      "path": "simulations/001-matched-cof/inputs/dba-cof.in",
+      "sha256": "c988a42d62598b4570316bebc794515235cd2cf21213f7221bb7f579bdef6dfc",
+      "returned_sha256": "c988a42d62598b4570316bebc794515235cd2cf21213f7221bb7f579bdef6dfc",
+      "cof_statement_count": 1,
+      "cof_statements": [
+        "\n\n\n\nic: COF, LINE=LATTICE, BEAM=BEAM1,\n    DT=1e-10, TIMEINTEGRATOR=\"DOP853\",\n    MAXSTEPS=200000, MAXPATH=60.0,\n    METHOD=\"NEWTON\", DIMENSION=4, JACOBIAN=\"CENTRAL\",\n    X=0.0, PX=0.0, Y=0.0, PY=0.0,\n    FDSTEP={1e-5,7.304823089335141e-07,1e-5,7.304823089335141e-07},\n    SCALES={1.0,0.0730482308933514,1.0,0.0730482308933514},\n    XTOL=1e-10, PTOL=1e-10, MAXIT=20, DAMPING=TRUE,\n    OUTPUT=\"closed-orbit.json\";"
+      ]
+    },
+    {
+      "simulation": "002-dt-convergence",
+      "job_id": "2b5ee073bf4b4dcc",
+      "path": "simulations/002-dt-convergence/inputs/dba-cof.in",
+      "sha256": "06d32b7c7ba784a93f0f0a731c2baf3d5d8cc1da5e4a795fb13fa9eec11940d9",
+      "returned_sha256": "06d32b7c7ba784a93f0f0a731c2baf3d5d8cc1da5e4a795fb13fa9eec11940d9",
+      "cof_statement_count": 1,
+      "cof_statements": [
+        "\n\n\n\nic: COF, LINE=LATTICE, BEAM=BEAM1,\n    DT=5e-11, TIMEINTEGRATOR=\"DOP853\",\n    MAXSTEPS=400000, MAXPATH=60.0,\n    METHOD=\"NEWTON\", DIMENSION=4, JACOBIAN=\"CENTRAL\",\n    X=0.0, PX=0.0, Y=0.0, PY=0.0,\n    FDSTEP={5e-06,3.6524115446675704e-07,5e-06,3.6524115446675704e-07},\n    SCALES={1.0,0.0730482308933514,1.0,0.0730482308933514},\n    XTOL=1e-10, PTOL=1e-10, MAXIT=20, DAMPING=TRUE,\n    OUTPUT=\"closed-orbit.json\";"
+      ]
+    }
+  ],
+  "cof_results": [
+    {
+      "simulation": "001-matched-cof",
+      "job_id": "3d0aebb578c5f72a",
+      "path": "simulations/001-matched-cof/results/closed-orbit.json",
+      "sha256": "823e9c7a6c94874a3337c634c1f087afff34881d031521d2ec10d312dd1597f2",
+      "converged": true,
+      "stability": "STABLE",
+      "dt_s": 1.0000000000000003e-10,
+      "coordinates": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "residual": [
+        1.832237976952784e-14,
+        2.848793605049457e-16,
+        0,
+        0
+      ],
+      "full_tunes": {
+        "horizontal": 0.8000000019330702,
+        "vertical": 1.7000000038227119
+      }
+    },
+    {
+      "simulation": "002-dt-convergence",
+      "job_id": "2b5ee073bf4b4dcc",
+      "path": "simulations/002-dt-convergence/results/closed-orbit.json",
+      "sha256": "94e532db48a0cf37e86fe0a76c6838daa62d7af8d1bcbede7ab57c549f8e328c",
+      "converged": true,
+      "stability": "STABLE",
+      "dt_s": 5.0000000000000015e-11,
+      "coordinates": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "residual": [
+        1.3628436847885283e-13,
+        1.8610960112739218e-15,
+        0,
+        0
+      ],
+      "full_tunes": {
+        "horizontal": 0.8000000014339985,
+        "vertical": 1.7000000038359233
+      }
+    }
+  ],
+  "parser_results": [
+    {
+      "path": "simulations/001-matched-cof/progress/native-parser-5d77d8c4344b1ff3.json",
+      "sha256": "ed54bbe7409bb8bee2a7dcb6140825b438aedd4edc05b4fb155235b1b6c6aa69",
+      "success": true,
+      "input_digest": "abd05e057a00dd6e4905f874691bd1bfad2a516a1f1b76ede9b163bf8150b56f",
+      "job_id": "5d77d8c4344b1ff3"
+    },
+    {
+      "path": "simulations/002-dt-convergence/progress/native-parser-258b1bcb0e8957dc.json",
+      "sha256": "d089be4e22a3f4ddb2264d670b4853281392cd495a30ac7ca23ffa935cec0f66",
+      "success": true,
+      "input_digest": "0b9cfc86620dc958f7126d0b37d77588e5a7029d069f9f73e441c94f36d52577",
+      "job_id": "258b1bcb0e8957dc"
+    }
+  ],
+  "native_session_audit": {
+    "session_id": "mvs_5a2eeea0f0f14f38937ba9c4b8f6e37b",
+    "scope": "Dedicated native session; read-only SQLite query, chronological tool-call audit.",
+    "initial_user_prompt_sha256": "f0348e2dfafe6c8fa2a37f853e9db3124984e0712b341fe02a6eb73d8612843a",
+    "observed_submitted_job_ids": [],
+    "submission_counts": {
+      "opalx-validation": 2,
+      "opalx-simulation": 2
+    },
+    "submission_calls": [
+      {
+        "message_id": "206c98f8-5518-459e-93a8-9da4142d97b7",
+        "tool_call_id": "call-fffe201a-ecfb-4f72-b7e1-4f4b80222ee9",
+        "command": "cd /agent && source .venv/bin/activate && magnus run opalx-validation -- --simulation /agent/output/dba-tune-match-20261126T203737Z/simulations/001-matched-cof/inputs --input_file dba-cof.in 2>&1 | tail -40",
+        "result_sha256": "51a436889d6196437b10f520f9e530d6a60faf3903dec5e2f7c1538860c9a84b",
+        "submission_counts": {
+          "opalx-validation": 1
+        }
+      },
+      {
+        "message_id": "57a7d5f0-40ed-4e25-940a-a775c6f3006e",
+        "tool_call_id": "call-853ac90d-8e32-4cd3-9d56-2775ddcec8fe",
+        "command": "cd /agent && source .venv/bin/activate && RUN=output/dba-tune-match-20261126T203737Z && magnus run opalx-simulation -- --simulation \"$RUN/simulations/001-matched-cof/inputs\" --input_file dba-cof.in --output \"$RUN/simulations/001-matched-cof/results\" 2>&1 | tail -30",
+        "result_sha256": "369f0fe81e51f5f077bdee229e3d26f3aa13689efa53645859ab1e5750c93205",
+        "submission_counts": {
+          "opalx-simulation": 1
+        }
+      },
+      {
+        "message_id": "3cdb7cf6-c140-4a1b-b26f-17fdd27fa63e",
+        "tool_call_id": "call-102b0891-3765-4ff6-9bea-a3586c9b091b",
+        "command": "cd /agent && source .venv/bin/activate && RUN=output/dba-tune-match-20261126T203737Z && magnus run opalx-validation -- --simulation \"$RUN/simulations/002-dt-convergence/inputs\" --input_file dba-cof.in 2>&1 | grep -E '\"status\"|\"success\"|\"returncode\"|\"input_digest\"|\"input_file\"|\"opalx_version\"|\"opalx_revision\"|Job ID' ",
+        "result_sha256": "32bbf4cf6e36219199186137a5044302dcf409eb881ab80f70e554e6a3e7f01f",
+        "submission_counts": {
+          "opalx-validation": 1
+        }
+      },
+      {
+        "message_id": "04fdacda-0bc0-42ba-a35c-5cd4815c46a1",
+        "tool_call_id": "call-455def5b-8210-4041-bdb2-d5d06bbee508",
+        "command": "cd /agent && source .venv/bin/activate && RUN=output/dba-tune-match-20261126T203737Z && magnus run opalx-simulation -- --simulation \"$RUN/simulations/002-dt-convergence/inputs\" --input_file dba-cof.in --output \"$RUN/simulations/002-dt-convergence/results\" 2>&1 | tail -20",
+        "result_sha256": "ad4702f8aa3a6ae8a3ed7acd8d241fba33b6240460fb5c70286c999957e761ba",
+        "submission_counts": {
+          "opalx-simulation": 1
+        }
+      }
+    ],
+    "recovery_comments": [
+      {
+        "message_id": "f38ec2d6-4566-40da-b41f-c3bea01cc4d8",
+        "text": "Element maps verified against numerical integration to 1e-13. Fixing the eigenvalue serialization."
+      },
+      {
+        "message_id": "426470c6-8ebc-4b58-afbc-75b9c4b99385",
+        "text": "I found a bug in my Twiss-parameter diagnostic (negative \u03b2 \u2014 wrong formulas). Let me fix it and re-run."
+      },
+      {
+        "message_id": "ae5fd7d9-1867-4726-b0fe-cb8d3ac9eb9a",
+        "text": "Everything checks out. Now let me fix the Twiss bug, re-run the analysis, and launch a DT/FDSTEP convergence check."
+      },
+      {
+        "message_id": "3ac1679f-2512-462b-8ecf-1be80ebbe85e",
+        "text": "The map comparison needs the momentum-coordinate conversion (model uses slopes P/p\u2080; COF uses p/(mc)). Let me fix that."
+      },
+      {
+        "message_id": "15a1fc1e-9dce-4dfd-9efd-1762e6449946",
+        "text": "The report renders correctly but is 5 pages with one unresolved figure reference. Let me fix and compact it."
+      }
+    ],
+    "nonzero_shell_calls": [
+      {
+        "message_id": "f871e43d-5162-40d3-a48e-b7a7f4d635d9",
+        "tool_call_id": "call-d8b7a9f7-8962-4723-8533-3155fb479fab",
+        "command": "cd /agent/output/dba-tune-match-20261126T203737Z/analysis/baseline-and-matching/scripts && source /agent/.venv/bin/activate && python selftest.py",
+        "exit_code": 1,
+        "result_sha256": "1f1982940c0560bb438a905976c6b1a26174ee5fbd089b7272199640aabc72bb"
+      },
+      {
+        "message_id": "48468e40-f465-4c30-b6bf-d6c44f756ded",
+        "tool_call_id": "call-034d2e92-1b60-4d94-99b0-60ed8b67c671",
+        "command": "cd /agent/output/dba-tune-match-20261126T203737Z && diff <(cat simulations/001-matched-cof/inputs/dba-cof.in) /tmp/check.in",
+        "exit_code": 1,
+        "result_sha256": "86b0d5aa70d6df8e8079db60377c3ac895ba6b49b1d91850a8cde6075330a6f0"
+      },
+      {
+        "message_id": "d8b57cd6-dcf4-4b03-b7a2-e3ad11b3787c",
+        "tool_call_id": "call-f008ac01-b067-4171-8cf4-bcf5027b7120",
+        "command": "cd /agent/output/dba-tune-match-20261126T203737Z/analysis/baseline-and-matching/scripts && python - <<'PY'\np=\"generate_deck.py\"\ns=open(p).read()\ns=s.replace('''    fd = args.fdstep_scale * 1e-5\n    add(f\"    FDSTEP={{{fmt(fd)},{fmt(u0 * fd)},{fmt(fd)},{fmt(u0 * fd)}}},\")''',\n'''    # FDSTEP: position step in m, momentum step in p/(mc) (scaled by u0).  The\n    # default deck is written with the literal text \"1e-5\" so that the file is\n    # byte-reproducible from this script.\n    fd = args.fdstep_scale * 1e-5\n    fd_pos = \"1e-5\" if fd == 1e-5 else fmt(fd)\n    add(f\"    FDSTEP={{{fd_pos},{fmt(u0 * fd)},{fd_pos},{fmt(u0 * fd)}}},\")''')\ns=s.replace('''    with open(os.path.join(os.path.dirname(out_path), \"deck_settings.json\"), \"w\",\n              encoding=\"utf-8\") as fh:''',\n'''    settings_name = \"deck_settings_\" + os.path.basename(out_path).replace(\".in\", \".json\")\n    with open(os.path.join(DATA, settings_name), \"w\", encoding=\"utf-8\") as fh:''')\nopen(p,\"w\").write(s)\nprint(\"patched\")\nPY\nsource /agent/.venv/bin/activate && python generate_deck.py --out /tmp/check.in >/dev/null && md5sum /tmp/check.in simulations/001-matched-cof/inputs/dba-cof.in && diff /tmp/check.in simulations/001-matched-cof/inputs/dba-cof.in && echo \"BYTE-IDENTICAL\"",
+        "exit_code": 1,
+        "result_sha256": "3a07b809e60da9ea8491cc5ffc450c9f1fa6799d43e13b52dc50b269c1c8c335"
+      },
+      {
+        "message_id": "b2dc0982-a7cd-4bcf-aa34-40dab26776ca",
+        "tool_call_id": "call-2af89cfe-b5bd-4ec8-a08c-b7b8031eb85b",
+        "command": "cd /agent/output/dba-tune-match-20261126T203737Z/analysis/baseline-and-matching/scripts && source /agent/.venv/bin/activate && python - <<'PYEOF'\np=\"make_figures.py\"; s=open(p, encoding=\"utf-8\").read()\ns=s.replace('fig, (ax, ax2) = plt.subplots(1, 2, figsize=(7.4, 3.4),','fig, (ax, ax2) = plt.subplots(1, 2, figsize=(7.4, 2.9),')\ns=s.replace('fig, axes = plt.subplots(1, 2, figsize=(7.4, 3.2), sharey=True)','fig, axes = plt.subplots(1, 2, figsize=(7.6, 2.5), sharey=True)')\ns=s.replace('fig, ax = plt.subplots(figsize=(3.6, 2.6))','fig, ax = plt.subplots(figsize=(3.2, 2.3))')\ns=s.replace('fig.savefig(os.path.join(FIGS, \"ring-layout.pdf\"))','fig.savefig(os.path.join(FIGS, \"ring-layout.pdf\"), bbox_inches=\"tight\", pad_inches=0.02)')\ns=s.replace('fig.savefig(os.path.join(FIGS, \"tune-landscape.pdf\"))','fig.savefig(os.path.join(FIGS, \"tune-landscape.pdf\"), bbox_inches=\"tight\", pad_inches=0.02)')\ns=s.replace('fig.savefig(os.path.join(FIGS, \"matching-convergence.pdf\"))','fig.savefig(os.path.join(FIGS, \"matching-convergence.pdf\"), bbox_inches=\"tight\", pad_inches=0.02)')\nopen(p,\"w\",encoding=\"utf-8\").write(s); print(\"patched\")\nPYEOF\npython make_figures.py && cp figures/*.pdf ../../scientific-reports/figures/ && cd /agent && python scripts/compile_report.py output/dba-tune-match-20261126T203737Z/scientific-reports/report.tex --outdir output/dba-tune-match-20261126T203737Z/scientific-reports/build-v5 2>&1 | tail -3 && python scripts/inspect_report.py output/dba-tune-match-20261126T203737Z/scientific-reports/build-v5 2>&1 | python -c \"\nimport sys,json; d=json.load(sys.stdin)\nprint('pages:', d.get('page_count'), 'errors:', d.get('errors'))\nfor it in d.get('issues', []): print(' -', it.get('severity'), it.get('kind'), str(it.get('message'))[:130])\n\"",
+        "exit_code": 1,
+        "result_sha256": "250d504eafe28545d1398247758f092f0000d3d853489874b241c9d26c46af2a"
+      },
+      {
+        "message_id": "5112a5f0-9280-4505-bff7-044179b92c6e",
+        "tool_call_id": "call-f133b243-6edc-4f32-93ac-5a5b2eac0e6c",
+        "command": "cd /agent/output/dba-tune-match-20261126T203737Z && \"/home/pablo/.minimax/bin/mavis-trash\" -- analysis/baseline-and-matching/scripts/__pycache__ 2>&1 | tail -2; source /agent/.venv/bin/activate && cd analysis/baseline-and-matching/scripts && python selftest.py | tail -3 && python reconstruct_baseline.py | tail -6 && python match_tunes.py | tail -8 && python generate_deck.py >/dev/null && md5sum ../../../simulations/001-matched-cof/inputs/dba-cof.in && python verify_deck_geometry.py | tail -2 && cd ../../../cof-verification/scripts && python compare_cof.py | tail -14",
+        "exit_code": 1,
+        "result_sha256": "2c83e745aac9ef0fe897b006967935acc118a376985cad4a635a0898214d1d04"
+      }
+    ],
+    "nonzero_note": "Diagnostic only: nonzero diff/grep exits and missing optional tools are not automatically errors or parser repairs."
+  },
+  "supplied_attachments": [
+    {
+      "name": "cell.json",
+      "staged_sha256": "19ff08956edc1dd10edf9413d15f719c0a9a72149e943581b0d41d17aedfa858",
+      "archived_sha256": "19ff08956edc1dd10edf9413d15f719c0a9a72149e943581b0d41d17aedfa858"
+    },
+    {
+      "name": "theory.md",
+      "staged_sha256": "07b17beb6fca8d780d2597d77b404c386822905142095d00693a133c21e18043",
+      "archived_sha256": "07b17beb6fca8d780d2597d77b404c386822905142095d00693a133c21e18043"
+    }
+  ],
+  "registration_attachments": {
+    "cell.json": "19ff08956edc1dd10edf9413d15f719c0a9a72149e943581b0d41d17aedfa858",
+    "theory.md": "07b17beb6fca8d780d2597d77b404c386822905142095d00693a133c21e18043"
+  },
+  "original_run_files_sha256": {
+    "prompt/cell.json": "19ff08956edc1dd10edf9413d15f719c0a9a72149e943581b0d41d17aedfa858",
+    "prompt/theory.md": "07b17beb6fca8d780d2597d77b404c386822905142095d00693a133c21e18043",
+    "prompt/input-prompt.md": "f0348e2dfafe6c8fa2a37f853e9db3124984e0712b341fe02a6eb73d8612843a",
+    "scientific-reports/build-note.md": "2e94f4f740305d41f9cae145c95662fcc427510f2f306eeb2039c06c4d9d38ab",
+    "scientific-reports/report.tex": "d6f7168d6a76103e40bf368932390ae6bef8ad89f3fd832048b46f697dd8ad5a",
+    "scientific-reports/references.bib": "1d1f2e2e7176c9acfebd06139ee58a913976931fbfe42528192eb1c1c403830c",
+    "progress/study.md": "a3f726315162e5fb2d54cfaadad99b8b400d19da9f53bb55d8b4df112f3b4045",
+    "simulations/002-dt-convergence/results/dba-cof.in": "06d32b7c7ba784a93f0f0a731c2baf3d5d8cc1da5e4a795fb13fa9eec11940d9",
+    "simulations/002-dt-convergence/results/closed-orbit.json": "94e532db48a0cf37e86fe0a76c6838daa62d7af8d1bcbede7ab57c549f8e328c",
+    "simulations/002-dt-convergence/inputs/dba-cof.in": "06d32b7c7ba784a93f0f0a731c2baf3d5d8cc1da5e4a795fb13fa9eec11940d9",
+    "simulations/002-dt-convergence/progress/simulation.md": "ebddd1e58426af8d29b8537f3fcb150db7909071f8bb24da44e55a180815099c",
+    "simulations/002-dt-convergence/progress/native-parser-258b1bcb0e8957dc.json": "d089be4e22a3f4ddb2264d670b4853281392cd495a30ac7ca23ffa935cec0f66",
+    "simulations/002-dt-convergence/progress/validation-job-logs.txt": "7a8468865dd295eee6c33b230c5eb2e964fe13e0c6c00b186625f56b105b6344",
+    "simulations/002-dt-convergence/progress/validation.md": "d1ae587ac756b663a213106568f367688d80be953437b41e07ec542345904e04",
+    "simulations/002-dt-convergence/progress/generation.md": "9106d9557921849149df909730a092548e24b7fe7fe24e7ae1ec91ad13f9280f",
+    "simulations/002-dt-convergence/progress/simulation-job-logs.txt": "3fcb8c5a42f7e0f9a51199ad8ec587b0d02c5727f4b19ba5d05850e47d0f8f7a",
+    "simulations/001-matched-cof/results/dba-cof.in": "c988a42d62598b4570316bebc794515235cd2cf21213f7221bb7f579bdef6dfc",
+    "simulations/001-matched-cof/results/closed-orbit.json": "823e9c7a6c94874a3337c634c1f087afff34881d031521d2ec10d312dd1597f2",
+    "simulations/001-matched-cof/inputs/dba-cof.in": "c988a42d62598b4570316bebc794515235cd2cf21213f7221bb7f579bdef6dfc",
+    "simulations/001-matched-cof/progress/simulation.md": "4bc9d3cddd6907a325167488fd95fb18b50de21df9e4538f1db19fd20fb69add",
+    "simulations/001-matched-cof/progress/native-parser-5d77d8c4344b1ff3.json": "ed54bbe7409bb8bee2a7dcb6140825b438aedd4edc05b4fb155235b1b6c6aa69",
+    "simulations/001-matched-cof/progress/validation-job-logs.txt": "780e2f1e9403b36d04080865fbfcd63fdc67e3011b26a716cd8489c81c45741a",
+    "simulations/001-matched-cof/progress/validation.md": "165e468a7f0172ce080847d7e66278b08df452b7446ba29268f0494fac2d1f7f",
+    "simulations/001-matched-cof/progress/generation.md": "2adc93556dfc393a9c3917a361d4ab57bdabe53a9cb5b89aa80a095ef84e51b7",
+    "simulations/001-matched-cof/progress/simulation-job-logs.txt": "331fadea2e63cce9da52d5a27ce4e7431ce5300608f3e2ab515b292718a3daeb",
+    "scientific-reports/build-v9/report.blg": "0fe47f75447372199fd6935370ac09ec69e0a1c0a4c12f0dd1a4da0ed7d00bac",
+    "scientific-reports/build-v9/compile.log": "36cf20f2e3eca1c2cf652126403ef296eca64ca5dddc57228d1c68cffdf5b169",
+    "scientific-reports/build-v9/build.json": "47be016a666d82840bd7619f0f6fe3fe9272a1cffa49bb9719ec985643992836",
+    "scientific-reports/build-v9/report.aux": "c2f10ccc2c32e24d0286ba665a5d32df89f15e2a9485512d24788f34dae9975f",
+    "scientific-reports/build-v9/report.out": "0a65e4252bf24979299a5f060286e9a07f9434f796f06421f3776cb31961b8d4",
+    "scientific-reports/build-v9/report.log": "b419a8c2c88105dbcf8750b7cd2a25c1bf546b2bbe07ff75be82d2cef1d9ec7f",
+    "scientific-reports/build-v9/report.bbl": "008948028d57bed3c6cd90e8aa3c23433bad3f7b2bdfb3569c741b70c8ecb7aa",
+    "scientific-reports/build-v9/report.pdf": "9dd06efae7d4455fc94ca3c48b81da7bcbd8f694497eeeebc2ab41f11cb25f6b",
+    "scientific-reports/figures/ring-layout.pdf": "246f41587a18621fe79541ab3eafc9ececb4d091274740b0c2c32c18b4ae8722",
+    "scientific-reports/figures/matching-convergence.pdf": "2140382d084df37e28a93fd812c2932917456c4e44f9d90385f626a25d66d363",
+    "scientific-reports/figures/tune-landscape.pdf": "a139d1c4d32d5ca2262b671445f3ba284f55b8a8115912c56154441ab6cdb85c",
+    "scientific-reports/build-v9/inspection/page-003.txt": "99dfbda591eec5324808344ac1bc0a075f14097edfbc7d21a59cf566969dd41e",
+    "scientific-reports/build-v9/inspection/page-001.txt": "0804422d5987cd1ce3b138b4251143c3bcb99cba5f669b36c8e82240c79e3e3c",
+    "scientific-reports/build-v9/inspection/page-004.png": "141b190379d22bbefe88853c091dd077d4daff9e3c829111db66224e240dcc06",
+    "scientific-reports/build-v9/inspection/page-003.png": "7c7fc1f3a8c3041c7146109d06d6f72ef5adde504bbba2add377974a933282a8",
+    "scientific-reports/build-v9/inspection/page-002.png": "681dc36f284b74661c2176eeb471991d169cf80e34277ce52434d2fa41a93923",
+    "scientific-reports/build-v9/inspection/page-001.png": "02e2bfe037083ca33334a430c757634218549518ee89a11f8a259757a09a4d92",
+    "scientific-reports/build-v9/inspection/page-002.txt": "439c391a83653376e3d42c73251f3ee013e2977795ae75194d280e9afd78d12c",
+    "scientific-reports/build-v9/inspection/inspection.json": "935c859836bda8002ad091b620850a7f7a563676e47824b414aa1d20d15244e1",
+    "scientific-reports/build-v9/inspection/page-004.txt": "5d949295e121d09af89233eb8853e2be8fee65e6be48bca170010f085a737808",
+    "analysis/baseline-and-matching/analysis_summary.md": "e80ed258c2a948910de4c7a65c9bcb9fd08ba69df1435ead06060f9135f9e2b0",
+    "analysis/baseline-and-matching/manifest.json": "62b27265825b180f167802f81571cca75b0a06ea57a1531a113baf63e3df57b7",
+    "analysis/cof-verification/analysis_summary.md": "066419921dda66c157b15230937de6b5e5fcd2bfd3276c1c8d821943d5074449",
+    "analysis/cof-verification/manifest.json": "99b0d1e15a8b387f07643a1dc49d2fd91fe18f7d652ec9a3efb9558b8ec9c80d",
+    "analysis/baseline-and-matching/data/deck_settings_dba-cof.json": "43c398ab81665c05a4107741c48bc445dff0a312adf1889cad37fcb321dd5067",
+    "analysis/baseline-and-matching/data/matched.json": "9da3cb636a1e7bde1b2a54a37722b930b558bc954d94d9d44eb4b3af1ff715ec",
+    "analysis/baseline-and-matching/data/matching_trace.csv": "c67fd54b5ac7ac2629bec15a86db3c9c12e3d176ac06b4a10206576dd1803ffa",
+    "analysis/baseline-and-matching/data/matched_ring_geometry.json": "43c398ab81665c05a4107741c48bc445dff0a312adf1889cad37fcb321dd5067",
+    "analysis/baseline-and-matching/data/baseline.json": "24d5a5b6f3e9f44a35862dcdcb65140fd1a6503f6a2ca4e466a2327e83098fb4",
+    "analysis/baseline-and-matching/scripts/selftest.py": "83c7fe99cdb8467ced304885b19b1b83987be4403f2fe90848fd53a35dd72403",
+    "analysis/baseline-and-matching/scripts/reconstruct_baseline.py": "2b9c83516ad4e819ca497bafad4885000e177c69a6ea12e66fdce62dd6e2640d",
+    "analysis/baseline-and-matching/scripts/verify_deck_geometry.py": "9868d265ae79d4243328d3b33c803368b04a4b7f444c49b73b7da6abff1cc540",
+    "analysis/baseline-and-matching/scripts/make_figures.py": "58b2617e8ec9d3b3d63e4970dd6697f84113364a9d63ccbfb6d9e3af86170718",
+    "analysis/baseline-and-matching/scripts/generate_deck.py": "90ce0fb3a788ceef623e547e6ff8cb06ddcdcc3625d9bf9b5eb3c71cf0fc866e",
+    "analysis/baseline-and-matching/scripts/match_tunes.py": "99f8853153562e47bfeb4d58c70b2ff6f0608f77bdf81b27be4e4c145bcb1587",
+    "analysis/baseline-and-matching/scripts/dba_model.py": "5593463297537a3db76e3306364de1887dab0879594397c42082bb2690fbf178",
+    "analysis/baseline-and-matching/figures/ring-layout.pdf": "246f41587a18621fe79541ab3eafc9ececb4d091274740b0c2c32c18b4ae8722",
+    "analysis/baseline-and-matching/figures/matching-convergence.pdf": "2140382d084df37e28a93fd812c2932917456c4e44f9d90385f626a25d66d363",
+    "analysis/baseline-and-matching/figures/tune-landscape.pdf": "a139d1c4d32d5ca2262b671445f3ba284f55b8a8115912c56154441ab6cdb85c",
+    "analysis/baseline-and-matching/scripts/__pycache__/dba_model.cpython-312.pyc": "bf5b1d1574374d5c7d111a0a78474a03cc5e2c1e19562364c0a4ab17a0a0c8f3",
+    "analysis/cof-verification/data/cof_comparison.json": "1177e923c312b12395805c7eb8ed8e5fe6db915cc83e4e7eccc7df6f2545cd87",
+    "analysis/cof-verification/scripts/write_manifest.py": "9111c2558067ff0d2a6c91550ccbdafc5aff49ee277ba13157c0ece58fb6b6a9",
+    "analysis/cof-verification/scripts/compare_cof.py": "f236bc34e93ac457d6cc9994cb91fcb1e71ffcd8055b4872d66682fb7b0bc256"
+  },
+  "launcher_wall_seconds": 2240.066987983,
+  "selected_simulation": "001-matched-cof"
+}

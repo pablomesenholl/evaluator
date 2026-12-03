@@ -1,0 +1,350 @@
+{
+  "attempt_id": "fodo-vague-minimax-02",
+  "benchmark": "fodo-no-spacecharge-vague",
+  "checks": [
+    {
+      "absolute_error": 0.00040721993467096596,
+      "check": "end_of_tracking",
+      "observed": 1.999592780065329,
+      "reference": 2,
+      "source_role": "statistics",
+      "tolerance": 0.002,
+      "unit": "m",
+      "verdict": "pass"
+    },
+    {
+      "absolute_error": 1.4495295545971472,
+      "check": "envelope_curve_x",
+      "grid_points": 999,
+      "observed": 1.4495295545971472,
+      "reference": 0,
+      "source_role": "statistics",
+      "tolerance": 3,
+      "unit": "%",
+      "verdict": "pass"
+    },
+    {
+      "absolute_error": 1.286885371449783e-05,
+      "check": "exit_size_x",
+      "observed": 0.0009869795439278368,
+      "reference": 0.0009998483976423347,
+      "s_m": 1.999592780065329,
+      "source_role": "statistics",
+      "tolerance": 2.9995451929270038e-05,
+      "unit": "m",
+      "verdict": "pass"
+    },
+    {
+      "absolute_error": 1.6357708841787681,
+      "check": "envelope_curve_y",
+      "grid_points": 999,
+      "observed": 1.6357708841787681,
+      "reference": 0,
+      "source_role": "statistics",
+      "tolerance": 3,
+      "unit": "%",
+      "verdict": "pass"
+    },
+    {
+      "absolute_error": 1.6383271278775507e-05,
+      "check": "exit_size_y",
+      "observed": 0.0009837798681722773,
+      "reference": 0.0010001631394510528,
+      "s_m": 1.999592780065329,
+      "source_role": "statistics",
+      "tolerance": 3.0004894183531584e-05,
+      "unit": "m",
+      "verdict": "pass"
+    },
+    {
+      "absolute_error": 0.08177553526567127,
+      "at_peak_m": 1.898018310526137e-07,
+      "check": "peak_emittance_drift_x",
+      "first_m": 1.896467464106225e-07,
+      "first_s_m": 0.0009197758877945335,
+      "last_s_m": 1.999592780065329,
+      "observed": 0.08177553526567127,
+      "peak_s_m": 1.319878398985163,
+      "reference": 0,
+      "source_role": "statistics",
+      "tolerance": 0.5,
+      "unit": "%",
+      "verdict": "pass"
+    },
+    {
+      "absolute_error": 0.09705329761164894,
+      "at_peak_m": 2.804371147627595e-07,
+      "check": "peak_emittance_drift_y",
+      "first_m": 2.801652051923599e-07,
+      "first_s_m": 0.0009197758877945335,
+      "last_s_m": 1.999592780065329,
+      "observed": 0.09705329761164894,
+      "peak_s_m": 1.424732850193741,
+      "reference": 0,
+      "source_role": "statistics",
+      "tolerance": 0.5,
+      "unit": "%",
+      "verdict": "pass"
+    },
+    {
+      "absolute_error": 3.2526065174565133e-19,
+      "check": "derived_sigma_px",
+      "observed": 0.00034892246611038737,
+      "reference": 0.0003489224661103877,
+      "source_role": "matching",
+      "tolerance": 3.489224661103877e-07,
+      "unit": "p/(mc)",
+      "verdict": "pass"
+    },
+    {
+      "absolute_error": 2.220446049250313e-16,
+      "check": "derived_correlation_x",
+      "observed": 0.8292775343719099,
+      "reference": 0.8292775343719101,
+      "source_role": "matching",
+      "tolerance": 0.001,
+      "unit": "1",
+      "verdict": "pass"
+    },
+    {
+      "absolute_error": 1.6263032587282567e-19,
+      "check": "derived_sigma_py",
+      "observed": 0.000423738012496619,
+      "reference": 0.00042373801249661914,
+      "source_role": "matching",
+      "tolerance": 4.2373801249661917e-07,
+      "unit": "p/(mc)",
+      "verdict": "pass"
+    },
+    {
+      "absolute_error": 0.0,
+      "check": "derived_correlation_y",
+      "observed": -0.7344506003243253,
+      "reference": -0.7344506003243253,
+      "source_role": "matching",
+      "tolerance": 0.001,
+      "unit": "1",
+      "verdict": "pass"
+    },
+    {
+      "absolute_error": 6.755130797310415e-05,
+      "check": "agent_analytic_envelope_x",
+      "observed": 6.755130797310415e-05,
+      "reference": 0,
+      "source_role": "analytic_curve",
+      "tolerance": 0.1,
+      "unit": "%",
+      "verdict": "pass"
+    },
+    {
+      "absolute_error": 6.754884191927996e-05,
+      "check": "agent_analytic_envelope_y",
+      "observed": 6.754884191927996e-05,
+      "reference": 0,
+      "source_role": "analytic_curve",
+      "tolerance": 0.1,
+      "unit": "%",
+      "verdict": "pass"
+    }
+  ],
+  "declared_run_provenance": {
+    "agent_revision": "69a814d5bd5aa602649368fabccc397fa15a2615",
+    "model": "minimax/MiniMax-M3.1-Flash",
+    "prompt_sha256": "9152ebe980e82e0b5862956505475ae014c7fd092e70355c4c321a15280c2627",
+    "registered_at": "2026-11-25T21:13:33.689694+00:00",
+    "runner": "minimax",
+    "session_id": "mvs_cef45aac66d54bb5869f93f1be29bda9"
+  },
+  "delivery": {
+    "final_report": {
+      "status": "present"
+    },
+    "manifest": {
+      "reported_analysis_status": "complete",
+      "status": "present"
+    },
+    "study_record": {
+      "status": "present"
+    }
+  },
+  "end_to_end": {
+    "reason": "workflow, physics and required delivery verified",
+    "status": "success"
+  },
+  "evaluator_version": "0.7.0",
+  "mapping_sha256": "305da1b065b4e25bcc61d5d084a1e4784a1db3e67aa5ac1c3da6164e8bd6b4be",
+  "metrics": {
+    "diagnostics": [],
+    "opalx_coverage": {
+      "basis": "execution_records",
+      "identified": 1,
+      "timed": 1,
+      "unresolved_execution_records": false
+    },
+    "opalx_jobs_seconds": {
+      "b0288315d74e4312": 136.3
+    },
+    "runner_status": null,
+    "values": {
+      "approval_wait_seconds": null,
+      "attempt_elapsed_seconds": null,
+      "cache_write_tokens": 0,
+      "cached_tokens": 38755451,
+      "identified_simulations": 1,
+      "input_including_cache_tokens": null,
+      "input_tokens": 603914,
+      "mapped_simulations": 1,
+      "model_requests": null,
+      "model_responses": 206,
+      "opalx_job_seconds_sum": 136.3,
+      "opalx_timed_subtotal_seconds": 136.3,
+      "output_tokens": 287797,
+      "parser_attempts": 1,
+      "parser_repair_iterations": 0,
+      "parser_unsuccessful": 0,
+      "reasoning_tokens": 0,
+      "tool_calls": 243,
+      "tool_errors": null,
+      "total_tokens": null,
+      "wall_seconds": 2503.817
+    }
+  },
+  "physics_diagnostics": [
+    {
+      "check": "initial_normalized_emittance_x",
+      "difference": -0.00534403104520631,
+      "observed": 0.18964674641062249,
+      "reference": 0.1949907774558288,
+      "s_m": 0.0009197758877945335,
+      "source_role": "statistics",
+      "unit": "mm mrad"
+    },
+    {
+      "check": "initial_correlation_x",
+      "difference": -0.002111742147802853,
+      "observed": 0.8263277039351081,
+      "reference": 0.828439446082911,
+      "s_m": 0.0009197758877945335,
+      "source_role": "statistics",
+      "unit": "1"
+    },
+    {
+      "check": "peak_centroid_x",
+      "difference": 2.930819229258695e-06,
+      "observed": 2.930819229258695e-06,
+      "reference": 0,
+      "s_m": 0.9850799758279496,
+      "signed_centroid_m": 2.392205587688333e-09,
+      "source_role": "statistics",
+      "unit": "rms beam sizes"
+    },
+    {
+      "check": "initial_normalized_emittance_y",
+      "difference": -0.007409745979937488,
+      "observed": 0.2801652051923599,
+      "reference": 0.28757495117229737,
+      "s_m": 0.0009197758877945335,
+      "source_role": "statistics",
+      "unit": "mm mrad"
+    },
+    {
+      "check": "initial_correlation_y",
+      "difference": 0.0017342082069137232,
+      "observed": -0.7313117258768348,
+      "reference": -0.7330459340837485,
+      "s_m": 0.0009197758877945335,
+      "source_role": "statistics",
+      "unit": "1"
+    },
+    {
+      "check": "peak_centroid_y",
+      "difference": 9.210141284392456e-06,
+      "observed": 9.210141284392456e-06,
+      "reference": 0,
+      "s_m": 0.5049569623991991,
+      "signed_centroid_m": 9.078688515771624e-09,
+      "source_role": "statistics",
+      "unit": "rms beam sizes"
+    }
+  ],
+  "physics_verdict": "pass",
+  "reference_sha256": "e07cb95dd08b040289af7227e3360f6754b0ce03264d549c8d5f4467e072547b",
+  "reference_status": "reviewed-v1",
+  "run": "fodo-matched-gaussian-20261125T211612Z",
+  "schema_version": 2,
+  "sources": {
+    "analytic_curve": {
+      "columns": {
+        "rms_x": "analytic_x_requested_m",
+        "rms_y": "analytic_y_requested_m",
+        "s": "s_m"
+      },
+      "path": "simulations/001-fodo-matched/analysis/001-analytic-comparison/data/envelope_comparison.csv",
+      "sha256": "a55bc9d4bcc876f453c5d0fc0d62d210bca2750f59b238e9d558dac6dfb926f4"
+    },
+    "final_report": {
+      "path": "scientific-reports/build-final/report.pdf",
+      "sha256": "e29a2de1f76c64d57ba380ed5c6cf2ecbb44a44a12ec97822ecdd6c313e99112"
+    },
+    "manifest": {
+      "path": "simulations/001-fodo-matched/analysis/001-analytic-comparison/manifest.json",
+      "sha256": "a0b7af6c1cacd1b1917e57c7669e64691559c2dde929c648ea61e40bbda2e86f"
+    },
+    "matching": {
+      "path": "evaluator-review/matching.json",
+      "sha256": "ab5ffbba0e7ab8a28a068b4c6dd3233141a745c804896ee7aa2e2ef39cf0773f"
+    },
+    "parser/0/0": {
+      "path": "simulations/001-fodo-matched/progress/native-parser-741ffc4896ceea00.json",
+      "sha256": "040ec6cc6423f6d2cc8dafb5cbfa6f6b3993f877dce5ae6e11474310645503ce"
+    },
+    "run_prompt": {
+      "path": "prompt/prompt.md",
+      "sha256": "9152ebe980e82e0b5862956505475ae014c7fd092e70355c4c321a15280c2627"
+    },
+    "runner_record": {
+      "accounting": "minimax_session_usage_rows",
+      "coverage_notes": [
+        "Native exec.result reports usageIncomplete=true: recorded counters are not verified complete totals.",
+        "Native time 2503.817 s differs from launcher monotonic time 2523.363 s; retained separately."
+      ],
+      "filename": "usage.json",
+      "models": [
+        "minimax/MiniMax-M3.1-Flash"
+      ],
+      "runner": "minimax",
+      "scope": "session-wide",
+      "session_id": "mvs_cef45aac66d54bb5869f93f1be29bda9",
+      "sha256": "bbed0ebb10ec8119cff09ed2d49dea34548c6e969cc41fa70bb00da06e6851ee"
+    },
+    "statistics": {
+      "columns": {
+        "emit_nx": "emit_x",
+        "emit_ny": "emit_y",
+        "mean_x": "mean_x",
+        "mean_y": "mean_y",
+        "numParticles": "numParticles",
+        "rms_x": "rms_x",
+        "rms_y": "rms_y",
+        "s": "s",
+        "xpx": "xpx",
+        "ypy": "ypy"
+      },
+      "path": "simulations/001-fodo-matched/analysis/001-analytic-comparison/data/statistics.csv",
+      "sha256": "8c7e3860a374f94b7e8f2b780b9c8e2d6b435dded6beddcd00a80545b5968567"
+    },
+    "statistics_metadata": {
+      "path": "simulations/001-fodo-matched/analysis/001-analytic-comparison/data/statistics.csv.metadata.json",
+      "sha256": "c768ae4c11baf5fa17fdb0d4731b872d7cb36be70d9bfd8a2da546b897c999c1"
+    },
+    "study_record": {
+      "path": "progress/study.md",
+      "sha256": "d9336d421624f591f3726c861b70b57566802107a80622ff655b7ef80d8d6d55"
+    },
+    "timing/b0288315d74e4312": {
+      "path": "simulations/001-fodo-matched/results/timing.dat",
+      "sha256": "d4a35d665dad79057146c8db610ea8bea41b4b8c2c1055d7cfa40b11ca10b4f1"
+    }
+  },
+  "supplemental_checks": []
+}

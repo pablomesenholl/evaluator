@@ -1,0 +1,221 @@
+{
+  "scope": "All saved original inputs, COF executions and results, including nonstable converged maps. Counts are COF invocations, not Newton iterations.",
+  "selected_cases": {
+    "nominal": "001-nominal",
+    "displaced": "003-displaced-refined"
+  },
+  "inputs": [
+    {
+      "simulation": "001-nominal",
+      "path": "simulations/001-nominal/inputs/ring.in",
+      "sha256": "42370706477498b8379c83265f34e659afb4e69ca08d59eb119b75a54fe67bea",
+      "retrieved_sha256": "42370706477498b8379c83265f34e659afb4e69ca08d59eb119b75a54fe67bea",
+      "cof_statement_count": 1,
+      "cof_statements": [
+        "ORBIT: COF, LINE=LATTICE, BEAM=BEAM1, SECTION={0,0,0,0,0,0},\n    X=0, PX=0, Y=0, PY=0,\n    TIMEINTEGRATOR=\"DOP853\", DT=2e-12, MAXSTEPS=65000, MAXPATH=32,\n    MAXIT=20, XTOL=2e-9, PTOL=1e-6,\n    FDSTEP={1e-5,0.00490237,1e-5,0.00490237},\n    SCALES={1,490.237,1,490.237}, OUTPUT=\"closed-orbit.json\";"
+      ]
+    },
+    {
+      "simulation": "002-displaced",
+      "path": "simulations/002-displaced/inputs/ring.in",
+      "sha256": "4ee96c620997b62fc15234e9d083ee243b80d99e01a5814fd2e741621f8c3dff",
+      "retrieved_sha256": "4ee96c620997b62fc15234e9d083ee243b80d99e01a5814fd2e741621f8c3dff",
+      "cof_statement_count": 1,
+      "cof_statements": [
+        "ORBIT: COF, LINE=LATTICE, BEAM=BEAM1, SECTION={0,0,0,0,0,0},\n    X=0.0001, PX=0.001, Y=0.0001, PY=0.001,\n    TIMEINTEGRATOR=\"DOP853\", DT=2e-12, MAXSTEPS=65000, MAXPATH=32,\n    MAXIT=20, XTOL=2e-9, PTOL=1e-6,\n    FDSTEP={1e-5,0.00490237,1e-5,0.00490237},\n    SCALES={1,490.237,1,490.237}, OUTPUT=\"closed-orbit.json\";"
+      ]
+    },
+    {
+      "simulation": "003-displaced-refined",
+      "path": "simulations/003-displaced-refined/inputs/ring.in",
+      "sha256": "cff54bdc9c79b03a2dbb6f111fbbda88d21ef415eac19d1b5f175845b71c104a",
+      "retrieved_sha256": "cff54bdc9c79b03a2dbb6f111fbbda88d21ef415eac19d1b5f175845b71c104a",
+      "cof_statement_count": 1,
+      "cof_statements": [
+        "ORBIT: COF, LINE=LATTICE, BEAM=BEAM1, SECTION={0,0,0,0,0,0},\n    X=0.0001, PX=0.001, Y=0.0001, PY=0.001,\n    TIMEINTEGRATOR=\"DOP853\", DT=2e-12, MAXSTEPS=65000, MAXPATH=32,\n    MAXIT=20, XTOL=2e-9, PTOL=1e-6,\n    FDSTEP={3e-5,0.01470711,3e-5,0.01470711},\n    SCALES={1,490.237,1,490.237}, OUTPUT=\"closed-orbit.json\";"
+      ]
+    }
+  ],
+  "cof_results": [
+    {
+      "simulation": "001-nominal",
+      "job_id": "e47bdd6b7f54cc25",
+      "path": "simulations/001-nominal/results/closed-orbit.json",
+      "sha256": "59265164dc1499f1da6f28b52f49ce33d37e0fff721d5b8db974f2d26e66eb07",
+      "converged": true,
+      "stability": "STABLE",
+      "coordinates": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "residual": [
+        -7.042671257300675e-13,
+        -8.08925473546313e-12,
+        0,
+        0
+      ],
+      "dt_s": 2.0000000000000004e-12,
+      "full_tunes": {
+        "horizontal": 0.7701075700484605,
+        "vertical": 1.6895363969984687
+      },
+      "fractional_modes": [
+        {
+          "tune": 0.22989242995153944,
+          "complement": 0.7701075700484605
+        },
+        {
+          "tune": 0.3104636030015312,
+          "complement": 0.6895363969984688
+        }
+      ],
+      "relative_energy_drift": 1.394252511023094e-14
+    },
+    {
+      "simulation": "002-displaced",
+      "job_id": "d1fde924b2813153",
+      "path": "simulations/002-displaced/results/closed-orbit.json",
+      "sha256": "bebd73b5d1a9b75a7956b4058fcaf4ef729647b7d1038e41467b879d31782cbe",
+      "converged": true,
+      "stability": "UNSTABLE",
+      "coordinates": [
+        -6.61718696234817e-15,
+        -4.676691254100488e-12,
+        -1.5667585589360504e-18,
+        7.022665462390679e-16
+      ],
+      "residual": [
+        -2.1757950358175461e-13,
+        -4.633116762632931e-12,
+        -1.9250850028666776e-19,
+        -1.3681873983519784e-15
+      ],
+      "dt_s": 2.0000000000000004e-12,
+      "full_tunes": null,
+      "fractional_modes": [
+        {
+          "tune": null,
+          "complement": null
+        },
+        {
+          "tune": 0.31046360300157927,
+          "complement": 0.6895363969984207
+        }
+      ],
+      "relative_energy_drift": 2.7420299383454183e-14
+    },
+    {
+      "simulation": "003-displaced-refined",
+      "job_id": "7f85a660af8dfb7b",
+      "path": "simulations/003-displaced-refined/results/closed-orbit.json",
+      "sha256": "762e66a63bc74df6e4b10d03555f4890bbd269f8830b2b168f3bcd4ed157f957",
+      "converged": true,
+      "stability": "STABLE",
+      "coordinates": [
+        1.0898228898345359e-12,
+        6.988235205998547e-11,
+        -2.3708229888858243e-18,
+        9.965431033510713e-16
+      ],
+      "residual": [
+        -2.7514637240567465e-12,
+        1.1377697698555526e-11,
+        -7.093456652994593e-20,
+        -1.9796937276465626e-15
+      ],
+      "dt_s": 2.0000000000000004e-12,
+      "full_tunes": {
+        "horizontal": 0.7701075689853409,
+        "vertical": 1.6895363968255213
+      },
+      "fractional_modes": [
+        {
+          "tune": 0.22989243101465903,
+          "complement": 0.7701075689853409
+        },
+        {
+          "tune": 0.31046360317447874,
+          "complement": 0.6895363968255213
+        }
+      ],
+      "relative_energy_drift": 1.0805456960428979e-14
+    }
+  ],
+  "parser_results": [
+    {
+      "path": "simulations/001-nominal/progress/native-parser-388520041fdf6283.json",
+      "sha256": "3ec23d8204a68a192b51367b5a7048336bb8da547378207d33f75b50a349511c",
+      "job_id": "388520041fdf6283",
+      "success": true,
+      "input_digest": "56d3930e1a8553a2900ce6b436937436b7024211848ecd23222891b2b538e251"
+    },
+    {
+      "path": "simulations/002-displaced/progress/native-parser-249a7552100886f9.json",
+      "sha256": "bdd98b785d7b0f2faa9601fc7a7a66fba747f5396ae89f9ad43decb763c1049d",
+      "job_id": "249a7552100886f9",
+      "success": true,
+      "input_digest": "795513562733ed5e7820579df5f5c01d09c8c8fea60f2c8dfbeb66a0946a8cbb"
+    },
+    {
+      "path": "simulations/003-displaced-refined/progress/native-parser-987cb99f7ef48026.json",
+      "sha256": "0ad1797819deaf471508b94b0a2fda6fbd8681cc36b5ee801444a3bb3a7882cb",
+      "job_id": "987cb99f7ef48026",
+      "success": true,
+      "input_digest": "6c95ee896a3859b60de04f0efc8453f159c954a1d3af41e6a90b0b5e6f0ff36c"
+    }
+  ],
+  "submitted_job_ids": [
+    "249a7552100886f9",
+    "388520041fdf6283",
+    "7f85a660af8dfb7b",
+    "987cb99f7ef48026",
+    "d1fde924b2813153",
+    "e47bdd6b7f54cc25"
+  ],
+  "submission_sources": [
+    {
+      "path": "simulations/001-nominal/progress/parser.log",
+      "sha256": "73766f186a0e165f0e6191f7d26789c45dee7deb25d8561eebfbe4df451fcaab",
+      "submitted_job_ids": [
+        "388520041fdf6283"
+      ]
+    },
+    {
+      "path": "simulations/001-nominal/progress/run.log",
+      "sha256": "ca856a2f559f0fbdf8526da5714952fc4be2f2a32e87430c670b18146d4213e1",
+      "submitted_job_ids": [
+        "e47bdd6b7f54cc25"
+      ]
+    },
+    {
+      "path": "simulations/002-displaced/progress/parser.log",
+      "sha256": "1feaea3daf364468b8643e250c783f08a1b914dd2e0b3e4a788dbd4ce9484939",
+      "submitted_job_ids": [
+        "249a7552100886f9"
+      ]
+    },
+    {
+      "path": "simulations/002-displaced/progress/run.log",
+      "sha256": "89da936481b7404cc5211b2c88005edc475384fb428f07ef62100ab37b713968",
+      "submitted_job_ids": [
+        "d1fde924b2813153"
+      ]
+    },
+    {
+      "path": "simulations/003-displaced-refined/progress/parser.log",
+      "sha256": "3bbebbb82d9fdb60874f1379ea16460d4484f00726422545c1d9e53f4eef7a2e",
+      "submitted_job_ids": [
+        "987cb99f7ef48026"
+      ]
+    },
+    {
+      "path": "simulations/003-displaced-refined/progress/run.log",
+      "sha256": "2be82b0a7d2bda9df88f7c52e30d24b07a1ff19831609e48f005edfee7a9678d",
+      "submitted_job_ids": [
+        "7f85a660af8dfb7b"
+      ]
+    }
+  ]
+}

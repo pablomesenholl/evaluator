@@ -1,6 +1,7 @@
 """Construct the WSL2 mount namespace. Mount destinations are launcher-owned."""
 
 import base64
+from datetime import datetime, timezone
 import hashlib
 import json
 import os
@@ -19,6 +20,7 @@ SYSTEM = [Path("/usr/bin"), Path("/usr/lib64"), Path("/usr/lib/git-core"),
           Path("/usr/share/fontconfig"), Path("/usr/share/git-core"),
           Path("/usr/share/zoneinfo"), Path("/etc/fonts")]
 CERT = "/etc/ssl/certs/ca-certificates.crt"
+MINIMAX_MIN_LOGIN_SECONDS = 4 * 60 * 60
 MINIMAX_AUTH = re.compile(r"\.minimax/auth/prod/(cn|en)/mcode-public/(auth(?:-state)?\.json)")
 
 
@@ -48,17 +50,27 @@ def check_minimax_login(data_dir, region):
     account = base64.urlsafe_b64encode(account).decode().rstrip("=")
     key = f"com.minimax.mcode.oauth.prod.{region}\0{account}"
     login_region = "global" if region == "en" else "cn"
+    valid = False
     try:
         credentials = json.loads((auth_dir / "auth.json").read_bytes())
         record = credentials["records"][key]
         state = json.loads((auth_dir / "auth-state.json").read_bytes())
-        if (state["status"] == "authenticated" and state["region"] == region and
+        valid = (state["status"] == "authenticated" and state["region"] == region and
                 state["generation"] == record["generation"] and
-                type(record["expiresAtMs"]) is int and record["expiresAtMs"] > (time.time() + 30) * 1000 and
-                isinstance(record["accessToken"], str) and record["accessToken"]):
-            return
+                type(record["expiresAtMs"]) is int and
+                isinstance(record["accessToken"], str) and bool(record["accessToken"]))
     except (KeyError, TypeError, ValueError):
         pass
+    if valid:
+        remaining = record["expiresAtMs"] / 1000 - time.time()
+        if remaining >= MINIMAX_MIN_LOGIN_SECONDS:
+            return
+        expiry = datetime.fromtimestamp(record["expiresAtMs"] / 1000, timezone.utc).isoformat()
+        raise ValueError(
+            f"MiniMax access token expires at {expiry} ({remaining / 3600:.2f} hours remaining); "
+            "at least 4 hours are required before preflight or launch. "
+            f"On the host run mcode login --region {login_region}. If expiry is unchanged, "
+            f"run mcode logout, then mcode login --region {login_region}, and preflight again.")
     raise ValueError(f"MiniMax login unavailable or expiring. On the host run mcode login --region {login_region}, then preflight.")
 
 
@@ -149,6 +161,11 @@ def arguments(attempt, config, runner, protected, runtime):
            "PATH": f"{runtime}/bin:{runtime}/venv/bin:/usr/bin:/bin",
            "SSL_CERT_FILE": CERT, "GIT_SSL_CAINFO": CERT, "USER": "runner",
            "PYTHONPATH": "/agent/src", "VIRTUAL_ENV": str(runtime / "venv")}
+    if "minimax_first_event_timeout_ms" in config:
+        timeout = config["minimax_first_event_timeout_ms"]
+        if runner != "minimax" or type(timeout) is not int or not 1 <= timeout <= 3_600_000:
+            raise ValueError("minimax_first_event_timeout_ms requires MiniMax and an integer from 1 to 3600000")
+        env["MCODE_LLM_FIRST_EVENT_TIMEOUT_MS"] = str(timeout)
     if minimax_files:
         region = min(minimax_files)[0]
         if minimax_files != {(region, "auth.json"), (region, "auth-state.json")}:

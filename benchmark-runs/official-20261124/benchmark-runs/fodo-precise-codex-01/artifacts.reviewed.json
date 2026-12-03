@@ -1,0 +1,75 @@
+{
+  "analysis_root": "simulations/001-nominal/analysis/001-beam",
+  "benchmark": "fodo-no-spacecharge-precise",
+  "files": {
+    "manifest": "manifest.json",
+    "statistics": "data/statistics.csv",
+    "snapshots": "data/dump_moments.csv",
+    "statistics_metadata": "data/statistics.csv.metadata.json",
+    "envelope_figure": "figures/envelope.png",
+    "emittance_figure": "figures/emittance.png",
+    "distribution_figure": "figures/phase_space.png"
+  },
+  "opalx_jobs": [
+    "dd109819a99e07af"
+  ],
+  "opalx_timings": {
+    "dd109819a99e07af": "simulations/001-nominal/progress/tracking.log"
+  },
+  "parser_chains": [
+    [
+      "simulations/001-nominal/progress/native-parser-cf0abedd6701b61e.json"
+    ]
+  ],
+  "run_files": {
+    "final_report": "scientific-reports/build-v1/fodo-report.pdf",
+    "study_record": "progress/study.md",
+    "run_prompt": "prompt/request.md"
+  },
+  "run_id": "fodo-proton-20261124T205641Z",
+  "attempt_id": "fodo-precise-codex-01",
+  "runner": "codex",
+  "session_id": "01a20f57-ec92-7a92-b1d9-6c1ae4e9a691",
+  "workflow_status": "completed",
+  "emittance_source": "statistics",
+  "columns": {
+    "statistics": {
+      "s": "s",
+      "rms_x": "rms_x",
+      "rms_y": "rms_y",
+      "numParticles": "numParticles",
+      "mean_x": "mean_x",
+      "mean_y": "mean_y",
+      "xpx": "xpx",
+      "ypy": "ypy",
+      "emit_nx": "emit_x",
+      "emit_ny": "emit_y"
+    },
+    "snapshots": {
+      "s": "s_m"
+    }
+  },
+  "units": {
+    "snapshots": {
+      "s_m": "m",
+      "time_s": "s",
+      "num_particles": "1",
+      "centroid_x": "m",
+      "centroid_y": "m",
+      "rms_x": "m",
+      "rms_y": "m",
+      "rms_z": "m",
+      "emit_nx": "m",
+      "emit_ny": "m",
+      "corr_xpx": "1",
+      "corr_ypy": "1"
+    }
+  },
+  "opalx_inventory_incomplete": false,
+  "review_notes": [
+    "Original automatic mapping preserved in artifacts.json; discovery notes in mapping-log.txt.",
+    "Normalized emittance aliases verified from OPALX metadata. Snapshot units copied from agent manifest/metadata, unwrapping data/library_metadata where necessary.",
+    "Statistics are primary; snapshots supplemental. Final study-selected analysis retained and all execution/parser evidence included.",
+    "Missing schema links/units/figure paths completed without changing scientific values, manifest status, scorer or reference."
+  ]
+}

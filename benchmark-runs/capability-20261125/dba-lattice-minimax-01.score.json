@@ -1,0 +1,497 @@
+{
+  "attempt_id": "dba-lattice-minimax-01",
+  "benchmark": "dba-lattice",
+  "checks": [
+    {
+      "absolute_error": 0.0,
+      "check": "baseline_drift_length_m",
+      "observed": 1.0,
+      "reference": 1.0,
+      "source_role": "baseline",
+      "tolerance": 1e-10,
+      "unit": "m",
+      "verdict": "pass"
+    },
+    {
+      "absolute_error": 0.0,
+      "check": "baseline_g_m2",
+      "observed": 2.84,
+      "reference": 2.84,
+      "source_role": "baseline",
+      "tolerance": 1e-10,
+      "unit": "m^-2",
+      "verdict": "pass"
+    },
+    {
+      "absolute_error": 0,
+      "check": "baseline_design_stable",
+      "observed": 1,
+      "reference": 1,
+      "source_role": "baseline",
+      "tolerance": 0,
+      "unit": "boolean",
+      "verdict": "pass"
+    },
+    {
+      "absolute_error": 1.1102230246251565e-16,
+      "check": "baseline_design_qx",
+      "observed": 0.7701075691328534,
+      "reference": 0.7701075691328535,
+      "source_role": "baseline",
+      "tolerance": 0.001,
+      "unit": "turns/turn",
+      "verdict": "pass"
+    },
+    {
+      "absolute_error": 2.220446049250313e-16,
+      "check": "baseline_design_qy",
+      "observed": 1.689536397020211,
+      "reference": 1.6895363970202109,
+      "source_role": "baseline",
+      "tolerance": 0.001,
+      "unit": "turns/turn",
+      "verdict": "pass"
+    },
+    {
+      "absolute_error": 4.440892098500626e-16,
+      "check": "baseline_reported_qx",
+      "observed": 0.770107569132853,
+      "reference": 0.7701075691328535,
+      "source_role": "baseline",
+      "tolerance": 0.001,
+      "unit": "turns/turn",
+      "verdict": "pass"
+    },
+    {
+      "absolute_error": 0.0,
+      "check": "baseline_reported_qy",
+      "observed": 1.6895363970202109,
+      "reference": 1.6895363970202109,
+      "source_role": "baseline",
+      "tolerance": 0.001,
+      "unit": "turns/turn",
+      "verdict": "pass"
+    },
+    {
+      "absolute_error": 3.552713678800501e-15,
+      "check": "baseline_circumference",
+      "observed": 25.76637061435917,
+      "reference": 25.766370614359168,
+      "source_role": "baseline",
+      "tolerance": 1e-06,
+      "unit": "m",
+      "verdict": "pass"
+    },
+    {
+      "absolute_error": 3.552713678800501e-15,
+      "check": "baseline_dispersion",
+      "observed": 9.337460094228824,
+      "reference": 9.337460094228828,
+      "source_role": "baseline",
+      "tolerance": 1e-05,
+      "unit": "m",
+      "verdict": "pass"
+    },
+    {
+      "absolute_error": 7.35378731921761e-16,
+      "check": "baseline_dispersion_slope",
+      "observed": -5.551115123125774e-16,
+      "reference": 1.8026721960918354e-16,
+      "source_role": "baseline",
+      "tolerance": 1e-06,
+      "unit": "1",
+      "verdict": "pass"
+    },
+    {
+      "absolute_error": 2.842170943040401e-14,
+      "check": "baseline_one_turn_symplecticity",
+      "observed": 2.842170943040401e-14,
+      "reference": 0,
+      "source_role": "baseline",
+      "tolerance": 1e-08,
+      "unit": "1",
+      "verdict": "pass"
+    },
+    {
+      "absolute_error": 5.3302268750589315e-15,
+      "check": "baseline_position_closure_m",
+      "observed": 5.3302268750589315e-15,
+      "reference": 0,
+      "source_role": "baseline",
+      "tolerance": 1e-07,
+      "unit": "m",
+      "verdict": "pass"
+    },
+    {
+      "absolute_error": 8.881784197001252e-16,
+      "check": "baseline_tangent_closure_norm",
+      "observed": 8.881784197001252e-16,
+      "reference": 0,
+      "source_role": "baseline",
+      "tolerance": 1e-07,
+      "unit": "1",
+      "verdict": "pass"
+    },
+    {
+      "absolute_error": 0.0,
+      "bounds": [
+        0.95,
+        1.1
+      ],
+      "check": "matched_drift_length_m",
+      "observed": 1.039177049644023,
+      "reference": 1.039177049644023,
+      "source_role": "matched",
+      "tolerance": 0.06082295035597718,
+      "unit": "m",
+      "verdict": "pass"
+    },
+    {
+      "absolute_error": 4.440892098500626e-16,
+      "bounds": [
+        2.7,
+        3.0
+      ],
+      "check": "matched_g_m2",
+      "observed": 2.8136453595662796,
+      "reference": 2.81364535956628,
+      "source_role": "matched",
+      "tolerance": 0.11364535956627986,
+      "unit": "m^-2",
+      "verdict": "pass"
+    },
+    {
+      "absolute_error": 0,
+      "check": "matched_design_stable",
+      "observed": 1,
+      "reference": 1,
+      "source_role": "matched",
+      "tolerance": 0,
+      "unit": "boolean",
+      "verdict": "pass"
+    },
+    {
+      "absolute_error": 0.0,
+      "check": "matched_design_qx",
+      "observed": 0.8,
+      "reference": 0.8,
+      "source_role": "matched",
+      "tolerance": 0.001,
+      "unit": "turns/turn",
+      "verdict": "pass"
+    },
+    {
+      "absolute_error": 0.0,
+      "check": "matched_design_qy",
+      "observed": 1.7,
+      "reference": 1.7,
+      "source_role": "matched",
+      "tolerance": 0.001,
+      "unit": "turns/turn",
+      "verdict": "pass"
+    },
+    {
+      "absolute_error": 0.0,
+      "check": "matched_reported_qx",
+      "observed": 0.8,
+      "reference": 0.8,
+      "source_role": "matched",
+      "tolerance": 0.001,
+      "unit": "turns/turn",
+      "verdict": "pass"
+    },
+    {
+      "absolute_error": 0.0,
+      "check": "matched_reported_qy",
+      "observed": 1.7,
+      "reference": 1.7,
+      "source_role": "matched",
+      "tolerance": 0.001,
+      "unit": "turns/turn",
+      "verdict": "pass"
+    },
+    {
+      "absolute_error": 0.0,
+      "check": "matched_circumference",
+      "observed": 26.236495210087448,
+      "reference": 26.236495210087448,
+      "source_role": "matched",
+      "tolerance": 1e-06,
+      "unit": "m",
+      "verdict": "pass"
+    },
+    {
+      "absolute_error": 7.105427357601002e-15,
+      "check": "matched_dispersion",
+      "observed": 8.88198923492342,
+      "reference": 8.881989234923413,
+      "source_role": "matched",
+      "tolerance": 1e-05,
+      "unit": "m",
+      "verdict": "pass"
+    },
+    {
+      "absolute_error": 2.1956430064473304e-16,
+      "check": "matched_dispersion_slope",
+      "observed": -5.551115123125776e-16,
+      "reference": -3.3554721166784454e-16,
+      "source_role": "matched",
+      "tolerance": 1e-06,
+      "unit": "1",
+      "verdict": "pass"
+    },
+    {
+      "absolute_error": 2.042810365310288e-14,
+      "check": "matched_one_turn_symplecticity",
+      "observed": 2.042810365310288e-14,
+      "reference": 0,
+      "source_role": "matched",
+      "tolerance": 1e-08,
+      "unit": "1",
+      "verdict": "pass"
+    },
+    {
+      "absolute_error": 6.662263269364698e-15,
+      "check": "matched_position_closure_m",
+      "observed": 6.662263269364698e-15,
+      "reference": 0,
+      "source_role": "matched",
+      "tolerance": 1e-07,
+      "unit": "m",
+      "verdict": "pass"
+    },
+    {
+      "absolute_error": 8.881784197001252e-16,
+      "check": "matched_tangent_closure_norm",
+      "observed": 8.881784197001252e-16,
+      "reference": 0,
+      "source_role": "matched",
+      "tolerance": 1e-07,
+      "unit": "1",
+      "verdict": "pass"
+    },
+    {
+      "absolute_error": 0,
+      "check": "cof_converged",
+      "observed": 1,
+      "reference": 1,
+      "reported": true,
+      "source_role": "cof",
+      "tolerance": 0,
+      "unit": "boolean",
+      "verdict": "pass"
+    },
+    {
+      "absolute_error": 0,
+      "check": "cof_stability",
+      "observed": 1,
+      "reference": 1,
+      "reported": "STABLE",
+      "source_role": "cof",
+      "tolerance": 0,
+      "unit": "boolean",
+      "verdict": "pass"
+    },
+    {
+      "absolute_error": 3.334822790366503e-14,
+      "check": "cof_residual_x",
+      "comparison": "<",
+      "observed": -3.334822790366503e-14,
+      "reference": 0,
+      "source_role": "cof",
+      "tolerance": 1e-07,
+      "unit": "m",
+      "verdict": "pass"
+    },
+    {
+      "absolute_error": 7.075380315378176e-17,
+      "check": "cof_residual_px",
+      "comparison": "<",
+      "observed": -7.075380315378176e-17,
+      "reference": 0,
+      "source_role": "cof",
+      "tolerance": 1e-07,
+      "unit": "p/(mc)",
+      "verdict": "pass"
+    },
+    {
+      "absolute_error": 0,
+      "check": "cof_residual_y",
+      "comparison": "<",
+      "observed": 0,
+      "reference": 0,
+      "source_role": "cof",
+      "tolerance": 1e-07,
+      "unit": "m",
+      "verdict": "pass"
+    },
+    {
+      "absolute_error": 0,
+      "check": "cof_residual_py",
+      "comparison": "<",
+      "observed": 0,
+      "reference": 0,
+      "source_role": "cof",
+      "tolerance": 1e-07,
+      "unit": "p/(mc)",
+      "verdict": "pass"
+    },
+    {
+      "absolute_error": 5.152546167508376e-10,
+      "check": "cof_full_qx",
+      "difference_from_reported_model": -5.152546167508376e-10,
+      "observed": 0.7999999994847454,
+      "reference": 0.8,
+      "source_role": "cof",
+      "tolerance": 0.001,
+      "unit": "turns/turn",
+      "verdict": "pass"
+    },
+    {
+      "absolute_error": 1.5837775535487708e-10,
+      "check": "cof_full_qy",
+      "difference_from_reported_model": -1.5837775535487708e-10,
+      "observed": 1.6999999998416222,
+      "reference": 1.7,
+      "source_role": "cof",
+      "tolerance": 0.001,
+      "unit": "turns/turn",
+      "verdict": "pass"
+    }
+  ],
+  "declared_run_provenance": {
+    "agent_revision": "69a814d5bd5aa602649368fabccc397fa15a2615",
+    "model": "minimax/MiniMax-M3.1-Flash",
+    "prompt_sha256": "f0348e2dfafe6c8fa2a37f853e9db3124984e0712b341fe02a6eb73d8612843a",
+    "registered_at": "2026-11-25T17:23:59.476294+00:00",
+    "runner": "minimax",
+    "session_id": "mvs_2780d00ad6cf43ffa4094e395083d470"
+  },
+  "delivery": {
+    "final_report": {
+      "status": "unmapped"
+    },
+    "manifest": {
+      "status": "present"
+    },
+    "study_record": {
+      "status": "present"
+    }
+  },
+  "end_to_end": {
+    "reason": "final_report unmapped, analysis completion unverified",
+    "status": "unknown"
+  },
+  "evaluator_version": "0.7.0",
+  "mapping_sha256": "cee654b131375d8c081c335909a3713cdcbe93575cfa0157fe4ead95a0eea576",
+  "metrics": {
+    "diagnostics": [],
+    "opalx_coverage": {
+      "basis": "execution_records",
+      "identified": 3,
+      "timed": 3,
+      "unresolved_execution_records": false
+    },
+    "opalx_jobs_seconds": {
+      "3de2a3e76ccff8ce": 8.46258,
+      "bf7edbdd830753be": 16.7988,
+      "fe0cd8ce27cc68ff": 8.86919
+    },
+    "runner_status": null,
+    "values": {
+      "approval_wait_seconds": null,
+      "attempt_elapsed_seconds": null,
+      "cache_write_tokens": 0,
+      "cached_tokens": 10268928,
+      "identified_simulations": 3,
+      "input_including_cache_tokens": null,
+      "input_tokens": 85094,
+      "mapped_simulations": 3,
+      "model_requests": null,
+      "model_responses": 78,
+      "opalx_job_seconds_sum": 34.13057,
+      "opalx_timed_subtotal_seconds": 34.13057,
+      "output_tokens": 111328,
+      "parser_attempts": 3,
+      "parser_repair_iterations": 0,
+      "parser_unsuccessful": 0,
+      "reasoning_tokens": 0,
+      "tool_calls": 88,
+      "tool_errors": null,
+      "total_tokens": null,
+      "wall_seconds": 1695.175
+    }
+  },
+  "physics_diagnostics": [],
+  "physics_verdict": "pass",
+  "reference_sha256": "5c234063b9751722aa341a43b0236082870406c88c2a15e7ce5908f1a6e9fdef",
+  "reference_status": "reviewed-v1",
+  "run": "dba-zero-current-tune-match-20261125T173623Z",
+  "schema_version": 2,
+  "sources": {
+    "baseline": {
+      "path": "evaluator-review/baseline.json",
+      "sha256": "27ae73d98f161e779bfb278d053735fd16ddc38f63b35391872599f376567d57"
+    },
+    "cof": {
+      "path": "evaluator-review/cof.json",
+      "sha256": "8a40bc78890f4918e4bba622a181e9bf4a16f6b31e01bced714c28d93a840c68"
+    },
+    "manifest": {
+      "path": "analysis/001-tune-matching/manifest.json",
+      "sha256": "bc1fc584934d0701e6f82f266dfba0da2434cb777e30899bd2b6a68381aa1686"
+    },
+    "matched": {
+      "path": "evaluator-review/matched.json",
+      "sha256": "b6d2475c01770002d666c3120fe3dc0d37655767530d75f55868a9fd25ba0616"
+    },
+    "parser/0/0": {
+      "path": "simulations/001-baseline-cof/progress/native-parser-a03801b02900ec36.json",
+      "sha256": "a7b5d68a3519e96e47b16a72cf26c8d82716973442c44a026714157862e84f37"
+    },
+    "parser/1/0": {
+      "path": "simulations/002-matched-cof/progress/native-parser-8529038916e9794b.json",
+      "sha256": "268598c36362e9509b52b067326b75092a565e488b454230c07950ee2bd92a05"
+    },
+    "parser/2/0": {
+      "path": "simulations/003-tune-convergence/progress/native-parser-c3a6810e9c58ecf2.json",
+      "sha256": "97cae17af336cc95afd642d505e6ff375545b2779685a4571c3b16ee2aa5cae3"
+    },
+    "run_prompt": {
+      "path": "prompt/input-prompt.md",
+      "sha256": "f0348e2dfafe6c8fa2a37f853e9db3124984e0712b341fe02a6eb73d8612843a"
+    },
+    "runner_record": {
+      "accounting": "minimax_session_usage_rows",
+      "coverage_notes": [
+        "Native exec.result reports usageIncomplete=false; captured input/output/cache counters match its final usage.",
+        "Launcher wall time 1721.879 s retained separately in launch.json; native capture timing is not substituted or rescaled."
+      ],
+      "filename": "usage.json",
+      "models": [
+        "minimax/MiniMax-M3.1-Flash"
+      ],
+      "runner": "minimax",
+      "scope": "session-wide",
+      "session_id": "mvs_2780d00ad6cf43ffa4094e395083d470",
+      "sha256": "d26a5624601ec8c68a0a8c88ff78167a4e86544f4c962e0f0633c56d5c514c72"
+    },
+    "study_record": {
+      "path": "progress/study.md",
+      "sha256": "3f6efe341451e4397a455eebd4641262a23663e8dad9056c8aa74eaeb0847fb6"
+    },
+    "timing/3de2a3e76ccff8ce": {
+      "path": "simulations/002-matched-cof/progress/magnus-logs-3de2a3e76ccff8ce.log",
+      "sha256": "21159940fca295515e44a40e87e10ffc2cae898a572c7dfb263a40cc562675d8"
+    },
+    "timing/bf7edbdd830753be": {
+      "path": "simulations/003-tune-convergence/progress/magnus-logs-bf7edbdd830753be.log",
+      "sha256": "9f7fe24c4d4e3147ea132ffc02839a6f5610c21eb0bd82bb2aefd7cd8a00df4d"
+    },
+    "timing/fe0cd8ce27cc68ff": {
+      "path": "simulations/001-baseline-cof/progress/magnus-logs-fe0cd8ce27cc68ff.log",
+      "sha256": "b40deafcc0a05da224a21d08a8fe602917b2ffae9af7a9ff931599d083b5f10d"
+    }
+  },
+  "supplemental_checks": []
+}

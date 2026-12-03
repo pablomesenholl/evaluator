@@ -1,0 +1,14 @@
+{
+  "benchmark": "dba-cof",
+  "run_id": "six-cell-closed-orbit-20261130T160751Z",
+  "analysis_root": ".",
+  "files": {
+    "manifest": "analysis/comparison/manifest.json",
+    "comparison": "analysis/comparison/data/comparison.json"
+  },
+  "dba_cases": {
+    "nominal": "001-nominal",
+    "displaced": "003-displaced-refined"
+  },
+  "mapping_provenance": "Manual initial draft after automatic mapping failed; see mapping-log.txt. Not an automatic result."
+}

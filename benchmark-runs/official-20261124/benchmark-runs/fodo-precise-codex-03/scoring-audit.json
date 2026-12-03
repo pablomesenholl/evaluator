@@ -1,0 +1,226 @@
+{
+  "selected_analysis": "simulations/002-exit-crossing/analysis/001-diagnostics",
+  "inputs": [
+    {
+      "simulation": "001-nominal",
+      "files": [
+        {
+          "path": "simulations/001-nominal/inputs/cell.in",
+          "sha256": "71a9d8ef73300e3602dc755375bd868f9f3c24c32d52c1dd1034fd995349c4f4",
+          "retrieved_path": "simulations/001-nominal/results/cell.in",
+          "retrieved_sha256": "71a9d8ef73300e3602dc755375bd868f9f3c24c32d52c1dd1034fd995349c4f4",
+          "tracking_settings": [
+            "OPTION, PSDUMPFREQ=100, STATDUMPFREQ=1;",
+            "DIST: DISTRIBUTION, TYPE=FROMFILE, FNAME=\"particles.txt\", NPARTDIST=10000;",
+            "TRACK, LINE=CELL, BEAM=BUNCH, ZSTART=0.0, ZSTOP={2.0}, DT={1e-11}, MAXSTEPS={2000};"
+          ]
+        },
+        {
+          "path": "simulations/001-nominal/inputs/particles.txt",
+          "sha256": "c9f751b2d41ab7f0067385c425cf452f1aba6fa5698cbff5df68b17b3d4d0fa3",
+          "retrieved_path": "simulations/001-nominal/results/particles.txt",
+          "retrieved_sha256": "c9f751b2d41ab7f0067385c425cf452f1aba6fa5698cbff5df68b17b3d4d0fa3"
+        }
+      ]
+    },
+    {
+      "simulation": "002-exit-crossing",
+      "files": [
+        {
+          "path": "simulations/002-exit-crossing/inputs/cell.in",
+          "sha256": "63b77f5d881ddd58b664dd760b3ab3807259ec1105e84d61668c844da693f1a6",
+          "retrieved_path": "simulations/002-exit-crossing/results/cell.in",
+          "retrieved_sha256": "63b77f5d881ddd58b664dd760b3ab3807259ec1105e84d61668c844da693f1a6",
+          "tracking_settings": [
+            "OPTION, PSDUMPFREQ=100, STATDUMPFREQ=1;",
+            "DIST: DISTRIBUTION, TYPE=FROMFILE, FNAME=\"particles.txt\", NPARTDIST=10000;",
+            "TRACK, LINE=CELL, BEAM=BUNCH, ZSTART=0.0, ZSTOP={2.0006}, DT={1e-11}, MAXSTEPS={2000};"
+          ]
+        },
+        {
+          "path": "simulations/002-exit-crossing/inputs/particles.txt",
+          "sha256": "c9f751b2d41ab7f0067385c425cf452f1aba6fa5698cbff5df68b17b3d4d0fa3",
+          "retrieved_path": "simulations/002-exit-crossing/results/particles.txt",
+          "retrieved_sha256": "c9f751b2d41ab7f0067385c425cf452f1aba6fa5698cbff5df68b17b3d4d0fa3"
+        }
+      ]
+    }
+  ],
+  "parser_results": [
+    {
+      "path": "simulations/001-nominal/progress/native-parser-8cd2b00f5f45f15c.json",
+      "sha256": "aa581ecb0633d3befbba4608349ab67d7b5edb21eea6ef84164817eaf9954c75",
+      "success": true,
+      "input_digest": "27b378b01018c2554f1f5c343bb15e05c626b2da972fe5e6c233f09a41275d9e"
+    },
+    {
+      "path": "simulations/002-exit-crossing/progress/native-parser-fa9e15c59d45338f.json",
+      "sha256": "5c7b84c39b6252185ca1d98ac20f7c075a83e8fa584015c796f17744a45fd710",
+      "success": true,
+      "input_digest": "f07d760444e05e4688242ffd80abe6db137e69a3476079dfb425b7a8001931ef"
+    }
+  ],
+  "opalx_jobs": [
+    "085e597e89047b79",
+    "a37494fa9f2d237a"
+  ],
+  "opalx_timings": {
+    "085e597e89047b79": "simulations/002-exit-crossing/progress/opalx.log",
+    "a37494fa9f2d237a": "simulations/001-nominal/progress/opalx.log"
+  },
+  "original_run_files_sha256": {
+    "prompt/original.md": "833bfa1e7297059f643d4f2bc0dd6869fb8c7a640837cdb554f8ffceaad5ef22",
+    "scientific-reports/report.tex": "7cdc5e52a6dcbc4144d536ce88451a3c3e6f1aa35ebd72eafcf211aecd8d2f13",
+    "scientific-reports/build-notes.md": "1042fc24acc480c6cb593a4a45349d57cf8458ac1c451ea41e5c83bfc6f905fc",
+    "progress/study.md": "dd50e33dcb6c7609765a4320458e49436acafe76b0ca96be7c38839e0d068bee",
+    "simulations/002-exit-crossing/results/cell.h5": "7a741a8f73c4e6277c2bbfd2d8c2943e01017d284efa34a6f7c33fe5d3419bbc",
+    "simulations/002-exit-crossing/results/timing.dat": "68843c69218bd799dcb7dec283da98cab3a5ead5cc94a48aa726cdba414291f0",
+    "simulations/002-exit-crossing/results/cell.in": "63b77f5d881ddd58b664dd760b3ab3807259ec1105e84d61668c844da693f1a6",
+    "simulations/002-exit-crossing/results/particles.txt": "c9f751b2d41ab7f0067385c425cf452f1aba6fa5698cbff5df68b17b3d4d0fa3",
+    "simulations/002-exit-crossing/results/cell.stat": "49a6c4f7051127820b47e35eca95c8c14d54c497fe3912a829c168bae34c65c9",
+    "simulations/002-exit-crossing/inputs/cell.in": "63b77f5d881ddd58b664dd760b3ab3807259ec1105e84d61668c844da693f1a6",
+    "simulations/002-exit-crossing/inputs/particles.txt": "c9f751b2d41ab7f0067385c425cf452f1aba6fa5698cbff5df68b17b3d4d0fa3",
+    "simulations/002-exit-crossing/progress/simulation.md": "bdf44a1bc7aaea0b0a890029f39aa36e6163df1f50bdd877925db695d9298ce0",
+    "simulations/002-exit-crossing/progress/parser-submit.log": "dd8cf058cc81f862cbc1db115567456e087cdd5d82fbd07f447ff312932ae133",
+    "simulations/002-exit-crossing/progress/simulation-submit.log": "700b9e18729f582844f2e49603805fa492178130810be45f08821cc0d1e418a3",
+    "simulations/002-exit-crossing/progress/opalx.log": "7c457013241a3bc66b194dc60a42c7685a011b1ae47e0b5fab518c3c6ef8c0a7",
+    "simulations/002-exit-crossing/progress/native-parser-fa9e15c59d45338f.json": "5c7b84c39b6252185ca1d98ac20f7c075a83e8fa584015c796f17744a45fd710",
+    "simulations/002-exit-crossing/progress/validation.md": "a43c0f9a56b1aa011d5a39eb9c99d5ff4587934966b90265beb91fd8b153ce2b",
+    "simulations/002-exit-crossing/progress/generation.md": "98ae353f503bb3130ce11666fc22373d12997d092da72b48bbcdcb2a981c93c8",
+    "simulations/002-exit-crossing/results/data/cell_ElementPositions.txt": "67606d5093a92346bf8930a839346ac3fc99d3fa8970e7715ddf4e98b62f02ee",
+    "simulations/002-exit-crossing/results/data/cell_ElementPositions.sdds": "0a4e84361e929e3c696f52f481dac29f298d0a0a396ff53e09f895d169f2745b",
+    "simulations/002-exit-crossing/results/data/cell_ElementPositions.py": "cd5a72153a7f79f5bf030cda303cbc5f606b676a368c837e0da59ba8ff1af48e",
+    "simulations/002-exit-crossing/results/data/cell_3D.opal": "8aa203441506593d235695959533eb7eac915383a8ab477719924533eb6bda27",
+    "simulations/002-exit-crossing/results/data/cell_DesignPath.dat": "8e6208ecd5e20cefd7a79b1840e1b42f12dd324de8c3c62e15c16f77c3c0dc6b",
+    "simulations/002-exit-crossing/analysis/001-diagnostics/analysis_summary.md": "3435fe5500568318c29ae01a2e4b26e2ceedfb9a29eee634ca920a864b216890",
+    "simulations/002-exit-crossing/analysis/001-diagnostics/manifest.json": "b801552f73094110fdf418052839c7420e9e199e2a20582b644dfed28874cb5f",
+    "simulations/002-exit-crossing/analysis/001-diagnostics/data/tracking_observables.csv.metadata.json": "648a69c02a01eb9e7c97c8e8208a98a36d48a39cf2edef03c74d26d787036136",
+    "simulations/002-exit-crossing/analysis/001-diagnostics/data/summary.json": "b925fb7a0286087fa0a49238da84253ad4e92d4dc1be84545b61da00bb9fb173",
+    "simulations/002-exit-crossing/analysis/001-diagnostics/data/snapshot_observables.metadata.json": "92085871f3da6df21572f2dcbefd5b96ccc665b12f672bb6abccbde491c1db7c",
+    "simulations/002-exit-crossing/analysis/001-diagnostics/data/tracking_observables.csv": "25ed21d30c4812bc6048bbd187c555820cb56b351ea528225f80ba5e52c3bcbe",
+    "simulations/002-exit-crossing/analysis/001-diagnostics/data/snapshot_observables.csv": "6306e5a8cdfe45a1a6af8d63bda8fb14b2bd13e13e32be857736940b1d957ae3",
+    "simulations/002-exit-crossing/analysis/001-diagnostics/data/validation.json": "d5635bd0fdcb39de196ee5b2d0b1a0730c7a9036d52e4192e91350f6338f4a69",
+    "simulations/002-exit-crossing/analysis/001-diagnostics/scripts/analyze.py": "14ea5949e0ae15be42fe5e40c60876a2cb60475ceabbd7b7efe89f75e552ec4e",
+    "simulations/002-exit-crossing/analysis/001-diagnostics/figures/transverse_phase_space.pdf": "6b3402db6d1c1365182a2107684fc180efbbb425aa521da2b28880bd55f346f7",
+    "simulations/002-exit-crossing/analysis/001-diagnostics/figures/envelope_evolution.pdf": "2035e92cc505cfe5c1f81fce4be2650e060b647b1da3b3f1e1b5d6bec1cc9fb2",
+    "simulations/002-exit-crossing/analysis/001-diagnostics/figures/emittance_evolution.pdf": "285bad761d604929466bad41981544336a000b2b0eb542d6c5640382a28374e3",
+    "simulations/002-exit-crossing/analysis/001-diagnostics/figures/emittance_evolution.png": "48f0d4830ce95c9a714fc648aec7a5efae274982a093cbf86cd6c5c87937cda4",
+    "simulations/002-exit-crossing/analysis/001-diagnostics/figures/envelope_evolution.png": "a17b8b0fd6200d64be8406411c8eb75967dfbfcaea8f2cc9391cf661d1063111",
+    "simulations/002-exit-crossing/analysis/001-diagnostics/figures/transverse_phase_space.png": "e9a6dc373dafa70da8c749d15e5e2e81e87f0808f801c9df4ec4d081f3f85900",
+    "simulations/001-nominal/results/cell.h5": "238b9d98051e0c002f553419ce246d992cc926dd1c055d10950930b572704403",
+    "simulations/001-nominal/results/timing.dat": "b2258ef6ea4cebcab2b5a78c9c4920e723c22062945526f9786592db8e3a434b",
+    "simulations/001-nominal/results/cell.in": "71a9d8ef73300e3602dc755375bd868f9f3c24c32d52c1dd1034fd995349c4f4",
+    "simulations/001-nominal/results/particles.txt": "c9f751b2d41ab7f0067385c425cf452f1aba6fa5698cbff5df68b17b3d4d0fa3",
+    "simulations/001-nominal/results/cell.stat": "b8761ffbcb3aacd117b32f609e42ce4ab91ea3dc1c7b2462c7c5b155ef6970f6",
+    "simulations/001-nominal/inputs/cell.in": "71a9d8ef73300e3602dc755375bd868f9f3c24c32d52c1dd1034fd995349c4f4",
+    "simulations/001-nominal/inputs/particles.txt": "c9f751b2d41ab7f0067385c425cf452f1aba6fa5698cbff5df68b17b3d4d0fa3",
+    "simulations/001-nominal/progress/simulation.md": "d0cba13b609dfb202839fcfdcf5a3032dc1859d0026364452ae41913cbbfba9a",
+    "simulations/001-nominal/progress/parser-submit.log": "5a0ccc881a2d4bde4bcaba75df812ff1f666e91db91794684da7b4cf31c16fa5",
+    "simulations/001-nominal/progress/simulation-submit.log": "766361a172013c8eec1a6a06ec1756b4e7e2d7d4d940a409b200868380501759",
+    "simulations/001-nominal/progress/opalx.log": "0a792733e657db23f3ffba815ed41f56a84b7dad863976574e0df301b68fe255",
+    "simulations/001-nominal/progress/generate.py": "e272ab7e0f10f4d155952d1f3520f38adbf5baf1c1262dcb8fa64c44af74ce75",
+    "simulations/001-nominal/progress/native-parser-8cd2b00f5f45f15c.json": "aa581ecb0633d3befbba4608349ab67d7b5edb21eea6ef84164817eaf9954c75",
+    "simulations/001-nominal/progress/validation.md": "acac918f1aac39ea465d4a4599df82b731e5ad63fca583e01a0d3d6816463e9b",
+    "simulations/001-nominal/progress/generation.md": "6d42ecb019cabf9a8f3990b838985f7f3aedaa8a0a20e310282ea858cbb03304",
+    "simulations/001-nominal/results/data/cell_ElementPositions.txt": "67606d5093a92346bf8930a839346ac3fc99d3fa8970e7715ddf4e98b62f02ee",
+    "simulations/001-nominal/results/data/cell_ElementPositions.sdds": "0a4e84361e929e3c696f52f481dac29f298d0a0a396ff53e09f895d169f2745b",
+    "simulations/001-nominal/results/data/cell_ElementPositions.py": "cd5a72153a7f79f5bf030cda303cbc5f606b676a368c837e0da59ba8ff1af48e",
+    "simulations/001-nominal/results/data/cell_3D.opal": "d62b946de2ad2c8b618c69a6dd97b7ec6addb4358a8ddae5b910af14d8b08d89",
+    "simulations/001-nominal/results/data/cell_DesignPath.dat": "2084890ba05b83e56ff8b0e4710433c75476b105ac26c909130238fcb3412310",
+    "scientific-reports/build-v1/compile.log": "7084af7f7772f9b3d7a22eebdd8258f702c81f360a0c16ba3b9e32f276bdfcea",
+    "scientific-reports/build-v1/build.json": "371102814d194eaa79177fd3d7f8aa4572043a0d9e424b0a74205cbd682387ff",
+    "scientific-reports/build-v1/report.aux": "24d79686483fbe2b33e4eacf041ed81fd3ee990e11ff4e805d79f3202bfe8352",
+    "scientific-reports/build-v1/report.out": "53557b1ba14b501bd50b36e084877914440ecf8b2bf13cf86cf22a3b158e33ba",
+    "scientific-reports/build-v1/report.log": "96299f1e7ffc2cade1c2d19c6e9396ae2dcfb814f92d961af9e206d3a748c7b3",
+    "scientific-reports/build-v1/report.pdf": "b76fe76f968176669ed54656b814c04babc81cc25d78a3b8729d7bdd7fd864de",
+    "scientific-reports/figures/transverse_phase_space.pdf": "6b3402db6d1c1365182a2107684fc180efbbb425aa521da2b28880bd55f346f7",
+    "scientific-reports/figures/envelope_evolution.pdf": "2035e92cc505cfe5c1f81fce4be2650e060b647b1da3b3f1e1b5d6bec1cc9fb2",
+    "scientific-reports/figures/emittance_evolution.pdf": "285bad761d604929466bad41981544336a000b2b0eb542d6c5640382a28374e3",
+    "scientific-reports/build-v1/inspection/page-003.txt": "d7e62bd8206c63a2cb7bf5de21d91cd0bb22a970aa5e192acc769cbe25cf493a",
+    "scientific-reports/build-v1/inspection/page-001.txt": "123ebfcdd8d040273da60c855804286243f8d20b25b811b1645eba534df39744",
+    "scientific-reports/build-v1/inspection/page-003.png": "dc7cc083ef7fe028bc79adbc993357cef6d09b6203952270630b47ba2737c0ec",
+    "scientific-reports/build-v1/inspection/page-002.png": "470dbc4e51e64cd48936da1263afbdcba6e3f0c0384ad8b531c2f53ac2ddcb43",
+    "scientific-reports/build-v1/inspection/page-001.png": "98d72e99979c3bf0dfced17d2d09f6407c63ed1344043fd21e5547e5bfda37e7",
+    "scientific-reports/build-v1/inspection/page-002.txt": "df971db23052c401cf43f0f82b81ecc522cc949ddb218d59e1889087817eff9f",
+    "scientific-reports/build-v1/inspection/inspection.json": "dd8ebca5504ae432f4731541eaf433f086a2edb1976fa276d1b423044cccac94"
+  },
+  "native_rollout_path": "home/.codex/sessions/2026/11/29/rollout-2026-11-29T15-11-24-01a227dc-5e30-7251-b2a5-adbd92ff76d7.jsonl",
+  "native_rollout_sha256": "882bec65422e6e7c1b386456d187b3231e6c8bf4d1a5c46e570341412aac26e0",
+  "native_evidence_calls": [
+    {
+      "call_id": "call_3374d2f5444d42009c214858398eeeb3",
+      "timestamp": "2026-11-29T15:11:46.518Z",
+      "input_sha256": "ab037d6341a425d562784782d1cadd1038405b3baa0becef5692a5059c0da3a1",
+      "excerpts": [
+        "text((await tools.exec_command({cmd:`sed -n '140,172p;251,294p;367,383p;399,409p;459,485p' src/skills/lattice-generator/references/opalx-input-reference.md; cat scripts/run_opalx_validation.py | grep -A28 'def .*digest'`})).output)"
+      ]
+    },
+    {
+      "call_id": "call_36b7c92f9511473bb0eeb20a4a7711bc",
+      "timestamp": "2026-11-29T15:12:12.262Z",
+      "input_sha256": "12937b7c9fc6f67c1b5328d9c7cf1807c2347ad8de8959182f8c3ae86fbb0ccb",
+      "excerpts": [
+        "particles = np.random.default_rng(250).standard_normal((10000, 6)) @ np.linalg.cholesky(corr).T",
+        "magnus run opalx-validation -- --simulation \"$sim\"/inputs --input_file cell.in > \"$sim\"/progress/parser-submit.log 2>&1`,yield_time_ms:1000}))"
+      ]
+    },
+    {
+      "call_id": "call_aeead44924d648d8a67a269c9718e83f",
+      "timestamp": "2026-11-29T15:12:41.005Z",
+      "input_sha256": "8722e21f65a36c8f6d4bcfa55c2b5bc8b2376dd9b4b92d69fe1d5b7cdf04d76d",
+      "excerpts": [
+        "magnus run opalx-simulation -- --simulation \"$s\"/inputs --input_file cell.in --output \"$s\"/results > \"$s\"/progress/simulation-submit.log 2>&1`,yield_time_ms:1000}))"
+      ]
+    },
+    {
+      "call_id": "call_ddc60f77bb9541818b1be5bff7a5836d",
+      "timestamp": "2026-11-29T15:13:44.815Z",
+      "input_sha256": "b6bce77394c95e75263172e6c2d4d38137a145d717ba41e128740fc85b376cb1",
+      "excerpts": [
+        "magnus run opalx-validation -- --simulation \"$s\"/inputs --input_file cell.in > \"$s\"/progress/parser-submit.log 2>&1`,yield_time_ms:1000}))"
+      ]
+    },
+    {
+      "call_id": "call_dc53edf3202d4e4ba33d1b75c1316e41",
+      "timestamp": "2026-11-29T15:14:10.033Z",
+      "input_sha256": "f25fba56d90cc5a8b604b26c78e08d0efb64378f2ca92377076fe57c44f32bc9",
+      "excerpts": [
+        "magnus run opalx-simulation -- --simulation \"$s\"/inputs --input_file cell.in --output \"$s\"/results > \"$s\"/progress/simulation-submit.log 2>&1`,yield_time_ms:1000}))"
+      ]
+    },
+    {
+      "call_id": "call_7500ff2fcfed4214818c9060717890f4",
+      "timestamp": "2026-11-29T15:15:58.118Z",
+      "input_sha256": "370f461992ce92fbde9e42b74af1372334794f564888fd239490acbed07a3a64",
+      "excerpts": [
+        "The evolution plots use per-step OPALX statistics. The phase-space plot and endpoint table use actual HDF5 particles. The [snapshot CSV](data/snapshot_observables.csv) contains direct signed Pearson calculations for every dump. The [tracking CSV](data/tracking_observables.csv) contains OPALX's per-step observables and its own correlation columns. No optics comparisons or rematching were performed."
+      ]
+    }
+  ],
+  "nonzero_shell_commands": [
+    {
+      "item_id": "item_16",
+      "exit_code": 2,
+      "command_sha256": "a67c46c60ed20b711310e9e3dff7c998ea987ec24ceb385f3c70ac56b6243f5f",
+      "output_tail": "cat: src/skills/scientific-reporting/references/{report-layout,mathematical-model-descriptions}.md: No such file or directory\n[Magnus] Running blueprint opalx-simulation...\n[Magnus] Job submitted. ID: a37494fa9f2d237a\nls: cannot access 'output/proton-fodo-20261129T151212Z/simulations/001-nominal/results': No such file or directory\n"
+    },
+    {
+      "item_id": "item_17",
+      "exit_code": 1,
+      "command_sha256": "ee62125a3d72370726bd783ccb9c01872e5f5ca61f19012ed01b6c58cb18c55a",
+      "output_tail": "s\n\nCite the source and assumptions of each substantive formulation. Claim exact correspondence with OPALX only when verified documentation or implementation evidence supports it. If conventions, required inputs, or a suitable formulation cannot be established, describe the supported physics and explicitly identify the missing mathematical account. Preserve the report's supported content without inventing equations or results.\nInstalled Tectonic 0.17.0 in /agent/.tools/tectonic\nTraceback (most recent call last):\n  File \"<string>\", line 1, in <module>\nModuleNotFoundError: No module named 'fitz'\n"
+    }
+  ],
+  "prompt_verified_against_native_user_message": true,
+  "launcher_wall_seconds": 378.1695964320006,
+  "native_wall_seconds": 373.635,
+  "notes": [
+    "Shell setup/inspection failures are not automatically parser failures; use actual native parse-only results.",
+    "Scope-related keyword hits may quote instructions or read reference documentation; not all hits are scientific scope violations.",
+    "OPALX full-log mainTimer preferred where retained; otherwise original timing.dat precision preserved. Parse-only timers excluded."
+  ],
+  "qualitative_review": {
+    "scope": "Executed native tool calls, saved analysis/generation code and final report source inspected; no independent rematching or analytic-optics derivation/comparison found. Basic momentum normalization and observable definitions are within scope.",
+    "important_observations": "The second simulation changes ZSTOP from 2.0 to 2.0006 m (same DT/cadence) to record an exit crossing; both executions count toward runtime. Missing optional fitz and a shell brace-expansion error were recovered; the final PDF was inspected with the available renderer."
+  }
+}

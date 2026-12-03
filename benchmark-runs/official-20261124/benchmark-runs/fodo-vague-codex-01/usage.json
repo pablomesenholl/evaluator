@@ -1,0 +1,22 @@
+{
+  "accounting": "codex_thread_cumulative",
+  "attempt_id": "fodo-vague-codex-01",
+  "cache_write_tokens": 0,
+  "cached_tokens": 5849856,
+  "format": "runner-metrics-v1",
+  "input_tokens": 5972496,
+  "model_responses": 79,
+  "models": [
+    "gpt-6.2-sol"
+  ],
+  "output_tokens": 23039,
+  "reasoning_tokens": 2929,
+  "runner": "codex",
+  "scope": "selected_session",
+  "session_id": "01a2274e-8363-7613-8303-3e3138552742",
+  "source_sha256": "3e0a846504f80ac022168deda20a995fbc0f44c539fb256131b4219e95df4e2b",
+  "status": "completed",
+  "tool_calls": 78,
+  "total_tokens": 5995535,
+  "wall_seconds": 766.361
+}

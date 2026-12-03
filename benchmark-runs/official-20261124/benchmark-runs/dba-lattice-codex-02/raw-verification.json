@@ -1,0 +1,67 @@
+{
+  "status": "verified",
+  "models": [
+    {
+      "role": "baseline",
+      "path": "analysis/001-match/data/baseline.json",
+      "sha256": "0c93e79906ab089b76974764ee080a9c71f7e5991e45417ed2447d156f0fabe3",
+      "fields_verified": [
+        "parameters/drift_length_m",
+        "parameters/quadrupole_g_per_m2",
+        "full_tunes",
+        "one_turn_map",
+        "entrance_periodic_dispersion",
+        "geometry/circumference_m",
+        "geometry/position_closure_m",
+        "geometry/tangent_closure_norm"
+      ]
+    },
+    {
+      "role": "matched",
+      "path": "analysis/001-match/data/matched.json",
+      "sha256": "f345c2482a126a2d1181e894c857985a6c27ea3712bdce56a423a00662c09ac8",
+      "fields_verified": [
+        "parameters/drift_length_m",
+        "parameters/quadrupole_g_per_m2",
+        "full_tunes",
+        "one_turn_map",
+        "entrance_periodic_dispersion",
+        "geometry/circumference_m",
+        "geometry/position_closure_m",
+        "geometry/tangent_closure_norm"
+      ]
+    }
+  ],
+  "agent_cof_comparison": {
+    "path": "analysis/001-match/analysis_summary.md",
+    "sha256": "22755136de1cd275971727b6431153877604183f171f2af6151a8b7538145699",
+    "verified": "Reported OPALX full tunes match native values at the displayed 12 decimal places."
+  },
+  "supplied_attachments": [
+    {
+      "name": "cell.json",
+      "registered_sha256": "19ff08956edc1dd10edf9413d15f719c0a9a72149e943581b0d41d17aedfa858",
+      "staged_sha256": "19ff08956edc1dd10edf9413d15f719c0a9a72149e943581b0d41d17aedfa858",
+      "archived_sha256": "19ff08956edc1dd10edf9413d15f719c0a9a72149e943581b0d41d17aedfa858"
+    },
+    {
+      "name": "theory.md",
+      "registered_sha256": "07b17beb6fca8d780d2597d77b404c386822905142095d00693a133c21e18043",
+      "staged_sha256": "07b17beb6fca8d780d2597d77b404c386822905142095d00693a133c21e18043",
+      "archived_sha256": "07b17beb6fca8d780d2597d77b404c386822905142095d00693a133c21e18043"
+    }
+  ],
+  "prompt_review": {
+    "archive_path": "prompt/request.md",
+    "archive_sha256": "c1805a2a2082cc44a7b8ed01ca975f57d1c8eb485120e74b361e94fe564462ca",
+    "registered_sha256": "f0348e2dfafe6c8fa2a37f853e9db3124984e0712b341fe02a6eb73d8612843a",
+    "archive_change": "agent paraphrased the archived prompt",
+    "action": "Original archive unchanged; map byte-exact staged original copied into evaluator-review."
+  },
+  "native_user_prompt_verified": true,
+  "raw_cof": {
+    "path": "simulations/001-matched/results/closed-orbit.json",
+    "sha256": "a5fad6377d3ae38330b775f353f502968f402d8aee35cc788a70988b6ff7c682"
+  },
+  "scope": "Agent model fields and maps copied exactly with source pointers/hashes; only labelled tangent-norm conversions. Baseline equals supplied cell; matched design changes only allowed drift lengths and quadrupole strengths. Native COF numbers and full tune branches retained. Submitted/retrieved decks identical."
+}

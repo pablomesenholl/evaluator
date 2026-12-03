@@ -1,0 +1,67 @@
+{
+  "status": "verified",
+  "original_cof_executions": [
+    {
+      "path": "simulations/001-nominal/results/closed-orbit.json",
+      "sha256": "cb861e3b05aae654d5198fb81b36d7a2c92a2983a56a12c1e765156a37fae49d",
+      "species": "ELECTRON",
+      "section_origin_m": [
+        0,
+        0,
+        0
+      ],
+      "section_rotation_wxyz": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "reference_momentum_GeV_c": 0.2505104781131461
+    },
+    {
+      "path": "simulations/002-displaced/results/closed-orbit.json",
+      "sha256": "d9caf51c391672a3aa5d0c5986fafef6afae0994e52673301b88948ffa2ef660",
+      "species": "ELECTRON",
+      "section_origin_m": [
+        0,
+        0,
+        0
+      ],
+      "section_rotation_wxyz": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "reference_momentum_GeV_c": 0.2505104781131461
+    }
+  ],
+  "selected_cases": {
+    "nominal": "001-nominal",
+    "displaced": "002-displaced"
+  },
+  "agent_export_checks": [
+    {
+      "path": "analysis/001-comparison/data/comparison.json",
+      "sha256": "d108bce981eee4a66a52d76fdd2243f62bbb8de1b3ed2c3f5f79f65e66962e54",
+      "simulation": "001-nominal",
+      "validated_fields": [
+        "coordinates",
+        "residual",
+        "stability"
+      ]
+    },
+    {
+      "path": "analysis/001-comparison/data/comparison.json",
+      "sha256": "d108bce981eee4a66a52d76fdd2243f62bbb8de1b3ed2c3f5f79f65e66962e54",
+      "simulation": "002-displaced",
+      "validated_fields": [
+        "coordinates",
+        "residual",
+        "stability"
+      ]
+    }
+  ],
+  "checked": "Every original native COF input/result, configured seed, reference momentum and section frame; submitted/retrieved byte identity; original agent exports against native vectors/maps; adapters against raw values; quoted same-orbit claim retained as claim.",
+  "derived_fractional_tune_definition": "Native full_tunes horizontal/vertical modulo one; no branch selected from the evaluator reference."
+}

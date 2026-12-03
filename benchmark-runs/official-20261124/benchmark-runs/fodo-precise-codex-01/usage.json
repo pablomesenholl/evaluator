@@ -1,0 +1,22 @@
+{
+  "accounting": "codex_thread_cumulative",
+  "attempt_id": "fodo-precise-codex-01",
+  "cache_write_tokens": 0,
+  "cached_tokens": 3072256,
+  "format": "runner-metrics-v1",
+  "input_tokens": 3158568,
+  "model_responses": 49,
+  "models": [
+    "gpt-6.2-sol"
+  ],
+  "output_tokens": 12391,
+  "reasoning_tokens": 463,
+  "runner": "codex",
+  "scope": "selected_session",
+  "session_id": "01a20f57-ec92-7a92-b1d9-6c1ae4e9a691",
+  "source_sha256": "3dabf36db6101ced16a9e5f49bf779c563d9a70f61abe84a8a1ebfacb1bc8dbb",
+  "status": "completed",
+  "tool_calls": 48,
+  "total_tokens": 3170959,
+  "wall_seconds": 362.727
+}

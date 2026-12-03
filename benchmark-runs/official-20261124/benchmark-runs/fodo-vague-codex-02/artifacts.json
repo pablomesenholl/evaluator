@@ -1,0 +1,19 @@
+{
+  "analysis_root": "simulations/002-comment-syntax/analysis/001-linear-comparison",
+  "benchmark": "fodo-no-spacecharge-vague",
+  "files": {
+    "manifest": "manifest.json"
+  },
+  "opalx_jobs": [
+    "6874ff911b24fc20"
+  ],
+  "opalx_timings": {
+    "6874ff911b24fc20": "simulations/002-comment-syntax/results/timing.dat"
+  },
+  "run_files": {
+    "final_report": "scientific-reports/build-v1/report.pdf",
+    "matching": "simulations/002-comment-syntax/progress/match.json",
+    "study_record": "progress/study.md"
+  },
+  "run_id": "proton-fodo-20261129T132415Z"
+}

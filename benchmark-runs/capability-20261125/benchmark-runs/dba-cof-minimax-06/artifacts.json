@@ -1,0 +1,12 @@
+{
+  "benchmark": "dba-cof",
+  "run_id": "closed-orbit-six-cell-ring-20261126T195238Z",
+  "analysis_root": "analysis/001-closed-orbit-comparison",
+  "files": {
+    "manifest": "manifest.json"
+  },
+  "run_files": {
+    "study_record": "progress/study.md"
+  },
+  "mapping_origin": "Manual draft after automatic mapping rejected analyzer export schema; see mapping-error.txt."
+}

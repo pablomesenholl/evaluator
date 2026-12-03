@@ -1,0 +1,65 @@
+{
+  "analysis_root": "simulations/001-fodo-cell/analysis/001-fodo-observables",
+  "benchmark": "fodo-no-spacecharge-precise",
+  "columns": {
+    "statistics": {
+      "emit_nx": "emit_x",
+      "emit_ny": "emit_y",
+      "mean_x": "mean_x",
+      "mean_y": "mean_y",
+      "numParticles": "numParticles",
+      "rms_x": "rms_x",
+      "rms_y": "rms_y",
+      "s": "s",
+      "xpx": "xpx",
+      "ypy": "ypy"
+    },
+    "snapshots": {
+      "s": "s_m",
+      "emit_nx": "emit_nx_m",
+      "emit_ny": "emit_ny_m",
+      "num_particles": "num_particles",
+      "status": "analysis_status"
+    }
+  },
+  "emittance_source": "statistics",
+  "files": {
+    "emittance_figure": "figures/emittance_evolution.png",
+    "envelope_figure": "figures/envelope_evolution.png",
+    "manifest": "manifest.json",
+    "statistics": "data/opalx_statistics.csv",
+    "statistics_metadata": "data/opalx_statistics.csv.metadata.json",
+    "distribution_figure": "figures/transverse_phase_space.png",
+    "snapshots": "data/dump_observables.csv"
+  },
+  "opalx_inventory_incomplete": false,
+  "parser_chains": [
+    [
+      "simulations/001-fodo-cell/progress/native-parser-6f112574ee6161dc.json"
+    ]
+  ],
+  "run_files": {
+    "final_report": "scientific-reports/build-v8/report.pdf",
+    "run_prompt": "prompt/input-prompt.md",
+    "study_record": "progress/study.md"
+  },
+  "run_id": "fodo-cell-20261126T183514Z",
+  "attempt_id": "fodo-precise-minimax-03",
+  "runner": "minimax",
+  "session_id": "mvs_c5e47bd91522468db68ef539a672a7ef",
+  "workflow_status": "completed",
+  "opalx_jobs": [
+    "09ebf35c999378bf"
+  ],
+  "opalx_timings": {
+    "09ebf35c999378bf": "simulations/001-fodo-cell/results/timing.dat"
+  },
+  "units": {
+    "snapshots": {
+      "s_m": "m",
+      "emit_nx_m": "m",
+      "emit_ny_m": "m",
+      "num_particles": "1"
+    }
+  }
+}

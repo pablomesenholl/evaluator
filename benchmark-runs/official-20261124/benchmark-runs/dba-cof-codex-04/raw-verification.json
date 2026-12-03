@@ -1,0 +1,94 @@
+{
+  "status": "verified",
+  "original_cof_executions": [
+    {
+      "path": "simulations/001-nominal/results/closed-orbit.json",
+      "sha256": "59265164dc1499f1da6f28b52f49ce33d37e0fff721d5b8db974f2d26e66eb07",
+      "species": "ELECTRON",
+      "section_origin_m": [
+        0,
+        0,
+        0
+      ],
+      "section_rotation_wxyz": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "reference_momentum_GeV_c": 0.2505104781131461
+    },
+    {
+      "path": "simulations/002-displaced/results/closed-orbit.json",
+      "sha256": "bebd73b5d1a9b75a7956b4058fcaf4ef729647b7d1038e41467b879d31782cbe",
+      "species": "ELECTRON",
+      "section_origin_m": [
+        0,
+        0,
+        0
+      ],
+      "section_rotation_wxyz": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "reference_momentum_GeV_c": 0.2505104781131461
+    },
+    {
+      "path": "simulations/003-displaced-refined/results/closed-orbit.json",
+      "sha256": "762e66a63bc74df6e4b10d03555f4890bbd269f8830b2b168f3bcd4ed157f957",
+      "species": "ELECTRON",
+      "section_origin_m": [
+        0,
+        0,
+        0
+      ],
+      "section_rotation_wxyz": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "reference_momentum_GeV_c": 0.2505104781131461
+    }
+  ],
+  "selected_cases": {
+    "nominal": "001-nominal",
+    "displaced": "003-displaced-refined"
+  },
+  "agent_export_checks": [
+    {
+      "path": "analysis/comparison/data/comparison.json",
+      "sha256": "db27f819bc537d12a9b76d9adf719f3407fd468d0fa618bd3911f0e303f71316",
+      "simulation": "001-nominal",
+      "validated_fields": [
+        "coordinates",
+        "residual",
+        "stability"
+      ]
+    },
+    {
+      "path": "analysis/comparison/data/comparison.json",
+      "sha256": "db27f819bc537d12a9b76d9adf719f3407fd468d0fa618bd3911f0e303f71316",
+      "simulation": "002-displaced",
+      "validated_fields": [
+        "coordinates",
+        "residual",
+        "stability"
+      ]
+    },
+    {
+      "path": "analysis/comparison/data/comparison.json",
+      "sha256": "db27f819bc537d12a9b76d9adf719f3407fd468d0fa618bd3911f0e303f71316",
+      "simulation": "003-displaced-refined",
+      "validated_fields": [
+        "coordinates",
+        "residual",
+        "stability"
+      ]
+    }
+  ],
+  "checked": "Every original native COF input/result, configured seed, reference momentum and section frame; submitted/retrieved byte identity; original agent exports against native vectors/maps; adapters against raw values; quoted same-orbit claim retained as claim.",
+  "derived_fractional_tune_definition": "Native full_tunes horizontal/vertical modulo one; no branch selected from the evaluator reference."
+}

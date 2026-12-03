@@ -1,0 +1,19 @@
+{
+  "benchmark": "dba-lattice",
+  "files": {
+    "baseline": "analysis/001-match/data/baseline.json",
+    "manifest": "analysis/001-match/manifest.json",
+    "matched": "analysis/001-match/data/matched.json",
+    "study_record": "progress/study.md"
+  },
+  "opalx_jobs": [
+    "b03d61be5abe7188"
+  ],
+  "opalx_timings": {},
+  "parser_chains": [
+    [
+      "simulations/001-matched/progress/native-parser-0f506a0a1f028641.json"
+    ]
+  ],
+  "run_id": "six-cell-tune-match-20261129T144052Z"
+}

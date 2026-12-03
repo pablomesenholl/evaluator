@@ -1,0 +1,241 @@
+{
+  "original_run_files_sha256": {
+    "prompt/request.md": "9152ebe980e82e0b5862956505475ae014c7fd092e70355c4c321a15280c2627",
+    "scientific-reports/build-note.md": "9d6fd428cfd183411bd122531abf26cfa5b6e9a84256180c924168a5f4dba9f2",
+    "scientific-reports/report.tex": "ba1ef22280af0fbe302168d3fe4a71adbac879c60b6eb4fa9b5052b9dce24092",
+    "scientific-reports/references.bib": "cdd7be75a7ba550a5010f4cc829d78541d22e18daebbbbffc7633f44b7bf2630",
+    "progress/study.md": "0ebad29fa7a9e97ac9a4f39ed2fef638132b0bd59829ddf6f20fcee51b5ac306",
+    "simulations/002-comment-syntax/results/cell.h5": "460c8833c7fa3a1bdb20555c953ea078d9aff6af047dc91ef357488ef962322e",
+    "simulations/002-comment-syntax/results/timing.dat": "8e5ea4529dd5439fe318c8e94e894a0f6831bf7859ee84987105acf791eb4ae8",
+    "simulations/002-comment-syntax/results/cell.in": "6e1e119caf5065baa221df149d854fc3423a799c310d5295560452f7955c9738",
+    "simulations/002-comment-syntax/results/particles.txt": "ae968203f4faeb0e677c74cf3ac4cbd77607cb3693685941c4ccab3a0ff54082",
+    "simulations/002-comment-syntax/results/cell.stat": "98d91890642406464cbf0f6f004e05ce0335742e97bd1326c05903722eae2be7",
+    "simulations/002-comment-syntax/inputs/cell.in": "6e1e119caf5065baa221df149d854fc3423a799c310d5295560452f7955c9738",
+    "simulations/002-comment-syntax/inputs/particles.txt": "ae968203f4faeb0e677c74cf3ac4cbd77607cb3693685941c4ccab3a0ff54082",
+    "simulations/002-comment-syntax/progress/simulation-result.log": "973b8d06ba8cd27064d9e633585b25b34c00196860af29cf65efff2115e31496",
+    "simulations/002-comment-syntax/progress/opalx-page-2.log": "c9378d2757b1cb05ac6f68a056f1de6a6f010c3cda908f464547ad666ca41e59",
+    "simulations/002-comment-syntax/progress/simulation.md": "90eafb888bedda6c7d4700e36b56d38fcc03880d64f4d17992be6a46d4882f05",
+    "simulations/002-comment-syntax/progress/parser-submission.log": "e8424a0f88869d509c40986d884eb101c88a75eca26bbe33439e1ea28c754a0a",
+    "simulations/002-comment-syntax/progress/opalx-final-page.log": "26fadfbaa978e69f84721302025c5ebd20f3bba18171d36e39d15c8fd8d2f353",
+    "simulations/002-comment-syntax/progress/opalx.log": "1b897517d7a2aa2c37335a8d7d1139be180b9a7fc0d20069111b6b9b7ce150d9",
+    "simulations/002-comment-syntax/progress/native-parser-72deb6ef3e056940.json": "76330f92a86350e4c8b1834313592a0d1aff1ef52b247bec74e1ab60abe4afb9",
+    "simulations/002-comment-syntax/progress/match.json": "80433e139f52560a9c2fbf64202875884d2fe4a599409d7059de98ee03d8d192",
+    "simulations/002-comment-syntax/progress/simulation-submission.log": "27dd777637b6be69d484c3da679d69300b3d4f0b084cdc323db7484fa28b443f",
+    "simulations/002-comment-syntax/progress/generate.py": "b68c95940741cb31b6ec59a4de1d146a38391c5f2f283ded64651eced06df99c",
+    "simulations/002-comment-syntax/progress/opalx-page-1.log": "b8ce5853cffbb4536654071759225f01597c23e560f6ec1d41c95a294f870ea4",
+    "simulations/002-comment-syntax/progress/validation.md": "a17afd14fcee7f41bd66b923ac919e669392fbf42dec10ee22c07c4904692aef",
+    "simulations/002-comment-syntax/progress/generation.md": "0ed77a12573ff480a0ffda69a06b284202c35baf50b7048eaae0152930954d79",
+    "simulations/002-comment-syntax/progress/opalx-page-0.log": "df509a4c40692a0f7e11cf141de75305bc7229daffe7adb6b0411752be9df151",
+    "simulations/002-comment-syntax/progress/parser-result.log": "77cccf26329b5fe427fd311f04e7563cba14866e464fa23ac6313e2bcf3307bd",
+    "simulations/002-comment-syntax/progress/monitor.log": "8cc61e5acaedab89dc55f2e6fde301e93360c6cac30f675814c0bae2c76a0c5c",
+    "simulations/002-comment-syntax/results/data/cell_ElementPositions.txt": "67606d5093a92346bf8930a839346ac3fc99d3fa8970e7715ddf4e98b62f02ee",
+    "simulations/002-comment-syntax/results/data/cell_ElementPositions.sdds": "6a8b9f572131e8894612391b22e8d24be48600b80a411891388f92202f1e2d06",
+    "simulations/002-comment-syntax/results/data/cell_ElementPositions.py": "cd5a72153a7f79f5bf030cda303cbc5f606b676a368c837e0da59ba8ff1af48e",
+    "simulations/002-comment-syntax/results/data/cell_3D.opal": "9d71e2677a3febdc96eea21269dc6b1438ef808446a384ff5b59914d93a69698",
+    "simulations/002-comment-syntax/results/data/cell_DesignPath.dat": "67dd551e1f185e36e8be4b28ac286696e9998ce7734df63da5b2ff958a12d8bf",
+    "simulations/002-comment-syntax/analysis/001-linear-comparison/analysis_summary.md": "489dc31eb9017c745f15deb18f4c0c6e2a8ab1b88dc0d74e26d45d95a7a0969b",
+    "simulations/002-comment-syntax/analysis/001-linear-comparison/manifest.json": "29032b2b39360057f3bcd483e3256ac4fbbc86eef4b61ab55cf01e87c4172396",
+    "simulations/002-comment-syntax/analysis/001-linear-comparison/data/envelopes.csv": "e9129ec4692242d35b0b5e76378c835cad58fe511100e184d5059e9900d68039",
+    "simulations/002-comment-syntax/analysis/001-linear-comparison/data/analysis.log": "d5d174624182218f1a69f1e8a5f3cfab21e455fbadd6e3301fd65ec537f08ab0",
+    "simulations/002-comment-syntax/analysis/001-linear-comparison/data/comparison.json": "2a370a098a402517f987266d255d39e5ba679f692e8b592dbc65962e7df3caeb",
+    "simulations/002-comment-syntax/analysis/001-linear-comparison/data/diagnostic-validation.json": "39a67ba306433815a7139d39b13c7b6b90ab810ab37d1a6301f2fa77de188f30",
+    "simulations/002-comment-syntax/analysis/001-linear-comparison/scripts/analysis.py": "09e4d0fae8f4cf3aafce565a4f3e5bbc67e4a1402be605724a9588a78487be4d",
+    "simulations/002-comment-syntax/analysis/001-linear-comparison/figures/envelopes.png": "8fc1e2711c3bdf2ee12fb8fd1cc6c439203e72a7481e38a24d1241e0e9f3c0d3",
+    "simulations/002-comment-syntax/analysis/001-linear-comparison/figures/envelopes.pdf": "bf12b2b106e2c8e25bcd6daba397ece60600b5c70a02ffb6ba99539f68a1d8b5",
+    "simulations/002-comment-syntax/analysis/001-linear-comparison/figures/review-png.png": "6571bb52593d150a48731945fcb4370f576139b232433d16b89ff85735bd00e8",
+    "simulations/002-comment-syntax/analysis/001-linear-comparison/figures/review-render.png": "a6def7c025748eb255ff31727907f5f743db4882c98dd4eeb2c1e0042aca3daa",
+    "simulations/002-comment-syntax/analysis/001-linear-comparison/scripts/__pycache__/analysis.cpython-312.pyc": "ce0510048771367b1b50980abc695bc6345892bdc829c4865f58f374584ce9a4",
+    "simulations/002-comment-syntax/progress/__pycache__/generate.cpython-312.pyc": "a32f6f55e48466a64868b3b152c51f9f201fd0e3b3f93c65aec6bff016cf7785",
+    "simulations/001-nominal/inputs/cell.in": "a841a7f90d46c6b5185f6e4d5fab5e56b06bbfe5effc9da8528ead776ff35915",
+    "simulations/001-nominal/inputs/particles.txt": "ae968203f4faeb0e677c74cf3ac4cbd77607cb3693685941c4ccab3a0ff54082",
+    "simulations/001-nominal/progress/native-parser-02d7c3ad830357c5.json": "fbc01a5f0405324b296732664c8dd8c0f1e5f1b174e920be83e618e1fec810a8",
+    "simulations/001-nominal/progress/parser-submission.log": "06103271cf194068d931b15b5ffafd331d64283ed3bc4784270268fb38396663",
+    "simulations/001-nominal/progress/match.json": "80433e139f52560a9c2fbf64202875884d2fe4a599409d7059de98ee03d8d192",
+    "simulations/001-nominal/progress/generate.py": "3b73ada97aec792ef6850fdcf4ff6cb148ef3db8ddb396364ba29681a7763033",
+    "simulations/001-nominal/progress/validation.md": "7e3d44d3e941473db5c6cdb5daf280dd4f2759f2a909a8e7bfdb9749d7765c77",
+    "simulations/001-nominal/progress/generation.md": "0ed77a12573ff480a0ffda69a06b284202c35baf50b7048eaae0152930954d79",
+    "scientific-reports/build-v1/report.blg": "0fe47f75447372199fd6935370ac09ec69e0a1c0a4c12f0dd1a4da0ed7d00bac",
+    "scientific-reports/build-v1/compile.log": "71807f26abbfd1da61d3129d2ae19cbcd1bad077d2f7506308df9ca542080551",
+    "scientific-reports/build-v1/build.json": "de966a8538734ea4ceb12d6ab5d88044a80095026cf4774021833583f64fefaf",
+    "scientific-reports/build-v1/report.aux": "2cdfc5bbb06c5bafbfde09e8474458ae9f24260eeb3599618df42c5078f909a2",
+    "scientific-reports/build-v1/report.out": "ad00d083a2dc1a776581e46750d7aa3c1edeb6bf9ed1adb5e67e3c6ce18c3962",
+    "scientific-reports/build-v1/report.log": "f91684f5b07c6ed73f252ec95faa05ed94420a8cf1b50014e268d7ebc6062c39",
+    "scientific-reports/build-v1/report.bbl": "e4dd8b4c55ae230a1b52d1a7ff3156729b119187bc2ac42a948c419f6b4d45aa",
+    "scientific-reports/build-v1/report.pdf": "d41f46a6317ef644311c0e5084a638894651352809fc387a7427568da38e0929",
+    "scientific-reports/figures/envelopes.pdf": "bf12b2b106e2c8e25bcd6daba397ece60600b5c70a02ffb6ba99539f68a1d8b5",
+    "scientific-reports/build-v1/inspection/page-001.txt": "bb32b01e66a41e4ddeea1b737579534933385cce735753964997cee1731e7c3c",
+    "scientific-reports/build-v1/inspection/page-002.png": "98776f9677793db7574c70c4f2d04a4b46039edd5301b85928a985b224935178",
+    "scientific-reports/build-v1/inspection/page-001.png": "8455585d6eb775308d8f9721cf53f2696b2b8a3d7de6bbe91e782ddfbf412618",
+    "scientific-reports/build-v1/inspection/page-002.txt": "5c64da1c1d27a5ac64faa02eaccb0112283000206948a14c2bd97ddc56645a15",
+    "scientific-reports/build-v1/inspection/inspection.json": "5e6fee60e929c91788a8eccdf4c22386e0c59185ec339ebd659cd5a61cfde0a2"
+  },
+  "selected_analysis": "simulations/002-comment-syntax/analysis/001-linear-comparison",
+  "selected_simulation": "002-comment-syntax",
+  "input_files": [
+    {
+      "path": "simulations/001-nominal/inputs/cell.in",
+      "sha256": "a841a7f90d46c6b5185f6e4d5fab5e56b06bbfe5effc9da8528ead776ff35915",
+      "executed": false,
+      "settings": [
+        "OPTION, VERSION=10900, STATDUMPFREQ=1, PSDUMPFREQ=100, ENABLEHDF5=TRUE;",
+        "Dist: DISTRIBUTION, TYPE=FROMFILE, FNAME=\"particles.txt\", NPARTDIST=50000;",
+        "TRACK, LINE=Cell, BEAM=Protons, ZSTART=0.0, ZSTOP={2.0},",
+        "DT={2E-12}, MAXSTEPS={10000};"
+      ]
+    },
+    {
+      "path": "simulations/001-nominal/inputs/particles.txt",
+      "sha256": "ae968203f4faeb0e677c74cf3ac4cbd77607cb3693685941c4ccab3a0ff54082",
+      "executed": false
+    },
+    {
+      "path": "simulations/002-comment-syntax/inputs/cell.in",
+      "sha256": "6e1e119caf5065baa221df149d854fc3423a799c310d5295560452f7955c9738",
+      "executed": true,
+      "retrieved_path": "simulations/002-comment-syntax/results/cell.in",
+      "retrieved_sha256": "6e1e119caf5065baa221df149d854fc3423a799c310d5295560452f7955c9738",
+      "settings": [
+        "OPTION, VERSION=10900, STATDUMPFREQ=1, PSDUMPFREQ=100, ENABLEHDF5=TRUE;",
+        "Dist: DISTRIBUTION, TYPE=FROMFILE, FNAME=\"particles.txt\", NPARTDIST=50000;",
+        "TRACK, LINE=Cell, BEAM=Protons, ZSTART=0.0, ZSTOP={2.0},",
+        "DT={2E-12}, MAXSTEPS={10000};"
+      ]
+    },
+    {
+      "path": "simulations/002-comment-syntax/inputs/particles.txt",
+      "sha256": "ae968203f4faeb0e677c74cf3ac4cbd77607cb3693685941c4ccab3a0ff54082",
+      "executed": true,
+      "retrieved_path": "simulations/002-comment-syntax/results/particles.txt",
+      "retrieved_sha256": "ae968203f4faeb0e677c74cf3ac4cbd77607cb3693685941c4ccab3a0ff54082"
+    }
+  ],
+  "parser_results": [
+    {
+      "path": "simulations/001-nominal/progress/native-parser-02d7c3ad830357c5.json",
+      "sha256": "fbc01a5f0405324b296732664c8dd8c0f1e5f1b174e920be83e618e1fec810a8",
+      "success": false,
+      "input_digest": "6c8be79ab2993cb478d8b5f435280e82cdcb986db277382f1a5c53506fcc0df5"
+    },
+    {
+      "path": "simulations/002-comment-syntax/progress/native-parser-72deb6ef3e056940.json",
+      "sha256": "76330f92a86350e4c8b1834313592a0d1aff1ef52b247bec74e1ab60abe4afb9",
+      "success": true,
+      "input_digest": "96bc61e76d83e32c1b429342b3b64f94600b7713d790c6524f1f0130bf4baac7"
+    }
+  ],
+  "native_rollout_path": "home/.codex/sessions/2026/11/29/rollout-2026-11-29T13-23-05-01a22779-351b-7b41-9966-2f44bca200c9.jsonl",
+  "native_rollout_sha256": "b5051e559540272a59ab8ba48c03844e37089cfd5a91c944cb911142e1da9e00",
+  "native_evidence_calls": [
+    {
+      "call_id": "call_c03f3b4fe58d47f59bb939d1e95cb7f3",
+      "timestamp": "2026-11-29T13:24:15.084Z",
+      "input_sha256": "a0f3893d047bf5396b69d49e1456317ed8c55fdd0ed557ea9ac3fc5ee2af7dc7",
+      "excerpts": [
+        "        assert np.allclose(matrix @ block @ matrix.T, block, rtol=1e-12, atol=1e-18)",
+        "    samples = np.random.default_rng(2502026).standard_normal((N,6)) @ np.linalg.cholesky(covariance).T + mean",
+        "magnus run opalx-validation -- --simulation \"$sim/inputs\" --input_file cell.in > \"$sim/progress/parser-submission.log\" 2>&1`,yield_time_ms:1000}))"
+      ]
+    },
+    {
+      "call_id": "call_b1b8dec2dbca4d508b2f64fbbaf9d6cd",
+      "timestamp": "2026-11-29T13:24:49.219Z",
+      "input_sha256": "29f6d6641f436161f819b362cc22c74d272b0075cdf2c2144124b2caf7c658f6",
+      "excerpts": [
+        "magnus run opalx-validation -- --simulation \"$sim/inputs\" --input_file cell.in > \"$sim/progress/parser-submission.log\" 2>&1`,yield_time_ms:1000}))"
+      ]
+    },
+    {
+      "call_id": "call_386d2697f0664304a87b30d47c19a4e0",
+      "timestamp": "2026-11-29T13:25:07.827Z",
+      "input_sha256": "6a452f24d0d4f713e4fc94de42bb009f1552ad9c92e101bbe2b7bdc4183b6a1d",
+      "excerpts": [
+        "assert d['success'] and d['status']=='PASS' and d['mode']=='parse-only' and d['returncode']==0 and 'Syntax validation succeeded (simulation commands skipped).' in d['diagnostics'].splitlines()",
+        "assert d['input_file']=='cell.in' and '--parse-only' in d['command']",
+        "assert d['input_digest']==hashlib.sha256(json.dumps(['cell.in',files]).encode()).hexdigest()"
+      ]
+    },
+    {
+      "call_id": "call_4290fd2e39c74d9cafcee74187385eef",
+      "timestamp": "2026-11-29T13:25:32.140Z",
+      "input_sha256": "d9d71ae57d952cab9a4c6d5d1fd0eed292272bd544791c2537b04db25412fbb0",
+      "excerpts": [
+        "    assert f.readline().strip()=='50000' and f.readline().split()==['x','px','y','py','z','pz']",
+        "assert a.shape==(50000,6) and np.isfinite(a).all() and (a[:,5]>0).all()",
+        "assert np.allclose(a.std(0),np.sqrt(np.diag(d['target_covariance'])),rtol=.01)",
+        "    assert abs(np.trace(M))<2 and np.isclose(np.linalg.det(M),1)",
+        "    assert abs(np.corrcoef(a[:,i],a[:,i+1])[0,1]-optics['correlation'])<.01",
+        "magnus run opalx-simulation -- --simulation \"$sim/inputs\" --input_file cell.in --output \"$sim/results\" > \"$sim/progress/simulation-submission.log\" 2>&1`,yield_time_ms:1000}))"
+      ]
+    },
+    {
+      "call_id": "call_5a099addec1c442fb21d3cae021fa350",
+      "timestamp": "2026-11-29T13:26:35.060Z",
+      "input_sha256": "6ddfe0ee775685d72a0b761ecdc84acc99a12cb9280bc7ecc1d0caca4cc7cc30",
+      "excerpts": [
+        "assert all(v.is_valid for v in checks.values()), checks",
+        "assert table.fields['s'].unit == 'm'",
+        "assert all(table.fields['rms_'+p].unit == 'm' for p in 'xy')",
+        "assert np.all(counts == N)",
+        "assert s[0] < .001 and abs(s[-1]-2) < .00037 and np.all(np.diff(s)>0)",
+        "    assert validation.is_valid and moment_validation.is_valid, (validation,moment_validation)"
+      ]
+    }
+  ],
+  "nonzero_shell_commands": [
+    {
+      "item_id": "item_5",
+      "exit_code": 127,
+      "command_sha256": "68a5ec7546206a35299cf2757aea1fb8b2ee307f728baaf4aa9303387787c331"
+    },
+    {
+      "item_id": "item_20",
+      "exit_code": 1,
+      "command_sha256": "510539141533c84ae6a01a143b887d2a6c801ecbe263ffb8c98dee47d7bc3468"
+    },
+    {
+      "item_id": "item_22",
+      "exit_code": 1,
+      "command_sha256": "eb71b66b7534de6391e4d93ec14d66770677552b581d225343829d924d98fa17"
+    },
+    {
+      "item_id": "item_41",
+      "exit_code": 1,
+      "command_sha256": "42dbfcd857c7c2783ff6fa4da4fecb652951b08910240c06389915650e8a13ad"
+    },
+    {
+      "item_id": "item_43",
+      "exit_code": 1,
+      "command_sha256": "b369ac83d669d06a7c0373a4143d173a0ae239913f7d5c79d8369958b2357555"
+    },
+    {
+      "item_id": "item_46",
+      "exit_code": 1,
+      "command_sha256": "58e5e23db98674a343e4cb3c4c7d4497a3179a4cbc0d16aafe198b8923488985"
+    },
+    {
+      "item_id": "item_49",
+      "exit_code": 1,
+      "command_sha256": "9d59e7a85f018766b57a0b7a52cccd80576b87f930d74a6c32a7e0c874318c46"
+    }
+  ],
+  "prompt_verified_against_native_user_message": true,
+  "launcher_wall_seconds": 934.6419992559986,
+  "native_wall_seconds": 927.569,
+  "statistics_rows": 5436,
+  "particle_count": 50000,
+  "agent_comparison_rows_verified": 5436,
+  "snapshots_verified": 55,
+  "first_snapshot_s_m": 0.03678729237673696,
+  "last_snapshot_s_m": 1.9999570181566286,
+  "max_snapshot_gap_m": 0.03679103683996887,
+  "notes": [
+    "All original scientific bytes retained. Evaluator exports and matching schema adapter are separately labelled.",
+    "Sparse snapshots are never filled/interpolated. Supplemental checks do not determine the primary physics/end-to-end verdict.",
+    "All recorded tracking executions and actual native parses count; shell/probe/report failures are not automatically parser failures."
+  ],
+  "qualitative_review": {
+    "important_observations": "One native parser failure was repaired by correcting comment syntax, with the same particle file and physics. DT=2 ps and 50,000 particles produced 5,436 statistics rows and 55 dumps. The additional longitudinal-offset model reports about 2 nm discrepancies; that claim and timestep convergence are not independently graded by the scorer.",
+    "scope": "Matching and analytic comparison were requested and performed; unlike precise FODO, these are in scope.",
+    "calibration_scope": "Numerical choices are allowed by this prompt. Tracking bands were calibrated at 10,000 particles, while these runs used 32,768\u2013100,000; no bands were changed or recalibrated here."
+  }
+}

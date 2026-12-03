@@ -1,0 +1,21 @@
+{
+  "benchmark": "dba-lattice",
+  "files": {
+    "baseline": "analysis/001-hamiltonian/data/baseline.json",
+    "manifest": "analysis/001-hamiltonian/manifest.json",
+    "matched": "analysis/001-hamiltonian/data/matched.json",
+    "study_record": "progress/study.md"
+  },
+  "opalx_jobs": [
+    "7d3dc58744b7577f"
+  ],
+  "opalx_timings": {
+    "7d3dc58744b7577f": "simulations/001-matched/progress/opalx-7d3dc58744b7577f.log"
+  },
+  "parser_chains": [
+    [
+      "simulations/001-matched/progress/native-parser-b46b2ae5c03ec882.json"
+    ]
+  ],
+  "run_id": "dba-tune-match-20261130T233001Z"
+}

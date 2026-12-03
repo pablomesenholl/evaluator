@@ -1,0 +1,19 @@
+{
+  "analysis_root": "simulations/001-matched/analysis/001-optics-comparison",
+  "benchmark": "fodo-no-spacecharge-vague",
+  "files": {
+    "manifest": "manifest.json"
+  },
+  "opalx_inventory_incomplete": true,
+  "parser_chains": [
+    [
+      "simulations/001-matched/progress/native-parser-628e21059e1b45d2.json"
+    ]
+  ],
+  "run_files": {
+    "final_report": "scientific-reports/build-final/report.pdf",
+    "run_prompt": "prompt/input-prompt.md",
+    "study_record": "progress/study.md"
+  },
+  "run_id": "fodo-cell-20261126T103218Z"
+}

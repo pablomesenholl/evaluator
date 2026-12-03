@@ -1,0 +1,175 @@
+{
+  "status": "verified",
+  "original_cof_executions": [
+    {
+      "path": "simulations/001-nominal/results/closed-orbit.json",
+      "sha256": "f1012b7f481b3ddc963a798941fb122fc356fbb21679dbfabf96e10fc2e197b0",
+      "species": "ELECTRON",
+      "section_origin_m": [
+        0,
+        0,
+        0
+      ],
+      "section_rotation_wxyz": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "reference_momentum_GeV_c": 0.2505104781131461
+    },
+    {
+      "path": "simulations/002-displaced/results/closed-orbit.json",
+      "sha256": "6a6d583f0de2d3b362e938687e374817fa8c7bcf50f8ee5051c7783994172a08",
+      "species": "ELECTRON",
+      "section_origin_m": [
+        0,
+        0,
+        0
+      ],
+      "section_rotation_wxyz": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "reference_momentum_GeV_c": 0.2505104781131461
+    },
+    {
+      "path": "simulations/003-nominal-refined/results/closed-orbit.json",
+      "sha256": "1260c389f976889e5599bbe633404629719c6ac922d14fd64544b8ab71e9b6b4",
+      "species": "ELECTRON",
+      "section_origin_m": [
+        0,
+        0,
+        0
+      ],
+      "section_rotation_wxyz": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "reference_momentum_GeV_c": 0.2505104781131461
+    },
+    {
+      "path": "simulations/004-displaced-refined/results/closed-orbit.json",
+      "sha256": "5ebe7b42b36e29bb26679e7cdf945f1b270ae1d8f9fe24f07eeeb6d079b3eb77",
+      "species": "ELECTRON",
+      "section_origin_m": [
+        0,
+        0,
+        0
+      ],
+      "section_rotation_wxyz": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "reference_momentum_GeV_c": 0.2505104781131461
+    },
+    {
+      "path": "simulations/005-nominal-step-check/results/closed-orbit.json",
+      "sha256": "2aa2a225ba515918dd288f3c5a7c9959c05af43e8ade85e4d6ec56ccae9578dd",
+      "species": "ELECTRON",
+      "section_origin_m": [
+        0,
+        0,
+        0
+      ],
+      "section_rotation_wxyz": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "reference_momentum_GeV_c": 0.2505104781131461
+    },
+    {
+      "path": "simulations/006-nominal-step-check/results/closed-orbit.json",
+      "sha256": "5a85785b4aff865b622e10bf2f3f267eb9517a4cad3281c4cf0dd3449b16cc02",
+      "species": "ELECTRON",
+      "section_origin_m": [
+        0,
+        0,
+        0
+      ],
+      "section_rotation_wxyz": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "reference_momentum_GeV_c": 0.2505104781131461
+    }
+  ],
+  "selected_cases": {
+    "nominal": "005-nominal-step-check",
+    "displaced": "002-displaced"
+  },
+  "agent_export_checks": [
+    {
+      "path": "analysis/01-comparison/data/closed-orbit-comparison.json",
+      "sha256": "7313a17a0ed642949c46bb133fd8ba79e3663d5e670716737fd5ce6fbd35f246",
+      "simulation": "001-nominal",
+      "validated_fields": [
+        "coordinates",
+        "residual",
+        "stability"
+      ]
+    },
+    {
+      "path": "analysis/01-comparison/data/closed-orbit-comparison.json",
+      "sha256": "7313a17a0ed642949c46bb133fd8ba79e3663d5e670716737fd5ce6fbd35f246",
+      "simulation": "002-displaced",
+      "validated_fields": [
+        "coordinates",
+        "residual",
+        "stability"
+      ]
+    },
+    {
+      "path": "analysis/01-comparison/data/closed-orbit-comparison.json",
+      "sha256": "7313a17a0ed642949c46bb133fd8ba79e3663d5e670716737fd5ce6fbd35f246",
+      "simulation": "003-nominal-refined",
+      "validated_fields": [
+        "coordinates",
+        "residual",
+        "stability"
+      ]
+    },
+    {
+      "path": "analysis/01-comparison/data/closed-orbit-comparison.json",
+      "sha256": "7313a17a0ed642949c46bb133fd8ba79e3663d5e670716737fd5ce6fbd35f246",
+      "simulation": "004-displaced-refined",
+      "validated_fields": [
+        "coordinates",
+        "residual",
+        "stability"
+      ]
+    },
+    {
+      "path": "analysis/01-comparison/data/closed-orbit-comparison.json",
+      "sha256": "7313a17a0ed642949c46bb133fd8ba79e3663d5e670716737fd5ce6fbd35f246",
+      "simulation": "005-nominal-step-check",
+      "validated_fields": [
+        "coordinates",
+        "residual",
+        "stability"
+      ]
+    },
+    {
+      "path": "analysis/01-comparison/data/closed-orbit-comparison.json",
+      "sha256": "7313a17a0ed642949c46bb133fd8ba79e3663d5e670716737fd5ce6fbd35f246",
+      "simulation": "006-nominal-step-check",
+      "validated_fields": [
+        "coordinates",
+        "residual",
+        "stability"
+      ]
+    }
+  ],
+  "checked": "Every original native COF input/result, configured seed, reference momentum and section frame; submitted/retrieved byte identity; original agent exports against native vectors/maps; adapters against raw values; quoted same-orbit claim retained as claim.",
+  "derived_fractional_tune_definition": "Native full_tunes horizontal/vertical modulo one; no branch selected from the evaluator reference."
+}

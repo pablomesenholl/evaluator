@@ -1,0 +1,11 @@
+{
+  "benchmark": "fodo-no-spacecharge-vague",
+  "run_id": "matched-proton-cell-20261130T222845Z",
+  "analysis_root": ".",
+  "files": {
+    "manifest": "analysis/linear-optics/manifest.json",
+    "matching": "analysis/linear-optics/data/match.json",
+    "analytic_curve": "analysis/linear-optics/data/envelope.csv"
+  },
+  "mapping_provenance": "Manual initial draft after automatic mapper rejected shared run-level analysis layout; see mapping-log.txt. Not an automatic mapping result."
+}

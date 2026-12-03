@@ -1,0 +1,227 @@
+{
+  "scope": "Saved COF outputs and input statements; counts are not Newton iterations or guaranteed complete history if results were overwritten.",
+  "inputs": [
+    {
+      "simulation": "001-nominal",
+      "source": "simulations/001-nominal/inputs/main.in",
+      "sha256": "7f951da47148a77cfdff89cc9723d901f4bb46249c531565669c313c1fab1e2f",
+      "cof_statement_count": 1,
+      "cof_statements": [
+        "\n\n\n\n\n\n\nic: COF, LINE=LATTICE, BEAM=BEAM1,\n    DT=5e-12, MAXSTEPS=40000, MAXPATH=40.0, TIMEINTEGRATOR=\"DOP853\",\n    METHOD=\"NEWTON\", DIMENSION=4, JACOBIAN=\"CENTRAL\",\n    X=0.0, PX=0.0, Y=0.0, PY=0.0,\n    FDSTEP={3e-5,U0*3e-5,3e-5,U0*3e-5},\n    SCALES={1,U0,1,U0},\n    XTOL=1e-10, PTOL=1e-10, MAXIT=20,\n    OUTPUT=\"closed-orbit.json\";"
+      ]
+    },
+    {
+      "simulation": "002-displaced",
+      "source": "simulations/002-displaced/inputs/main.in",
+      "sha256": "3faea3bdb86753661af645955c4c079fb5f09e56e4ea681091710813ac68edd7",
+      "cof_statement_count": 1,
+      "cof_statements": [
+        "\n\n\n\n\n\n\n\nic: COF, LINE=LATTICE, BEAM=BEAM1,\n    DT=5e-12, MAXSTEPS=40000, MAXPATH=40.0, TIMEINTEGRATOR=\"DOP853\",\n    METHOD=\"NEWTON\", DIMENSION=4, JACOBIAN=\"CENTRAL\",\n    X=0.0001, PX=0.001, Y=0.0001, PY=0.001,\n    FDSTEP={3e-5,U0*3e-5,3e-5,U0*3e-5},\n    SCALES={1,U0,1,U0},\n    XTOL=1e-10, PTOL=1e-10, MAXIT=20,\n    OUTPUT=\"closed-orbit.json\";"
+      ]
+    },
+    {
+      "simulation": "003-displaced-mrad",
+      "source": "simulations/003-displaced-mrad/inputs/main.in",
+      "sha256": "2872269ec8bbbcae934c507c9b7ac081e8ef050fbced4752a7dbf49f834cd675",
+      "cof_statement_count": 1,
+      "cof_statements": [
+        "\n\n\n\n\n\n\n\nic: COF, LINE=LATTICE, BEAM=BEAM1,\n    DT=5e-12, MAXSTEPS=40000, MAXPATH=40.0, TIMEINTEGRATOR=\"DOP853\",\n    METHOD=\"NEWTON\", DIMENSION=4, JACOBIAN=\"CENTRAL\",\n    X=0.0001, PX=0.4902367766374981, Y=0.0001, PY=0.4902367766374981,\n    FDSTEP={3e-5,U0*3e-5,3e-5,U0*3e-5},\n    SCALES={1,U0,1,U0},\n    XTOL=1e-10, PTOL=1e-10, MAXIT=20,\n    OUTPUT=\"closed-orbit.json\";"
+      ]
+    },
+    {
+      "simulation": "004-dt-half",
+      "source": "simulations/004-dt-half/inputs/main.in",
+      "sha256": "fe0ceaec0cc45a1b870ec17c2a36c553b19451689d8eaa8ca5c985cef11a5d44",
+      "cof_statement_count": 1,
+      "cof_statements": [
+        "\n\n\n\n\n\n\nic: COF, LINE=LATTICE, BEAM=BEAM1,\n    DT=2.5e-12, MAXSTEPS=80000, MAXPATH=40.0, TIMEINTEGRATOR=\"DOP853\",\n    METHOD=\"NEWTON\", DIMENSION=4, JACOBIAN=\"CENTRAL\",\n    X=0.0, PX=0.0, Y=0.0, PY=0.0,\n    FDSTEP={3e-5,U0*3e-5,3e-5,U0*3e-5},\n    SCALES={1,U0,1,U0},\n    XTOL=1e-10, PTOL=1e-10, MAXIT=20,\n    OUTPUT=\"closed-orbit.json\";"
+      ]
+    },
+    {
+      "simulation": "005-fdstep-half",
+      "source": "simulations/005-fdstep-half/inputs/main.in",
+      "sha256": "fc9b0733fd31483fc111df722daf46cf0579c988d47b621d8852637cfea0b1f4",
+      "cof_statement_count": 1,
+      "cof_statements": [
+        "\n\n\n\n\n\n\nic: COF, LINE=LATTICE, BEAM=BEAM1,\n    DT=5e-12, MAXSTEPS=40000, MAXPATH=40.0, TIMEINTEGRATOR=\"DOP853\",\n    METHOD=\"NEWTON\", DIMENSION=4, JACOBIAN=\"CENTRAL\",\n    X=0.0, PX=0.0, Y=0.0, PY=0.0,\n    FDSTEP={1.5e-5,U0*1.5e-5,1.5e-5,U0*1.5e-5},\n    SCALES={1,U0,1,U0},\n    XTOL=1e-10, PTOL=1e-10, MAXIT=20,\n    OUTPUT=\"closed-orbit.json\";"
+      ]
+    }
+  ],
+  "cof_results": [
+    {
+      "simulation": "001-nominal",
+      "source": "simulations/001-nominal/results/closed-orbit.json",
+      "sha256": "098284280342369419997ae348f4d06faf6fe319290ab740a7e893ec54551b8c",
+      "converged": true,
+      "stability": "STABLE",
+      "dt_s": 5.000000000000001e-12,
+      "coordinates": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "residual": [
+        2.438157951542457e-13,
+        -3.0404546318475697e-11,
+        0,
+        0
+      ],
+      "full_tunes": {
+        "horizontal": 0.7701075706283753,
+        "vertical": 1.689536396824867
+      },
+      "fractional_modes": [
+        {
+          "tune": 0.22989242937162463,
+          "complement": 0.7701075706283753
+        },
+        {
+          "tune": 0.31046360317513316,
+          "complement": 0.6895363968248669
+        }
+      ],
+      "relative_energy_drift": -8.016951938382791e-15
+    },
+    {
+      "simulation": "002-displaced",
+      "source": "simulations/002-displaced/results/closed-orbit.json",
+      "sha256": "53cba0aae5bd155d1fea52643e263d2e574ce719e2a45642a167fd8748c21be2",
+      "converged": true,
+      "stability": "STABLE",
+      "dt_s": 5.000000000000001e-12,
+      "coordinates": [
+        -2.6152493803738614e-13,
+        1.8151967640201532e-11,
+        -2.331900289560972e-18,
+        9.80764136867087e-16
+      ],
+      "residual": [
+        -9.228902107305036e-14,
+        -2.694898101677125e-11,
+        -7.17083589281652e-20,
+        -1.9479897023189485e-15
+      ],
+      "full_tunes": {
+        "horizontal": 0.7701075685458965,
+        "vertical": 1.6895363968251862
+      },
+      "fractional_modes": [
+        {
+          "tune": 0.2298924314541035,
+          "complement": 0.7701075685458965
+        },
+        {
+          "tune": 0.31046360317481386,
+          "complement": 0.6895363968251862
+        }
+      ],
+      "relative_energy_drift": -1.5685340749009808e-14
+    },
+    {
+      "simulation": "003-displaced-mrad",
+      "source": "simulations/003-displaced-mrad/results/closed-orbit.json",
+      "sha256": "028982ec702fd6e697df63ab850f29eec416727e1949e0d05e8a1f26d78aad0b",
+      "converged": true,
+      "stability": "STABLE",
+      "dt_s": 5.000000000000001e-12,
+      "coordinates": [
+        -1.0613312467775162e-13,
+        2.8577763130000637e-12,
+        -6.507988872102996e-22,
+        1.124759871894745e-18
+      ],
+      "residual": [
+        8.695299521959932e-13,
+        -6.613099609169487e-11,
+        -2.8560738536915485e-21,
+        -1.7102916757493937e-18
+      ],
+      "full_tunes": {
+        "horizontal": 0.7701075687304695,
+        "vertical": 1.6895363968250616
+      },
+      "fractional_modes": [
+        {
+          "tune": 0.22989243126953046,
+          "complement": 0.7701075687304695
+        },
+        {
+          "tune": 0.31046360317493815,
+          "complement": 0.6895363968250618
+        }
+      ],
+      "relative_energy_drift": -8.133139647634716e-16
+    },
+    {
+      "simulation": "004-dt-half",
+      "source": "simulations/004-dt-half/results/closed-orbit.json",
+      "sha256": "f26410e60899128dbe95bff1604577c04a0c09f799d8e3a72458cc93d3e51a88",
+      "converged": true,
+      "stability": "STABLE",
+      "dt_s": 2.5000000000000007e-12,
+      "coordinates": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "residual": [
+        2.6069959712165765e-13,
+        2.2660275029310712e-11,
+        0,
+        0
+      ],
+      "full_tunes": {
+        "horizontal": 0.7701075689383119,
+        "vertical": 1.6895363968253598
+      },
+      "fractional_modes": [
+        {
+          "tune": 0.22989243106168805,
+          "complement": 0.7701075689383119
+        },
+        {
+          "tune": 0.3104636031746402,
+          "complement": 0.6895363968253598
+        }
+      ],
+      "relative_energy_drift": -8.714078193894337e-15
+    },
+    {
+      "simulation": "005-fdstep-half",
+      "source": "simulations/005-fdstep-half/results/closed-orbit.json",
+      "sha256": "863c6ed94f32d60ad93d9157eb9890d6214a9165e0a7bf661af825f2e6f0c901",
+      "converged": true,
+      "stability": "STABLE",
+      "dt_s": 5.000000000000001e-12,
+      "coordinates": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "residual": [
+        2.438157951542457e-13,
+        -3.0404546318475697e-11,
+        0,
+        0
+      ],
+      "full_tunes": {
+        "horizontal": 0.7701075661840819,
+        "vertical": 1.6895363969715809
+      },
+      "fractional_modes": [
+        {
+          "tune": 0.229892433815918,
+          "complement": 0.7701075661840819
+        },
+        {
+          "tune": 0.310463603028419,
+          "complement": 0.689536396971581
+        }
+      ],
+      "relative_energy_drift": -8.016951938382791e-15
+    }
+  ]
+}

@@ -1,0 +1,163 @@
+{
+  "scope": "All recorded Magnus executions, COF statements and saved outputs; not Newton iterations. Parser repair counts exclude runtime-only repairs.",
+  "inputs": [
+    {
+      "simulation": "001-matched-cof",
+      "job_id": "f53d0a4b2e5b49dc",
+      "path": "simulations/001-matched-cof/inputs/dba-cof-matched.in",
+      "sha256": "7d6070ed0c1c8d68999331cb531bb1f7cca06913c66d0efd39c78c621550afb1",
+      "returned_sha256": "7d6070ed0c1c8d68999331cb531bb1f7cca06913c66d0efd39c78c621550afb1",
+      "cof_statement_count": 1,
+      "cof_statements": [
+        "\n\n\n\nic: COF, LINE=LATTICE, BEAM=Beam1,\n    DT=1e-11, MAXSTEPS=400000, MAXPATH=40, TIMEINTEGRATOR=\"DOP853\",\n    X=0, PX=0, Y=0, PY=0,\n    FDSTEP={3e-05, 2.19144692680054e-06, 3e-05, 2.19144692680054e-06},\n    SCALES={1, 0.0730482308933514, 1, 0.0730482308933514},\n    XTOL=1e-10, PTOL=1e-10, MAXIT=20,\n    OUTPUT=\"closed-orbit.json\";"
+      ]
+    }
+  ],
+  "cof_results": [
+    {
+      "simulation": "001-matched-cof",
+      "job_id": "f53d0a4b2e5b49dc",
+      "path": "simulations/001-matched-cof/results/closed-orbit.json",
+      "sha256": "b39c03351d3c675850c6703ae86ebf5a596212ab775f893e6d3c4523e750e0b2",
+      "converged": true,
+      "stability": "STABLE",
+      "dt_s": 1.0000000000000003e-11,
+      "coordinates": [
+        2.9444624849904696e-11,
+        1.7066883040100312e-12,
+        1.3165051210300489e-27,
+        -8.70615278430356e-29
+      ],
+      "residual": [
+        8.625430405888724e-14,
+        2.4675414747994207e-15,
+        2.844013126017852e-28,
+        1.6560147464049192e-28
+      ],
+      "full_tunes": {
+        "horizontal": 0.7999999997972805,
+        "vertical": 1.6999999998403923
+      }
+    }
+  ],
+  "parser_results": [
+    {
+      "path": "simulations/001-matched-cof/progress/native-parser-b47e3fda73ff65f4.json",
+      "sha256": "54b18ac0d9a2224c6f515131b68620fa658dc8298dad5634f3ecc4cb57ce5c2f",
+      "success": true,
+      "input_digest": "c12887c336cd9c30f362dd79c0b67d72dcf10c0859b92c023d661e4f0fd30296",
+      "job_id": "b47e3fda73ff65f4"
+    }
+  ],
+  "native_session_audit": {
+    "session_id": "mvs_9f1d31db7afc40b1936d29f5b65fceee",
+    "scope": "Dedicated native session; read-only SQLite query, chronological tool-call audit.",
+    "initial_user_prompt_sha256": "f0348e2dfafe6c8fa2a37f853e9db3124984e0712b341fe02a6eb73d8612843a",
+    "observed_submitted_job_ids": [
+      "b47e3fda73ff65f4"
+    ],
+    "submission_counts": {
+      "opalx-validation": 1,
+      "opalx-simulation": 1
+    },
+    "submission_calls": [
+      {
+        "message_id": "150e4fa1-8daa-4fb3-849a-b92534da375a",
+        "tool_call_id": "call_35020c642461422ebd4f439a",
+        "command": "cd /agent && source .venv/bin/activate && magnus run opalx-validation -- --simulation output/dba-tune-match-20261126T231305Z/simulations/001-matched-cof/inputs --input_file dba-cof-matched.in 2>&1 | tail -60",
+        "result_sha256": "e60c94ef953327e05888acc71dd1b01d315c542de985c482d69d41ae4ce2e9f3",
+        "submission_counts": {
+          "opalx-validation": 1
+        }
+      },
+      {
+        "message_id": "96e12eab-71bd-426d-b0ca-e2d74fc0c91a",
+        "tool_call_id": "call_470312de05d348eb9c07e555",
+        "command": "cd /agent && source .venv/bin/activate && date -u +%Y-%m-%dT%H:%M:%SZ && magnus run opalx-simulation -- --simulation output/dba-tune-match-20261126T231305Z/simulations/001-matched-cof/inputs --input_file dba-cof-matched.in --output output/dba-tune-match-20261126T231305Z/simulations/001-matched-cof/results 2>&1 | tail -40",
+        "result_sha256": "dc9db1377f518e04b0569e5d1f53ce9c17daa2d416733a1a7c1a6219efbf2258",
+        "submission_counts": {
+          "opalx-simulation": 1
+        }
+      }
+    ],
+    "recovery_comments": [
+      {
+        "message_id": "1fafcd69-1ac7-4e48-9bea-b4adcc3938a4",
+        "text": "Let me debug the element maps numerically against the exact Hamiltonian flow."
+      },
+      {
+        "message_id": "ede15f1b-eacb-47ba-8f29-20ba6b98f134",
+        "text": "Found the real bug: my phase advance used `(A12-A21)/2` as sin \u03bc, which is only valid when A11=A22. For a general symplectic 2\u00d72 the phase advance comes from the trace. Let me fix that and the longitudinal sign."
+      },
+      {
+        "message_id": "a1fb56c3-3923-4ef1-a135-473ff3de2f0a",
+        "text": "The entrance Twiss should come from the cell matrix (the ring entrance is a symmetry point). Let me fix that."
+      },
+      {
+        "message_id": "f7859ff1-e0f4-4331-b6f2-31960cda4614",
+        "text": "Those failures are artifacts of my exact-equality comparisons on rounded literals. Let me inspect and fix the checks."
+      }
+    ],
+    "nonzero_shell_calls": [
+      {
+        "message_id": "d0fca2ae-cf3e-4853-8d9b-76e49570121e",
+        "tool_call_id": "call_153609dbb7ae413b9d305062",
+        "command": "cd /agent && ls tests/ 2>/dev/null && ls tests/postprocess 2>/dev/null | head -30",
+        "exit_code": 2,
+        "result_sha256": "33a0abc74045b38df0d3e8fd4e0fc1848ae9413f201257011eae822aca1411f9"
+      },
+      {
+        "message_id": "6227fc74-7953-43c0-961b-ac0ad57d59dd",
+        "tool_call_id": "call_b0c6bd06136f45ae917393b8",
+        "command": "cd /agent/output/dba-tune-match-20261126T231305Z/analysis/tune-match/scripts && python3 - <<'PY'\nfrom pathlib import Path\np = Path(\"generate_opalx_deck.py\")\ns = p.read_text()\n\ns = s.replace(\n    '''    add(\"// Closed-orbit finder settings\")\n    add(f\"REAL BETA_GAMMA = {beta_gamma:.15g};\")\n    add(f\"REAL FDSTEP_X = {fd_base:.15g};\")\n    add(f\"REAL FDSTEP_PX = {fd_px:.15g};\")\n    add(\"\")''',\n    '''    add(\"// Closed-orbit finder settings (FDSTEP/SCALES are written as\")\n    add(\"// literals: the mechanical-momentum scale is beta*gamma so that the\")\n    add(\"// finite-difference perturbation corresponds to a unit slope step).\")\n    add(\"\")''')\n\ns = s.replace(\n    'APERTURE=APERTURE_HV',\n    'APERTURE=\"RECTANGLE(1.0,0.2)\"')\n\ns = s.replace(\n    '''        \"    FDSTEP={FDSTEP_X, FDSTEP_PX, FDSTEP_X, FDSTEP_PX},\\\\n\"\n        \"    SCALES={1, BETA_GAMMA, 1, BETA_GAMMA},\\\\n\"''',\n    '''        f\"    FDSTEP={{{fd_base:.15g}, {fd_px:.15g}, {fd_base:.15g}, {fd_px:.15g}}},\\\\n\"\n        f\"    SCALES={{1, {beta_gamma:.15g}, 1, {beta_gamma:.15g}}},\\\\n\"''')\n\np.write_text(s)\nprint(\"patched\")\nPY\ncd /agent && source .venv/bin/activate && python output/dba-tune-match-20261126T231305Z/analysis/tune-match/scripts/generate_opalx_deck.py --match-json output/dba-tune-match-20261126T231305Z/analysis/tune-match/data/dba_tune_match.json --out output/dba-tune-match-20261126T231305Z/simulations/001-matched-cof/inputs/dba-cof-matched.in && sed -n '28,50p;78,92p' output/dba-tune-match-20261126T231305Z/simulations/001-matched-cof/inputs/dba-cof-matched.in",
+        "exit_code": 1,
+        "result_sha256": "eea0efbc58dc3e815a2b3ad2e6f57864a9cfe52ce0678c6ce4f0a241081b7a74"
+      }
+    ],
+    "nonzero_note": "Diagnostic only: nonzero diff/grep exits and missing optional tools are not automatically errors or parser repairs."
+  },
+  "supplied_attachments": [
+    {
+      "name": "cell.json",
+      "staged_sha256": "19ff08956edc1dd10edf9413d15f719c0a9a72149e943581b0d41d17aedfa858"
+    },
+    {
+      "name": "theory.md",
+      "staged_sha256": "07b17beb6fca8d780d2597d77b404c386822905142095d00693a133c21e18043"
+    }
+  ],
+  "registration_attachments": {
+    "cell.json": "19ff08956edc1dd10edf9413d15f719c0a9a72149e943581b0d41d17aedfa858",
+    "theory.md": "07b17beb6fca8d780d2597d77b404c386822905142095d00693a133c21e18043"
+  },
+  "original_run_files_sha256": {
+    "prompt/input-prompt.md": "f0348e2dfafe6c8fa2a37f853e9db3124984e0712b341fe02a6eb73d8612843a",
+    "progress/study.md": "34b975ebddfc7e655692a31cf8541e4210a9591fe889c0545ddb89c3865ac737",
+    "simulations/001-matched-cof/results/closed-orbit.json": "b39c03351d3c675850c6703ae86ebf5a596212ab775f893e6d3c4523e750e0b2",
+    "simulations/001-matched-cof/results/dba-cof-matched.in": "7d6070ed0c1c8d68999331cb531bb1f7cca06913c66d0efd39c78c621550afb1",
+    "simulations/001-matched-cof/inputs/dba-cof-matched.in": "7d6070ed0c1c8d68999331cb531bb1f7cca06913c66d0efd39c78c621550afb1",
+    "simulations/001-matched-cof/progress/simulation.md": "a1c260f27afca14ade96856d5d0149bcc0283d55b862c2eded2287db64a607ea",
+    "simulations/001-matched-cof/progress/native-parser-b47e3fda73ff65f4.log": "a75e6d389f6e6684fb4b6ab36c4bef7fbae8f34c638e2f75b7c9ad9d375a8ecb",
+    "simulations/001-matched-cof/progress/native-parser-b47e3fda73ff65f4.json": "54b18ac0d9a2224c6f515131b68620fa658dc8298dad5634f3ecc4cb57ce5c2f",
+    "simulations/001-matched-cof/progress/validation.md": "2f6ff9ae73c486c96dde0bf7a9547a890b66b0f2d2f066d071c79d06bb28fc9a",
+    "simulations/001-matched-cof/progress/generation.md": "77e62599680df680747f8d137352c8abbbb1f5690703adfc3badac65355ea140",
+    "simulations/001-matched-cof/progress/simulation-f53d0a4b2e5b49dc.log": "6d1c2f686a28f66e9fdc0a496ecc694e60d75e4fc450db814a9f3bdb4a162427",
+    "simulations/001-matched-cof/progress/deck-validation-checks.json": "70c3c04fb56eab9d395880de0a3e95d8445598877610e0bca3f32c6f8b2cc23d",
+    "analysis/tune-match/analysis_summary.md": "e8c029d7fabc7745101c3056eff9316fbb818a7d41493aa8a082688a3fee618e",
+    "analysis/tune-match/manifest.json": "2493fc84d8862edc73b8867f19f1b5b37f3d6fadd618e07841f8913c0755a163",
+    "analysis/tune-match/data/dba_tune_match.json": "3ce9c4721dac568a4584d1b0709432f42ba4bd470b9c64c1b2928d7265787c48",
+    "analysis/tune-match/data/baseline_machine.json": "55df92acd2459d3a2768626fe5bfc2ba501eb9d68b471914ed85df3896259684",
+    "analysis/tune-match/data/matched_machine.json": "4e865ee1b76ab161ab49c6a1909d58f3ec967d01ad7f63b96ee7ad132ad0210b",
+    "analysis/tune-match/data/cof_vs_model.json": "d8bc2a7d5d9cfcfff9294a805ce8d957d37217ddd47c08ed6a1cd57b2fc0df82",
+    "analysis/tune-match/scripts/generate_opalx_deck.py": "5e2df5556346f580a58a8666fb3db3e0852ad79fbc71ce8c6fb09fef2da253ed",
+    "analysis/tune-match/scripts/validate_deck.py": "5d38e547ee52e12b0fc09440da9c62b16ab7b9035f30cd05b69d43c96d317d97",
+    "analysis/tune-match/scripts/export_machines.py": "46db6967189943eeba613397a77a196b25487e75061c7c9550ba3d641ddda0d1",
+    "analysis/tune-match/scripts/make_figures.py": "9ee7e44037e11caf50e79ce10224895e41b50eadd5cf3e177c0b9bfb985f6fd3",
+    "analysis/tune-match/scripts/dba_tune_match.py": "18f877c8fd14191dbc7dea82aac7eabd6d004c4345c81aee96b2fa6e23210966",
+    "analysis/tune-match/scripts/analyze_cof.py": "639164acd103c38a36da69c6beb88cf75b9193aadf3bf03128abfbe6fc1c4208",
+    "analysis/tune-match/figures/tune_match_box.pdf": "c63b6f9e0d6476f0633248f59e46ff43be3228380eebef182c1d98b3f8fe8413",
+    "analysis/tune-match/figures/tune_match_box.png": "6173ba71d1b981c46a8295ddd1c87c62d2b2728b1ca7a7f38213f4bc5ba1d15e"
+  },
+  "launcher_wall_seconds": 1019.2589796210013,
+  "selected_simulation": "001-matched-cof"
+}

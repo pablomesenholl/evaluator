@@ -1,0 +1,22 @@
+{
+  "accounting": "codex_thread_cumulative",
+  "attempt_id": "dba-cof-codex-02",
+  "cache_write_tokens": 0,
+  "cached_tokens": 4994560,
+  "format": "runner-metrics-v1",
+  "input_tokens": 5126022,
+  "model_responses": 71,
+  "models": [
+    "gpt-6.2-sol"
+  ],
+  "output_tokens": 20478,
+  "reasoning_tokens": 1572,
+  "runner": "codex",
+  "scope": "selected_session",
+  "session_id": "01a227a3-19a7-7d73-9391-02ef00f27270",
+  "source_sha256": "c0e508c14de0f1336c6ad61e13a295eb9c57c40a40933bc628dd0d3310b52f64",
+  "status": "completed",
+  "tool_calls": 70,
+  "total_tokens": 5146500,
+  "wall_seconds": 604.69
+}

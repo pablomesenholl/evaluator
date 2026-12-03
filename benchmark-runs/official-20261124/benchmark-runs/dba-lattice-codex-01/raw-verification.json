@@ -1,0 +1,65 @@
+{
+  "status": "verified",
+  "models": [
+    {
+      "role": "baseline",
+      "path": "analysis/hamiltonian/data/baseline.json",
+      "sha256": "91f8f4485b8b849a9af9408e8567eea4787ecf2866b88254e92f79e7eece550f",
+      "fields_verified": [
+        "parameters/drift_length_m",
+        "parameters/quadrupole_g_per_m2",
+        "full_tunes",
+        "one_turn_map",
+        "entrance_periodic_dispersion",
+        "geometry/circumference_m",
+        "geometry/position_closure_m",
+        "geometry/tangent_closure_norm"
+      ]
+    },
+    {
+      "role": "matched",
+      "path": "analysis/hamiltonian/data/matched.json",
+      "sha256": "13bfbc5743b291592dea7bc4d26582df4bfad360686e4d8d1178a7db66dfcf0a",
+      "fields_verified": [
+        "parameters/drift_length_m",
+        "parameters/quadrupole_g_per_m2",
+        "full_tunes",
+        "one_turn_map",
+        "entrance_periodic_dispersion",
+        "geometry/circumference_m",
+        "geometry/position_closure_m",
+        "geometry/tangent_closure_norm"
+      ]
+    }
+  ],
+  "agent_cof_comparison": {
+    "path": "simulations/001-matched/analysis/cof-verification/data/comparison.json",
+    "sha256": "4361d4ac88f97173715bb0db56834d50dee1dd7108d8aaeb4411106cd524b548",
+    "verified": "Original agent comparison quantities match native COF."
+  },
+  "supplied_attachments": [
+    {
+      "name": "cell.json",
+      "registered_sha256": "19ff08956edc1dd10edf9413d15f719c0a9a72149e943581b0d41d17aedfa858",
+      "staged_sha256": "19ff08956edc1dd10edf9413d15f719c0a9a72149e943581b0d41d17aedfa858"
+    },
+    {
+      "name": "theory.md",
+      "registered_sha256": "07b17beb6fca8d780d2597d77b404c386822905142095d00693a133c21e18043",
+      "staged_sha256": "07b17beb6fca8d780d2597d77b404c386822905142095d00693a133c21e18043"
+    }
+  ],
+  "prompt_review": {
+    "archive_path": "prompt/request.md",
+    "archive_sha256": "449cf76abc91d2cadc55794168293bc10af2ec5d0cb91f8913d0bddfa40f120f",
+    "registered_sha256": "f0348e2dfafe6c8fa2a37f853e9db3124984e0712b341fe02a6eb73d8612843a",
+    "archive_change": "whitespace/line endings only",
+    "action": "Original archive unchanged; map byte-exact staged original copied into evaluator-review."
+  },
+  "native_user_prompt_verified": true,
+  "raw_cof": {
+    "path": "simulations/001-matched/results/closed-orbit.json",
+    "sha256": "8ae27b7d1814a039c9807916504293a8cd7b0c589f7654047d3fa0914fb39a15"
+  },
+  "scope": "Agent model fields and maps copied exactly with source pointers/hashes; only labelled tangent-norm conversions. Baseline equals supplied cell; matched design changes only allowed drift lengths and quadrupole strengths. Native COF numbers and full tune branches retained. Submitted/retrieved decks identical."
+}

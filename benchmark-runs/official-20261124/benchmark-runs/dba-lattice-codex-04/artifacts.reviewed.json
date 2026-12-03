@@ -1,0 +1,43 @@
+{
+  "benchmark": "dba-lattice",
+  "run_id": "six-cell-tune-match-20261130T211804Z",
+  "analysis_root": ".",
+  "attempt_id": "dba-lattice-codex-04",
+  "runner": "codex",
+  "session_id": "01a22e51-2f77-7b83-a2df-79358468277f",
+  "files": {
+    "manifest": "simulations/001-matched/analysis/001-cof-verification/manifest.json",
+    "baseline": "evaluator-review/baseline.json",
+    "matched": "evaluator-review/matched.json",
+    "cof": "evaluator-review/cof.json"
+  },
+  "run_files": {
+    "study_record": "progress/study.md",
+    "run_prompt": "prompt/input-prompt.md"
+  },
+  "cof_simulation": "001-matched",
+  "opalx_jobs": [
+    "008bfd6993a75a36"
+  ],
+  "opalx_timings": {
+    "008bfd6993a75a36": "simulations/001-matched/progress/magnus-job.log"
+  },
+  "opalx_inventory_incomplete": false,
+  "parser_chains": [
+    [
+      "simulations/001-matched/progress/native-parser-c3a7df030e02147b.json"
+    ]
+  ],
+  "prompt_review": {
+    "archive_path": "prompt/input-prompt.md",
+    "archive_sha256": "f0348e2dfafe6c8fa2a37f853e9db3124984e0712b341fe02a6eb73d8612843a",
+    "registered_sha256": "f0348e2dfafe6c8fa2a37f853e9db3124984e0712b341fe02a6eb73d8612843a",
+    "archive_change": "none"
+  },
+  "review_notes": [
+    "Automatic draft retained where produced; run 04 has a labelled manual initial draft after path/layout rejection.",
+    "Hashed per-field schema transcriptions; native model and COF numbers retained without filling from references.",
+    "Requested model and COF stages complete. Full workflow completion is not attested because no scientific report was produced.",
+    "Original manifest status retained, including missing status or lowercase pass; scoring rules unchanged."
+  ]
+}

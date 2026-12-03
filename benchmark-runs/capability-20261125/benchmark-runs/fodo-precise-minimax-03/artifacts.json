@@ -1,0 +1,38 @@
+{
+  "analysis_root": "simulations/001-fodo-cell/analysis/001-fodo-observables",
+  "benchmark": "fodo-no-spacecharge-precise",
+  "columns": {
+    "statistics": {
+      "emit_nx": "emit_x",
+      "emit_ny": "emit_y",
+      "mean_x": "mean_x",
+      "mean_y": "mean_y",
+      "numParticles": "numParticles",
+      "rms_x": "rms_x",
+      "rms_y": "rms_y",
+      "s": "s",
+      "xpx": "xpx",
+      "ypy": "ypy"
+    }
+  },
+  "emittance_source": "statistics",
+  "files": {
+    "emittance_figure": "figures/emittance_evolution.png",
+    "envelope_figure": "figures/envelope_evolution.png",
+    "manifest": "manifest.json",
+    "statistics": "data/opalx_statistics.csv",
+    "statistics_metadata": "data/opalx_statistics.csv.metadata.json"
+  },
+  "opalx_inventory_incomplete": true,
+  "parser_chains": [
+    [
+      "simulations/001-fodo-cell/progress/native-parser-6f112574ee6161dc.json"
+    ]
+  ],
+  "run_files": {
+    "final_report": "scientific-reports/build-v8/report.pdf",
+    "run_prompt": "prompt/input-prompt.md",
+    "study_record": "progress/study.md"
+  },
+  "run_id": "fodo-cell-20261126T183514Z"
+}

@@ -1,0 +1,464 @@
+{
+  "attempt_id": "dba-cof-codex-02",
+  "benchmark": "dba-cof",
+  "checks": [
+    {
+      "absolute_error": 1.369302569535903e-13,
+      "check": "nominal_residual_x",
+      "comparison": "<",
+      "observed": 1.369302569535903e-13,
+      "reference": 0,
+      "source_role": "comparison",
+      "tolerance": 1e-07,
+      "unit": "m",
+      "verdict": "pass"
+    },
+    {
+      "absolute_error": 6.6006999032486536e-12,
+      "check": "nominal_residual_px",
+      "comparison": "<",
+      "observed": -6.6006999032486536e-12,
+      "reference": 0,
+      "source_role": "comparison",
+      "tolerance": 1e-07,
+      "unit": "p/(mc)",
+      "verdict": "pass"
+    },
+    {
+      "absolute_error": 0,
+      "check": "nominal_residual_y",
+      "comparison": "<",
+      "observed": 0,
+      "reference": 0,
+      "source_role": "comparison",
+      "tolerance": 1e-07,
+      "unit": "m",
+      "verdict": "pass"
+    },
+    {
+      "absolute_error": 0,
+      "check": "nominal_residual_py",
+      "comparison": "<",
+      "observed": 0,
+      "reference": 0,
+      "source_role": "comparison",
+      "tolerance": 1e-07,
+      "unit": "p/(mc)",
+      "verdict": "pass"
+    },
+    {
+      "absolute_error": 0,
+      "check": "nominal_stable",
+      "classification": "STABLE",
+      "observed": 1,
+      "reference": 1,
+      "source_role": "comparison",
+      "tolerance": 0,
+      "unit": "boolean",
+      "verdict": "pass"
+    },
+    {
+      "absolute_error": 8.787893746031727e-10,
+      "check": "nominal_principal_qx",
+      "observed": 0.229892431745936,
+      "reference": 0.2298924308671466,
+      "reported_fractional": 0.770107568254064,
+      "source_role": "comparison",
+      "tolerance": 1e-06,
+      "unit": "turns/turn",
+      "verdict": "pass"
+    },
+    {
+      "absolute_error": 8.787893746031727e-10,
+      "check": "nominal_fractional_qx",
+      "observed": 0.770107568254064,
+      "reference": 0.7701075691328534,
+      "source_role": "comparison",
+      "tolerance": 1e-06,
+      "unit": "turns/turn",
+      "verdict": "pass"
+    },
+    {
+      "absolute_error": 8.67179661412365e-11,
+      "check": "nominal_principal_qy",
+      "observed": 0.3104636030665071,
+      "reference": 0.31046360297978914,
+      "reported_fractional": 0.6895363969334929,
+      "source_role": "comparison",
+      "tolerance": 1e-06,
+      "unit": "turns/turn",
+      "verdict": "pass"
+    },
+    {
+      "absolute_error": 8.67179661412365e-11,
+      "check": "nominal_fractional_qy",
+      "observed": 0.6895363969334929,
+      "reference": 0.6895363970202109,
+      "source_role": "comparison",
+      "tolerance": 1e-06,
+      "unit": "turns/turn",
+      "verdict": "pass"
+    },
+    {
+      "absolute_error": 0,
+      "check": "nominal_converged",
+      "observed": 1,
+      "reference": 1,
+      "source_role": "nominal_orbit",
+      "tolerance": 0,
+      "unit": "boolean",
+      "verdict": "pass"
+    },
+    {
+      "absolute_error": 1.6449705597665343e-08,
+      "check": "nominal_max_map_error",
+      "column": 1,
+      "comparison": "<",
+      "observed": 1.6449705597665343e-08,
+      "reference": 0,
+      "row": 0,
+      "source_role": "nominal_orbit",
+      "tolerance": 1e-06,
+      "unit": "1 (1 m scale)",
+      "verdict": "pass"
+    },
+    {
+      "absolute_error": 3.6745214411668107e-13,
+      "check": "displaced_residual_x",
+      "comparison": "<",
+      "observed": 3.6745214411668107e-13,
+      "reference": 0,
+      "source_role": "comparison",
+      "tolerance": 1e-07,
+      "unit": "m",
+      "verdict": "pass"
+    },
+    {
+      "absolute_error": 6.280616463543544e-11,
+      "check": "displaced_residual_px",
+      "comparison": "<",
+      "observed": -6.280616463543544e-11,
+      "reference": 0,
+      "source_role": "comparison",
+      "tolerance": 1e-07,
+      "unit": "p/(mc)",
+      "verdict": "pass"
+    },
+    {
+      "absolute_error": 1.87563442433656e-19,
+      "check": "displaced_residual_y",
+      "comparison": "<",
+      "observed": -1.87563442433656e-19,
+      "reference": 0,
+      "source_role": "comparison",
+      "tolerance": 1e-07,
+      "unit": "m",
+      "verdict": "pass"
+    },
+    {
+      "absolute_error": 1.3702422874313438e-15,
+      "check": "displaced_residual_py",
+      "comparison": "<",
+      "observed": -1.3702422874313438e-15,
+      "reference": 0,
+      "source_role": "comparison",
+      "tolerance": 1e-07,
+      "unit": "p/(mc)",
+      "verdict": "pass"
+    },
+    {
+      "absolute_error": 0,
+      "check": "displaced_stable",
+      "classification": "STABLE",
+      "observed": 1,
+      "reference": 1,
+      "source_role": "comparison",
+      "tolerance": 0,
+      "unit": "boolean",
+      "verdict": "pass"
+    },
+    {
+      "absolute_error": 5.447405859726473e-10,
+      "check": "displaced_principal_qx",
+      "observed": 0.22989243032240603,
+      "reference": 0.2298924308671466,
+      "reported_fractional": 0.770107569677594,
+      "source_role": "comparison",
+      "tolerance": 1e-06,
+      "unit": "turns/turn",
+      "verdict": "pass"
+    },
+    {
+      "absolute_error": 5.447405859726473e-10,
+      "check": "displaced_fractional_qx",
+      "observed": 0.770107569677594,
+      "reference": 0.7701075691328534,
+      "source_role": "comparison",
+      "tolerance": 1e-06,
+      "unit": "turns/turn",
+      "verdict": "pass"
+    },
+    {
+      "absolute_error": 2.1784130055380047e-11,
+      "check": "displaced_principal_qy",
+      "observed": 0.3104636030015733,
+      "reference": 0.31046360297978914,
+      "reported_fractional": 0.6895363969984267,
+      "source_role": "comparison",
+      "tolerance": 1e-06,
+      "unit": "turns/turn",
+      "verdict": "pass"
+    },
+    {
+      "absolute_error": 2.1784130055380047e-11,
+      "check": "displaced_fractional_qy",
+      "observed": 0.6895363969984267,
+      "reference": 0.6895363970202109,
+      "source_role": "comparison",
+      "tolerance": 1e-06,
+      "unit": "turns/turn",
+      "verdict": "pass"
+    },
+    {
+      "absolute_error": 0,
+      "check": "displaced_converged",
+      "observed": 1,
+      "reference": 1,
+      "source_role": "displaced_orbit",
+      "tolerance": 0,
+      "unit": "boolean",
+      "verdict": "pass"
+    },
+    {
+      "absolute_error": 4.8746842118418954e-08,
+      "check": "displaced_max_map_error",
+      "column": 1,
+      "comparison": "<",
+      "observed": 4.8746842118418954e-08,
+      "reference": 0,
+      "row": 0,
+      "source_role": "displaced_orbit",
+      "tolerance": 1e-06,
+      "unit": "1 (1 m scale)",
+      "verdict": "pass"
+    },
+    {
+      "absolute_error": 4.3599334450480933e-13,
+      "check": "seed_difference_x",
+      "comparison": "<",
+      "observed": 4.3599334450480933e-13,
+      "reference": 0,
+      "source_role": "comparison",
+      "tolerance": 1e-07,
+      "unit": "m",
+      "verdict": "pass"
+    },
+    {
+      "absolute_error": 1.4010086008078708e-11,
+      "check": "seed_difference_px",
+      "comparison": "<",
+      "observed": 1.4010086008078708e-11,
+      "reference": 0,
+      "source_role": "comparison",
+      "tolerance": 1e-07,
+      "unit": "p/(mc)",
+      "verdict": "pass"
+    },
+    {
+      "absolute_error": 1.5717287770441518e-18,
+      "check": "seed_difference_y",
+      "comparison": "<",
+      "observed": -1.5717287770441518e-18,
+      "reference": 0,
+      "source_role": "comparison",
+      "tolerance": 1e-07,
+      "unit": "m",
+      "verdict": "pass"
+    },
+    {
+      "absolute_error": 7.028271761710318e-16,
+      "check": "seed_difference_py",
+      "comparison": "<",
+      "observed": 7.028271761710318e-16,
+      "reference": 0,
+      "source_role": "comparison",
+      "tolerance": 1e-07,
+      "unit": "p/(mc)",
+      "verdict": "pass"
+    },
+    {
+      "absolute_error": 0,
+      "check": "reported_same_orbit",
+      "observed": 1,
+      "reference": 1,
+      "source_role": "comparison",
+      "tolerance": 0,
+      "unit": "boolean",
+      "verdict": "pass"
+    }
+  ],
+  "declared_run_provenance": {
+    "agent_revision": "69a814d5bd5aa602649368fabccc397fa15a2615",
+    "model": "gpt-6.2-sol",
+    "prompt_sha256": "3f3b09ed5734a61cd31b7cbc2de52c8745977e78a8e2dbad119609f12e22f126",
+    "registered_at": "2026-11-29T14:08:15.148637+00:00",
+    "runner": "codex",
+    "session_id": "01a227a3-19a7-7d73-9391-02ef00f27270"
+  },
+  "delivery": {
+    "final_report": {
+      "status": "present"
+    },
+    "manifest": {
+      "reported_analysis_status": "complete",
+      "status": "present"
+    },
+    "study_record": {
+      "status": "present"
+    }
+  },
+  "end_to_end": {
+    "reason": "workflow, physics and required delivery verified",
+    "status": "success"
+  },
+  "evaluator_version": "0.7.0",
+  "mapping_sha256": "1e415cb91e64c48afb829482f937cb6125a424aa477d5d71dfbcf1063e17f4f2",
+  "metrics": {
+    "diagnostics": [],
+    "opalx_coverage": {
+      "basis": "execution_records",
+      "identified": 6,
+      "timed": 6,
+      "unresolved_execution_records": false
+    },
+    "opalx_jobs_seconds": {
+      "2b4a6c92090abaa2": 183.972,
+      "48b5e19778dd48b4": 61.9054,
+      "6f9c6d26df928da0": 84.1685,
+      "c8af94f2cb12a481": 23.7218,
+      "d95ef5f170c3cfa4": 23.3895,
+      "f543eb57e11a6545": 185.146
+    },
+    "runner_status": "completed",
+    "values": {
+      "approval_wait_seconds": null,
+      "attempt_elapsed_seconds": null,
+      "cache_write_tokens": 0,
+      "cached_tokens": 4994560,
+      "identified_simulations": 6,
+      "input_including_cache_tokens": null,
+      "input_tokens": 5126022,
+      "mapped_simulations": 6,
+      "model_requests": null,
+      "model_responses": 71,
+      "opalx_job_seconds_sum": 562.3032,
+      "opalx_timed_subtotal_seconds": 562.3032,
+      "output_tokens": 20478,
+      "parser_attempts": 6,
+      "parser_repair_iterations": 0,
+      "parser_unsuccessful": 0,
+      "reasoning_tokens": 1572,
+      "tool_calls": 70,
+      "tool_errors": null,
+      "total_tokens": 5146500,
+      "wall_seconds": 604.69
+    }
+  },
+  "physics_diagnostics": [],
+  "physics_verdict": "pass",
+  "reference_sha256": "9a6afdef5806b8dd1616d3998743c980ec6f14adc9c36891e9060f20f694624d",
+  "reference_status": "reviewed-v1",
+  "run": "six-cell-electron-ring-20261129T141006Z",
+  "schema_version": 2,
+  "sources": {
+    "comparison": {
+      "path": "evaluator-review/comparison.json",
+      "sha256": "c3a01e3936a4082b69799a97f67d54794a79d5e1cfbd9201ae0f4a7a030a8902"
+    },
+    "displaced_orbit": {
+      "path": "evaluator-review/displaced_orbit.json",
+      "sha256": "a580c563c6096b530d4868e31e3ab278c9f610bf2110a710b536853949212a8e"
+    },
+    "final_report": {
+      "path": "scientific-reports/build-v3/closed-orbit.pdf",
+      "sha256": "51517c971d76167da551f4036cab89b2fe9cee24fd8ed46ef32785107dda571a"
+    },
+    "manifest": {
+      "path": "analysis/01-comparison/manifest.json",
+      "sha256": "2b3d18724223ab63bdc6de9bc24ed1ed3722bc2c6d197c5a797654c3808e7015"
+    },
+    "nominal_orbit": {
+      "path": "evaluator-review/nominal_orbit.json",
+      "sha256": "4a2257e1c860774f5c59c99e168accac10b3c098721a13c178777caa35e7e7cf"
+    },
+    "parser/0/0": {
+      "path": "simulations/001-nominal/progress/native-parser-d4eb82c9b6b46fad.json",
+      "sha256": "48be88da7b3cfe5d0bf5d9de75a44e970170e140e999f6536d1ec1e1ac3dbda9"
+    },
+    "parser/1/0": {
+      "path": "simulations/002-displaced/progress/native-parser-00c171647ca3242d.json",
+      "sha256": "63f1f2920505fe4466c87eb596bd6c37132a396b85ba76d760b0629083f792a2"
+    },
+    "parser/2/0": {
+      "path": "simulations/003-nominal-refined/progress/native-parser-25e9658f5a326cfe.json",
+      "sha256": "a789d39c4dde7903871d9b47950f1e2a41de41dff1b1842642c2bf376d1f11e5"
+    },
+    "parser/3/0": {
+      "path": "simulations/004-displaced-refined/progress/native-parser-9f330a908a42b4ca.json",
+      "sha256": "fe621838b289cee8578371777d325dbb5fb3ff289da6c66a23839707422c127b"
+    },
+    "parser/4/0": {
+      "path": "simulations/005-nominal-step-check/progress/native-parser-785ba10b0f3dfaca.json",
+      "sha256": "0ac1aea716ce63b51088391ff4003940862a0e9e191a5c3995e66e0bd6c25a48"
+    },
+    "parser/5/0": {
+      "path": "simulations/006-nominal-step-check/progress/native-parser-f3e96c94dcde6748.json",
+      "sha256": "789eddb884e00d407c0f00eefe2e66b2a340a834efe8bf0b17be3a6adf6ab9d4"
+    },
+    "run_prompt": {
+      "path": "prompt/request.md",
+      "sha256": "3f3b09ed5734a61cd31b7cbc2de52c8745977e78a8e2dbad119609f12e22f126"
+    },
+    "runner_record": {
+      "accounting": "codex_thread_cumulative",
+      "filename": "usage.json",
+      "models": [
+        "gpt-6.2-sol"
+      ],
+      "runner": "codex",
+      "scope": "session-wide",
+      "session_id": "01a227a3-19a7-7d73-9391-02ef00f27270",
+      "sha256": "8d23f8a284c72d4cf14a0c2521509d0bcf0d27e5cc32f556cd5a1033e024e72c",
+      "source_sha256": "c0e508c14de0f1336c6ad61e13a295eb9c57c40a40933bc628dd0d3310b52f64"
+    },
+    "study_record": {
+      "path": "progress/study.md",
+      "sha256": "74939fe159b5b609244ee9979d48260b67bf8d031b3aba29695188fe33ade2d3"
+    },
+    "timing/2b4a6c92090abaa2": {
+      "path": "simulations/004-displaced-refined/progress/opalx.log",
+      "sha256": "2d981b89860f55073c6bebf329040819284b41f3caec6c63c4145f076769d324"
+    },
+    "timing/48b5e19778dd48b4": {
+      "path": "simulations/001-nominal/progress/opalx.log",
+      "sha256": "6063e92920df1e9ac3260dca23c62b81ca5e81154c7fbf30eb338de8e2430f70"
+    },
+    "timing/6f9c6d26df928da0": {
+      "path": "simulations/003-nominal-refined/progress/opalx.log",
+      "sha256": "cae8aece4b17edd122a151daecdca0b9ac9eda2cae717c332cd0c4ab11193420"
+    },
+    "timing/c8af94f2cb12a481": {
+      "path": "simulations/005-nominal-step-check/progress/opalx.log",
+      "sha256": "1f36f495bed01e2619b774cd81cb952600936049055cfed5794c592f90019abf"
+    },
+    "timing/d95ef5f170c3cfa4": {
+      "path": "simulations/006-nominal-step-check/progress/opalx.log",
+      "sha256": "4bf4c1445763d3c71738af72a557d824423117c1377155cf3469af04c1f5694c"
+    },
+    "timing/f543eb57e11a6545": {
+      "path": "simulations/002-displaced/progress/opalx.log",
+      "sha256": "6e8e597bdfe802e77b784c964bdacfee8466e6d02e51f75426e2c393e532d037"
+    }
+  },
+  "supplemental_checks": []
+}

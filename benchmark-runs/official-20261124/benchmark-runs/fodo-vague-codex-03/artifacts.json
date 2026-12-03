@@ -1,0 +1,24 @@
+{
+  "analysis_root": "simulations/001-nominal/analysis/001-linear-optics",
+  "benchmark": "fodo-no-spacecharge-vague",
+  "files": {
+    "manifest": "manifest.json"
+  },
+  "opalx_jobs": [
+    "c63edfa7cf688c18"
+  ],
+  "opalx_timings": {
+    "c63edfa7cf688c18": "simulations/001-nominal/results/timing.dat"
+  },
+  "parser_chains": [
+    [
+      "simulations/001-nominal/progress/native-parser-7cca63084933ea75.json"
+    ]
+  ],
+  "run_files": {
+    "final_report": "scientific-reports/build-v2/report.pdf",
+    "matching": "simulations/001-nominal/progress/match.json",
+    "study_record": "progress/study.md"
+  },
+  "run_id": "proton-periodic-cell-20261129T152323Z"
+}

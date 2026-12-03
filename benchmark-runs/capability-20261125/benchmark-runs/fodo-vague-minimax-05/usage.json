@@ -1,0 +1,23 @@
+{
+  "accounting": "minimax_session_usage_rows",
+  "attempt_id": "fodo-vague-minimax-05",
+  "cache_write_tokens": 0,
+  "cached_tokens": 40634632,
+  "format": "runner-metrics-v1",
+  "input_tokens": 355055,
+  "model_responses": 196,
+  "models": [
+    "minimax/MiniMax-M3.1-Flash"
+  ],
+  "output_tokens": 275042,
+  "reasoning_tokens": 0,
+  "runner": "minimax",
+  "scope": "selected_session",
+  "session_id": "mvs_4c4e81d2b3b64a649d5c3736ea992399",
+  "tool_calls": 241,
+  "wall_seconds": 3219.292,
+  "coverage_notes": [
+    "Native exec.result reports usageIncomplete=true: recorded counters are not verified complete totals.",
+    "Native time 3219.292 s differs from launcher monotonic time 3065.576 s; retained separately."
+  ]
+}

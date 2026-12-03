@@ -1,0 +1,47 @@
+{
+  "benchmark": "dba-lattice",
+  "run_id": "dba-tune-match-20261126T090701Z",
+  "files": {
+    "manifest": "simulations/001-matched/analysis/cof-verification/manifest.json",
+    "baseline": "evaluator-review/baseline.json",
+    "matched": "evaluator-review/matched.json",
+    "cof": "evaluator-review/cof.json"
+  },
+  "run_files": {
+    "study_record": "progress/study.md",
+    "run_prompt": "prompt/input-prompt.md"
+  },
+  "cof_simulation": "001-matched",
+  "mapping_provenance": "Manual initial draft after automatic map failed; see mapping-log.txt. Not an automatic mapping result.",
+  "attempt_id": "dba-lattice-minimax-03",
+  "runner": "minimax",
+  "session_id": "mvs_fdc3fd7837d24d92b145e40c2cc91d1d",
+  "workflow_status": "completed",
+  "opalx_jobs": [
+    "2df69124c9c181a0",
+    "801f1bbde857edeb",
+    "926dea4a81551b82"
+  ],
+  "opalx_timings": {
+    "801f1bbde857edeb": "simulations/001-matched/progress/opalx-logs-801f1bbde857edeb.txt",
+    "926dea4a81551b82": "simulations/002-cof-dt-halved/progress/opalx-logs-926dea4a81551b82.txt",
+    "2df69124c9c181a0": "simulations/003-cof-fdstep-small/progress/opalx-logs-2df69124c9c181a0.txt"
+  },
+  "opalx_inventory_incomplete": false,
+  "parser_chains": [
+    [
+      "simulations/001-matched/progress/native-parser-161960abaedd0008.json"
+    ],
+    [
+      "simulations/002-cof-dt-halved/progress/native-parser-7a25af1a1eca57c7.json"
+    ],
+    [
+      "simulations/003-cof-fdstep-small/progress/native-parser-d211ec2e54667372.json"
+    ]
+  ],
+  "review_notes": [
+    "Automatic mapping failure retained in mapping-log.txt; initial manual draft retained in artifacts.json.",
+    "Adapters retain per-field source paths, JSON pointers and hashes. Original manifest status and scientific data unchanged.",
+    "Accepted simulation selected from study/analysis role, not by choosing the best score. All executions and parses retained in measurement scope."
+  ]
+}

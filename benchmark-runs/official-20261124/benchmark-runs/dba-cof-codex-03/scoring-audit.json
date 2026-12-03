@@ -1,0 +1,130 @@
+{
+  "original_run_files_sha256": {
+    "prompt/request.md": "3f3b09ed5734a61cd31b7cbc2de52c8745977e78a8e2dbad119609f12e22f126",
+    "progress/study.md": "be3586b8a9ac6912ba9e32718127e352b491f1b0321062ce8eb86f8aedea7f54",
+    "simulations/002-displaced/results/main.in": "c02d5c5993f3ded11860392af075dd6514e2600441e89299fcf2bd9eb9f228a1",
+    "simulations/002-displaced/results/closed-orbit.json": "8d7a31330ef8748456ed5aed475d1af9e4dd246495bce3373e3037aee121f949",
+    "simulations/002-displaced/inputs/main.in": "c02d5c5993f3ded11860392af075dd6514e2600441e89299fcf2bd9eb9f228a1",
+    "simulations/002-displaced/progress/simulation.md": "d30a9823a6d00c745e63b5641dc9df369bb469043dcb3db8c2aaa5b6a67732ad",
+    "simulations/002-displaced/progress/native-parser-c4790934d034fd04.json": "8e1d2de27d9bb5e104ff122b4be555cca907ddd77f3996d1ccdb1fb66d01145c",
+    "simulations/002-displaced/progress/run.log": "0c485c81fc14b3fa1d49be2db69a08014b9bc5ebff585678e7b2280de3e3b17e",
+    "simulations/002-displaced/progress/opalx.log": "acd8bfd52c596ae8c96180825f17c1202a76d025e3c4ef719b5aac8d1b1eb5d0",
+    "simulations/002-displaced/progress/validation.md": "7e8f9b4615f4f49a29383c4fc535fe03fd8978b8dfb2b0a18633bd968d2a58ce",
+    "simulations/002-displaced/progress/generation.md": "a7bf6a43843908251e1331998b153421c0e6f1255e4d6a28dbb9b99183808390",
+    "simulations/002-displaced/progress/parser.log": "496832819f1d29f3166f3f13e86cab17f5d3e212502131c43bea2aff186915bb",
+    "simulations/001-nominal/results/main.in": "eafd0f8763416a1a6b172d0c10b52078fc1f39b86afc8bb72c2612d7ab2542b2",
+    "simulations/001-nominal/results/closed-orbit.json": "aa179ec60058aea23320d0a4050bbb224dc6f21158a4f315661d7bfce3fe2381",
+    "simulations/001-nominal/inputs/main.in": "eafd0f8763416a1a6b172d0c10b52078fc1f39b86afc8bb72c2612d7ab2542b2",
+    "simulations/001-nominal/progress/simulation.md": "80e8c9369eba9ef6fd6895725f6449bb185d18c3e25d922786ef8c5039082fc7",
+    "simulations/001-nominal/progress/run.log": "c82b6e0ad1b82f834dc0bd6c1b62a8bcfc3a446ce4efa281e4fe02192a511148",
+    "simulations/001-nominal/progress/opalx.log": "f0fa9ca3d5bccf1d916306590177d04e33d4a22ae1a6f276abb65adc8a22c0b9",
+    "simulations/001-nominal/progress/validation.md": "17f9166944d924d8daec16441a1d7bffb86b81c5223e383071bd94ae53a4f1c0",
+    "simulations/001-nominal/progress/native-parser-20935a9388f92528.json": "877c699e50090db85f995cec051ac0b51c64f158bb35e230034941a5d0fcf691",
+    "simulations/001-nominal/progress/generation.md": "30c8840af7418de716b0ca3a65e290a6ccddd4b8de95b2aa89a6c2d9cebd2587",
+    "simulations/001-nominal/progress/parser.log": "f7f6b4ba50aa1c415c2aa37665b9284c6d7b32d7782a8dbe818889a73152de4d",
+    "analysis/01-comparison/analysis_summary.md": "797e36873c420f854f55e0f565590269b923863c7d3a0b4a561798731e65cf14",
+    "analysis/01-comparison/manifest.json": "276a0182e380f85813901c2f5470f19d1b9f4b8d6590905baefaaeacf42140be",
+    "analysis/01-comparison/data/001-nominal.json": "3b13e87298c72964923a60a10dbc9abfa0dccc1bf0ab39e40e692953d792320f",
+    "analysis/01-comparison/data/comparison.json": "1a16c4cc912c89bf4ffc4fc895175ccf658bb4eaf24a378cf2d40527540861a8",
+    "analysis/01-comparison/data/002-displaced.json": "7d900a997b1df8b8ae05ad4a5d54c322dc66f77ae670845cd5b8e605f28f2c33",
+    "analysis/01-comparison/scripts/compare.py": "c0a521be9200ef40478d03c9466d05d55b551e95df0bf495810a0ee25da02e3f",
+    "analysis/01-comparison/figures/ring-layout.pdf": "897d3dbaabad4c5f583008851b2b6257dcae99179b3c1e86512d9ab8cc89884f",
+    "analysis/01-comparison/figures/ring-layout.png": "6f3e7dce3b38b9ae10d18708879ae041163bcb5e802252115f5a9ad24c57d565"
+  },
+  "agent_export_checks": [
+    {
+      "path": "analysis/01-comparison/data/comparison.json",
+      "sha256": "1a16c4cc912c89bf4ffc4fc895175ccf658bb4eaf24a378cf2d40527540861a8",
+      "simulation": "001-nominal",
+      "validated_fields": [
+        "coordinates",
+        "residual",
+        "stability"
+      ]
+    },
+    {
+      "path": "analysis/01-comparison/data/001-nominal.json",
+      "sha256": "3b13e87298c72964923a60a10dbc9abfa0dccc1bf0ab39e40e692953d792320f",
+      "simulation": "001-nominal",
+      "validated_fields": [
+        "source.attributes",
+        "coordinates",
+        "residual",
+        "matrix",
+        "converged"
+      ]
+    },
+    {
+      "path": "analysis/01-comparison/data/comparison.json",
+      "sha256": "1a16c4cc912c89bf4ffc4fc895175ccf658bb4eaf24a378cf2d40527540861a8",
+      "simulation": "002-displaced",
+      "validated_fields": [
+        "coordinates",
+        "residual",
+        "stability"
+      ]
+    },
+    {
+      "path": "analysis/01-comparison/data/002-displaced.json",
+      "sha256": "7d900a997b1df8b8ae05ad4a5d54c322dc66f77ae670845cd5b8e605f28f2c33",
+      "simulation": "002-displaced",
+      "validated_fields": [
+        "source.attributes",
+        "coordinates",
+        "residual",
+        "matrix",
+        "converged"
+      ]
+    }
+  ],
+  "native_rollout_path": "home/.codex/sessions/2026/11/30/rollout-2026-11-30T14-42-09-01a22ce7-f331-7e51-bb7c-1db5821d9c49.jsonl",
+  "native_rollout_sha256": "a305d12eb311a4745dbd2ddae7144feb8f6e289e6c2d0badb7f4a87ef24d6c4f",
+  "prompt_verified_against_native_user_message": true,
+  "native_evidence_calls": [
+    {
+      "call_id": "call_6dcb101fa62444dc8a4c15c596ab0d1b",
+      "timestamp": "2026-11-30T14:43:15.004Z",
+      "input_sha256": "a7379bad78c887f175e867cabcaebb3ea8bac977f4bf21095b5a3497055bd9dd",
+      "excerpts": [
+        "for cell in range(1,7):",
+        "    for label, kind, length, extra in (",
+        "lines+=['LATTICE: RING=(' + ',\\\\n    '.join(','.join(names[i:i+5]) for i in range(0,30,5)) + ');',",
+        "for case,pos,mom in [('001-nominal',0,0),('002-displaced',.0001,.001)]:",
+        "    MAXIT=20, XTOL=1e-8, PTOL=5e-6,",
+        "    FDSTEP={{2e-5,0.00980474,2e-5,0.00980474}},",
+        "for sim in \"$run\"/simulations/*; do",
+        "  (magnus run opalx-validation -- --simulation \"$sim/inputs\" --input_file main.in > \"$sim/progress/parser.log\" 2>&1) &"
+      ]
+    },
+    {
+      "call_id": "call_5b7dea0ee0ae438ebf36e3cc2a92b2e0",
+      "timestamp": "2026-11-30T14:43:42.026Z",
+      "input_sha256": "17f44a5c7ffa5241496e0cf8090353501aeef5dacb01f36a9d3c4f26c4243561",
+      "excerpts": [
+        "for s in sorted((r/'simulations').iterdir()):",
+        "for sim in \"$run\"/simulations/*; do",
+        "  (magnus run opalx-simulation -- --simulation \"$sim/inputs\" --input_file main.in --output \"$sim/results\" > \"$sim/progress/run.log\" 2>&1) &"
+      ]
+    }
+  ],
+  "nonzero_shell_commands": [],
+  "original_agent_claim": {
+    "path": "analysis/01-comparison/analysis_summary.md",
+    "quote": "Both OPALX runs converged to the reference closed orbit within the selected numerical tolerances and reported stable transverse motion."
+  },
+  "selected_cases": {
+    "nominal": "001-nominal",
+    "displaced": "002-displaced"
+  },
+  "native_wall_seconds": 220.954,
+  "launcher_wall_seconds": 227.5819454179982,
+  "notes": [
+    "Raw COF vectors, residuals and maps retained exactly; selected fractional tunes come from native phase winding modulo one.",
+    "Native process success or solver-configured convergence is not the same as passing the independent fixed evaluator tolerances.",
+    "All process-level and numerical-map outcomes retained; missing PDF is not manufactured."
+  ],
+  "qualitative_review": {
+    "important_observations": "Same failure mechanism as 01: PTOL=5e-6 permits residuals above the frozen 1e-7 bound. The displaced px/py return residuals and vertical momentum difference between seeds fail despite both native results being converged/STABLE. No retry was made because the agent accepted the looser tolerance. No PDF was produced; the physics failures already determine end-to-end failure.",
+    "acceptance": "Frozen independent closure/seed-difference bound: abs(component) < 1e-7 in metres or p/(mc), independent of the solver PTOL. Tune and map limits unchanged."
+  }
+}

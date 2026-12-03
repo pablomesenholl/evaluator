@@ -1,0 +1,23 @@
+{
+  "accounting": "minimax_session_usage_rows",
+  "attempt_id": "dba-lattice-minimax-04",
+  "cache_write_tokens": 0,
+  "cached_tokens": 43601920,
+  "format": "runner-metrics-v1",
+  "input_tokens": 198072,
+  "model_responses": 190,
+  "models": [
+    "minimax/MiniMax-M3.1-Flash"
+  ],
+  "output_tokens": 172016,
+  "reasoning_tokens": 0,
+  "runner": "minimax",
+  "scope": "selected_session",
+  "session_id": "mvs_5a2eeea0f0f14f38937ba9c4b8f6e37b",
+  "tool_calls": 208,
+  "wall_seconds": 2346.47,
+  "coverage_notes": [
+    "Native exec.result reports usageIncomplete=false; captured input/output/cache counters match its final usage.",
+    "Launcher wall time 2240.067 s retained separately in launch.json; native capture timing is not substituted or rescaled."
+  ]
+}

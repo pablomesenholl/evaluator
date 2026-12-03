@@ -1,0 +1,11 @@
+{
+  "benchmark": "fodo-no-spacecharge-vague",
+  "run_id": "matched-proton-cell-20261129T123714Z",
+  "analysis_root": ".",
+  "files": {
+    "manifest": "analysis/linear-comparison/manifest.json",
+    "matching": "simulations/002-exit-crossing/progress/match.json",
+    "analytic_curve": "analysis/linear-comparison/data/envelopes.csv"
+  },
+  "mapping_provenance": "Manual initial draft after automatic mapper rejected shared run-level analysis layout; see mapping-log.txt. Not an automatic mapping result."
+}

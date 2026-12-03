@@ -1,0 +1,13 @@
+{
+  "benchmark": "dba-cof",
+  "run_id": "six-cell-dba-cof-20261126T224219Z",
+  "analysis_root": "analysis/cof-comparison",
+  "files": {
+    "manifest": "manifest.json"
+  },
+  "run_files": {
+    "study_record": "progress/study.md",
+    "final_report": "scientific-reports/build-v1/report.pdf"
+  },
+  "mapping_origin": "Manual draft after automatic map rejected manifest product objects; see mapping-error.txt."
+}

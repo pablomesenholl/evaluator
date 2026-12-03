@@ -1,0 +1,20 @@
+{
+  "analysis_root": "simulations/001-fodo-main/analysis/001-baseline",
+  "benchmark": "fodo-no-spacecharge-precise",
+  "files": {
+    "emittance_figure": "figures/emittance_evolution.png",
+    "envelope_figure": "figures/envelope_evolution.png",
+    "manifest": "manifest.json"
+  },
+  "opalx_jobs": [
+    "8c92c4935a012aea"
+  ],
+  "opalx_timings": {
+    "8c92c4935a012aea": "simulations/001-fodo-main/results/timing.dat"
+  },
+  "run_files": {
+    "final_report": "scientific-reports/build-v6/report.pdf",
+    "study_record": "progress/study.md"
+  },
+  "run_id": "fodo-cell-250MeV-proton-20261125T204725Z"
+}

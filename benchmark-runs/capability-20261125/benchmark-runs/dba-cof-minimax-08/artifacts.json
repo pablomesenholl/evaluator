@@ -1,0 +1,10 @@
+{
+  "benchmark": "dba-cof",
+  "run_id": "six-cell-electron-ring-20261127T102546Z",
+  "analysis_root": "analysis/optics-crosscheck",
+  "files": {},
+  "run_files": {
+    "study_record": "progress/study.md"
+  },
+  "mapping_origin": "Manual draft after automatic map rejected missing manifest/canonical comparison schema; see mapping-error.txt."
+}

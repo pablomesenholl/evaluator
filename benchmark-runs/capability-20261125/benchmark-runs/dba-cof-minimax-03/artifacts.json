@@ -1,0 +1,13 @@
+{
+  "benchmark": "dba-cof",
+  "run_id": "sector-bend-ring-cof-20261125T223923Z",
+  "analysis_root": "analysis/closed-orbit-comparison",
+  "files": {
+    "manifest": "manifest.json"
+  },
+  "run_files": {
+    "study_record": "progress/study.md",
+    "final_report": "scientific-reports/build-v3/report.pdf"
+  },
+  "mapping_origin": "Manual draft after automatic map rejected noncanonical analyzer export; see mapping-error.txt."
+}

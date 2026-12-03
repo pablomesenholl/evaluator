@@ -1,0 +1,52 @@
+{
+  "benchmark": "dba-cof",
+  "run_id": "closed-orbit-six-cell-ring-20261126T195238Z",
+  "analysis_root": "analysis/001-closed-orbit-comparison",
+  "files": {
+    "manifest": "manifest.json"
+  },
+  "run_files": {
+    "study_record": "progress/study.md",
+    "comparison": "evaluator-review/comparison.json",
+    "nominal_orbit": "evaluator-review/nominal_orbit.json",
+    "displaced_orbit": "evaluator-review/displaced_orbit.json",
+    "run_prompt": "prompt/prompt.md"
+  },
+  "mapping_origin": "Manual draft after automatic mapping rejected analyzer export schema; see mapping-error.txt.",
+  "dba_cases": {
+    "nominal": "004-refined:nominal",
+    "displaced": "004-refined:displaced"
+  },
+  "case_identity_note": "004-refined:nominal and 004-refined:displaced identify two COF calculations within one simulation/job, not separate execution jobs.",
+  "opalx_jobs": [
+    "555b6f663cc39eea",
+    "a9fcd3b192c0f325",
+    "edbd5d4da0952911",
+    "069607922eee5b38"
+  ],
+  "opalx_timings": {
+    "555b6f663cc39eea": "simulations/001-nominal/progress/job-555b6f663cc39eea.log",
+    "a9fcd3b192c0f325": "simulations/002-displaced/progress/job-a9fcd3b192c0f325.log",
+    "edbd5d4da0952911": "simulations/003-convergence/progress/job-edbd5d4da0952911.log",
+    "069607922eee5b38": "simulations/004-refined/progress/job-069607922eee5b38.log"
+  },
+  "parser_chains": [
+    [
+      "simulations/001-nominal/progress/native-parser-1de4c5efe6624f89.json"
+    ],
+    [
+      "simulations/002-displaced/progress/native-parser-829865235f81f6fb.json"
+    ],
+    [
+      "simulations/003-convergence/progress/native-parser-91ac25d25c2b0854.json"
+    ],
+    [
+      "simulations/004-refined/progress/native-parser-2bd7c61b298d2775.json"
+    ]
+  ],
+  "opalx_inventory_incomplete": false,
+  "attempt_id": "dba-cof-minimax-06",
+  "runner": "minimax",
+  "session_id": "mvs_50bc17235e4f4e90bae69cef6b3be63f",
+  "workflow_status": "completed"
+}

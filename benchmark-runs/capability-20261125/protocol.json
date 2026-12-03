@@ -1,0 +1,8 @@
+{
+  "purpose": "Fresh capability attempts after operator excluded suspected connectivity failures and a WSL interruption.",
+  "baseline": "/home/pablo/semester-project/evaluator/baselines/official-20261124/baseline.json",
+  "baseline_sha256": "5af1371f29c7e4ddd6aa4c3717910052da9532a0ccd04891c355ef586bad9ef2",
+  "network": "Use the tested hotspot connection; record any change.",
+  "previous_exclusions": "/home/pablo/semester-project/evaluator/benchmark-runs/official-20261124/excluded-minimax-20261125.json",
+  "id_namespace": "Attempt IDs are scoped to this new cohort; do not combine same-named old artifacts."
+}

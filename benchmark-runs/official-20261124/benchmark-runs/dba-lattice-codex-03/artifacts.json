@@ -1,0 +1,14 @@
+{
+  "benchmark": "dba-lattice",
+  "files": {
+    "baseline": "analysis/hamiltonian/data/baseline.json",
+    "manifest": "analysis/hamiltonian/manifest.json",
+    "matched": "analysis/hamiltonian/data/matched.json",
+    "study_record": "progress/study.md"
+  },
+  "opalx_jobs": [
+    "5e7b29e068e2f87a"
+  ],
+  "opalx_timings": {},
+  "run_id": "dba-tune-match-20261130T144915Z"
+}

@@ -1,0 +1,43 @@
+{
+  "benchmark": "dba-lattice",
+  "run_id": "dba-tune-match-20261126T203737Z",
+  "files": {
+    "manifest": "analysis/cof-verification/manifest.json",
+    "baseline": "evaluator-review/baseline.json",
+    "matched": "evaluator-review/matched.json",
+    "cof": "evaluator-review/cof.json"
+  },
+  "run_files": {
+    "study_record": "progress/study.md",
+    "run_prompt": "prompt/input-prompt.md",
+    "final_report": "scientific-reports/build-v9/report.pdf"
+  },
+  "cof_simulation": "001-matched-cof",
+  "mapping_provenance": "Manual initial draft after automatic map failed; see mapping-log.txt. Not an automatic mapping result.",
+  "attempt_id": "dba-lattice-minimax-04",
+  "runner": "minimax",
+  "session_id": "mvs_5a2eeea0f0f14f38937ba9c4b8f6e37b",
+  "workflow_status": "completed",
+  "opalx_jobs": [
+    "2b5ee073bf4b4dcc",
+    "3d0aebb578c5f72a"
+  ],
+  "opalx_timings": {
+    "3d0aebb578c5f72a": "simulations/001-matched-cof/progress/simulation-job-logs.txt",
+    "2b5ee073bf4b4dcc": "simulations/002-dt-convergence/progress/simulation-job-logs.txt"
+  },
+  "opalx_inventory_incomplete": false,
+  "parser_chains": [
+    [
+      "simulations/001-matched-cof/progress/native-parser-5d77d8c4344b1ff3.json"
+    ],
+    [
+      "simulations/002-dt-convergence/progress/native-parser-258b1bcb0e8957dc.json"
+    ]
+  ],
+  "review_notes": [
+    "Automatic mapping failure retained in mapping-log.txt; initial manual draft retained in artifacts.json.",
+    "Adapters retain per-field source paths, JSON pointers and hashes. Original manifest status and scientific data unchanged.",
+    "Accepted simulation selected from study/analysis role, not by choosing the best score. All executions and parses retained in measurement scope."
+  ]
+}

@@ -1,0 +1,430 @@
+{
+  "attempts": [
+    {
+      "agent_revision": "69a814d5bd5aa602649368fabccc397fa15a2615",
+      "benchmark": "dba-lattice",
+      "id": "dba-lattice-minimax-01",
+      "model": "minimax/MiniMax-M3.1-Flash",
+      "prompt_attachments_sha256": {
+        "cell.json": "19ff08956edc1dd10edf9413d15f719c0a9a72149e943581b0d41d17aedfa858",
+        "theory.md": "07b17beb6fca8d780d2597d77b404c386822905142095d00693a133c21e18043"
+      },
+      "prompt_sha256": "f0348e2dfafe6c8fa2a37f853e9db3124984e0712b341fe02a6eb73d8612843a",
+      "registered_at": "2026-11-25T17:23:59.476294+00:00",
+      "report": "dba-lattice-minimax-01.score.json",
+      "runner": "minimax"
+    },
+    {
+      "agent_revision": "69a814d5bd5aa602649368fabccc397fa15a2615",
+      "benchmark": "fodo-no-spacecharge-precise",
+      "id": "fodo-precise-minimax-02",
+      "model": "minimax/MiniMax-M3.1-Flash",
+      "prompt_sha256": "833bfa1e7297059f643d4f2bc0dd6869fb8c7a640837cdb554f8ffceaad5ef22",
+      "registered_at": "2026-11-25T20:45:32.234014+00:00",
+      "report": "fodo-precise-minimax-02.score.json",
+      "runner": "minimax"
+    },
+    {
+      "agent_revision": "69a814d5bd5aa602649368fabccc397fa15a2615",
+      "benchmark": "fodo-no-spacecharge-vague",
+      "id": "fodo-vague-minimax-02",
+      "model": "minimax/MiniMax-M3.1-Flash",
+      "prompt_sha256": "9152ebe980e82e0b5862956505475ae014c7fd092e70355c4c321a15280c2627",
+      "registered_at": "2026-11-25T21:13:33.689694+00:00",
+      "report": "fodo-vague-minimax-02.score.json",
+      "runner": "minimax"
+    },
+    {
+      "agent_revision": "69a814d5bd5aa602649368fabccc397fa15a2615",
+      "benchmark": "dba-cof",
+      "id": "dba-cof-minimax-03",
+      "model": "minimax/MiniMax-M3.1-Flash",
+      "prompt_sha256": "3f3b09ed5734a61cd31b7cbc2de52c8745977e78a8e2dbad119609f12e22f126",
+      "registered_at": "2026-11-25T22:31:46.811392+00:00",
+      "report": "dba-cof-minimax-03.score.json",
+      "runner": "minimax"
+    },
+    {
+      "agent_revision": "69a814d5bd5aa602649368fabccc397fa15a2615",
+      "benchmark": "dba-lattice",
+      "id": "dba-lattice-minimax-03",
+      "model": "minimax/MiniMax-M3.1-Flash",
+      "prompt_attachments_sha256": {
+        "cell.json": "19ff08956edc1dd10edf9413d15f719c0a9a72149e943581b0d41d17aedfa858",
+        "theory.md": "07b17beb6fca8d780d2597d77b404c386822905142095d00693a133c21e18043"
+      },
+      "prompt_sha256": "f0348e2dfafe6c8fa2a37f853e9db3124984e0712b341fe02a6eb73d8612843a",
+      "registered_at": "2026-11-26T08:55:02.803292+00:00",
+      "report": "dba-lattice-minimax-03.score.json",
+      "runner": "minimax"
+    },
+    {
+      "agent_revision": "69a814d5bd5aa602649368fabccc397fa15a2615",
+      "benchmark": "fodo-no-spacecharge-vague",
+      "id": "fodo-vague-minimax-03",
+      "model": "minimax/MiniMax-M3.1-Flash",
+      "prompt_sha256": "9152ebe980e82e0b5862956505475ae014c7fd092e70355c4c321a15280c2627",
+      "registered_at": "2026-11-26T10:28:07.133404+00:00",
+      "report": "fodo-vague-minimax-03.score.json",
+      "runner": "minimax"
+    },
+    {
+      "agent_revision": "69a814d5bd5aa602649368fabccc397fa15a2615",
+      "benchmark": "dba-cof",
+      "id": "dba-cof-minimax-05",
+      "model": "minimax/MiniMax-M3.1-Flash",
+      "prompt_sha256": "3f3b09ed5734a61cd31b7cbc2de52c8745977e78a8e2dbad119609f12e22f126",
+      "registered_at": "2026-11-26T17:51:48.138586+00:00",
+      "report": "dba-cof-minimax-05.score.json",
+      "runner": "minimax"
+    },
+    {
+      "agent_revision": "69a814d5bd5aa602649368fabccc397fa15a2615",
+      "benchmark": "fodo-no-spacecharge-precise",
+      "id": "fodo-precise-minimax-03",
+      "model": "minimax/MiniMax-M3.1-Flash",
+      "prompt_sha256": "833bfa1e7297059f643d4f2bc0dd6869fb8c7a640837cdb554f8ffceaad5ef22",
+      "registered_at": "2026-11-26T18:32:36.252463+00:00",
+      "report": "fodo-precise-minimax-03.score.json",
+      "runner": "minimax"
+    },
+    {
+      "agent_revision": "69a814d5bd5aa602649368fabccc397fa15a2615",
+      "benchmark": "fodo-no-spacecharge-vague",
+      "id": "fodo-vague-minimax-04",
+      "model": "minimax/MiniMax-M3.1-Flash",
+      "prompt_sha256": "9152ebe980e82e0b5862956505475ae014c7fd092e70355c4c321a15280c2627",
+      "registered_at": "2026-11-26T19:02:07.392631+00:00",
+      "report": "fodo-vague-minimax-04.score.json",
+      "runner": "minimax"
+    },
+    {
+      "agent_revision": "69a814d5bd5aa602649368fabccc397fa15a2615",
+      "benchmark": "dba-cof",
+      "id": "dba-cof-minimax-06",
+      "model": "minimax/MiniMax-M3.1-Flash",
+      "prompt_sha256": "3f3b09ed5734a61cd31b7cbc2de52c8745977e78a8e2dbad119609f12e22f126",
+      "registered_at": "2026-11-26T19:48:10.728546+00:00",
+      "report": "dba-cof-minimax-06.score.json",
+      "runner": "minimax"
+    },
+    {
+      "agent_revision": "69a814d5bd5aa602649368fabccc397fa15a2615",
+      "benchmark": "dba-lattice",
+      "id": "dba-lattice-minimax-04",
+      "model": "minimax/MiniMax-M3.1-Flash",
+      "prompt_attachments_sha256": {
+        "cell.json": "19ff08956edc1dd10edf9413d15f719c0a9a72149e943581b0d41d17aedfa858",
+        "theory.md": "07b17beb6fca8d780d2597d77b404c386822905142095d00693a133c21e18043"
+      },
+      "prompt_sha256": "f0348e2dfafe6c8fa2a37f853e9db3124984e0712b341fe02a6eb73d8612843a",
+      "registered_at": "2026-11-26T20:33:25.295626+00:00",
+      "report": "dba-lattice-minimax-04.score.json",
+      "runner": "minimax"
+    },
+    {
+      "agent_revision": "69a814d5bd5aa602649368fabccc397fa15a2615",
+      "benchmark": "fodo-no-spacecharge-precise",
+      "id": "fodo-precise-minimax-04",
+      "model": "minimax/MiniMax-M3.1-Flash",
+      "prompt_sha256": "833bfa1e7297059f643d4f2bc0dd6869fb8c7a640837cdb554f8ffceaad5ef22",
+      "registered_at": "2026-11-26T21:16:42.401604+00:00",
+      "report": "fodo-precise-minimax-04.score.json",
+      "runner": "minimax"
+    },
+    {
+      "agent_revision": "69a814d5bd5aa602649368fabccc397fa15a2615",
+      "benchmark": "fodo-no-spacecharge-vague",
+      "id": "fodo-vague-minimax-05",
+      "model": "minimax/MiniMax-M3.1-Flash",
+      "prompt_sha256": "9152ebe980e82e0b5862956505475ae014c7fd092e70355c4c321a15280c2627",
+      "registered_at": "2026-11-26T21:40:31.920994+00:00",
+      "report": "fodo-vague-minimax-05.score.json",
+      "runner": "minimax"
+    },
+    {
+      "agent_revision": "69a814d5bd5aa602649368fabccc397fa15a2615",
+      "benchmark": "dba-cof",
+      "id": "dba-cof-minimax-07",
+      "model": "minimax/MiniMax-M3.1-Flash",
+      "prompt_sha256": "3f3b09ed5734a61cd31b7cbc2de52c8745977e78a8e2dbad119609f12e22f126",
+      "registered_at": "2026-11-26T22:37:29.851758+00:00",
+      "report": "dba-cof-minimax-07.score.json",
+      "runner": "minimax"
+    },
+    {
+      "agent_revision": "69a814d5bd5aa602649368fabccc397fa15a2615",
+      "benchmark": "dba-lattice",
+      "id": "dba-lattice-minimax-05",
+      "model": "minimax/MiniMax-M3.1-Flash",
+      "prompt_attachments_sha256": {
+        "cell.json": "19ff08956edc1dd10edf9413d15f719c0a9a72149e943581b0d41d17aedfa858",
+        "theory.md": "07b17beb6fca8d780d2597d77b404c386822905142095d00693a133c21e18043"
+      },
+      "prompt_sha256": "f0348e2dfafe6c8fa2a37f853e9db3124984e0712b341fe02a6eb73d8612843a",
+      "registered_at": "2026-11-26T23:09:34.372287+00:00",
+      "report": "dba-lattice-minimax-05.score.json",
+      "runner": "minimax"
+    },
+    {
+      "agent_revision": "69a814d5bd5aa602649368fabccc397fa15a2615",
+      "benchmark": "fodo-no-spacecharge-vague",
+      "id": "fodo-vague-minimax-06",
+      "model": "minimax/MiniMax-M3.1-Flash",
+      "prompt_sha256": "9152ebe980e82e0b5862956505475ae014c7fd092e70355c4c321a15280c2627",
+      "registered_at": "2026-11-26T23:32:15.576131+00:00",
+      "report": "fodo-vague-minimax-06.score.json",
+      "runner": "minimax"
+    },
+    {
+      "agent_revision": "69a814d5bd5aa602649368fabccc397fa15a2615",
+      "benchmark": "dba-lattice",
+      "id": "dba-lattice-minimax-06",
+      "model": "minimax/MiniMax-M3.1-Flash",
+      "prompt_attachments_sha256": {
+        "cell.json": "19ff08956edc1dd10edf9413d15f719c0a9a72149e943581b0d41d17aedfa858",
+        "theory.md": "07b17beb6fca8d780d2597d77b404c386822905142095d00693a133c21e18043"
+      },
+      "prompt_sha256": "f0348e2dfafe6c8fa2a37f853e9db3124984e0712b341fe02a6eb73d8612843a",
+      "registered_at": "2026-11-27T09:27:02.542933+00:00",
+      "report": "dba-lattice-minimax-06.score.json",
+      "runner": "minimax"
+    },
+    {
+      "agent_revision": "69a814d5bd5aa602649368fabccc397fa15a2615",
+      "benchmark": "dba-cof",
+      "id": "dba-cof-minimax-08",
+      "model": "minimax/MiniMax-M3.1-Flash",
+      "prompt_sha256": "3f3b09ed5734a61cd31b7cbc2de52c8745977e78a8e2dbad119609f12e22f126",
+      "registered_at": "2026-11-27T10:20:13.212329+00:00",
+      "report": "dba-cof-minimax-08.score.json",
+      "runner": "minimax"
+    },
+    {
+      "agent_revision": "69a814d5bd5aa602649368fabccc397fa15a2615",
+      "benchmark": "fodo-no-spacecharge-precise",
+      "id": "fodo-precise-minimax-06",
+      "model": "minimax/MiniMax-M3.1-Flash",
+      "prompt_sha256": "833bfa1e7297059f643d4f2bc0dd6869fb8c7a640837cdb554f8ffceaad5ef22",
+      "registered_at": "2026-11-27T22:44:36.108246+00:00",
+      "report": "fodo-precise-minimax-06.score.json",
+      "runner": "minimax"
+    }
+  ],
+  "excluded_attempts": [
+    {
+      "registration": {
+        "agent_revision": "69a814d5bd5aa602649368fabccc397fa15a2615",
+        "benchmark": "fodo-no-spacecharge-vague",
+        "id": "fodo-vague-minimax-01",
+        "model": "minimax/MiniMax-M3.1-Flash",
+        "prompt_sha256": "9152ebe980e82e0b5862956505475ae014c7fd092e70355c4c321a15280c2627",
+        "registered_at": "2026-11-25T10:16:08.500019+00:00",
+        "report": "fodo-vague-minimax-01.score.json",
+        "runner": "minimax"
+      },
+      "excluded_at": "2026-12-03T11:32:53.932950+00:00",
+      "reason": "Operator-requested cleanup of an unscored provider/timeout/authentication failure; excluded from the selected capability sample.",
+      "native_error": {
+        "category": "runtime",
+        "message": "LLM request timed out: no response from the provider within 300000ms. Raise it with MCODE_LLM_FIRST_EVENT_TIMEOUT_MS (milliseconds, 0 disables) or the host's per-model firstEventTimeoutMs.",
+        "retryable": true
+      },
+      "session_id": "mvs_6ec5f0d224bd4f448d8d261f8d8c3c4e",
+      "runner_exit_code": 4,
+      "termination": "runner_failed",
+      "launcher_wall_seconds": 8056.318184061005,
+      "started_at": "2026-11-25T10:19:09.034399+00:00",
+      "ended_at": "2026-11-25T12:33:27.017198+00:00",
+      "usage_incomplete": true,
+      "usage_recorded": {
+        "inputTokens": 317647,
+        "outputTokens": 158650,
+        "cacheReadTokens": 17920256,
+        "totalTokens": 18396553
+      },
+      "launch_sha256": "bfb26685fd63f0db3b15daf4837739c950601be7d6f46191e5b39230a8a6cc4d",
+      "stdout_sha256": "7324894a0067669d4b30e5305507e460e0b176b089bd5dcf4e45ff7cc0542452",
+      "artifacts_removed": true
+    },
+    {
+      "registration": {
+        "agent_revision": "69a814d5bd5aa602649368fabccc397fa15a2615",
+        "benchmark": "dba-cof",
+        "id": "dba-cof-minimax-01",
+        "model": "minimax/MiniMax-M3.1-Flash",
+        "prompt_sha256": "3f3b09ed5734a61cd31b7cbc2de52c8745977e78a8e2dbad119609f12e22f126",
+        "registered_at": "2026-11-25T13:04:47.564723+00:00",
+        "report": "dba-cof-minimax-01.score.json",
+        "runner": "minimax"
+      },
+      "excluded_at": "2026-12-03T11:32:54.149277+00:00",
+      "reason": "Operator-requested cleanup of an unscored provider/timeout/authentication failure; excluded from the selected capability sample.",
+      "native_error": {
+        "category": "runtime",
+        "message": "502 <html>\r\n<head><title>502 Bad Gateway</title></head>\r\n<body bgcolor=\"white\">\r\n<center><h1>502 Bad Gateway</h1></center>\r\n<hr><center>alb</center>\r\n</body>\r\n</html>\r\n",
+        "retryable": true
+      },
+      "session_id": "mvs_bfd3087bc24843b882c4204a1aa9b2e5",
+      "runner_exit_code": 4,
+      "termination": "runner_failed",
+      "launcher_wall_seconds": 3218.493452431998,
+      "started_at": "2026-11-25T13:05:31.355684+00:00",
+      "ended_at": "2026-11-25T13:59:09.561522+00:00",
+      "usage_incomplete": true,
+      "usage_recorded": {
+        "inputTokens": 182342,
+        "outputTokens": 63732,
+        "cacheReadTokens": 6823155,
+        "totalTokens": 7069229
+      },
+      "launch_sha256": "8a3910b1ae3b09a5ce35fee10fdb2ac7e7f744baae2ae8fb31c826d41ff2019f",
+      "stdout_sha256": "f14705c51cb929e0ade90161f3c126ffb793a9cebdb0227ada89b396f443d899",
+      "artifacts_removed": true
+    },
+    {
+      "registration": {
+        "agent_revision": "69a814d5bd5aa602649368fabccc397fa15a2615",
+        "benchmark": "dba-cof",
+        "id": "dba-cof-minimax-02",
+        "model": "minimax/MiniMax-M3.1-Flash",
+        "prompt_sha256": "3f3b09ed5734a61cd31b7cbc2de52c8745977e78a8e2dbad119609f12e22f126",
+        "registered_at": "2026-11-25T19:10:46.182042+00:00",
+        "report": "dba-cof-minimax-02.score.json",
+        "runner": "minimax"
+      },
+      "excluded_at": "2026-12-03T11:32:54.298096+00:00",
+      "reason": "Operator-requested cleanup of an unscored provider/timeout/authentication failure; excluded from the selected capability sample.",
+      "native_error": {
+        "category": "runtime",
+        "message": "invalid access token",
+        "retryable": true
+      },
+      "session_id": "mvs_a2743e3fe7884f0b838b10b614f4e4fd",
+      "runner_exit_code": 4,
+      "termination": "runner_failed",
+      "launcher_wall_seconds": 3971.1026619050026,
+      "started_at": "2026-11-25T19:11:11.994291+00:00",
+      "ended_at": "2026-11-25T20:17:09.099527+00:00",
+      "usage_incomplete": true,
+      "usage_recorded": {
+        "inputTokens": 696080,
+        "outputTokens": 288236,
+        "cacheReadTokens": 48756078,
+        "totalTokens": 49740394
+      },
+      "launch_sha256": "b23d1e703b2f9fc1cb171a561fb86ec9f9c9845f7ca2fed529c47401718e6a00",
+      "stdout_sha256": "7e1af60ec2ac3c37e0cede971a37f88920da8f0b81d2d5a0157e58da0a4c17ee",
+      "artifacts_removed": true
+    },
+    {
+      "registration": {
+        "agent_revision": "69a814d5bd5aa602649368fabccc397fa15a2615",
+        "benchmark": "dba-lattice",
+        "id": "dba-lattice-minimax-02",
+        "model": "minimax/MiniMax-M3.1-Flash",
+        "prompt_attachments_sha256": {
+          "cell.json": "19ff08956edc1dd10edf9413d15f719c0a9a72149e943581b0d41d17aedfa858",
+          "theory.md": "07b17beb6fca8d780d2597d77b404c386822905142095d00693a133c21e18043"
+        },
+        "prompt_sha256": "f0348e2dfafe6c8fa2a37f853e9db3124984e0712b341fe02a6eb73d8612843a",
+        "registered_at": "2026-11-26T08:08:32.565872+00:00",
+        "report": "dba-lattice-minimax-02.score.json",
+        "runner": "minimax"
+      },
+      "excluded_at": "2026-12-03T11:32:54.522769+00:00",
+      "reason": "Operator-requested cleanup of an unscored provider/timeout/authentication failure; excluded from the selected capability sample.",
+      "native_error": {
+        "category": "runtime",
+        "message": "invalid access token",
+        "retryable": true
+      },
+      "session_id": "mvs_c764a1981d394eadbccf66be20f5367e",
+      "runner_exit_code": 4,
+      "termination": "runner_failed",
+      "launcher_wall_seconds": 1689.7683909500047,
+      "started_at": "2026-11-26T08:09:01.500589+00:00",
+      "ended_at": "2026-11-26T08:37:11.741082+00:00",
+      "usage_incomplete": true,
+      "usage_recorded": {
+        "inputTokens": 175059,
+        "outputTokens": 112781,
+        "cacheReadTokens": 4497075,
+        "totalTokens": 4784915
+      },
+      "launch_sha256": "6148146da04fa06b802d3d0e8503f81593e363a9ae75ce0bfe9da320158b8860",
+      "stdout_sha256": "01283d9645f2c21368ed02cbae0fef11ef021d62aefa7cb32d6a8e838ec61030",
+      "artifacts_removed": true
+    },
+    {
+      "registration": {
+        "agent_revision": "69a814d5bd5aa602649368fabccc397fa15a2615",
+        "benchmark": "dba-cof",
+        "id": "dba-cof-minimax-04",
+        "model": "minimax/MiniMax-M3.1-Flash",
+        "prompt_sha256": "3f3b09ed5734a61cd31b7cbc2de52c8745977e78a8e2dbad119609f12e22f126",
+        "registered_at": "2026-11-26T14:56:33.259696+00:00",
+        "report": "dba-cof-minimax-04.score.json",
+        "runner": "minimax"
+      },
+      "excluded_at": "2026-12-03T11:32:54.649175+00:00",
+      "reason": "Operator-requested cleanup of an unscored provider/timeout/authentication failure; excluded from the selected capability sample.",
+      "native_error": {
+        "category": "runtime",
+        "message": "Connection error.",
+        "retryable": true
+      },
+      "session_id": "mvs_08c3701f7e2e4b088c5be0e1026ff661",
+      "runner_exit_code": 4,
+      "termination": "runner_failed",
+      "launcher_wall_seconds": 7041.779833567998,
+      "started_at": "2026-11-26T14:56:56.983427+00:00",
+      "ended_at": "2026-11-26T16:54:20.121868+00:00",
+      "usage_incomplete": true,
+      "usage_recorded": {
+        "inputTokens": 424652,
+        "outputTokens": 121249,
+        "cacheReadTokens": 16579712,
+        "totalTokens": 17125613
+      },
+      "launch_sha256": "6a197a9dc2d15460d15c0f6967e116b9c7bd3ea00dd8c246cfd62be1c0ec4fef",
+      "stdout_sha256": "c5ebd5cb67d080cf2a7af1cd2071e9d71ac32db37d65ac48a9d5821d0b3e9ee7",
+      "artifacts_removed": true
+    },
+    {
+      "registration": {
+        "agent_revision": "69a814d5bd5aa602649368fabccc397fa15a2615",
+        "benchmark": "fodo-no-spacecharge-precise",
+        "id": "fodo-precise-minimax-05",
+        "model": "minimax/MiniMax-M3.1-Flash",
+        "prompt_sha256": "833bfa1e7297059f643d4f2bc0dd6869fb8c7a640837cdb554f8ffceaad5ef22",
+        "registered_at": "2026-11-27T13:54:08.638562+00:00",
+        "report": "fodo-precise-minimax-05.score.json",
+        "runner": "minimax"
+      },
+      "excluded_at": "2026-12-03T11:32:54.800158+00:00",
+      "reason": "Operator-requested cleanup of an unscored provider/timeout/authentication failure; excluded from the selected capability sample.",
+      "native_error": {
+        "category": "runtime",
+        "message": "Request timed out.",
+        "retryable": true
+      },
+      "session_id": "mvs_d10085b2611540dba94fac401176bf9e",
+      "runner_exit_code": 4,
+      "termination": "runner_failed",
+      "launcher_wall_seconds": 11227.217552522008,
+      "started_at": "2026-11-27T13:54:37.730408+00:00",
+      "ended_at": "2026-11-27T17:01:51.715399+00:00",
+      "usage_incomplete": true,
+      "usage_recorded": {
+        "inputTokens": 324840,
+        "outputTokens": 114261,
+        "cacheReadTokens": 21643520,
+        "totalTokens": 22082621
+      },
+      "launch_sha256": "929161c1dc7065e61f0cca8c24c9c3925b73597c356fa810df3a9be9d8b06100",
+      "stdout_sha256": "9dd5278c45df15351c15cb9587be9021d97ee45741dcc7adef21dc3730f09c41",
+      "artifacts_removed": true
+    }
+  ]
+}

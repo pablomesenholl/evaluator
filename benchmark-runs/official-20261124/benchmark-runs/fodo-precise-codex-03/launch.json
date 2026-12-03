@@ -1,0 +1,58 @@
+{
+  "agent_revision": "69a814d5bd5aa602649368fabccc397fa15a2615",
+  "benchmark": "fodo-no-spacecharge-precise",
+  "check_network": false,
+  "command": [
+    "codex",
+    "exec",
+    "--skip-git-repo-check",
+    "--json",
+    "--dangerously-bypass-approvals-and-sandbox",
+    "--model",
+    "gpt-6.2-sol",
+    "-"
+  ],
+  "config": {
+    "command": [
+      "codex",
+      "exec",
+      "--skip-git-repo-check",
+      "--json",
+      "--dangerously-bypass-approvals-and-sandbox",
+      "--model",
+      "{model}",
+      "-"
+    ],
+    "credentials": [
+      ".magnus/config.json",
+      ".codex/auth.json"
+    ],
+    "runtime": "prepared-codex-210a2f6dcfa63a85"
+  },
+  "ended_at": "2026-11-29T15:17:38.723020+00:00",
+  "id": "fodo-precise-codex-03",
+  "launcher_wall_seconds": 378.1695964320006,
+  "model": "gpt-6.2-sol",
+  "preflight": false,
+  "prepared": {
+    "agent_revision": "69a814d5bd5aa602649368fabccc397fa15a2615",
+    "lock_sha256": "3aabbd921e3f56fd980fd5b3827d6717e44c0bd77138656b8868d8e60204c72f",
+    "python": "Python 3.12.3",
+    "runner": "codex",
+    "runner_version": "codex-cli 0.171.0"
+  },
+  "prompt_delivery": "stdin",
+  "prompt_sha256": "833bfa1e7297059f643d4f2bc0dd6869fb8c7a640837cdb554f8ffceaad5ef22",
+  "registered_at": "2026-11-29T15:10:58.217489+00:00",
+  "report": "fodo-precise-codex-03.score.json",
+  "request_retries": 0,
+  "retry_wait_incomplete": false,
+  "retry_wait_seconds": 0.0,
+  "runner": "codex",
+  "runner_exit_code": 0,
+  "runtime": "/home/pablo/.local/share/evaluator/runtimes/prepared-codex-210a2f6dcfa63a85",
+  "sandbox_exit_code": 0,
+  "session_id": "01a227dc-5e30-7251-b2a5-adbd92ff76d7",
+  "started_at": "2026-11-29T15:11:20.424676+00:00",
+  "termination": "runner_exited"
+}

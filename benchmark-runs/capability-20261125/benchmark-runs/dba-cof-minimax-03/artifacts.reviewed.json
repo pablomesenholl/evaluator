@@ -1,0 +1,68 @@
+{
+  "benchmark": "dba-cof",
+  "run_id": "sector-bend-ring-cof-20261125T223923Z",
+  "analysis_root": "analysis/closed-orbit-comparison",
+  "files": {
+    "manifest": "manifest.json"
+  },
+  "run_files": {
+    "study_record": "progress/study.md",
+    "final_report": "scientific-reports/build-v3/report.pdf",
+    "comparison": "evaluator-review/comparison.json",
+    "nominal_orbit": "evaluator-review/nominal_orbit.json",
+    "displaced_orbit": "evaluator-review/displaced_orbit.json",
+    "run_prompt": "evaluator-review/input-prompt.md"
+  },
+  "mapping_origin": "Manual draft after automatic map rejected noncanonical analyzer export; see mapping-error.txt.",
+  "dba_cases": {
+    "nominal": "001-nominal",
+    "displaced": "002-displaced"
+  },
+  "opalx_jobs": [
+    "9c56118af8c7543d",
+    "8011eaac70e91749",
+    "8b314db774b96f65",
+    "4237cae394e17929",
+    "92ccba1fa061604a",
+    "2dd212a9aff1836a",
+    "954a866f58b0e20b"
+  ],
+  "opalx_timings": {
+    "8011eaac70e91749": "simulations/001-nominal/progress/opalx-logs-8011eaac70e91749.txt",
+    "8b314db774b96f65": "simulations/002-displaced/progress/opalx-logs-8b314db774b96f65.txt",
+    "4237cae394e17929": "simulations/003-dt-quarter/progress/opalx-logs-4237cae394e17929.txt",
+    "92ccba1fa061604a": "simulations/004-fdstep-small/progress/opalx-logs-92ccba1fa061604a.txt",
+    "2dd212a9aff1836a": "simulations/005-fdstep-large/progress/opalx-logs-2dd212a9aff1836a.txt",
+    "954a866f58b0e20b": "simulations/006-displaced-dt-quarter/progress/opalx-logs-954a866f58b0e20b.txt"
+  },
+  "parser_chains": [
+    [
+      "simulations/001-nominal/progress/native-parser-fc0b19cf5d12b3f8-FAILED-label-collision.json",
+      "simulations/001-nominal/progress/native-parser-d7fa33d507cffdeb.json"
+    ],
+    [
+      "simulations/002-displaced/progress/native-parser-6bbd3833d9f99050.json"
+    ],
+    [
+      "simulations/003-dt-quarter/progress/native-parser-761171ca92baed3e.json"
+    ],
+    [
+      "simulations/004-fdstep-small/progress/native-parser-30a9f860dfbac4d7.json"
+    ],
+    [
+      "simulations/005-fdstep-large/progress/native-parser-8f3631af05474a38.json"
+    ],
+    [
+      "simulations/006-displaced-dt-quarter/progress/native-parser-91e2d9f7d6c1931d.json"
+    ]
+  ],
+  "opalx_inventory_incomplete": false,
+  "attempt_id": "dba-cof-minimax-03",
+  "runner": "minimax",
+  "session_id": "mvs_6e80a099aad442f2a942bca3223d768a",
+  "workflow_status": "completed",
+  "additional_execution_evidence": {
+    "path": "evaluator-review/smoke-execution-9c56118af8c7543d.json",
+    "sha256": "e47d06aca1053414877932792a52569571dae3d962eec00024786b226fe3bdd7"
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "command": [
+    "mcode",
+    "exec",
+    "--permission",
+    "full",
+    "--output-format",
+    "json",
+    "--model",
+    "{model}",
+    "{prompt}"
+  ],
+  "credentials": [
+    ".magnus/config.json",
+    ".minimax/auth/prod/cn/mcode-public/auth.json",
+    ".minimax/auth/prod/cn/mcode-public/auth-state.json"
+  ],
+  "minimax_first_event_timeout_ms": 1200000,
+  "minimax_retry": {
+    "max_retries": 2
+  },
+  "prompt_delivery": "argument",
+  "runtime": "prepared-minimax-3e753b4c80d61401"
+}

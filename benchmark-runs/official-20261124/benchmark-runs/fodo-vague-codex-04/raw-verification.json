@@ -1,0 +1,34 @@
+{
+  "statistics_rows": 1087,
+  "particle_count": 50000,
+  "agent_comparison_rows_verified": 1087,
+  "snapshots_verified": 11,
+  "first_snapshot_s_m": 0.1839908411266896,
+  "last_snapshot_s_m": 1.999628376713077,
+  "max_snapshot_gap_m": 0.18395517077877777,
+  "status": "verified",
+  "provenance": {
+    "exporter": "Evaluator review, not an agent deliverable",
+    "source_statistics": {
+      "path": "simulations/001-nominal/results/cell.stat",
+      "sha256": "30144fe8174143707fbb10c701533913d963aa5c32d1049ec69a56f63dad4115"
+    },
+    "source_snapshots": {
+      "path": "simulations/001-nominal/results/cell.h5",
+      "sha256": "deabb02bb33870bd31229ac27ba0f9e75ee7f84c8d0c26893547d3ddee4bc935"
+    },
+    "semantics": "Statistics columns copied with source metadata. Snapshot moments calculated from existing raw particles, no filtering or interpolation. No tracking, LLM call or agent model script executed.",
+    "writer_sha256": "98b63798899a91c1452d26182deef6a048221f702932fc2d1200f970527bfc72",
+    "reader_sha256": {
+      "postprocess/readers/stat.py": "13496539337e9b04f5fa49e91acea9d0b0f6a0d31b88c122743a6edb2758d269",
+      "postprocess/readers/h5.py": "c70c6c5c1df00360214b50b6e1fdc47d9dcb11af04974eb3403cc2df69e2c5c9",
+      "postprocess/analysis.py": "bd8e9c5a4dab6f85714a5b6d22f8c6b1646c93e3d41179e1d9f650416aee11fa",
+      "postprocess/export.py": "8f707f517bd8e58e3cae770c717d485139093839cfe11968732d95652e681a2f"
+    }
+  },
+  "notes": [
+    "Every copied statistics value checked against raw SDDS. Every agent-exported measured envelope value checked against its exact raw row.",
+    "All original HDF5 dumps read without filtering or interpolation; counts, weighting, normalized moments and path/time alignment checked.",
+    "Agent snapshot summaries checked where provided. Matching and analytic predictions were not recomputed by evaluator review; original values/columns scored."
+  ]
+}

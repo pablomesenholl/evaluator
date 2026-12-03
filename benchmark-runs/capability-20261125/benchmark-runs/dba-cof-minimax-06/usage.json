@@ -1,0 +1,23 @@
+{
+  "accounting": "minimax_session_usage_rows",
+  "attempt_id": "dba-cof-minimax-06",
+  "cache_write_tokens": 0,
+  "cached_tokens": 38023549,
+  "format": "runner-metrics-v1",
+  "input_tokens": 451238,
+  "model_responses": 205,
+  "models": [
+    "minimax/MiniMax-M3.1-Flash"
+  ],
+  "output_tokens": 230381,
+  "reasoning_tokens": 0,
+  "runner": "minimax",
+  "scope": "selected_session",
+  "session_id": "mvs_50bc17235e4f4e90bae69cef6b3be63f",
+  "tool_calls": 246,
+  "wall_seconds": 1971.681,
+  "coverage_notes": [
+    "Native exec.result reports usageIncomplete=true; recorded token counters are not verified complete totals.",
+    "Native captured wall time 1971.681 s differs from launcher monotonic time 1885.354 s; retained separately."
+  ]
+}

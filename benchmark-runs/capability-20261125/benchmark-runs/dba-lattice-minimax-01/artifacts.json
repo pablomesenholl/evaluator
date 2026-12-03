@@ -1,0 +1,16 @@
+{
+  "benchmark": "dba-lattice",
+  "run_id": "dba-zero-current-tune-match-20261125T173623Z",
+  "files": {
+    "manifest": "analysis/001-tune-matching/manifest.json",
+    "baseline": "analysis/001-tune-matching/data/baseline_machine.json",
+    "matched": "analysis/001-tune-matching/data/matched_machine.json",
+    "cof": "simulations/002-matched-cof/results/closed-orbit.json"
+  },
+  "run_files": {
+    "study_record": "progress/study.md",
+    "run_prompt": "prompt/input-prompt.md"
+  },
+  "cof_simulation": "002-matched-cof",
+  "mapping_provenance": "Manual initial draft after automatic map failed; see mapping-log.txt. Not an automatic mapping result."
+}

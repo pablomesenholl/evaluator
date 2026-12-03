@@ -1,0 +1,76 @@
+{
+  "agent_revision": "69a814d5bd5aa602649368fabccc397fa15a2615",
+  "benchmark": "fodo-no-spacecharge-precise",
+  "check_network": false,
+  "command": [
+    "mcode",
+    "exec",
+    "--permission",
+    "full",
+    "--output-format",
+    "json",
+    "--model",
+    "minimax/MiniMax-M3.1-Flash",
+    "{prompt}"
+  ],
+  "config": {
+    "command": [
+      "mcode",
+      "exec",
+      "--permission",
+      "full",
+      "--output-format",
+      "json",
+      "--model",
+      "{model}",
+      "{prompt}"
+    ],
+    "credentials": [
+      ".magnus/config.json",
+      ".minimax/auth/prod/cn/mcode-public/auth.json",
+      ".minimax/auth/prod/cn/mcode-public/auth-state.json"
+    ],
+    "minimax_first_event_timeout_ms": 1200000,
+    "minimax_retry": {
+      "max_retries": 2
+    },
+    "prompt_delivery": "argument",
+    "runtime": "prepared-minimax-3e753b4c80d61401"
+  },
+  "ended_at": "2026-11-27T23:10:48.507479+00:00",
+  "id": "fodo-precise-minimax-06",
+  "launcher_wall_seconds": 1492.948119658,
+  "minimax_retry": {
+    "delays_seconds": [
+      5,
+      20
+    ],
+    "helper_sha256": "e0717595765fb4a534d86267bcc293fb6138a77ae3e6ce0709a5c0adc7c68ea7",
+    "max_retries": 2,
+    "model": "MiniMax-M3.1-Flash",
+    "scope": "runner_process"
+  },
+  "model": "minimax/MiniMax-M3.1-Flash",
+  "preflight": false,
+  "prepared": {
+    "agent_revision": "69a814d5bd5aa602649368fabccc397fa15a2615",
+    "lock_sha256": "3aabbd921e3f56fd980fd5b3827d6717e44c0bd77138656b8868d8e60204c72f",
+    "python": "Python 3.12.3",
+    "runner": "minimax",
+    "runner_version": "0.7.9"
+  },
+  "prompt_delivery": "argument",
+  "prompt_sha256": "833bfa1e7297059f643d4f2bc0dd6869fb8c7a640837cdb554f8ffceaad5ef22",
+  "registered_at": "2026-11-27T22:44:36.108246+00:00",
+  "report": "fodo-precise-minimax-06.score.json",
+  "request_retries": 0,
+  "retry_wait_incomplete": false,
+  "retry_wait_seconds": 0.0,
+  "runner": "minimax",
+  "runner_exit_code": 0,
+  "runtime": "/home/pablo/.local/share/evaluator/runtimes/prepared-minimax-3e753b4c80d61401",
+  "sandbox_exit_code": 0,
+  "session_id": "mvs_e4307e31c09442528d26df2725c243e9",
+  "started_at": "2026-11-27T22:45:58.451378+00:00",
+  "termination": "runner_exited"
+}

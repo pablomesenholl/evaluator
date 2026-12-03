@@ -1,0 +1,96 @@
+{
+  "analysis_root": "simulations/001-nominal/analysis/001-beam",
+  "benchmark": "fodo-no-spacecharge-precise",
+  "files": {
+    "manifest": "manifest.json",
+    "statistics": "data/statistics_observables.csv",
+    "snapshots": "data/dump_observables.csv",
+    "envelope_figure": "figures/envelope.png",
+    "emittance_figure": "figures/emittance.png",
+    "distribution_figure": "figures/phase_space.png"
+  },
+  "opalx_jobs": [
+    "7956511d72b91318"
+  ],
+  "opalx_timings": {
+    "7956511d72b91318": "simulations/001-nominal/results/timing.dat"
+  },
+  "parser_chains": [
+    [
+      "simulations/001-nominal/progress/native-parser-6ef4c0e18331c451.json"
+    ]
+  ],
+  "run_files": {
+    "final_report": "scientific-reports/build-v1/report.pdf",
+    "study_record": "progress/study.md",
+    "run_prompt": "prompt/request.md"
+  },
+  "run_id": "proton-fodo-20261130T150031Z",
+  "attempt_id": "fodo-precise-codex-04",
+  "runner": "codex",
+  "session_id": "01a22cf7-bba3-7680-b04c-b00b3834e311",
+  "workflow_status": "completed",
+  "emittance_source": "statistics",
+  "columns": {
+    "statistics": {
+      "s": "s",
+      "rms_x": "rms_x",
+      "rms_y": "rms_y",
+      "numParticles": "numParticles",
+      "mean_x": "mean_x",
+      "mean_y": "mean_y",
+      "xpx": "xpx",
+      "ypy": "ypy",
+      "emit_nx": "emit_x",
+      "emit_ny": "emit_y"
+    },
+    "snapshots": {
+      "s": "s_m"
+    }
+  },
+  "units": {
+    "statistics": {
+      "s": "m",
+      "t": "ns",
+      "numParticles": "1",
+      "mean_x": "m",
+      "mean_y": "m",
+      "rms_x": "m",
+      "rms_y": "m",
+      "rms_s": "m",
+      "rms_px": "1",
+      "rms_py": "1",
+      "rms_ps": "1",
+      "emit_x": "m",
+      "emit_y": "m",
+      "xpx": "1",
+      "ypy": "1"
+    },
+    "snapshots": {
+      "dump": "1",
+      "global_step": "1",
+      "s_m": "m",
+      "t_s": "s",
+      "num_particles": "1",
+      "centroid_x": "m",
+      "centroid_y": "m",
+      "rms_x": "m",
+      "rms_y": "m",
+      "rms_z": "m",
+      "rms_px": "p/(mc)",
+      "rms_py": "p/(mc)",
+      "rms_pz": "p/(mc)",
+      "emit_nx": "m",
+      "emit_ny": "m",
+      "corr_x_px": "1",
+      "corr_y_py": "1"
+    }
+  },
+  "opalx_inventory_incomplete": false,
+  "review_notes": [
+    "Original automatic mapping preserved in artifacts.json; discovery notes in mapping-log.txt.",
+    "Normalized emittance aliases verified from OPALX metadata. Snapshot units copied from agent manifest/metadata, unwrapping data/library_metadata where necessary.",
+    "Statistics are primary; snapshots supplemental. Final study-selected analysis retained and all execution/parser evidence included.",
+    "Missing schema links/units/figure paths completed without changing scientific values, manifest status, scorer or reference."
+  ]
+}

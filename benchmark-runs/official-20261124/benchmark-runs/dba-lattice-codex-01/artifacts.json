@@ -1,0 +1,19 @@
+{
+  "benchmark": "dba-lattice",
+  "files": {
+    "baseline": "analysis/hamiltonian/data/baseline.json",
+    "manifest": "analysis/hamiltonian/manifest.json",
+    "matched": "analysis/hamiltonian/data/matched.json",
+    "study_record": "progress/study.md"
+  },
+  "opalx_jobs": [
+    "8085a65a8e947e55"
+  ],
+  "opalx_timings": {},
+  "parser_chains": [
+    [
+      "simulations/001-matched/progress/native-parser-7e05054e2be3720a.json"
+    ]
+  ],
+  "run_id": "zero-current-tune-match-20261129T130510Z"
+}

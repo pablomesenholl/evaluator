@@ -1,0 +1,52 @@
+{
+  "analysis_root": "simulations/001-fodo-main/analysis/001-baseline",
+  "benchmark": "fodo-no-spacecharge-precise",
+  "files": {
+    "emittance_figure": "figures/emittance_evolution.png",
+    "envelope_figure": "figures/envelope_evolution.png",
+    "manifest": "manifest.json",
+    "statistics": "data/statistics.csv",
+    "statistics_metadata": "data/statistics.csv.metadata.json",
+    "snapshots": "data/analysis_series.csv",
+    "snapshots_metadata": "data/analysis_series.metadata.json",
+    "distribution_figure": "figures/phase_space_last_dump.png"
+  },
+  "opalx_jobs": [
+    "8c92c4935a012aea"
+  ],
+  "opalx_timings": {
+    "8c92c4935a012aea": "simulations/001-fodo-main/results/timing.dat"
+  },
+  "run_files": {
+    "final_report": "scientific-reports/build-v6/report.pdf",
+    "study_record": "progress/study.md",
+    "run_prompt": "prompt/request.md"
+  },
+  "run_id": "fodo-cell-250MeV-proton-20261125T204725Z",
+  "attempt_id": "fodo-precise-minimax-02",
+  "runner": "minimax",
+  "session_id": "mvs_482a9dd9988146b7827cbb0961421e30",
+  "workflow_status": "completed",
+  "emittance_source": "statistics",
+  "columns": {
+    "statistics": {
+      "s": "s",
+      "rms_x": "rms_x",
+      "rms_y": "rms_y",
+      "numParticles": "numParticles",
+      "mean_x": "mean_x",
+      "mean_y": "mean_y",
+      "xpx": "xpx",
+      "ypy": "ypy",
+      "emit_nx": "emit_x",
+      "emit_ny": "emit_y"
+    }
+  },
+  "parser_chains": [
+    [
+      "simulations/001-fodo-main/progress/native-parser-99bbb3add533db36.json",
+      "simulations/001-fodo-main/progress/native-parser-f4af56c68dd52ff9.json"
+    ]
+  ],
+  "opalx_inventory_incomplete": false
+}

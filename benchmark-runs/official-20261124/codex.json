@@ -1,0 +1,17 @@
+{
+  "command": [
+    "codex",
+    "exec",
+    "--skip-git-repo-check",
+    "--json",
+    "--dangerously-bypass-approvals-and-sandbox",
+    "--model",
+    "{model}",
+    "-"
+  ],
+  "credentials": [
+    ".magnus/config.json",
+    ".codex/auth.json"
+  ],
+  "runtime": "prepared-codex-210a2f6dcfa63a85"
+}

@@ -1,0 +1,80 @@
+{
+  "analysis_root": "simulations/001-nominal/analysis/001-observables",
+  "benchmark": "fodo-no-spacecharge-precise",
+  "files": {
+    "manifest": "manifest.json",
+    "statistics": "data/tracking_statistics.csv",
+    "snapshots": "data/dump_observables.csv",
+    "statistics_metadata": "data/tracking_statistics.csv.metadata.json",
+    "envelope_figure": "figures/envelope.png",
+    "emittance_figure": "figures/emittance.png",
+    "distribution_figure": "figures/phase_space.png"
+  },
+  "opalx_jobs": [
+    "9c7f9feaa7e67062"
+  ],
+  "opalx_timings": {
+    "9c7f9feaa7e67062": "simulations/001-nominal/results/timing.dat"
+  },
+  "parser_chains": [
+    [
+      "simulations/001-nominal/progress/native-parser-b9161e1fa687574f.json"
+    ]
+  ],
+  "run_files": {
+    "final_report": "scientific-reports/build-v2/fodo.pdf",
+    "study_record": "progress/study.md",
+    "run_prompt": "prompt/request.md"
+  },
+  "run_id": "fodo-proton-20261130T213006Z",
+  "attempt_id": "fodo-precise-codex-05",
+  "runner": "codex",
+  "session_id": "01a22e5c-afb9-7ee1-8dd5-9b6fee6316b8",
+  "workflow_status": "completed",
+  "emittance_source": "statistics",
+  "columns": {
+    "statistics": {
+      "s": "s",
+      "rms_x": "rms_x",
+      "rms_y": "rms_y",
+      "numParticles": "numParticles",
+      "mean_x": "mean_x",
+      "mean_y": "mean_y",
+      "xpx": "xpx",
+      "ypy": "ypy",
+      "emit_nx": "emit_x",
+      "emit_ny": "emit_y"
+    },
+    "snapshots": {
+      "s": "s"
+    }
+  },
+  "units": {
+    "snapshots": {
+      "s": "m",
+      "time": "s",
+      "centroid_x": "m",
+      "rms_x": "m",
+      "centroid_px": "p/(mc)",
+      "rms_px": "p/(mc)",
+      "centroid_y": "m",
+      "rms_y": "m",
+      "centroid_py": "p/(mc)",
+      "rms_py": "p/(mc)",
+      "centroid_z": "m",
+      "rms_z": "m",
+      "centroid_pz": "p/(mc)",
+      "rms_pz": "p/(mc)",
+      "num_particles": "1",
+      "emit_nx": "m",
+      "emit_ny": "m"
+    }
+  },
+  "opalx_inventory_incomplete": false,
+  "review_notes": [
+    "Original automatic mapping preserved in artifacts.json; discovery notes in mapping-log.txt.",
+    "Normalized emittance aliases verified from OPALX metadata. Snapshot units copied from agent manifest/metadata, unwrapping data/library_metadata where necessary.",
+    "Statistics are primary; snapshots supplemental. Final study-selected analysis retained and all execution/parser evidence included.",
+    "Missing schema links/units/figure paths completed without changing scientific values, manifest status, scorer or reference."
+  ]
+}

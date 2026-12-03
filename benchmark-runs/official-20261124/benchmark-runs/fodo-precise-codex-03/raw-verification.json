@@ -1,0 +1,126 @@
+{
+  "status": "verified",
+  "statistics_rows": 1088,
+  "statistics_columns": [
+    "t",
+    "s",
+    "numParticles",
+    "mean_x",
+    "mean_y",
+    "rms_x",
+    "rms_y",
+    "rms_s",
+    "emit_x",
+    "emit_y",
+    "xpx",
+    "ypy"
+  ],
+  "snapshots": 11,
+  "statistics_source": {
+    "path": "simulations/002-exit-crossing/results/cell.stat",
+    "sha256": "49a6c4f7051127820b47e35eca95c8c14d54c497fe3912a829c168bae34c65c9"
+  },
+  "snapshot_source": {
+    "path": "simulations/002-exit-crossing/results/cell.h5",
+    "sha256": "7a741a8f73c4e6277c2bbfd2d8c2943e01017d284efa34a6f7c33fe5d3419bbc"
+  },
+  "snapshot_absolute_discrepancies": {
+    "s": 0,
+    "time": 0,
+    "num_particles": 0,
+    "centroid_x": 0,
+    "rms_x": 0,
+    "centroid_y": 0,
+    "rms_y": 0,
+    "rms_z": 0,
+    "emit_nx": 0,
+    "emit_ny": 0,
+    "corr_x_px": 2.220446049250313e-16,
+    "corr_y_py": 2.220446049250313e-16
+  },
+  "snapshot_alignment": [
+    {
+      "dump": 0,
+      "s_m": 0.18389657400510503,
+      "particles": 10000,
+      "matched_statistics_index": 99
+    },
+    {
+      "dump": 1,
+      "s_m": 0.36785176872610115,
+      "particles": 10000,
+      "matched_statistics_index": 199
+    },
+    {
+      "dump": 2,
+      "s_m": 0.5518069634470963,
+      "particles": 10000,
+      "matched_statistics_index": 299
+    },
+    {
+      "dump": 3,
+      "s_m": 0.7357621581680923,
+      "particles": 10000,
+      "matched_statistics_index": 399
+    },
+    {
+      "dump": 4,
+      "s_m": 0.9197173528890897,
+      "particles": 10000,
+      "matched_statistics_index": 499
+    },
+    {
+      "dump": 5,
+      "s_m": 1.1036725476100788,
+      "particles": 10000,
+      "matched_statistics_index": 599
+    },
+    {
+      "dump": 6,
+      "s_m": 1.2876277423310494,
+      "particles": 10000,
+      "matched_statistics_index": 699
+    },
+    {
+      "dump": 7,
+      "s_m": 1.4715829370520281,
+      "particles": 10000,
+      "matched_statistics_index": 799
+    },
+    {
+      "dump": 8,
+      "s_m": 1.655538131773004,
+      "particles": 10000,
+      "matched_statistics_index": 899
+    },
+    {
+      "dump": 9,
+      "s_m": 1.8394933264939752,
+      "particles": 10000,
+      "matched_statistics_index": 999
+    },
+    {
+      "dump": 10,
+      "s_m": 2.001373897848426,
+      "particles": 10000,
+      "matched_statistics_index": 1087
+    }
+  ],
+  "input_particle_files": [
+    {
+      "simulation": "001-nominal",
+      "sha256": "c9f751b2d41ab7f0067385c425cf452f1aba6fa5698cbff5df68b17b3d4d0fa3"
+    },
+    {
+      "simulation": "002-exit-crossing",
+      "sha256": "c9f751b2d41ab7f0067385c425cf452f1aba6fa5698cbff5df68b17b3d4d0fa3"
+    }
+  ],
+  "verification_scope": "All exported statistics cells against SDDS; all 11 snapshots against raw equal-weight HDF5 population moments, normalized emittances, signed Pearson correlations, count/path/time and matched SDDS row. No simulation or agent analysis script executed.",
+  "verifier_sha256": "ae497c549bc162e383419b110722733c284d549061f26fb3aca8adff982c5684",
+  "reader_sha256": {
+    "postprocess/readers/stat.py": "13496539337e9b04f5fa49e91acea9d0b0f6a0d31b88c122743a6edb2758d269",
+    "postprocess/readers/h5.py": "c70c6c5c1df00360214b50b6e1fdc47d9dcb11af04974eb3403cc2df69e2c5c9",
+    "postprocess/analysis.py": "bd8e9c5a4dab6f85714a5b6d22f8c6b1646c93e3d41179e1d9f650416aee11fa"
+  }
+}

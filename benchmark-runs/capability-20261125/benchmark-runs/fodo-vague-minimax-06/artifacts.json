@@ -1,0 +1,13 @@
+{
+  "benchmark": "fodo-no-spacecharge-vague",
+  "run_id": "fodo-cell-matched-20261126T233601Z",
+  "analysis_root": "analysis/fodo-comparison",
+  "files": {
+    "manifest": "manifest.json"
+  },
+  "run_files": {
+    "study_record": "progress/study.md",
+    "final_report": "scientific-reports/build-v1/fodo-cell-opalx-vs-analytic-optics.pdf"
+  },
+  "mapping_origin": "Manual draft after evaluator map rejected shared analysis layout; see mapping-error.txt."
+}

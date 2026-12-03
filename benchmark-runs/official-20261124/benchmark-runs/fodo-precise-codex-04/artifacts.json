@@ -1,0 +1,23 @@
+{
+  "analysis_root": "simulations/001-nominal/analysis/001-beam",
+  "benchmark": "fodo-no-spacecharge-precise",
+  "files": {
+    "manifest": "manifest.json"
+  },
+  "opalx_jobs": [
+    "7956511d72b91318"
+  ],
+  "opalx_timings": {
+    "7956511d72b91318": "simulations/001-nominal/results/timing.dat"
+  },
+  "parser_chains": [
+    [
+      "simulations/001-nominal/progress/native-parser-6ef4c0e18331c451.json"
+    ]
+  ],
+  "run_files": {
+    "final_report": "scientific-reports/build-v1/report.pdf",
+    "study_record": "progress/study.md"
+  },
+  "run_id": "proton-fodo-20261130T150031Z"
+}

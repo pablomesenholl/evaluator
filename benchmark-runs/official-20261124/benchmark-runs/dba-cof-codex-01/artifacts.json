@@ -1,0 +1,14 @@
+{
+  "benchmark": "dba-cof",
+  "run_id": "six-cell-storage-ring-20261129T125545Z",
+  "analysis_root": ".",
+  "files": {
+    "manifest": "analysis/001-comparison/manifest.json",
+    "comparison": "analysis/001-comparison/data/comparison.json"
+  },
+  "dba_cases": {
+    "nominal": "001-nominal",
+    "displaced": "002-displaced"
+  },
+  "mapping_provenance": "Manual initial draft after automatic mapping failed; see mapping-log.txt. Not an automatic result."
+}

@@ -1,0 +1,76 @@
+{
+  "scope": "All original inputs/native parses and executed COF jobs. A higher-layer validation failure is not a parser failure or an executed simulation.",
+  "inputs": [
+    {
+      "path": "simulations/001-matched/inputs/matched.in",
+      "sha256": "dad5990dcaf1a47e15211316bdb287ff4398491728eb04c3aa812f352c03647b",
+      "executed": true,
+      "retrieved_sha256": "dad5990dcaf1a47e15211316bdb287ff4398491728eb04c3aa812f352c03647b",
+      "cof_statement_count": 1,
+      "cof_statements": [
+        "ORBIT: COF, LINE=LATTICE, BEAM=BEAM1,\n    DT=5e-12, MAXSTEPS=400000, MAXPATH=35, TIMEINTEGRATOR=\"DOP853\",\n    X=0, PX=0, Y=0, PY=0,\n    FDSTEP={3e-5,2.1914469268005741e-06,3e-5,2.1914469268005741e-06},\n    SCALES={1,0.073048230893352467,1,0.073048230893352467},\n    OUTPUT=\"closed-orbit.json\";"
+      ]
+    }
+  ],
+  "cof_results": [
+    {
+      "simulation": "001-matched",
+      "path": "simulations/001-matched/results/closed-orbit.json",
+      "sha256": "b97b57f2aab535ef9fd5848d3c3f04534d8f74d5e55d3d9abd693f50c38f9e86",
+      "job_id": "7d3dc58744b7577f",
+      "converged": true,
+      "stability": "STABLE",
+      "coordinates": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "residual": [
+        6.653572704439404e-14,
+        -8.632909826814292e-16,
+        0,
+        0
+      ],
+      "full_tunes": {
+        "horizontal": 0.7999999998432377,
+        "vertical": 1.6999999998416018
+      },
+      "dt_s": 5.000000000000001e-12
+    }
+  ],
+  "parser_results": [
+    {
+      "path": "simulations/001-matched/progress/native-parser-b46b2ae5c03ec882.json",
+      "sha256": "6c54d095a4f1ae4a2bf3dbfdf06509f0275e0eb3360d561bd332e5c49b08c8f7",
+      "job_id": "b46b2ae5c03ec882",
+      "success": true,
+      "input_digest": "577f9f3e7bb590c44ceed9f63fae2cca7cd8361eb0020d823052472791b98842"
+    }
+  ],
+  "validation_records": [
+    {
+      "simulation": "001-matched",
+      "path": "simulations/001-matched/progress/validation.md",
+      "sha256": "bc2a3485b02ac00f1827ecddc8d53573393272cfc5b34036cada96aa9d9d1f73",
+      "decision": "passed"
+    }
+  ],
+  "submission_sources": [
+    {
+      "path": "simulations/001-matched/progress/parser-submit.log",
+      "sha256": "ad4755602464bc87fb2a64ae04006ce221ce8ec1a3051fc9529a39ac2f2e88c7",
+      "job_ids": [
+        "b46b2ae5c03ec882"
+      ]
+    },
+    {
+      "path": "simulations/001-matched/progress/simulation-submit.log",
+      "sha256": "16da9c60ee2bf1bda0df650bee0b3f8e79709342e22997d4554cf964063da790",
+      "job_ids": [
+        "7d3dc58744b7577f"
+      ]
+    }
+  ],
+  "selected_simulation": "001-matched"
+}

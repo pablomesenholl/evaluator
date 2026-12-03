@@ -1,0 +1,52 @@
+{
+  "benchmark": "dba-cof",
+  "run_id": "six-cell-dba-cof-20261126T224219Z",
+  "analysis_root": "analysis/cof-comparison",
+  "files": {
+    "manifest": "manifest.json"
+  },
+  "run_files": {
+    "study_record": "progress/study.md",
+    "final_report": "scientific-reports/build-v1/report.pdf",
+    "comparison": "evaluator-review/comparison.json",
+    "nominal_orbit": "evaluator-review/nominal_orbit.json",
+    "displaced_orbit": "evaluator-review/displaced_orbit.json",
+    "run_prompt": "prompt/prompt.md"
+  },
+  "mapping_origin": "Manual draft after automatic map rejected manifest product objects; see mapping-error.txt.",
+  "dba_cases": {
+    "nominal": "003-nominal-canonical",
+    "displaced": "004-displaced-canonical"
+  },
+  "opalx_jobs": [
+    "b110c24f5cd8bf66",
+    "c506555806818836",
+    "eea778939a903519",
+    "063e3cf4dc057c52"
+  ],
+  "opalx_timings": {
+    "b110c24f5cd8bf66": "simulations/001-nominal/progress/job-b110c24f5cd8bf66.log",
+    "c506555806818836": "simulations/002-displaced/progress/job-c506555806818836.log",
+    "eea778939a903519": "simulations/003-nominal-canonical/progress/job-eea778939a903519.log",
+    "063e3cf4dc057c52": "simulations/004-displaced-canonical/progress/job-063e3cf4dc057c52.log"
+  },
+  "parser_chains": [
+    [
+      "simulations/001-nominal/progress/native-parser-47c6a3f95bf1465e.json"
+    ],
+    [
+      "simulations/002-displaced/progress/native-parser-25dcb4acb67e1e9a.json"
+    ],
+    [
+      "simulations/003-nominal-canonical/progress/native-parser-257925c4d980f271.json"
+    ],
+    [
+      "simulations/004-displaced-canonical/progress/native-parser-6bffe67ae7a3f77b.json"
+    ]
+  ],
+  "opalx_inventory_incomplete": false,
+  "attempt_id": "dba-cof-minimax-07",
+  "runner": "minimax",
+  "session_id": "mvs_fd53718d10bf48e79f78770f232540df",
+  "workflow_status": "completed"
+}

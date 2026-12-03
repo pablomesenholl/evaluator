@@ -1,0 +1,78 @@
+{
+  "benchmark": "dba-cof",
+  "run_id": "six-cell-electron-ring-20261127T102546Z",
+  "analysis_root": "analysis/optics-crosscheck",
+  "files": {},
+  "run_files": {
+    "study_record": "progress/study.md",
+    "comparison": "evaluator-review/comparison.json",
+    "nominal_orbit": "evaluator-review/nominal_orbit.json",
+    "displaced_orbit": "evaluator-review/displaced_orbit.json",
+    "run_prompt": "prompt/request.md"
+  },
+  "mapping_origin": "Manual draft after automatic map rejected missing manifest/canonical comparison schema; see mapping-error.txt.",
+  "dba_cases": {
+    "nominal": "005-final-nominal",
+    "displaced": "006-final-displaced"
+  },
+  "reviewed_completion_evidence": [
+    {
+      "path": "report.md",
+      "sha256": "04decb0d7cdc8e6304a63dec3ad479584f2f71101999557f9f92da8eeaf2f59f"
+    },
+    {
+      "path": "analysis/optics-crosscheck/analysis.md",
+      "sha256": "ef06ff4caa3608cf3ed146da57efcb89a22d77a1a54912f7ac0f531e6cce7612"
+    }
+  ],
+  "opalx_jobs": [
+    "e2172647e79b6ec4",
+    "7792f7905b4bb6e5",
+    "1bb0f9cb453eab9a",
+    "dafafc0a0baef1ac",
+    "ddf3cfc63335ec50",
+    "14e850ea401b30cf",
+    "de8ff0bca9cd97d1",
+    "e7333214413eaf68"
+  ],
+  "opalx_timings": {
+    "e2172647e79b6ec4": "simulations/001-nominal/progress/magnus-logs-e2172647e79b6ec4.txt",
+    "7792f7905b4bb6e5": "simulations/002-displaced/progress/magnus-logs-7792f7905b4bb6e5.txt",
+    "dafafc0a0baef1ac": "simulations/004-convergence/progress/magnus-logs-dafafc0a0baef1ac.txt",
+    "ddf3cfc63335ec50": "simulations/005-final-nominal/progress/magnus-logs-ddf3cfc63335ec50.txt",
+    "14e850ea401b30cf": "simulations/006-final-displaced/progress/magnus-logs-14e850ea401b30cf.txt",
+    "de8ff0bca9cd97d1": "simulations/007-fd-scan/progress/magnus-logs-de8ff0bca9cd97d1.txt",
+    "e7333214413eaf68": "simulations/008-dt-scan/progress/magnus-logs-e7333214413eaf68.txt"
+  },
+  "parser_chains": [
+    [
+      "simulations/001-nominal/progress/native-parser-8c684e1b9aba8e95.json"
+    ],
+    [
+      "simulations/002-displaced/progress/native-parser-157fec0ad9524f1c.json"
+    ],
+    [
+      "simulations/003-probe-k1zero/progress/native-parser-43e888ff6adc75a5.json"
+    ],
+    [
+      "simulations/004-convergence/progress/native-parser-cf14093ad249867d.json"
+    ],
+    [
+      "simulations/005-final-nominal/progress/native-parser-b28b5d04a7ecfd3b.json"
+    ],
+    [
+      "simulations/006-final-displaced/progress/native-parser-c6185069c9905037.json"
+    ],
+    [
+      "simulations/007-fd-scan/progress/native-parser-f056a3f350e7e026.json"
+    ],
+    [
+      "simulations/008-dt-scan/progress/native-parser-177bc5eb8a805975.json"
+    ]
+  ],
+  "opalx_inventory_incomplete": false,
+  "attempt_id": "dba-cof-minimax-08",
+  "runner": "minimax",
+  "session_id": "mvs_3b8e103fc7f24d05b4a07e1f195b87b2",
+  "workflow_status": "completed"
+}

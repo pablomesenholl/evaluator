@@ -198,7 +198,8 @@ def launch(args):
     previous = signal.signal(signal.SIGTERM, interrupt)
     try:
         config = json_object(args.config.read_bytes()) if args.config else {}
-        if set(config) - {"command", "prompt_delivery", "runtime", "credentials", "minimax_retry"}:
+        if set(config) - {"command", "prompt_delivery", "runtime", "credentials", "minimax_retry",
+                          "minimax_first_event_timeout_ms"}:
             raise ValueError("unknown launch configuration field")
         argv, delivery = command(config, args, item)
         retry = retry_policy(config, runner, argv, delivery, item["model"])

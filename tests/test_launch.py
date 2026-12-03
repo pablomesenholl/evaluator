@@ -124,7 +124,8 @@ class LaunchTest(unittest.TestCase):
         host_key = hashlib.sha256(f"{data / 'auth'}\0mcode-public".encode()).digest()
         account = base64.urlsafe_b64encode(host_key).decode().rstrip("=")
         key = f"com.minimax.mcode.oauth.prod.cn\0{account}"
-        record = {"accessToken": "fixture", "generation": 1, "expiresAtMs": int(time.time() * 1000) + 60_000}
+        record = {"accessToken": "fixture", "generation": 1,
+                  "expiresAtMs": int(time.time() * 1000) + 8 * 3600_000}
         (auth / "auth-state.json").write_text(json.dumps({"status": "authenticated", "region": "cn", "generation": 1}))
         credentials = auth / "auth.json"
         credentials.write_text(json.dumps({"records": {key: record}}))
@@ -136,6 +137,63 @@ class LaunchTest(unittest.TestCase):
         credentials.write_text(json.dumps({"records": {key: record}}))
         with self.assertRaisesRegex(ValueError, "mcode login --region cn"):
             sandbox.check_minimax_login(data, "cn")
+
+    def test_minimax_login_requires_four_hours_including_authenticated_expired_token(self):
+        data = self.base / ".minimax"
+        auth = data / "auth/prod/cn/mcode-public"
+        auth.mkdir(parents=True)
+        account = base64.urlsafe_b64encode(hashlib.sha256(
+            f"{data / 'auth'}\0mcode-public".encode()).digest()).decode().rstrip("=")
+        key = f"com.minimax.mcode.oauth.prod.cn\0{account}"
+        (auth / "auth-state.json").write_text(json.dumps(
+            {"status": "authenticated", "region": "cn", "generation": 1}))
+        now = 1_800_000_000
+        for remaining in (-1, 30, 1800, 14_399, 14_400, 28_800):
+            with self.subTest(remaining=remaining), patch.object(sandbox.time, "time", return_value=now):
+                (auth / "auth.json").write_text(json.dumps({"records": {key: {
+                    "accessToken": "fixture", "generation": 1,
+                    "expiresAtMs": (now + remaining) * 1000}}}))
+                if remaining < 14_400:
+                    with self.assertRaisesRegex(ValueError, "expires at .*at least 4 hours") as error:
+                        sandbox.check_minimax_login(data, "cn")
+                    self.assertIn("mcode logout", str(error.exception))
+                    self.assertNotIn("fixture", str(error.exception))
+                else:
+                    sandbox.check_minimax_login(data, "cn")
+
+    @unittest.skipUnless(shutil.which("bwrap"), "Bubblewrap is required")
+    def test_minimax_first_event_timeout_inside_sandbox(self):
+        self.args.runner = "MiniMax"
+        self.args.id = "mini-timeout"
+        register.register(self.args)
+        binary = self.runtimes / "default/bin/timeout-check"
+        binary.write_text('#!/bin/sh\nexec /usr/bin/python3 -c \'import os; '
+                          'assert os.environ["MCODE_LLM_FIRST_EVENT_TIMEOUT_MS"] == "1200000"; '
+                          'print("timeout verified")\'\n')
+        binary.chmod(0o755)
+        self.args.argv = ["timeout-check"]
+        self.args.config.write_text(json.dumps({"credentials": [],
+                                               "minimax_first_event_timeout_ms": 1_200_000}))
+        self.assertEqual(self.run_launch(), 0)
+        attempt = self.attempt.with_name("mini-timeout")
+        self.assertIn("timeout verified", (attempt / "stdout.log").read_text())
+        record = json.loads((attempt / "launch.json").read_text())
+        self.assertEqual(record["config"]["minimax_first_event_timeout_ms"], 1_200_000)
+
+    def test_minimax_first_event_timeout_validation(self):
+        for i, (runner, value) in enumerate([
+                ("MiniMax", v) for v in (0, -1, True, "1200000", None, 1.5, 3_600_001)
+        ] + [("Codex", 1_200_000)]):
+            with self.subTest(runner=runner, value=value):
+                self.args.runner = runner
+                self.args.id = f"bad-timeout-{i}"
+                register.register(self.args)
+                self.args.config.write_text(json.dumps({"credentials": [],
+                                                       "minimax_first_event_timeout_ms": value}))
+                with patch.object(launch, "execute") as execute:
+                    with self.assertRaisesRegex(ValueError, "minimax_first_event_timeout_ms"):
+                        self.run_launch()
+                    execute.assert_not_called()
 
     @unittest.skipUnless(shutil.which("bwrap") and shutil.which("node"), "Bubblewrap and Node.js are required")
     def test_minimax_request_retry_inside_sandbox(self):

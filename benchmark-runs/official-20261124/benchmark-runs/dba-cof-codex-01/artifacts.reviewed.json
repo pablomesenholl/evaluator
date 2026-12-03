@@ -1,0 +1,46 @@
+{
+  "benchmark": "dba-cof",
+  "run_id": "six-cell-storage-ring-20261129T125545Z",
+  "attempt_id": "dba-cof-codex-01",
+  "runner": "codex",
+  "session_id": "01a2275f-032d-7ab3-b185-97c1102787f6",
+  "analysis_root": ".",
+  "workflow_status": "completed",
+  "files": {
+    "manifest": "analysis/001-comparison/manifest.json",
+    "comparison": "evaluator-review/comparison.json",
+    "nominal_orbit": "evaluator-review/nominal_orbit.json",
+    "displaced_orbit": "evaluator-review/displaced_orbit.json"
+  },
+  "run_files": {
+    "study_record": "progress/study.md",
+    "run_prompt": "prompt/request.md",
+    "final_report": "scientific-reports/build-v2/closed-orbit.pdf"
+  },
+  "dba_cases": {
+    "nominal": "001-nominal",
+    "displaced": "002-displaced"
+  },
+  "opalx_jobs": [
+    "8d119379d80845a7",
+    "bcdacbd10cbf16de"
+  ],
+  "opalx_timings": {
+    "8d119379d80845a7": "simulations/001-nominal/progress/opalx.log",
+    "bcdacbd10cbf16de": "simulations/002-displaced/progress/opalx.log"
+  },
+  "opalx_inventory_incomplete": false,
+  "parser_chains": [
+    [
+      "simulations/001-nominal/progress/native-parser-a385c69783d71b10.json"
+    ],
+    [
+      "simulations/002-displaced/progress/native-parser-117a5caa1ac66ffb.json"
+    ]
+  ],
+  "review_notes": [
+    "Automatic mapping error retained in mapping-log.txt; initial manual draft retained in artifacts.json.",
+    "Study/report-selected nominal and displaced cases are frozen before scoring; all other numerical trials remain in resource scope.",
+    "Schema adapters preserve native results and quoted agent same-orbit claim. No unstable trial is reclassified and no missing tune is filled from references."
+  ]
+}

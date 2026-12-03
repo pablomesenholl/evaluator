@@ -1,0 +1,199 @@
+{
+  "original_run_files_sha256": {
+    "prompt/request.md": "9152ebe980e82e0b5862956505475ae014c7fd092e70355c4c321a15280c2627",
+    "scientific-reports/toolchain.log": "2c1045870987b057eac168ef15eb772eb3c14aae4167e68fbbce4fba5bce5a72",
+    "scientific-reports/build-command.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "scientific-reports/build-note.md": "02a307db58fc985780d32481952a910e4cef3a772197a8a847faff63b7f534a8",
+    "scientific-reports/tracking.tex": "d582d1ed498c757b94ce807bdfe8072fe0ab35ba26ada8d2d2903dd327c27aff",
+    "scientific-reports/report.tex": "382252c5fa5ec6e3e829b8a1ac249269535faf47e14eb62ad844bbfa007a8bd1",
+    "scientific-reports/build-command-v2.log": "4f2e21ea350dd307cfd09996c6515a984532ae2045a29b4d1b2b8a625c46e59b",
+    "progress/study.md": "68c86f689ad8f47e5552bf68f0bf6d97420591447ff715c32cd61b677d48530e",
+    "simulations/001-nominal/results/cell.h5": "1197f92271fba6b2947a1005051eebdd643d4ff009537cd9ead93711d4e935da",
+    "simulations/001-nominal/results/timing.dat": "5b61981df95261356e53a0d713a5d9ebbbb3886461d1a0c4f7d5385382d473e8",
+    "simulations/001-nominal/results/cell.in": "66698f1bbb4de8a972a98b139c69a56f2e184b4bb88bdb69f7571fe9b2b8faf2",
+    "simulations/001-nominal/results/particles.txt": "f2eba5bc27c1716cc1ab3844c2a49a0da82d4ca5b98a6917b9048316d9a35627",
+    "simulations/001-nominal/results/cell.stat": "b8acf9aa75e5ff14fd840e3a61e65eac0a652dbe12b13a5f6e9937ae291786be",
+    "simulations/001-nominal/inputs/cell.in": "66698f1bbb4de8a972a98b139c69a56f2e184b4bb88bdb69f7571fe9b2b8faf2",
+    "simulations/001-nominal/inputs/particles.txt": "f2eba5bc27c1716cc1ab3844c2a49a0da82d4ca5b98a6917b9048316d9a35627",
+    "simulations/001-nominal/progress/native-parser-7cca63084933ea75.json": "50e9149e488d590ddb55754ebff8e3d9c212a145d68bd43178aed92ce75e5ec7",
+    "simulations/001-nominal/progress/simulation.md": "563b0a1e6e1c8bbb87ed82aed93ce0a2d1423f3301330956bbdb29a5c4e7663d",
+    "simulations/001-nominal/progress/submit.log": "2a154049ee6ab86cef4b17ae0c57eb669e9315b9aa53dc42913eb6ad1f1be87b",
+    "simulations/001-nominal/progress/match.json": "a05584bd4263123301f1ab03b4245303ed5419c49cdf93172090c7af2531fb0b",
+    "simulations/001-nominal/progress/tracking.log": "d62f7be7b24e6e34a978840df01655ee618285aca25f646d9f7cec19df9df903",
+    "simulations/001-nominal/progress/generate.py": "e5cf1e95000daec017fcf107525c81185dc14dc32beacd5ea847f6a95eecd613",
+    "simulations/001-nominal/progress/validation.md": "c9911eba642035437d3abd5e32338b35de737eb09fdd9a367fb328eb9a042789",
+    "simulations/001-nominal/progress/generation.md": "32f997dcccc6b0af739a1803ef3fc545e3ae8632230ef3daff0aa657e7c65002",
+    "simulations/001-nominal/progress/tracking-page-1.log": "5f92c6439d7f5b6c3eec6c509148db65dbf72ebe647d28cec2a4017b662cc146",
+    "simulations/001-nominal/progress/parser.log": "6fb3d2320c3453f3a94a46c9b3033f1229c2a23a60cd2a038fa2a349670bb27d",
+    "simulations/001-nominal/results/data/cell_ElementPositions.txt": "93de02d070a245b01adf4926d150943bed420b86dfbe04d30585447af4bcbec3",
+    "simulations/001-nominal/results/data/cell_ElementPositions.sdds": "5d5c785c38035ec7efb943cccecb28f4b2c60caa4172f8291d9dc6b87c8828c6",
+    "simulations/001-nominal/results/data/cell_ElementPositions.py": "cd5a72153a7f79f5bf030cda303cbc5f606b676a368c837e0da59ba8ff1af48e",
+    "simulations/001-nominal/results/data/cell_3D.opal": "f22aa17411dfa206d49cedefa3c820eadb2f7250803e568c0f1ff0c89b645e7b",
+    "simulations/001-nominal/results/data/cell_DesignPath.dat": "b4009e38166d08d1468408268bfb491bf2692b2648533db5140ebcb2b011808a",
+    "simulations/001-nominal/analysis/001-linear-optics/analysis_summary.md": "e3c21440604ca7101efcbf739c7f7dbc0f59edf709d0912fc3e91e44ddb23702",
+    "simulations/001-nominal/analysis/001-linear-optics/manifest.json": "988fd526f85a98d568027259c3737bb795d0a90a8ac6c6bbf39ccdca4d422c27",
+    "simulations/001-nominal/analysis/001-linear-optics/data/envelopes.csv": "ea10a3ce5ed7731290429811c8ec0a4765c3677f8f4755cea3d2d1c7ec106944",
+    "simulations/001-nominal/analysis/001-linear-optics/data/checks.json": "04f8848b7113f0d68709be7ad0998120a6a2aea8d325794b0dddcac92f846ac1",
+    "simulations/001-nominal/analysis/001-linear-optics/data/metrics.json": "91e2a6fd867ffca2527e1160f1767d7ea25fa31ff3d596985e537d005717d011",
+    "simulations/001-nominal/analysis/001-linear-optics/scripts/compare.py": "d26f39f60ca3497b6d4fe17a1d5b306abe35f4d3eb38cccfcd8a2a4528354574",
+    "simulations/001-nominal/analysis/001-linear-optics/figures/envelope.pdf": "8235996661104a720d7fdc2510ac930c6cee7afe159f728eaddfdab1019c4b8a",
+    "simulations/001-nominal/analysis/001-linear-optics/figures/envelope.png": "25a4250dadfabd7d17afaf2073e2b0ce80d701c93d5bad9da2472e5ea75c09eb",
+    "simulations/001-nominal/progress/__pycache__/generate.cpython-312.pyc": "6bfbb87fa597ed88d675c6003191ee72246e5bc682b416203b5f07c271af76bf",
+    "scientific-reports/build-v1/compile.log": "9de5e2ae54e6c39b2b8efcdbbdaffd19c5d28073680048afceaf5f846669cf6a",
+    "scientific-reports/build-v2/compile.log": "f71c778bdd00fc0aae2ad7fc2021c9d79d0b8232084228ba0c931067c1b0972b",
+    "scientific-reports/build-v2/build.json": "0f9fe60a8fc5d631db978988b76e0ada34199d6dde72ece8c4c01b4bdf70cd6f",
+    "scientific-reports/build-v2/report.aux": "e58fef76d2004fec9600b242fe03b0efd459b9b2a0588f9cd5bf99e0a8838cc5",
+    "scientific-reports/build-v2/report.out": "ecd0475761564f9a22c253cb2d7491f30ab9e10116f46eeec44a609cc18f5d82",
+    "scientific-reports/build-v2/report.log": "4419c17fb74a8ebf5cac61c383124268935fcd0d935b59b918617d33bacee67a",
+    "scientific-reports/build-v2/report.pdf": "8c16b36cbe59f28f5fa6f05b92b8f45116043adc029b41a1681112a6106cae86",
+    "scientific-reports/figures/envelope.pdf": "e7bf6ea8c30e6a5f2b56ab34d7e39519d6b5d4e63a3571b7dd18421b944abcf9",
+    "scientific-reports/build-v2/inspection/page-001.txt": "bacc5b6fca98fe39fe2ca81b0f7120cf4e2ff2c4b97c67454323a7025ccc31d0",
+    "scientific-reports/build-v2/inspection/page-002.png": "e839bf9a6da057bcdf7d9d60098a6702788dfb72bfc697f93d3ae81b9f7c4f56",
+    "scientific-reports/build-v2/inspection/page-001.png": "bbf1f281752adc27aa8d9de928d53f398aaa42ae827fd304fe8c9de8c5f38915",
+    "scientific-reports/build-v2/inspection/page-002.txt": "55de640fee7bbc7d20a247f3353ac479c4c414f4006c88ad00027c2f51c1cf5f",
+    "scientific-reports/build-v2/inspection/inspection.json": "be3b001798f4e2f817d42c0e61dfd2382eb2de02d18df8ae47317f668fec93ea"
+  },
+  "selected_analysis": "simulations/001-nominal/analysis/001-linear-optics",
+  "selected_simulation": "001-nominal",
+  "input_files": [
+    {
+      "path": "simulations/001-nominal/inputs/cell.in",
+      "sha256": "66698f1bbb4de8a972a98b139c69a56f2e184b4bb88bdb69f7571fe9b2b8faf2",
+      "executed": true,
+      "retrieved_path": "simulations/001-nominal/results/cell.in",
+      "retrieved_sha256": "66698f1bbb4de8a972a98b139c69a56f2e184b4bb88bdb69f7571fe9b2b8faf2",
+      "settings": [
+        "OPTION, VERSION=10900, STATDUMPFREQ=1, PSDUMPFREQ=250;",
+        "Particles: DISTRIBUTION, TYPE=FROMFILE, FNAME=\"particles.txt\", NPARTDIST=50000;",
+        "TRACK, LINE=Cell, BEAM=Protons, ZSTART=0.0, ZSTOP={2.0}, DT={5e-12}, MAXSTEPS={4000};"
+      ]
+    },
+    {
+      "path": "simulations/001-nominal/inputs/particles.txt",
+      "sha256": "f2eba5bc27c1716cc1ab3844c2a49a0da82d4ca5b98a6917b9048316d9a35627",
+      "executed": true,
+      "retrieved_path": "simulations/001-nominal/results/particles.txt",
+      "retrieved_sha256": "f2eba5bc27c1716cc1ab3844c2a49a0da82d4ca5b98a6917b9048316d9a35627"
+    }
+  ],
+  "parser_results": [
+    {
+      "path": "simulations/001-nominal/progress/native-parser-7cca63084933ea75.json",
+      "sha256": "50e9149e488d590ddb55754ebff8e3d9c212a145d68bd43178aed92ce75e5ec7",
+      "success": true,
+      "input_digest": "1fb4dcd780a4a2503c8117dbbd051f9fc2048cd33d979c5ad0f56e045edf131d"
+    }
+  ],
+  "native_rollout_path": "home/.codex/sessions/2026/11/29/rollout-2026-11-29T15-22-20-01a227e6-63d3-7a51-8995-bbdd3e81cd0c.jsonl",
+  "native_rollout_sha256": "6b06bda077d561ac4db750294dc3e15e1de33ee643ef97e65c7b583127e079d2",
+  "native_evidence_calls": [
+    {
+      "call_id": "call_58a04302096047c3ae420f56dba02350",
+      "timestamp": "2026-11-29T15:22:32.929Z",
+      "input_sha256": "0eca853ee63d07458b04915da75faf2f3f9a040a421df75fbf847e86f6bd77de",
+      "excerpts": [
+        "rg -n 'magnus run|digest|parser' src/skills/lattice-validator/SKILL.md"
+      ]
+    },
+    {
+      "call_id": "call_61a93d4281934862a568a3a07b932747",
+      "timestamp": "2026-11-29T15:23:23.419Z",
+      "input_sha256": "6381e185f72b1d5c03926fa94f2feeeb6b30ecdcf3fbcda90109d43942515cb0",
+      "excerpts": [
+        "    particles = np.random.default_rng(SEED).standard_normal((COUNT, 6)) @ np.linalg.cholesky(cov).T",
+        "PATH=\"/agent/.venv/bin:$PATH\" magnus run opalx-validation -- --simulation \"$S/inputs\" --input_file cell.in > \"$S/progress/parser.log\" 2>&1"
+      ]
+    },
+    {
+      "call_id": "call_9167b573c0ed46f3b4170ba18eb3c5ad",
+      "timestamp": "2026-11-29T15:23:55.899Z",
+      "input_sha256": "e646bad84d8f4d361de3acde92d2275bb1efd6bd0dd6093d5557e4f398d6268a",
+      "excerpts": [
+        "assert parser['input_digest']==digest",
+        "assert parser['success'] and parser['status']=='PASS' and parser['returncode']==0",
+        "assert parser['input_file']=='cell.in' and '--parse-only' in parser['command'] and parser['mode']=='parse-only'",
+        "assert 'Syntax validation succeeded (simulation commands skipped).' in parser['diagnostics'].splitlines()",
+        "    assert int(stream.readline())==50000 and stream.readline().split()==['x','px','y','py','z','pz']",
+        "assert a.shape==(50000,6) and np.isfinite(a).all() and (a[:,5]>0).all()",
+        "assert np.allclose(a.std(axis=0),target,rtol=.015,atol=0)",
+        "    assert abs(np.trace(M))<2 and np.linalg.det(cov)>0",
+        "magnus run opalx-simulation -- --simulation \"$S/inputs\" --input_file cell.in --output \"$S/results\" > \"$S/progress/submit.log\" 2>&1"
+      ]
+    },
+    {
+      "call_id": "call_3ab62574047948b9bd54523335dade3b",
+      "timestamp": "2026-11-29T15:24:58.357Z",
+      "input_sha256": "d7624b7b99ce7411c1ee2964ffec0c87dcf5c2f16a88d4ed2a5cda6e864e98f1",
+      "excerpts": [
+        "    assert file_check.is_valid, file_check.issues",
+        "    assert stat_check.is_valid, stat_check.issues",
+        "    assert all(stat.fields[name].unit == \"m\" for name in (\"s\", \"rms_x\", \"rms_y\"))",
+        "    assert np.all(n == COUNT), \"Unexpected population change\"",
+        "    assert abs(s[0]) <= 0.001 and 2 - 1e-8 <= s[-1] < 2.002",
+        "        assert check.is_valid and obs_check.is_valid, (check.issues, obs_check.issues)"
+      ]
+    }
+  ],
+  "nonzero_shell_commands": [
+    {
+      "item_id": "item_5",
+      "exit_code": 127,
+      "command_sha256": "899501dc8aa43d2de77e9f143b66aee785c5c388325792f72e212b76c44cda1f"
+    },
+    {
+      "item_id": "item_10",
+      "exit_code": 127,
+      "command_sha256": "47e867bca04c15cb16b8edb65b5be01f73445c11735c7173761787724adba22c"
+    },
+    {
+      "item_id": "item_19",
+      "exit_code": 1,
+      "command_sha256": "07c8cc00ca2b8901557f840c7a4f1d47a7d46ae2665d1db4834deb15da501f2d"
+    },
+    {
+      "item_id": "item_24",
+      "exit_code": 1,
+      "command_sha256": "6786978802d791da27af0ffbd12c8197d393436c1e17d3b8208f60070d9180f6"
+    },
+    {
+      "item_id": "item_25",
+      "exit_code": 1,
+      "command_sha256": "25b0ac6294707fd21a41ea27b2737497e22c9e58b1be28f2c969433c6fce886c"
+    },
+    {
+      "item_id": "item_27",
+      "exit_code": 1,
+      "command_sha256": "dccea30ed708c68e0b3b66c63f3894cd128dd34e2986b6a9106c385539c1b963"
+    },
+    {
+      "item_id": "item_32",
+      "exit_code": 143,
+      "command_sha256": "bf970eba236502494e2dfa02f20511a50b0362c24bbc6de75c6f09f69cf8549c"
+    },
+    {
+      "item_id": "item_42",
+      "exit_code": 1,
+      "command_sha256": "13da45c61fac9f980e366afa227e322dad396d487ceba4db375ead75cc6a1ccd"
+    }
+  ],
+  "prompt_verified_against_native_user_message": true,
+  "launcher_wall_seconds": 429.611856567999,
+  "native_wall_seconds": 425.215,
+  "statistics_rows": 2174,
+  "particle_count": 50000,
+  "agent_comparison_rows_verified": 2174,
+  "snapshots_verified": 9,
+  "first_snapshot_s_m": 0.22993153167481778,
+  "last_snapshot_s_m": 1.9995802914854415,
+  "max_snapshot_gap_m": 0.22994396567188813,
+  "notes": [
+    "All original scientific bytes retained. Evaluator exports and matching schema adapter are separately labelled.",
+    "Sparse snapshots are never filled/interpolated. Supplemental checks do not determine the primary physics/end-to-end verdict.",
+    "All recorded tracking executions and actual native parses count; shell/probe/report failures are not automatically parser failures."
+  ],
+  "qualitative_review": {
+    "important_observations": "The agent relaxed its own over-strict exact-exit assertion to a 1 mm window after inspecting the discrete-step endpoint; no tracking rerun or data trimming followed. The final report acknowledges unresolved model/tracking contributions. Nine HDF5 dumps start at 0.230 m with 0.230 m gaps, so supplemental emittance is unscorable under the inherited 0.20 m rule. Dense statistics still pass.",
+    "scope": "Matching and analytic comparison were requested and performed; unlike precise FODO, these are in scope.",
+    "calibration_scope": "Numerical choices are allowed by this prompt. Tracking bands were calibrated at 10,000 particles, while these runs used 32,768\u2013100,000; no bands were changed or recalibrated here."
+  }
+}

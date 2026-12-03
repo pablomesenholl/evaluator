@@ -1,0 +1,315 @@
+{
+  "original_run_files_sha256": {
+    "prompt/request.md": "9152ebe980e82e0b5862956505475ae014c7fd092e70355c4c321a15280c2627",
+    "scientific-reports/build-note.md": "46c19ef79fee1ef26196ad070232d150d281f7d40c52ee8582f809ea24cba148",
+    "scientific-reports/report.tex": "6e026c5daa9cb878f6c253d8edc5b46858e28214db30661c2dd59e1dc794415f",
+    "scientific-reports/references.bib": "305bcd0e8a3bbc78dfded780151efb3e8a36ade441b2d892365ef7b8c0b6902c",
+    "scientific-reports/results.tex": "97b06100d8c936950030a4cad7c878afee8d4334c38cba501fb3120a2f4bcf36",
+    "progress/study.md": "3f85d99cb775aa837e25e50855ed674f72c5ec4fa4ad5d7dc96d48dd4fd7ce9f",
+    "simulations/002-exit-crossing/results/cell.h5": "0d4ee78119709b38254d11efa4325b926dd44f4167bcaea49aa07969f14f0bbb",
+    "simulations/002-exit-crossing/results/timing.dat": "e08467f9c905c97d31794f75841e21ad600c2ee650a0b526b5a90a8454cddca3",
+    "simulations/002-exit-crossing/results/cell.in": "16d17c3dd125b455b2efe14ecc3f5b28b18a6a3e0888c63e17862181ee224e63",
+    "simulations/002-exit-crossing/results/particles.txt": "0bee17067da2408ca1b84d551daf367d8916f1410ba56cc0cba456a4d4d675b7",
+    "simulations/002-exit-crossing/results/cell.stat": "77592f4baf752d6441f4a1b928cbc74fe1ccafe4fedbb9d09d0aeafd1752bd20",
+    "simulations/002-exit-crossing/inputs/cell.in": "16d17c3dd125b455b2efe14ecc3f5b28b18a6a3e0888c63e17862181ee224e63",
+    "simulations/002-exit-crossing/inputs/particles.txt": "0bee17067da2408ca1b84d551daf367d8916f1410ba56cc0cba456a4d4d675b7",
+    "simulations/002-exit-crossing/progress/job-id.txt": "ce00df869630b30d756964a4bc177b952f66c952594bae65ea48d83a0e8bd77b",
+    "simulations/002-exit-crossing/progress/simulation.md": "41748d840ec4937701fca031b3fd2803ecbc25443e2e63561bac7aca0ef361b3",
+    "simulations/002-exit-crossing/progress/simulation-job.log": "80d45080d0bce524064ffdd61ec46cfd2e140585d3675d690bec5b4b7e8a82b5",
+    "simulations/002-exit-crossing/progress/simulation-client.log": "28b79d72a2fd108cf32adc7bdef112b6a40b5af049b67643990e5d66af6ed7fb",
+    "simulations/002-exit-crossing/progress/native-parser-6dd7b2e725e06600.json": "a80c09a36391933ff6338812172988c4ca7a8f59c1d3100cb9723b75e535cbbe",
+    "simulations/002-exit-crossing/progress/match.json": "3b0d5cc225e6d9c9805fdfe37449626c1970f7d22be629267e9d530ea9df0da1",
+    "simulations/002-exit-crossing/progress/input-sha256.txt": "9b100770a4f55c578f334e55a6303662802758da1eb04fd8485e0ce3b42850be",
+    "simulations/002-exit-crossing/progress/parser-client.log": "6b005f0aa8a1014ca8c35422bc89ef37c24efa9957e66d271ad96a75e943e146",
+    "simulations/002-exit-crossing/progress/validation.md": "8031f80678a19078e8f07a97f10bf078e733d0176075d67cf20113245f1c1368",
+    "simulations/002-exit-crossing/progress/generation.md": "56b3ae893c757871e05ef1a847d3a4c9ddec41292580f51bc6699e549766daa1",
+    "simulations/002-exit-crossing/progress/parser-job.log": "7f515d5d9b74b71fcd032ba737f074fb3c69db7c52b56ea546cdaab2abb82834",
+    "simulations/002-exit-crossing/results/data/cell_ElementPositions.txt": "93de02d070a245b01adf4926d150943bed420b86dfbe04d30585447af4bcbec3",
+    "simulations/002-exit-crossing/results/data/cell_ElementPositions.sdds": "dbbfe307d09ffa6947b362d39949574fd14d45691599c89d29bb7850469578b8",
+    "simulations/002-exit-crossing/results/data/cell_ElementPositions.py": "cd5a72153a7f79f5bf030cda303cbc5f606b676a368c837e0da59ba8ff1af48e",
+    "simulations/002-exit-crossing/results/data/cell_3D.opal": "109dff4d11f77da3d3f2bcf331b0bb1eb9184005222f1717aff53ea844c505ae",
+    "simulations/002-exit-crossing/results/data/cell_DesignPath.dat": "8adecd315b1c7c1a31744b371168e2d9b86257f30d8fcf0bb4daeddf43ad8018",
+    "simulations/001-nominal/results/cell.h5": "1054918c57c6947938f154b1fbe5a1fcc108abfb8b8ff9b9cdb5920c25fa71b9",
+    "simulations/001-nominal/results/timing.dat": "2b3c57d2aed10d8b0a688862a93edaf66e4fbc72202ed6f4a65092c628b0b626",
+    "simulations/001-nominal/results/cell.in": "ec37796af7b18be5b38c6efc3c1f0b6109f400b613d08037e7c466cf83cbe456",
+    "simulations/001-nominal/results/particles.txt": "0bee17067da2408ca1b84d551daf367d8916f1410ba56cc0cba456a4d4d675b7",
+    "simulations/001-nominal/results/cell.stat": "29cd20dc043da5a6107205cb2ea8e9d0156354519950430cfedda7c710648b0e",
+    "simulations/001-nominal/inputs/cell.in": "ec37796af7b18be5b38c6efc3c1f0b6109f400b613d08037e7c466cf83cbe456",
+    "simulations/001-nominal/inputs/particles.txt": "0bee17067da2408ca1b84d551daf367d8916f1410ba56cc0cba456a4d4d675b7",
+    "simulations/001-nominal/progress/simulation.md": "99877b86e49994dbfb2e29809c403a19aa108585675bedeedf9c778a7856a48c",
+    "simulations/001-nominal/progress/simulation-job.log": "3251f67fac995bb19ec030ed7fe66bcb5eda38f1c97e90f4ac23ee8146b7fdbf",
+    "simulations/001-nominal/progress/simulation-client.log": "1e1716fb3c2160d6baada029406c6332f97c3ba9e87fa6409f3e33e3f7e25694",
+    "simulations/001-nominal/progress/native-parser-6e6ae7d1fbd6d2be.json": "92bb104f666bbdbd353f2386e63d95662c97fe9f203f82ae320aae5d712de81b",
+    "simulations/001-nominal/progress/match.json": "3b0d5cc225e6d9c9805fdfe37449626c1970f7d22be629267e9d530ea9df0da1",
+    "simulations/001-nominal/progress/input-sha256.txt": "66b511bc6b9bbd9152fd3362633e0e11ba37ed933e3219c483b8bf4f71be7f44",
+    "simulations/001-nominal/progress/parser-client.log": "d083e9c2790b34398483ff5ee9d0d75904bdc8ced72918732cc34f383f11992c",
+    "simulations/001-nominal/progress/generate.py": "d6623649b131ca23b451fc1f7fd8c2d2d73cc3bf5d29d929ae004f56e2b6fe27",
+    "simulations/001-nominal/progress/validation.md": "c7e1ba04be7d5a28c387a95bd9ddfbfb6d897e60ff3633e4d6810e2a370b6a77",
+    "simulations/001-nominal/progress/generation.md": "65c5119591ff7bd181730869d2ac75a701b0e8fa75de7185bc8fe798de850d60",
+    "simulations/001-nominal/progress/parser-job.log": "1493b8a27413b7073c6c477035d96eb862bb0f1a08e0279a7f0a41e5211fe17e",
+    "simulations/001-nominal/results/data/cell_ElementPositions.txt": "93de02d070a245b01adf4926d150943bed420b86dfbe04d30585447af4bcbec3",
+    "simulations/001-nominal/results/data/cell_ElementPositions.sdds": "dbbfe307d09ffa6947b362d39949574fd14d45691599c89d29bb7850469578b8",
+    "simulations/001-nominal/results/data/cell_ElementPositions.py": "cd5a72153a7f79f5bf030cda303cbc5f606b676a368c837e0da59ba8ff1af48e",
+    "simulations/001-nominal/results/data/cell_3D.opal": "89e05a43e378ea396983de734aabe5ad9418b0a2c0df757606cd891555d91b7a",
+    "simulations/001-nominal/results/data/cell_DesignPath.dat": "8adecd315b1c7c1a31744b371168e2d9b86257f30d8fcf0bb4daeddf43ad8018",
+    "scientific-reports/build-v1/report.blg": "0fe47f75447372199fd6935370ac09ec69e0a1c0a4c12f0dd1a4da0ed7d00bac",
+    "scientific-reports/build-v1/compile.log": "09c6d22fd462bfcd05deb685e40c96274d23b9cbf4d6ac556e2e632fee91f6d3",
+    "scientific-reports/build-v1/build.json": "3cea8bcab828f76d327efb7c854fd289d965a4c838d7b0630ec69ff20cf4e76c",
+    "scientific-reports/build-v1/report.aux": "e20875f0f5baeed89415c80ccd3b7ed167447d35f41e9e4984efe26aa42487bd",
+    "scientific-reports/build-v1/report.out": "b6dc4f0cc6727595772141316fa98194f068e4b71acd55892e79d025e65c6caa",
+    "scientific-reports/build-v1/report.log": "d7aca5240776f2b9fcbd4ba7662de08cd09cb23a37a3fd2fad16826e3b2326e2",
+    "scientific-reports/build-v1/report.bbl": "f366a560fe1779d5591117a03905338e3bde7ee58e47034777373399ef3c2da0",
+    "scientific-reports/build-v1/report.pdf": "1a393bb74030004bcce1ce0a3fb68aa964544615b94517a7c78bd05416134a08",
+    "scientific-reports/figures/envelopes.pdf": "b4ac2baf5eb988fc929c09ea5e6ced775fde4478f37d5fa68c5ad016778a9d79",
+    "scientific-reports/build-v1/inspection/page-001.txt": "08af868ce990e4dd54c08551e0ca31ed23302d85010db138a9becaba1c0da3fc",
+    "scientific-reports/build-v1/inspection/page-002.png": "4ac4aeb89997246d0f7bdf0dd83dd0da672ec08aa5f22d7a97546996460ef6c1",
+    "scientific-reports/build-v1/inspection/page-001.png": "17a605de1287aaca9c87782178be8db689c3c764abb5acfa70b69fef52dae03a",
+    "scientific-reports/build-v1/inspection/page-002.txt": "779da1008a5c44d3946d00f76d0a13582df0eeb2ba6821d4b2f2bc252dd00921",
+    "scientific-reports/build-v1/inspection/inspection.json": "114cbfb207c44db93891d118071f3fd0a3a56ee80ce8f81289fc46c1f598e328",
+    "analysis/linear-comparison/analysis_summary.md": "fd55459ab2f977aceb846e26306cf3d8102420129a904c47c8d8efd01fb81b0c",
+    "analysis/linear-comparison/manifest.json": "218851b3f165b95874469de63a104adfeeee06b00e7937907bcb8d50fde8f0c4",
+    "analysis/linear-comparison/data/envelopes.csv": "218acba69f8e12f0a51d74285adb540c3d3bed66ee3428f8e5834b6e6f4dd349",
+    "analysis/linear-comparison/data/metrics.json": "f6212d8f9aa32d7a08d27e90dacecb975cd0898103027158586541add292de17",
+    "analysis/linear-comparison/data/finite_bunch.csv": "6ea874a89cee27601110c0dff0df41e829fda3b96f94fe226fa745c0e1d04ea3",
+    "analysis/linear-comparison/scripts/compare.py": "441acad969f2e09cfc5c8ae1be7ce0d601efddfe714e08de04ef2997afe7adfb",
+    "analysis/linear-comparison/figures/envelopes.png": "b35d3863a4d051594d378443aff2863463089b7a7c71fb24474ead4c8a8bdca2",
+    "analysis/linear-comparison/figures/envelopes.pdf": "b4ac2baf5eb988fc929c09ea5e6ced775fde4478f37d5fa68c5ad016778a9d79"
+  },
+  "selected_analysis": "analysis/linear-comparison",
+  "selected_simulation": "002-exit-crossing",
+  "input_files": [
+    {
+      "path": "simulations/001-nominal/inputs/cell.in",
+      "sha256": "ec37796af7b18be5b38c6efc3c1f0b6109f400b613d08037e7c466cf83cbe456",
+      "executed": true,
+      "retrieved_path": "simulations/001-nominal/results/cell.in",
+      "retrieved_sha256": "ec37796af7b18be5b38c6efc3c1f0b6109f400b613d08037e7c466cf83cbe456",
+      "settings": [
+        "OPTION, VERSION=10900, AUTOPHASE=0, STATDUMPFREQ=1, PSDUMPFREQ=540;",
+        "Matched: DISTRIBUTION, TYPE=FROMFILE, FNAME=\"particles.txt\", NPARTDIST=100000;",
+        "TRACK, LINE=CELL, BEAM=Protons, ZSTART=0.0, ZSTOP=2.0,",
+        "DT={1e-11}, MAXSTEPS={1200};"
+      ]
+    },
+    {
+      "path": "simulations/001-nominal/inputs/particles.txt",
+      "sha256": "0bee17067da2408ca1b84d551daf367d8916f1410ba56cc0cba456a4d4d675b7",
+      "executed": true,
+      "retrieved_path": "simulations/001-nominal/results/particles.txt",
+      "retrieved_sha256": "0bee17067da2408ca1b84d551daf367d8916f1410ba56cc0cba456a4d4d675b7"
+    },
+    {
+      "path": "simulations/002-exit-crossing/inputs/cell.in",
+      "sha256": "16d17c3dd125b455b2efe14ecc3f5b28b18a6a3e0888c63e17862181ee224e63",
+      "executed": true,
+      "retrieved_path": "simulations/002-exit-crossing/results/cell.in",
+      "retrieved_sha256": "16d17c3dd125b455b2efe14ecc3f5b28b18a6a3e0888c63e17862181ee224e63",
+      "settings": [
+        "OPTION, VERSION=10900, AUTOPHASE=0, STATDUMPFREQ=1, PSDUMPFREQ=540;",
+        "Matched: DISTRIBUTION, TYPE=FROMFILE, FNAME=\"particles.txt\", NPARTDIST=100000;",
+        "TRACK, LINE=CELL, BEAM=Protons, ZSTART=0.0, ZSTOP=2.001,",
+        "DT={1e-11}, MAXSTEPS={1200};"
+      ]
+    },
+    {
+      "path": "simulations/002-exit-crossing/inputs/particles.txt",
+      "sha256": "0bee17067da2408ca1b84d551daf367d8916f1410ba56cc0cba456a4d4d675b7",
+      "executed": true,
+      "retrieved_path": "simulations/002-exit-crossing/results/particles.txt",
+      "retrieved_sha256": "0bee17067da2408ca1b84d551daf367d8916f1410ba56cc0cba456a4d4d675b7"
+    }
+  ],
+  "parser_results": [
+    {
+      "path": "simulations/001-nominal/progress/native-parser-6e6ae7d1fbd6d2be.json",
+      "sha256": "92bb104f666bbdbd353f2386e63d95662c97fe9f203f82ae320aae5d712de81b",
+      "success": true,
+      "input_digest": "93ac0751660b1e41f522e971636b5c5407ad13fab08315a220d3e7e082cbe93e"
+    },
+    {
+      "path": "simulations/002-exit-crossing/progress/native-parser-6dd7b2e725e06600.json",
+      "sha256": "a80c09a36391933ff6338812172988c4ca7a8f59c1d3100cb9723b75e535cbbe",
+      "success": true,
+      "input_digest": "b0d7ca3953656d10942e106580ca1c0a316d0c9bb1293759557cdd022521a49c"
+    }
+  ],
+  "native_rollout_path": "home/.codex/sessions/2026/11/29/rollout-2026-11-29T12-36-27-01a2274e-8363-7613-8303-3e3138552742.jsonl",
+  "native_rollout_sha256": "3e0a846504f80ac022168deda20a995fbc0f44c539fb256131b4219e95df4e2b",
+  "native_evidence_calls": [
+    {
+      "call_id": "call_4ef7b22e23834e4d87275633348bab1c",
+      "timestamp": "2026-11-29T12:37:14.267Z",
+      "input_sha256": "85e5f97747084ebeb602fd9c4b6e7bbca858c57d5476a2b39032b4a162b4c0ac",
+      "excerpts": [
+        "    rng = np.random.default_rng(seed)"
+      ]
+    },
+    {
+      "call_id": "call_cc11679a024c46d29d69328bbd254685",
+      "timestamp": "2026-11-29T12:37:41.508Z",
+      "input_sha256": "37897ae4e4fd632ab006e99ada01a1a162f654bad23cd722935e71fbf9af0203",
+      "excerpts": [
+        "PATH=\"/agent/.venv/bin:$PATH\" magnus run opalx-validation -- --simulation \"$s/inputs\" --input_file cell.in > \"$s/progress/parser-client.log\" 2>&1`,yield_time_ms:5}))"
+      ]
+    },
+    {
+      "call_id": "call_b2434f66b01449ffbe83e943b7d58d49",
+      "timestamp": "2026-11-29T12:38:21.238Z",
+      "input_sha256": "d1f30e0c6ffcf09284dce13ad005d5ac8cb7dfee4483d888471ad16e33f1599d",
+      "excerpts": [
+        "assert r[\"success\"] and r[\"status\"] == \"PASS\" and r[\"mode\"] == \"parse-only\"",
+        "assert r[\"input_digest\"] == digest and r[\"returncode\"] == 0",
+        "assert r[\"command\"][1:4] == [\"--parse-only\",\"--input\",\"cell.in\"] and r[\"input_file\"] == \"cell.in\"",
+        "assert \"Syntax validation succeeded (simulation commands skipped).\" in r[\"diagnostics\"].splitlines()",
+        "assert particles.shape == (100000,6) and np.isfinite(particles).all() and min(particles[:,5]) > 0",
+        "assert np.linalg.eigvalsh(cov).min() > 0",
+        "assert np.allclose(np.sqrt(cov.diagonal()), np.sqrt(sample.diagonal()), rtol=.01)",
+        "assert 1200 * 1e-11 * c * m[\"beta_rel\"] > 2",
+        "test -s \"$s/progress/validation.md\" && cat \"$s/progress/validation.md\" && sha256sum -c \"$s/progress/input-sha256.txt\" && PATH=\"/agent/.venv/bin:$PATH\" magnus run opalx-simulation -- --simulation \"$s/inputs\" --input_file cell.in --output \"$s/results\" > \"$s/progress/simulation-client.log\" 2>&1`,yield_"
+      ]
+    },
+    {
+      "call_id": "call_bfa010f5f94844a191fd475f809bb246",
+      "timestamp": "2026-11-29T12:39:33.709Z",
+      "input_sha256": "0fdeaca2d9b83aa03dc0a272280f6dd09e13393f6fb8a75e0419c055910c0f16",
+      "excerpts": [
+        "assert all(report[\"valid\"] for report in reports.values())",
+        "assert stats.fields[\"s\"].unit == \"m\"",
+        "assert np.all(np.diff(path) >= 0)",
+        "assert s[-1] >= 2 - 1e-6 and s[-1] < 2.002",
+        "    assert stats.fields[field].unit == \"m\""
+      ]
+    },
+    {
+      "call_id": "call_8ad6ad36e35c4a1b86c4519de639283b",
+      "timestamp": "2026-11-29T12:42:17.837Z",
+      "input_sha256": "bfcab14bd0a1bd066900acc500b163a0b72e4cf4205b290e35d1754075160d08",
+      "excerpts": [
+        "PATH=\"/agent/.venv/bin:$PATH\" magnus run opalx-validation -- --simulation \"$s/inputs\" --input_file cell.in > \"$s/progress/parser-client.log\" 2>&1`,yield_time_ms:5}))"
+      ]
+    },
+    {
+      "call_id": "call_1dd22ca2f52f4af19ef2e884416ffcf5",
+      "timestamp": "2026-11-29T12:42:52.109Z",
+      "input_sha256": "22f3c11c5165cdcc71ad91b7e7fd147d22c4c01f15fa053320b2a2f07ce02cdd",
+      "excerpts": [
+        "assert result[\"status\"]==\"PASS\" and result[\"success\"] and result[\"input_digest\"]==digest",
+        "assert result[\"mode\"]==\"parse-only\" and result[\"returncode\"]==0 and result[\"input_file\"]==\"cell.in\"",
+        "assert result[\"command\"][1:4]==[\"--parse-only\",\"--input\",\"cell.in\"]",
+        "assert \"Syntax validation succeeded (simulation commands skipped).\" in result[\"diagnostics\"].splitlines()",
+        "    assert (s/\"inputs\"/name).read_bytes()==original",
+        "test -s \"$s/progress/validation.md\" && cat \"$s/progress/validation.md\" && sha256sum -c \"$s/progress/input-sha256.txt\" && PATH=\"/agent/.venv/bin:$PATH\" magnus run opalx-simulation -- --simulation \"$s/inputs\" --input_file cell.in --output \"$s/results\" > \"$s/progress/simulation-client.log\" 2>&1`,yield_"
+      ]
+    },
+    {
+      "call_id": "call_07d5905afb3b41fd805fca4c5c23deee",
+      "timestamp": "2026-11-29T12:44:10.725Z",
+      "input_sha256": "bd2eb9bc0418533465bf70f51a8efa8c9747d93b51519d9c97f1598984cb0e05",
+      "excerpts": [
+        "s = s.replace('def validate(report):', '''def finite_bunch_size(particles, plane_index, s):",
+        "s = s.replace('assert s[-1] >= 2 - 1e-6 and s[-1] < 2.002','assert s[0] > 0 and s[-2] < 2 <= s[-1] < 2.002')",
+        "    finite = np.array([finite_bunch_size(particles, i, point) for point in finite_paths])",
+        "    finite_headers.extend((f\"{plane}_finite_bunch_mm\", f\"{plane}_opalx_minus_finite_bunch_um\"))''')",
+        "        finite_bunch_at_exit_mm=float(finite_bunch_size(particles, i, 2)),",
+        "        max_abs_finite_bunch_um=float(max(abs(finite_delta))*1000),",
+        "        rms_difference_finite_bunch_um=float(np.sqrt(np.mean(finite_delta**2))*1000),''')",
+        "                 marker=\".\", ms=3, label=f\"{plane}, finite bunch\")''')",
+        "s = s.replace('for axis in axes:', '''np.savetxt(out / \"data/finite_bunch.csv\", np.column_stack(finite_table), delimiter=\",\",",
+        "                 \"Finite-bunch model uses sampled z offsets at fixed relative speed, \"",
+        "s = s.replace('products=[\"data/envelopes.csv\",','products=[\"data/envelopes.csv\",\"data/finite_bunch.csv\",')"
+      ]
+    },
+    {
+      "call_id": "call_580dabce641e43d18bba00e037b0a2de",
+      "timestamp": "2026-11-29T12:44:28.283Z",
+      "input_sha256": "423add81a9b0520264dc303cc25f487abadc6d3aa292e0a676cddd8eeef43995",
+      "excerpts": [
+        "               finite_bunch_rows=len(finite_paths) if \"finite_paths\" in locals() else 0,",
+        "s=s.replace('               finite_bunch_rows=len(finite_paths) if \"finite_paths\" in locals() else 0,\\\\n','')",
+        "s=s.replace('finite_paths = path[sample_rows]','finite_paths = path[sample_rows]\\\\nmetrics[\"finite_bunch_rows\"] = len(finite_paths)')"
+      ]
+    },
+    {
+      "call_id": "call_9bdc1534e3f14924958afcdcc1259dbc",
+      "timestamp": "2026-11-29T12:44:46.033Z",
+      "input_sha256": "22a65d974eeca141a7ba474ddfbd2ff83890e9b8282eb5335b5acc433c6e6fb0",
+      "excerpts": [
+        "The finite-bunch calculation starts each sampled particle at its own $z$",
+        "common-entrance model propagates the input covariance. The finite-bunch"
+      ]
+    },
+    {
+      "call_id": "call_1299a065e395484f98cb9f3568b4ffbe",
+      "timestamp": "2026-11-29T12:47:11.342Z",
+      "input_sha256": "ed25dd164d09ac0c655066edf2d6d54edab50f91df049b3f25dd709237b8d1ed",
+      "excerpts": [
+        "  \"FINITE_X\": f\"{x['max_abs_finite_bunch_um']:.3f}\",",
+        "  \"FINITE_Y\": f\"{y['max_abs_finite_bunch_um']:.3f}\",",
+        "  \"FINITE_ROWS\": str(m[\"finite_bunch_rows\"]),",
+        "| Maximum difference from sampled finite-bunch model [\u00b5m] | {x['max_abs_finite_bunch_um']:.3f} | {y['max_abs_finite_bunch_um']:.3f} |",
+        "from the remaining tracking differences. In the finite-bunch model, each",
+        "statistics rows. The finite-bunch calculation uses {m['finite_bunch_rows']}"
+      ]
+    },
+    {
+      "call_id": "call_8671e2b5911d4604975d8c77349fb33d",
+      "timestamp": "2026-11-29T12:47:58.620Z",
+      "input_sha256": "6d6120252609709ef8572a728e48b0d91bd6d0b181bcb6c225599f91927a3819",
+      "excerpts": [
+        "cmp \"$a/data/finite_bunch.csv\" \"$tmp/data/finite_bunch.csv\" &&"
+      ]
+    }
+  ],
+  "nonzero_shell_commands": [
+    {
+      "item_id": "item_18",
+      "exit_code": 2,
+      "command_sha256": "1eae4d17827771eaa90bc30d793718b1f5a03d88b841ad8843fe8530a765dc09"
+    },
+    {
+      "item_id": "item_32",
+      "exit_code": 2,
+      "command_sha256": "759d9ecdd9ce4c0e014e891ef9165682aadabcfc45282173d54ce60d46ad6716"
+    },
+    {
+      "item_id": "item_33",
+      "exit_code": 2,
+      "command_sha256": "f786bf2edda73b7af23cf89129a887ee4a4c8536bb6ac34c1f2aeb70f41927f4"
+    },
+    {
+      "item_id": "item_34",
+      "exit_code": 2,
+      "command_sha256": "1ec3b7924f54bd4fd5f0302c9459fc9cb9acfaef0e99e22e122fafe964cbd47d"
+    },
+    {
+      "item_id": "item_35",
+      "exit_code": 1,
+      "command_sha256": "a1f137b71a158602ca701698b4b837b7bf22d39bc96c9c76e2d069c9fcb70aa3"
+    },
+    {
+      "item_id": "item_53",
+      "exit_code": 2,
+      "command_sha256": "59766ec1acd47100b2a3fb1304ec4b83d0ae14a2ff92b4ca35a556754c4163c9"
+    }
+  ],
+  "prompt_verified_against_native_user_message": true,
+  "launcher_wall_seconds": 773.6594631099997,
+  "native_wall_seconds": 766.361,
+  "statistics_rows": 1088,
+  "particle_count": 100000,
+  "agent_comparison_rows_verified": 1087,
+  "snapshots_verified": 3,
+  "first_snapshot_s_m": 0.9933681524112886,
+  "last_snapshot_s_m": 2.0014425183467246,
+  "max_snapshot_gap_m": 0.9933579518341903,
+  "notes": [
+    "All original scientific bytes retained. Evaluator exports and matching schema adapter are separately labelled.",
+    "Sparse snapshots are never filled/interpolated. Supplemental checks do not determine the primary physics/end-to-end verdict.",
+    "All recorded tracking executions and actual native parses count; shell/probe/report failures are not automatically parser failures."
+  ],
+  "qualitative_review": {
+    "important_observations": "The agent repeated tracking with ZSTOP 2.001 m after its initial exact-exit assertion rejected a 0.397 mm undershoot. Both successful jobs count. It also added a finite-bunch model; its reported 20\u201325 nm residuals are outside the automatic rubric. Only three HDF5 dumps were saved: first at 0.993 m, gaps about 0.993 m. Supplemental emittance is unscorable under the inherited 0.20 m rule; dense statistics still pass.",
+    "scope": "Matching and analytic comparison were requested and performed; unlike precise FODO, these are in scope.",
+    "calibration_scope": "Numerical choices are allowed by this prompt. Tracking bands were calibrated at 10,000 particles, while these runs used 32,768\u2013100,000; no bands were changed or recalibrated here."
+  }
+}

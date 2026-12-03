@@ -1,0 +1,66 @@
+{
+  "benchmark": "dba-cof",
+  "run_id": "six-cell-electron-ring-20261129T141006Z",
+  "attempt_id": "dba-cof-codex-02",
+  "runner": "codex",
+  "session_id": "01a227a3-19a7-7d73-9391-02ef00f27270",
+  "analysis_root": ".",
+  "workflow_status": "completed",
+  "files": {
+    "manifest": "analysis/01-comparison/manifest.json",
+    "comparison": "evaluator-review/comparison.json",
+    "nominal_orbit": "evaluator-review/nominal_orbit.json",
+    "displaced_orbit": "evaluator-review/displaced_orbit.json"
+  },
+  "run_files": {
+    "study_record": "progress/study.md",
+    "run_prompt": "prompt/request.md",
+    "final_report": "scientific-reports/build-v3/closed-orbit.pdf"
+  },
+  "dba_cases": {
+    "nominal": "005-nominal-step-check",
+    "displaced": "002-displaced"
+  },
+  "opalx_jobs": [
+    "48b5e19778dd48b4",
+    "f543eb57e11a6545",
+    "6f9c6d26df928da0",
+    "2b4a6c92090abaa2",
+    "c8af94f2cb12a481",
+    "d95ef5f170c3cfa4"
+  ],
+  "opalx_timings": {
+    "48b5e19778dd48b4": "simulations/001-nominal/progress/opalx.log",
+    "f543eb57e11a6545": "simulations/002-displaced/progress/opalx.log",
+    "6f9c6d26df928da0": "simulations/003-nominal-refined/progress/opalx.log",
+    "2b4a6c92090abaa2": "simulations/004-displaced-refined/progress/opalx.log",
+    "c8af94f2cb12a481": "simulations/005-nominal-step-check/progress/opalx.log",
+    "d95ef5f170c3cfa4": "simulations/006-nominal-step-check/progress/opalx.log"
+  },
+  "opalx_inventory_incomplete": false,
+  "parser_chains": [
+    [
+      "simulations/001-nominal/progress/native-parser-d4eb82c9b6b46fad.json"
+    ],
+    [
+      "simulations/002-displaced/progress/native-parser-00c171647ca3242d.json"
+    ],
+    [
+      "simulations/003-nominal-refined/progress/native-parser-25e9658f5a326cfe.json"
+    ],
+    [
+      "simulations/004-displaced-refined/progress/native-parser-9f330a908a42b4ca.json"
+    ],
+    [
+      "simulations/005-nominal-step-check/progress/native-parser-785ba10b0f3dfaca.json"
+    ],
+    [
+      "simulations/006-nominal-step-check/progress/native-parser-f3e96c94dcde6748.json"
+    ]
+  ],
+  "review_notes": [
+    "Automatic mapping error retained in mapping-log.txt; initial manual draft retained in artifacts.json.",
+    "Study/report-selected nominal and displaced cases are frozen before scoring; all other numerical trials remain in resource scope.",
+    "Schema adapters preserve native results and quoted agent same-orbit claim. No unstable trial is reclassified and no missing tune is filled from references."
+  ]
+}

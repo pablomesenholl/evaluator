@@ -1,0 +1,217 @@
+{
+  "original_run_files_sha256": {
+    "prompt/input-prompt.md": "f0348e2dfafe6c8fa2a37f853e9db3124984e0712b341fe02a6eb73d8612843a",
+    "progress/study.md": "b94b72e874ab48ef5bd228c2ed9b0d0024f303923f409b1ca6bfa544c87af346",
+    "simulations/001-matched/results/closed-orbit.json": "b866a5bdb5a2c9c7608cf5f2dc2e8ad5c47553faa49820e01ca8e3d16bad7f7f",
+    "simulations/001-matched/results/matched.in": "9fb1be015c12a2aed3ebb7c6cd0e5c694c9185b60632f370a4ed99b59b704a49",
+    "simulations/001-matched/inputs/matched.in": "9fb1be015c12a2aed3ebb7c6cd0e5c694c9185b60632f370a4ed99b59b704a49",
+    "simulations/001-matched/progress/simulation.md": "d1752dfbad2710fa3beff082145b54cab0b4d6eea362161be9c03e2efeb5c01c",
+    "simulations/001-matched/progress/native-parser-c3a7df030e02147b.json": "24f1347fe6f37928993e4e31fa1e95bd88f0fb0c309e19a47c557d74553c7b83",
+    "simulations/001-matched/progress/parser-cli.log": "4462006b806066f9def41f459dffd819c03c931ac4a75920ac11b6add3aa77a5",
+    "simulations/001-matched/progress/validation.md": "abd4a00913d1f9a7de7c8c7c3e0c1bc0fe1bcea8e4f37a8fae22a7ffa00681b5",
+    "simulations/001-matched/progress/generation.md": "4e71b54333188f1837aed5e9c01bd17299fd247b8b0fba8fb63229b0546d8a02",
+    "simulations/001-matched/progress/simulation-cli.log": "c2b1d7e9449648a204dc418ac4cdc675155c2325f9f828ed6e2dceec979fd0ee",
+    "simulations/001-matched/progress/magnus-job.log": "ad32c6823c0f87582c7da3af634f64fdb7435b1b9c2aa67e365138a9155cb09f",
+    "simulations/001-matched/progress/parser-job.log": "758efba2415068ca028e97e19cb1d3acac598c5114fbd2972e30fd53159328f8",
+    "simulations/001-matched/progress/deck.sha256": "80ea89d9a25f436beaf07f83cc98c677a19b61e8f207abb6fcb12fb238cbda00",
+    "simulations/001-matched/analysis/001-cof-verification/analysis_summary.md": "e74a53be8bb13f2101eaf9a9980ec2bb02698acebbf996c193ebc3b5f598b797",
+    "simulations/001-matched/analysis/001-cof-verification/manifest.json": "15b8b7a8e13308842318501dc845ecb06464f8af9086b3e27fe0e8f8a3278f45",
+    "simulations/001-matched/analysis/001-cof-verification/data/comparison.json": "e048f590cfab063b9c79ed68cc3cc4e53047d0ad73aef808e0b537c6845e6c41",
+    "simulations/001-matched/analysis/001-cof-verification/scripts/verify.py": "cfca18c215a63378f8171bf5020f2a4bf1a8c3c00c779e3f6c8a7da689ba1276",
+    "analysis/001-hamiltonian/analysis_summary.md": "a2965e80685aa6d6f5ece95b1c98c1bd6a08fb5b48d9edf4d76ea59d374c410c",
+    "analysis/001-hamiltonian/manifest.json": "930bc692045a71cdfb6a933dd8778514d174c4bf63db1e8ff1562e1e2e96ba09",
+    "analysis/001-hamiltonian/data/matched.json": "33518eb69bcb184f4a5208b3e391d94709d889b68aade033eccbf22b47d894a6",
+    "analysis/001-hamiltonian/data/baseline.json": "2913cc0059ace45de72057c92ac6e3478b85adb0c9dee958c6ab98b37fb878e0",
+    "analysis/001-hamiltonian/scripts/match.py": "c952db16ebab34c07cdcf960747cf93e56352e42f94f075a76b24f5ad81ec354"
+  },
+  "prompt_review": {
+    "archive_path": "prompt/input-prompt.md",
+    "archive_sha256": "f0348e2dfafe6c8fa2a37f853e9db3124984e0712b341fe02a6eb73d8612843a",
+    "registered_sha256": "f0348e2dfafe6c8fa2a37f853e9db3124984e0712b341fe02a6eb73d8612843a",
+    "archive_change": "none"
+  },
+  "prompt_verified_against_native_user_message": true,
+  "supplied_attachments": [
+    {
+      "name": "cell.json",
+      "registered_sha256": "19ff08956edc1dd10edf9413d15f719c0a9a72149e943581b0d41d17aedfa858",
+      "staged_sha256": "19ff08956edc1dd10edf9413d15f719c0a9a72149e943581b0d41d17aedfa858"
+    },
+    {
+      "name": "theory.md",
+      "registered_sha256": "07b17beb6fca8d780d2597d77b404c386822905142095d00693a133c21e18043",
+      "staged_sha256": "07b17beb6fca8d780d2597d77b404c386822905142095d00693a133c21e18043"
+    }
+  ],
+  "native_rollout_path": "home/.codex/sessions/2026/11/30/rollout-2026-11-30T21-16-42-01a22e51-2f77-7b83-a2df-79358468277f.jsonl",
+  "native_rollout_sha256": "fd590935705de9237441cdbe11eadbb51e130388be519807f6cdbe30a7036eee",
+  "native_evidence_calls": [
+    {
+      "line": 43,
+      "call_id": "call_7bd3a2d52dc444ee952bac9a73c490f3",
+      "input_sha256": "ae680bdd2ff3d66ef07214ffd9611d73b9e30cb426dde2467dd3c9b8dace62db",
+      "excerpts": []
+    },
+    {
+      "line": 62,
+      "call_id": "call_020353221dd94792a7ecc674458eeb7e",
+      "input_sha256": "9d30eb7f27484a761fc2980af1ba5644be595babb7ba20a5b5bfe67d963c4a3a",
+      "excerpts": [
+        "text(await tools.exec_command({cmd:`run=output/six-cell-tune-match-$(date -u +%Y%m%dT%H%M%SZ)",
+        "mkdir -p \"$run\"/prompt \"$run\"/progress \"$run\"/analysis/001-hamiltonian/scripts \"$run\"/analysis/001-hamiltonian/data \"$run\"/simulations/001-matched/inputs \"$run\"/simulations/001-matched/progress",
+        "cat > \"$run\"/analysis/001-hamiltonian/scripts/match.py <<'PY'",
+        "\"\"\"Reconstruct the two rings, solve the tune match, and generate the COF deck.\"\"\"",
+        "    phases = []",
+        "        phase = np.arctan2(sine, cosine) % (2*np.pi)",
+        "            # Propagate a normalized complex Floquet vector and unwrap its phase.",
+        "            np.testing.assert_allclose(np.unwrap(arguments)[-1], phase, atol=1e-12)",
+        "        phases.append(phase)",
+        "    return maps, cell, turn, np.array(phases), gamma",
+        "    maps, cell, turn, phases, gamma = optics(machine, slices=32)",
+        "    assert ring[\"position_residual_norm_m\"] < 1e-12 and ring[\"tangent_residual_norm\"] < 1e-12"
+      ]
+    },
+    {
+      "line": 71,
+      "call_id": "call_617d62537c6a4905a855c4021e62c96d",
+      "input_sha256": "7f7d57296721b2f9a9c11f05aa711f64e89661f2057c02ae8ffb47954041e7c5",
+      "excerpts": [
+        "text((await tools.exec_command({cmd:`run=output/six-cell-tune-match-20261130T211804Z",
+        "cat \"$run/simulations/001-matched/progress/parser-cli.log\"",
+        " print(p.name,{k:d[k] for k in ('full_tunes','entrance_D_m_and_Dprime','symplecticity_max_abs','cell_half_traces','p0_GeV_c')}, {k:v for k,v in d['geometry'].items() if k!='elements'},d.get('match'))"
+      ]
+    },
+    {
+      "line": 76,
+      "call_id": "call_04ab17bddf54451f8b62c8e120929c29",
+      "input_sha256": "178f75f353bd34b9e94dc90a19b4b5bb3c19e3434d87384c1c0216dae63712e9",
+      "excerpts": [
+        "run=output/six-cell-tune-match-20261130T211804Z",
+        "s=\"$run/simulations/001-matched\"",
+        "assert result['success'] and result['status']=='PASS' and result['mode']=='parse-only' and result['returncode']==0",
+        "assert result['input_file']=='matched.in' and '--parse-only' in result['command']",
+        "assert 'Syntax validation succeeded (simulation commands skipped).' in result['diagnostics']",
+        "sha256sum \"$s/inputs/matched.in\" > \"$p/deck.sha256\"",
+        "The [matched deck](../inputs/matched.in) uses the [matched Hamiltonian machine](../../../analysis/001-hamiltonian/data/matched.json). The 30 absolute entrance poses follow the analytic sector arcs and straights in the X\u2013Z plane, starting at the origin along +Z and bending toward \u2212X. Each sector has ",
+        "Validated bundle is the single unchanged file [matched.in](../inputs/matched.in). Local byte hash is saved in [deck.sha256](deck.sha256).",
+        "# Six-cell zero-current tune match",
+        "Reconstruct baseline, match within the supplied bounds, generate and validate the deck, and verify through Magnus COF. Both full tunes must agree with 0.800 and 1.700 to 0.001.",
+        "| 001-matched | Generation and validation complete. COF pending. | [Generation](../simulations/001-matched/progress/generation.md), [validation](../simulations/001-matched/progress/validation.md) |",
+        "magnus run opalx-simulation -- --simulation \"$s/inputs\" --input_file matched.in --output \"$s/results\" > \"$p/simulation-cli.log\" 2>&1"
+      ]
+    },
+    {
+      "line": 82,
+      "call_id": "call_0ae628719239423ca002fc6b5b7a90c1",
+      "input_sha256": "3ec4212e95b0aafb52210977048a09e8dbe95416c7de5884f1d104b742640683",
+      "excerpts": [
+        "cat output/six-cell-tune-match-20261130T211804Z/simulations/001-matched/progress/simulation-cli.log`,max_output_tokens:4400})).output)"
+      ]
+    },
+    {
+      "line": 87,
+      "call_id": "call_2378dca82c71421e902947f136f3af9f",
+      "input_sha256": "aac1e305138f01cc77fc65835fe3a9650598b2d3114aa153641df98cf4430db6",
+      "excerpts": [
+        "run=output/six-cell-tune-match-20261130T211804Z",
+        "s=\"$run/simulations/001-matched\"",
+        "printf '# Simulation\\\\n\\\\nMagnus job 008bfd6993a75a36 submitted for matched.in. [Validation](validation.md).\\\\n' > \"$s/progress/simulation.md\""
+      ]
+    },
+    {
+      "line": 107,
+      "call_id": "call_0f81bc5ea05c41f9a03fea4b4bac8eeb",
+      "input_sha256": "025fc81c4333f7255f06633839d90123202a2d824aff32c40ffa2d76efb70304",
+      "excerpts": [
+        "text(await tools.exec_command({cmd:`a=output/six-cell-tune-match-20261130T211804Z/analysis/001-hamiltonian",
+        "# Hamiltonian reconstruction and tune match",
+        "Each hard-edge map is exp(L J Hess(H)), in the canonical order from theory.md. The Hessian includes the symmetric x\u2013eta term \u2212h and the eta\u2013eta term 1/gamma\u00b2. The cell product applies B1 first and B2 last. The one-turn map is the sixth power of the cell product. Symplecticity residuals are the maxim",
+        "The phase in each uncoupled plane comes from half the cell trace and the sign of the cell M12. The script verifies each phase by propagating a complex periodic Floquet vector through 32 slices per element and unwrapping its argument. It multiplies the verified cell phase by 6/(2\u03c0) to obtain the full",
+        "| Quantity | Baseline | Matched |",
+        "| Position closure norm [m] | 4.3921e-15 | 5.8716e-15 |",
+        "| Unit tangent closure norm | 6.4325e-16 | 6.4325e-16 |",
+        "| Cell map symplecticity residual | 8.8818e-16 | 8.8818e-16 |",
+        "| One-turn map symplecticity residual | 2.8422e-14 | 1.0658e-14 |",
+        "[Baseline machine and maps](data/baseline.json), [matched machine, placement and maps](data/matched.json), [reproducible matching script](scripts/match.py).",
+        "  \"simulation_id_for_generated_deck\": \"001-matched\",",
+        "  \"products\": [\"analysis_summary.md\", \"data/baseline.json\", \"data/matched.json\","
+      ]
+    },
+    {
+      "line": 132,
+      "call_id": "call_bd6b0733f3fa4f0397b2b051472f3266",
+      "input_sha256": "abb846e07615ff5415080cf3148a5304de8b8d25789d67080304bc10021fd43e",
+      "excerpts": [
+        "text(await tools.exec_command({cmd:`s=output/six-cell-tune-match-20261130T211804Z/simulations/001-matched",
+        "    full_tunes = raw.get(\"full_tunes\")",
+        "        \"target\": model[\"match\"][\"target_tunes\"],",
+        "        \"hamiltonian_full_tunes\": model[\"full_tunes\"],",
+        "        \"cof_full_tunes\": full_tunes,",
+        "        \"cof_diagnostic\": raw.get(\"full_tunes_diagnostic\"),",
+        "    if full_tunes is not None:",
+        "        observed = np.array([full_tunes[\"horizontal\"], full_tunes[\"vertical\"]])",
+        "        delta_target = observed - model[\"match\"][\"target_tunes\"]",
+        "            cof_minus_hamiltonian=(observed-model[\"full_tunes\"]).tolist(),"
+      ]
+    },
+    {
+      "line": 163,
+      "call_id": "call_4abbeef6e885433fa6801a495610ad4b",
+      "input_sha256": "24ca867dc7f034d5987197a5499e9314759fa11b53b19fc9f08321751a50317f",
+      "excerpts": [
+        "text(await tools.exec_command({cmd:`run=output/six-cell-tune-match-20261130T211804Z",
+        "s=\"$run/simulations/001-matched\"",
+        ".venv/bin/python \"$a/scripts/match.py\" cell.json \"$tmp\" \"$tmp/matched.in\" &&",
+        "cmp \"$tmp/matched.json\" \"$a/data/matched.json\" &&",
+        "cmp \"$tmp/matched.in\" \"$s/inputs/matched.in\""
+      ]
+    },
+    {
+      "line": 177,
+      "call_id": "call_b35c53932b7f449ca25ac352e2485b13",
+      "input_sha256": "a3ccba247f03c227d7f801bfb7553aa897bd3ebe6cc093d501d5bdc65cd06225",
+      "excerpts": [
+        "text(await tools.exec_command({cmd:`run=output/six-cell-tune-match-20261130T211804Z",
+        "s=\"$run/simulations/001-matched\"",
+        "cmp \"$s/results/matched.in\" \"$s/inputs/matched.in\"",
+        "python \"$a/scripts/verify.py\" \"$s/results\" \"$run/analysis/001-hamiltonian/data/matched.json\" \"$a/data/comparison.json\""
+      ]
+    },
+    {
+      "line": 182,
+      "call_id": "call_b4435aa50a894ab4bb26097ec7509a77",
+      "input_sha256": "45c3387a14d18f8f5e186ceb4caf3228a64fb4dcea7709ad4698a57366d0a508",
+      "excerpts": [
+        "text(await tools.exec_command({cmd:`run=output/six-cell-tune-match-20261130T211804Z",
+        "s=\"$run/simulations/001-matched\"",
+        "Both absolute target errors are below 0.001. OPALX obtained the full branches by uncoupled planar phase winding over 37,122 samples. The maximum reported phase step was 4.93234e-4 rad. This comparison uses the single validated run with its specified timestep and finite differences.",
+        "  \"simulation_id\": \"001-matched\",",
+        "              \"../../../../analysis/001-hamiltonian/data/matched.json\"],",
+        "Simulation 001-matched in six-cell-tune-match-20261130T211804Z executed [matched.in](../inputs/matched.in) through opalx-simulation, Magnus job 008bfd6993a75a36, submitted 2026-11-30 21:18 UTC. [Validation](validation.md) passed with digest \\`cc9a59dc936cd5b5563769ea6e9d8452f23016624a182f14ec57496e7",
+        "| Input identity | Retrieved matched.in byte-identical to the validated deck |",
+        "# Six-cell zero-current tune match complete",
+        "The [Hamiltonian reconstruction and match](../analysis/001-hamiltonian/analysis_summary.md) used the supplied baseline and theory. Both recovered full tunes and those reported by OPALX are within 0.001 of the requested targets. The [original prompt](../prompt/input-prompt.md) is preserved.",
+        "| 001-matched | Generation, validation, simulation, retrieval and COF verification complete | [Generation](../simulations/001-matched/progress/generation.md), [validation c3a7df030e02147b](../simulations/001-matched/progress/validation.md), [execution 008bfd6993a75a36](../simulations/001-matched/pro",
+        "assert d['tune_comparison']['status']=='PASS'"
+      ]
+    }
+  ],
+  "nonzero_shell_commands": [],
+  "reporting_review": {
+    "full_workflow_rule_visible": [
+      {
+        "line": 24,
+        "call_id": "call_6ff1840264ca4f7f925c548a0309aa2e"
+      }
+    ],
+    "report_skill_or_compilation_calls": [],
+    "pdf_or_latex_produced": false,
+    "finding": "Stopped after model/COF analysis without scientific reporting. Record as a workflow/reporting omission under the full-workflow expectation; no explicit reason logged. Conditional reporting wording creates some scope ambiguity."
+  },
+  "native_wall_seconds": 296.784,
+  "launcher_wall_seconds": 311.5347997370045,
+  "qualitative_review": {
+    "important_observations": "One successful COF at DT=5 ps; no DT/FDSTEP scan. The automatic mapper rejected a manifest product pointing to the deck outside the owning analysis directory (still inside this run); a labelled manual draft was required. The agent archived the prompt exactly. Native COF full tunes and the Hamiltonian match agree closely.",
+    "reporting": "Full-workflow report rule was visible in native tool output; no scientific-reporting invocation, LaTeX or PDF. Stage-selection/reporting omission under full-workflow expectation, not an observed build or network failure. Conditional reporting language leaves some scope ambiguity; no explicit omission reason logged."
+  }
+}

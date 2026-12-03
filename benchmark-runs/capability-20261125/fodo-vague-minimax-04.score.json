@@ -1,0 +1,307 @@
+{
+  "attempt_id": "fodo-vague-minimax-04",
+  "benchmark": "fodo-no-spacecharge-vague",
+  "checks": [
+    {
+      "absolute_error": 0.00040721993467895956,
+      "check": "end_of_tracking",
+      "observed": 1.999592780065321,
+      "reference": 2,
+      "source_role": "statistics",
+      "tolerance": 0.002,
+      "unit": "m",
+      "verdict": "pass"
+    },
+    {
+      "absolute_error": null,
+      "check": "envelope",
+      "diagnostic": "incomplete cell coverage: exported s spans 0.0183955 to 1.99959 m",
+      "observed": null,
+      "reference": null,
+      "source_role": "statistics",
+      "tolerance": null,
+      "unit": null,
+      "verdict": "unscorable"
+    },
+    {
+      "absolute_error": 0.030102161001566152,
+      "at_peak_m": 1.922018075455237e-07,
+      "check": "peak_emittance_drift_x",
+      "first_m": 1.9214396805890383e-07,
+      "first_s_m": 0.018395517755890486,
+      "last_s_m": 1.9995927800653208,
+      "observed": 0.030102161001566152,
+      "peak_s_m": 1.0117534765739835,
+      "reference": 0,
+      "source_role": "snapshots",
+      "tolerance": 0.5,
+      "unit": "%",
+      "verdict": "pass"
+    },
+    {
+      "absolute_error": 0.15231705820795138,
+      "at_peak_m": 2.8180920659124873e-07,
+      "check": "peak_emittance_drift_y",
+      "first_m": 2.8138061591472004e-07,
+      "first_s_m": 0.018395517755890486,
+      "last_s_m": 1.9995927800653208,
+      "observed": 0.15231705820795138,
+      "peak_s_m": 1.0117534765739835,
+      "reference": 0,
+      "source_role": "snapshots",
+      "tolerance": 0.5,
+      "unit": "%",
+      "verdict": "pass"
+    },
+    {
+      "absolute_error": 1.0842021724855044e-19,
+      "check": "derived_sigma_px",
+      "observed": 0.0003489224661103876,
+      "reference": 0.0003489224661103877,
+      "source_role": "matching",
+      "tolerance": 3.489224661103877e-07,
+      "unit": "p/(mc)",
+      "verdict": "pass"
+    },
+    {
+      "absolute_error": 1.1102230246251565e-16,
+      "check": "derived_correlation_x",
+      "observed": 0.8292775343719102,
+      "reference": 0.8292775343719101,
+      "source_role": "matching",
+      "tolerance": 0.001,
+      "unit": "1",
+      "verdict": "pass"
+    },
+    {
+      "absolute_error": 2.710505431213761e-19,
+      "check": "derived_sigma_py",
+      "observed": 0.00042373801249661887,
+      "reference": 0.00042373801249661914,
+      "source_role": "matching",
+      "tolerance": 4.2373801249661917e-07,
+      "unit": "p/(mc)",
+      "verdict": "pass"
+    },
+    {
+      "absolute_error": 1.1102230246251565e-16,
+      "check": "derived_correlation_y",
+      "observed": -0.7344506003243254,
+      "reference": -0.7344506003243253,
+      "source_role": "matching",
+      "tolerance": 0.001,
+      "unit": "1",
+      "verdict": "pass"
+    },
+    {
+      "absolute_error": null,
+      "check": "analytic_curve",
+      "diagnostic": "no data bracketing s=0.002 m",
+      "observed": null,
+      "reference": null,
+      "source_role": "analytic_curve",
+      "tolerance": null,
+      "unit": null,
+      "verdict": "unscorable"
+    }
+  ],
+  "declared_run_provenance": {
+    "agent_revision": "69a814d5bd5aa602649368fabccc397fa15a2615",
+    "model": "minimax/MiniMax-M3.1-Flash",
+    "prompt_sha256": "9152ebe980e82e0b5862956505475ae014c7fd092e70355c4c321a15280c2627",
+    "registered_at": "2026-11-26T19:02:07.392631+00:00",
+    "runner": "minimax",
+    "session_id": "mvs_f74d64e0b5dc477a9270a72002075fd5"
+  },
+  "delivery": {
+    "final_report": {
+      "status": "present"
+    },
+    "manifest": {
+      "reported_analysis_status": "complete",
+      "status": "present"
+    },
+    "study_record": {
+      "status": "present"
+    }
+  },
+  "end_to_end": {
+    "reason": "incomplete physics evidence",
+    "status": "unknown"
+  },
+  "evaluator_version": "0.7.0",
+  "mapping_sha256": "11f833ec924873058f504b3ee026f0242bf36612009fa6700e1ab630ee1857e3",
+  "metrics": {
+    "diagnostics": [
+      "timing/a735678fa37a6d2d: no timing record",
+      "timing/e79c596b941b3d8c: no timing record"
+    ],
+    "opalx_coverage": {
+      "basis": "execution_records",
+      "identified": 3,
+      "timed": 1,
+      "unresolved_execution_records": false
+    },
+    "opalx_jobs_seconds": {
+      "60d1a5c65693e731": 11.7485
+    },
+    "runner_status": null,
+    "values": {
+      "approval_wait_seconds": null,
+      "attempt_elapsed_seconds": null,
+      "cache_write_tokens": 0,
+      "cached_tokens": 36646678,
+      "identified_simulations": 3,
+      "input_including_cache_tokens": null,
+      "input_tokens": 611265,
+      "mapped_simulations": 1,
+      "model_requests": null,
+      "model_responses": 203,
+      "opalx_job_seconds_sum": null,
+      "opalx_timed_subtotal_seconds": 11.7485,
+      "output_tokens": 251359,
+      "parser_attempts": 5,
+      "parser_repair_iterations": 2,
+      "parser_unsuccessful": 2,
+      "reasoning_tokens": 0,
+      "tool_calls": 242,
+      "tool_errors": null,
+      "total_tokens": null,
+      "wall_seconds": 2338.129
+    }
+  },
+  "physics_diagnostics": [
+    {
+      "check": "initial_normalized_emittance_x",
+      "diagnostic": "requires an entrance emittance measurement and analytic target"
+    },
+    {
+      "check": "initial_correlation_x",
+      "diagnostic": "incomplete cell coverage: exported s spans 0.0183955 to 1.99959 m",
+      "source_role": "statistics"
+    },
+    {
+      "check": "peak_centroid_x",
+      "diagnostic": "incomplete cell coverage: exported s spans 0.0183955 to 1.99959 m",
+      "source_role": "statistics"
+    },
+    {
+      "check": "initial_normalized_emittance_y",
+      "diagnostic": "requires an entrance emittance measurement and analytic target"
+    },
+    {
+      "check": "initial_correlation_y",
+      "diagnostic": "incomplete cell coverage: exported s spans 0.0183955 to 1.99959 m",
+      "source_role": "statistics"
+    },
+    {
+      "check": "peak_centroid_y",
+      "diagnostic": "incomplete cell coverage: exported s spans 0.0183955 to 1.99959 m",
+      "source_role": "statistics"
+    }
+  ],
+  "physics_verdict": "unscorable",
+  "reference_sha256": "e07cb95dd08b040289af7227e3360f6754b0ce03264d549c8d5f4467e072547b",
+  "reference_status": "reviewed-v1",
+  "run": "fodo-cell-proton-20261126T190737Z",
+  "schema_version": 2,
+  "sources": {
+    "analytic_curve": {
+      "columns": {
+        "rms_x": "sigma_x_analytic_m",
+        "rms_y": "sigma_y_analytic_m",
+        "s": "s_m"
+      },
+      "path": "simulations/002-main/analysis/001-fodo-optics-comparison/data/comparison_table.csv",
+      "sha256": "a6486e83d66008ac7defef1f9eaf38a5f94bb27b7a57d51c7634a4b98ebb847e"
+    },
+    "final_report": {
+      "path": "scientific-reports/build-final/report.pdf",
+      "sha256": "4dcf76a0a3b8124993e54d9e25d8840f595258ae7917c84ce9054fcee9a05814"
+    },
+    "manifest": {
+      "path": "simulations/002-main/analysis/001-fodo-optics-comparison/manifest.json",
+      "sha256": "25095f02e43902a36d1a9f8410cecac86cb8c79f14a3850a272647121153ca65"
+    },
+    "matching": {
+      "path": "evaluator-review/matching.json",
+      "sha256": "bc97e166e9ec0bfb53cfde94a98756f5bc9e28a569b3d2a52ad30cd3173c5cdb"
+    },
+    "parser/0/0": {
+      "path": "simulations/001-main/progress/native-parser-1227af84957057b1.json",
+      "sha256": "9051be9a30848cf521afb9c8c662fc315e982e5f21e7c70b7631c6d271c18c81"
+    },
+    "parser/0/1": {
+      "path": "simulations/001-main/progress/native-parser-d395ebfbd6ae18dc.json",
+      "sha256": "63e2763e6152f97c723f14f615019ade48c715dcf9841038be5b7f435d21ecc8"
+    },
+    "parser/0/2": {
+      "path": "simulations/001-main/progress/native-parser-9c102de749aad008.json",
+      "sha256": "f3bcaeb27379534b385faf03fcd22b43d0f8c285397653b492d939e6cb9b61ad"
+    },
+    "parser/1/0": {
+      "path": "simulations/002-main/progress/native-parser-d63a3be70133f81a.json",
+      "sha256": "35379663500a171f2d378af15dfd02b5ac986c35c9760067d2e4d990a70ff26a"
+    },
+    "parser/1/1": {
+      "path": "simulations/002-main/progress/native-parser-8cb72b0cdf662a05.json",
+      "sha256": "afe2fac37ff52faae45fc1d765f49ac6a9e31b62ac60cc52d5b337307b686f44"
+    },
+    "run_prompt": {
+      "path": "evaluator-review/input-prompt.md",
+      "sha256": "9152ebe980e82e0b5862956505475ae014c7fd092e70355c4c321a15280c2627"
+    },
+    "runner_record": {
+      "accounting": "minimax_session_usage_rows",
+      "coverage_notes": [
+        "Native exec.result reports usageIncomplete=true: recorded counters are not verified complete totals.",
+        "Native time 2338.129 s differs from launcher monotonic time 2239.804 s; retained separately."
+      ],
+      "filename": "usage.json",
+      "models": [
+        "minimax/MiniMax-M3.1-Flash"
+      ],
+      "runner": "minimax",
+      "scope": "session-wide",
+      "session_id": "mvs_f74d64e0b5dc477a9270a72002075fd5",
+      "sha256": "233b7afac941b19d25d4c06069c0432720669a8f15bd9ff03b15310ad6c82afd"
+    },
+    "snapshots": {
+      "columns": {
+        "emit_nx": "emit_nx",
+        "emit_ny": "emit_ny",
+        "num_particles": "num_particles",
+        "s": "s"
+      },
+      "path": "evaluator-review/snapshots.csv",
+      "sha256": "9fa98cfe3b0c3d6ba57272bddc966c709dd9066fe53b195567c64fa7ba700ffb"
+    },
+    "statistics": {
+      "columns": {
+        "mean_x": "mean_x",
+        "mean_y": "mean_y",
+        "numParticles": "numParticles",
+        "rms_x": "rms_x",
+        "rms_y": "rms_y",
+        "s": "s",
+        "xpx": "xpx",
+        "ypy": "ypy"
+      },
+      "path": "evaluator-review/statistics.csv",
+      "sha256": "a1cd16e8d917e7b22c406effed4c0cf3b28127a4022fb5eaab01aeab86817f9d"
+    },
+    "statistics_metadata": {
+      "path": "evaluator-review/statistics.csv.metadata.json",
+      "sha256": "49a2eee6223f6f5ae2880e1836ca0f4916a6683a449b445fd887a7d9f03fe616"
+    },
+    "study_record": {
+      "path": "progress/study.md",
+      "sha256": "9aed28a511d8498f12b72614358acc55ed6905f8ef3065e0654270949c94c73d"
+    },
+    "timing/60d1a5c65693e731": {
+      "path": "simulations/002-main/progress/magnus-logs-60d1a5c65693e731.txt",
+      "sha256": "341f05e434ef3fffe5f4b5937fe0c301a3da73bfffee52100d747a01077e53e1"
+    }
+  },
+  "supplemental_checks": []
+}

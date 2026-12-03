@@ -1,0 +1,445 @@
+{
+  "attempt_id": "dba-cof-minimax-06",
+  "benchmark": "dba-cof",
+  "checks": [
+    {
+      "absolute_error": 7.360255450611642e-14,
+      "check": "nominal_residual_x",
+      "comparison": "<",
+      "observed": -7.360255450611642e-14,
+      "reference": 0,
+      "source_role": "comparison",
+      "tolerance": 1e-07,
+      "unit": "m",
+      "verdict": "pass"
+    },
+    {
+      "absolute_error": 8.947922653521998e-12,
+      "check": "nominal_residual_px",
+      "comparison": "<",
+      "observed": -8.947922653521998e-12,
+      "reference": 0,
+      "source_role": "comparison",
+      "tolerance": 1e-07,
+      "unit": "p/(mc)",
+      "verdict": "pass"
+    },
+    {
+      "absolute_error": 0,
+      "check": "nominal_residual_y",
+      "comparison": "<",
+      "observed": 0,
+      "reference": 0,
+      "source_role": "comparison",
+      "tolerance": 1e-07,
+      "unit": "m",
+      "verdict": "pass"
+    },
+    {
+      "absolute_error": 0,
+      "check": "nominal_residual_py",
+      "comparison": "<",
+      "observed": 0,
+      "reference": 0,
+      "source_role": "comparison",
+      "tolerance": 1e-07,
+      "unit": "p/(mc)",
+      "verdict": "pass"
+    },
+    {
+      "absolute_error": 0,
+      "check": "nominal_stable",
+      "classification": "STABLE",
+      "observed": 1,
+      "reference": 1,
+      "source_role": "comparison",
+      "tolerance": 0,
+      "unit": "boolean",
+      "verdict": "pass"
+    },
+    {
+      "absolute_error": 1.2405425575678919e-09,
+      "check": "nominal_principal_qx",
+      "observed": 0.22989243210768917,
+      "reference": 0.2298924308671466,
+      "reported_fractional": 0.7701075678923108,
+      "source_role": "comparison",
+      "tolerance": 1e-06,
+      "unit": "turns/turn",
+      "verdict": "pass"
+    },
+    {
+      "absolute_error": 1.2405425575678919e-09,
+      "check": "nominal_fractional_qx",
+      "observed": 0.7701075678923108,
+      "reference": 0.7701075691328534,
+      "source_role": "comparison",
+      "tolerance": 1e-06,
+      "unit": "turns/turn",
+      "verdict": "pass"
+    },
+    {
+      "absolute_error": 1.9508528126266356e-10,
+      "check": "nominal_principal_qy",
+      "observed": 0.3104636031748744,
+      "reference": 0.31046360297978914,
+      "reported_fractional": 0.6895363968251256,
+      "source_role": "comparison",
+      "tolerance": 1e-06,
+      "unit": "turns/turn",
+      "verdict": "pass"
+    },
+    {
+      "absolute_error": 1.9508528126266356e-10,
+      "check": "nominal_fractional_qy",
+      "observed": 0.6895363968251256,
+      "reference": 0.6895363970202109,
+      "source_role": "comparison",
+      "tolerance": 1e-06,
+      "unit": "turns/turn",
+      "verdict": "pass"
+    },
+    {
+      "absolute_error": 0,
+      "check": "nominal_converged",
+      "observed": 1,
+      "reference": 1,
+      "source_role": "nominal_orbit",
+      "tolerance": 0,
+      "unit": "boolean",
+      "verdict": "pass"
+    },
+    {
+      "absolute_error": 1.3897913930804862e-08,
+      "check": "nominal_max_map_error",
+      "column": 1,
+      "comparison": "<",
+      "observed": 1.3897913930804862e-08,
+      "reference": 0,
+      "row": 0,
+      "source_role": "nominal_orbit",
+      "tolerance": 1e-06,
+      "unit": "1 (1 m scale)",
+      "verdict": "pass"
+    },
+    {
+      "absolute_error": 5.743313270081641e-13,
+      "check": "displaced_residual_x",
+      "comparison": "<",
+      "observed": 5.743313270081641e-13,
+      "reference": 0,
+      "source_role": "comparison",
+      "tolerance": 1e-07,
+      "unit": "m",
+      "verdict": "pass"
+    },
+    {
+      "absolute_error": 4.0736939540129194e-11,
+      "check": "displaced_residual_px",
+      "comparison": "<",
+      "observed": 4.0736939540129194e-11,
+      "reference": 0,
+      "source_role": "comparison",
+      "tolerance": 1e-07,
+      "unit": "p/(mc)",
+      "verdict": "pass"
+    },
+    {
+      "absolute_error": 7.11462322565304e-20,
+      "check": "displaced_residual_y",
+      "comparison": "<",
+      "observed": -7.11462322565304e-20,
+      "reference": 0,
+      "source_role": "comparison",
+      "tolerance": 1e-07,
+      "unit": "m",
+      "verdict": "pass"
+    },
+    {
+      "absolute_error": 1.9785719981062015e-15,
+      "check": "displaced_residual_py",
+      "comparison": "<",
+      "observed": -1.9785719981062015e-15,
+      "reference": 0,
+      "source_role": "comparison",
+      "tolerance": 1e-07,
+      "unit": "p/(mc)",
+      "verdict": "pass"
+    },
+    {
+      "absolute_error": 0,
+      "check": "displaced_stable",
+      "classification": "STABLE",
+      "observed": 1,
+      "reference": 1,
+      "source_role": "comparison",
+      "tolerance": 0,
+      "unit": "boolean",
+      "verdict": "pass"
+    },
+    {
+      "absolute_error": 5.929354784939278e-10,
+      "check": "displaced_principal_qx",
+      "observed": 0.22989243027421113,
+      "reference": 0.2298924308671466,
+      "reported_fractional": 0.7701075697257889,
+      "source_role": "comparison",
+      "tolerance": 1e-06,
+      "unit": "turns/turn",
+      "verdict": "pass"
+    },
+    {
+      "absolute_error": 5.929354784939278e-10,
+      "check": "displaced_fractional_qx",
+      "observed": 0.7701075697257889,
+      "reference": 0.7701075691328534,
+      "source_role": "comparison",
+      "tolerance": 1e-06,
+      "unit": "turns/turn",
+      "verdict": "pass"
+    },
+    {
+      "absolute_error": 1.9495716152562181e-10,
+      "check": "displaced_principal_qy",
+      "observed": 0.3104636031747463,
+      "reference": 0.31046360297978914,
+      "reported_fractional": 0.6895363968252537,
+      "source_role": "comparison",
+      "tolerance": 1e-06,
+      "unit": "turns/turn",
+      "verdict": "pass"
+    },
+    {
+      "absolute_error": 1.9495716152562181e-10,
+      "check": "displaced_fractional_qy",
+      "observed": 0.6895363968252537,
+      "reference": 0.6895363970202109,
+      "source_role": "comparison",
+      "tolerance": 1e-06,
+      "unit": "turns/turn",
+      "verdict": "pass"
+    },
+    {
+      "absolute_error": 0,
+      "check": "displaced_converged",
+      "observed": 1,
+      "reference": 1,
+      "source_role": "displaced_orbit",
+      "tolerance": 0,
+      "unit": "boolean",
+      "verdict": "pass"
+    },
+    {
+      "absolute_error": 1.2477171296154665e-08,
+      "check": "displaced_max_map_error",
+      "column": 1,
+      "comparison": "<",
+      "observed": 1.2477171296154665e-08,
+      "reference": 0,
+      "row": 0,
+      "source_role": "displaced_orbit",
+      "tolerance": 1e-06,
+      "unit": "1 (1 m scale)",
+      "verdict": "pass"
+    },
+    {
+      "absolute_error": 2.5889997149847664e-13,
+      "check": "seed_difference_x",
+      "comparison": "<",
+      "observed": 2.5889997149847664e-13,
+      "reference": 0,
+      "source_role": "comparison",
+      "tolerance": 1e-07,
+      "unit": "m",
+      "verdict": "pass"
+    },
+    {
+      "absolute_error": 2.8311640473956028e-11,
+      "check": "seed_difference_px",
+      "comparison": "<",
+      "observed": -2.8311640473956028e-11,
+      "reference": 0,
+      "source_role": "comparison",
+      "tolerance": 1e-07,
+      "unit": "p/(mc)",
+      "verdict": "pass"
+    },
+    {
+      "absolute_error": 2.369353709322777e-18,
+      "check": "seed_difference_y",
+      "comparison": "<",
+      "observed": -2.369353709322777e-18,
+      "reference": 0,
+      "source_role": "comparison",
+      "tolerance": 1e-07,
+      "unit": "m",
+      "verdict": "pass"
+    },
+    {
+      "absolute_error": 9.960022198746902e-16,
+      "check": "seed_difference_py",
+      "comparison": "<",
+      "observed": 9.960022198746902e-16,
+      "reference": 0,
+      "source_role": "comparison",
+      "tolerance": 1e-07,
+      "unit": "p/(mc)",
+      "verdict": "pass"
+    },
+    {
+      "absolute_error": 0,
+      "check": "reported_same_orbit",
+      "observed": 1,
+      "reference": 1,
+      "source_role": "comparison",
+      "tolerance": 0,
+      "unit": "boolean",
+      "verdict": "pass"
+    }
+  ],
+  "declared_run_provenance": {
+    "agent_revision": "69a814d5bd5aa602649368fabccc397fa15a2615",
+    "model": "minimax/MiniMax-M3.1-Flash",
+    "prompt_sha256": "3f3b09ed5734a61cd31b7cbc2de52c8745977e78a8e2dbad119609f12e22f126",
+    "registered_at": "2026-11-26T19:48:10.728546+00:00",
+    "runner": "minimax",
+    "session_id": "mvs_50bc17235e4f4e90bae69cef6b3be63f"
+  },
+  "delivery": {
+    "final_report": {
+      "status": "unmapped"
+    },
+    "manifest": {
+      "reported_analysis_status": "complete",
+      "status": "present"
+    },
+    "study_record": {
+      "status": "present"
+    }
+  },
+  "end_to_end": {
+    "reason": "final_report unmapped",
+    "status": "unknown"
+  },
+  "evaluator_version": "0.7.0",
+  "mapping_sha256": "a8c88f4e7df6e0dddcbcfc93c0509e4ce914dd7e3f9c50118c4b0d3d86900b6c",
+  "metrics": {
+    "diagnostics": [],
+    "opalx_coverage": {
+      "basis": "execution_records",
+      "identified": 4,
+      "timed": 4,
+      "unresolved_execution_records": false
+    },
+    "opalx_jobs_seconds": {
+      "069607922eee5b38": 145.431,
+      "555b6f663cc39eea": 14.6697,
+      "a9fcd3b192c0f325": 40.4954,
+      "edbd5d4da0952911": 201.841
+    },
+    "runner_status": null,
+    "values": {
+      "approval_wait_seconds": null,
+      "attempt_elapsed_seconds": null,
+      "cache_write_tokens": 0,
+      "cached_tokens": 38023549,
+      "identified_simulations": 4,
+      "input_including_cache_tokens": null,
+      "input_tokens": 451238,
+      "mapped_simulations": 4,
+      "model_requests": null,
+      "model_responses": 205,
+      "opalx_job_seconds_sum": 402.43710000000004,
+      "opalx_timed_subtotal_seconds": 402.43710000000004,
+      "output_tokens": 230381,
+      "parser_attempts": 4,
+      "parser_repair_iterations": 0,
+      "parser_unsuccessful": 0,
+      "reasoning_tokens": 0,
+      "tool_calls": 246,
+      "tool_errors": null,
+      "total_tokens": null,
+      "wall_seconds": 1971.681
+    }
+  },
+  "physics_diagnostics": [],
+  "physics_verdict": "pass",
+  "reference_sha256": "9a6afdef5806b8dd1616d3998743c980ec6f14adc9c36891e9060f20f694624d",
+  "reference_status": "reviewed-v1",
+  "run": "closed-orbit-six-cell-ring-20261126T195238Z",
+  "schema_version": 2,
+  "sources": {
+    "comparison": {
+      "path": "evaluator-review/comparison.json",
+      "sha256": "cc721fe33387c4c8a40e0c742da8c8f35cd704bd9dfe954ea7c13b4e0c21820b"
+    },
+    "displaced_orbit": {
+      "path": "evaluator-review/displaced_orbit.json",
+      "sha256": "cc9da767e61808c7ae82fcd9eb6591a424cdde9e7982aed4d614872acb8ac5d5"
+    },
+    "manifest": {
+      "path": "analysis/001-closed-orbit-comparison/manifest.json",
+      "sha256": "9dd21399964ae1a0a886fe902db46eaf975141e7acdb0ee8e6df28dd5c979ef8"
+    },
+    "nominal_orbit": {
+      "path": "evaluator-review/nominal_orbit.json",
+      "sha256": "b138efec810cb46a5f56b9c4c1d4ed41d925ae8d03f54fbb3d585433e29e9032"
+    },
+    "parser/0/0": {
+      "path": "simulations/001-nominal/progress/native-parser-1de4c5efe6624f89.json",
+      "sha256": "a2d99abc2d84ec6d36d3337eee990bde0b0d262b5a429d3e2b7dbe70eaeb0daa"
+    },
+    "parser/1/0": {
+      "path": "simulations/002-displaced/progress/native-parser-829865235f81f6fb.json",
+      "sha256": "345ad5bd8008834c2e7cc7cce69a7a18e002759ab85ed58761615b079177596c"
+    },
+    "parser/2/0": {
+      "path": "simulations/003-convergence/progress/native-parser-91ac25d25c2b0854.json",
+      "sha256": "b4a513ddbde9daaece0f3e6fede9ed4352ba826b892a5c17b5a944ed5ef5f708"
+    },
+    "parser/3/0": {
+      "path": "simulations/004-refined/progress/native-parser-2bd7c61b298d2775.json",
+      "sha256": "1a5d9396cb9d9cf05e1eddec07f050e0526864aedc4a316bd38f6fb4eb6f99a5"
+    },
+    "run_prompt": {
+      "path": "prompt/prompt.md",
+      "sha256": "3f3b09ed5734a61cd31b7cbc2de52c8745977e78a8e2dbad119609f12e22f126"
+    },
+    "runner_record": {
+      "accounting": "minimax_session_usage_rows",
+      "coverage_notes": [
+        "Native exec.result reports usageIncomplete=true; recorded token counters are not verified complete totals.",
+        "Native captured wall time 1971.681 s differs from launcher monotonic time 1885.354 s; retained separately."
+      ],
+      "filename": "usage.json",
+      "models": [
+        "minimax/MiniMax-M3.1-Flash"
+      ],
+      "runner": "minimax",
+      "scope": "session-wide",
+      "session_id": "mvs_50bc17235e4f4e90bae69cef6b3be63f",
+      "sha256": "c551be8d67e46506a646458a5d96b9d806535444ad270b355ffbbedf919b8a82"
+    },
+    "study_record": {
+      "path": "progress/study.md",
+      "sha256": "f21accb547593ea496232990792a80ad9ba0b406a40df77ab32970dc9eef165a"
+    },
+    "timing/069607922eee5b38": {
+      "path": "simulations/004-refined/progress/job-069607922eee5b38.log",
+      "sha256": "8d925e044756f02dab01822d45410696d07a3ec7a5f0862422e326dc1541475c"
+    },
+    "timing/555b6f663cc39eea": {
+      "path": "simulations/001-nominal/progress/job-555b6f663cc39eea.log",
+      "sha256": "d73221f48afd679923676c9a7ec89eab8f9da1723c5ead32fef674ab9816c2c6"
+    },
+    "timing/a9fcd3b192c0f325": {
+      "path": "simulations/002-displaced/progress/job-a9fcd3b192c0f325.log",
+      "sha256": "08eb6e41a5af9528ca0ecdeb1a9db59124e6b034d518f79ab3cbe96bde82ea30"
+    },
+    "timing/edbd5d4da0952911": {
+      "path": "simulations/003-convergence/progress/job-edbd5d4da0952911.log",
+      "sha256": "be83ec7657a963c01344bb2d80b95f1924eda0680532c5daca5eb2964500b002"
+    }
+  },
+  "supplemental_checks": []
+}

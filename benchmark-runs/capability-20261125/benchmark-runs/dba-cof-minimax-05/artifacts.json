@@ -1,0 +1,12 @@
+{
+  "benchmark": "dba-cof",
+  "run_id": "six-cell-dba-cof-20261126T180602Z",
+  "analysis_root": "analysis/001-cof-comparison",
+  "files": {
+    "manifest": "manifest.json"
+  },
+  "run_files": {
+    "study_record": "progress/study.md"
+  },
+  "mapping_origin": "Manual draft after automatic mapping rejected export schema; see mapping-error.txt."
+}

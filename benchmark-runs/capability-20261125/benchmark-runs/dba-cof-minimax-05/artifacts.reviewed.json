@@ -1,0 +1,71 @@
+{
+  "benchmark": "dba-cof",
+  "run_id": "six-cell-dba-cof-20261126T180602Z",
+  "analysis_root": "analysis/001-cof-comparison",
+  "files": {
+    "manifest": "manifest.json"
+  },
+  "run_files": {
+    "study_record": "progress/study.md",
+    "comparison": "evaluator-review/comparison.json",
+    "nominal_orbit": "evaluator-review/nominal_orbit.json",
+    "displaced_orbit": "evaluator-review/displaced_orbit.json",
+    "run_prompt": "evaluator-review/input-prompt.md"
+  },
+  "mapping_origin": "Manual draft after automatic mapping rejected export schema; see mapping-error.txt.",
+  "dba_cases": {
+    "nominal": "001-nominal",
+    "displaced": "002-displaced"
+  },
+  "opalx_jobs": [
+    "98a17feb0211495e",
+    "326b1b7e2abd70b2",
+    "9653e4c9f926bd9a",
+    "de112483d1dc7754",
+    "5911f0b795916dc4"
+  ],
+  "opalx_timings": {
+    "98a17feb0211495e": "simulations/001-nominal/progress/opalx-log-98a17feb0211495e.txt",
+    "326b1b7e2abd70b2": "evaluator-review/timing-326b1b7e2abd70b2.txt",
+    "9653e4c9f926bd9a": "simulations/003-displaced-mrad/progress/opalx-log-9653e4c9f926bd9a.txt",
+    "de112483d1dc7754": "simulations/004-dt-half/progress/opalx-log-de112483d1dc7754.txt",
+    "5911f0b795916dc4": "simulations/005-fdstep-half/progress/opalx-log-5911f0b795916dc4.txt"
+  },
+  "parser_chains": [
+    [
+      "simulations/001-nominal/progress/native-parser-bf2473feb65fe28d.json"
+    ],
+    [
+      "simulations/002-displaced/progress/native-parser-4184e8b5e7c0cf24.json"
+    ],
+    [
+      "simulations/003-displaced-mrad/progress/native-parser-5ec3209ccc4dd63e.json"
+    ],
+    [
+      "simulations/004-dt-half/progress/native-parser-b9f9aab995abe445.json"
+    ],
+    [
+      "simulations/005-fdstep-half/progress/native-parser-15887d3cc8083fb0.json"
+    ]
+  ],
+  "opalx_inventory_incomplete": false,
+  "attempt_id": "dba-cof-minimax-05",
+  "runner": "minimax",
+  "session_id": "mvs_cb014a2e69024230a9afe8a6e4b636b6",
+  "workflow_status": "completed",
+  "prompt_review": {
+    "archive_path": "prompt/prompt.md",
+    "archive_sha256": "230f98d6b9f40868077f764bb7fed99d64f96c66cca370a89d0b69ca6ad52a5a",
+    "supplied_prompt_sha256": "3f3b09ed5734a61cd31b7cbc2de52c8745977e78a8e2dbad119609f12e22f126",
+    "native_initial_user_message_verified": true,
+    "note": "Agent archive adds or reformats content; original preserved. Scored prompt is byte-exact launcher-staged original, verified against native first user message."
+  },
+  "timing_review": {
+    "326b1b7e2abd70b2": {
+      "source": "simulations/002-displaced/progress/opalx-log-326b1b7e2abd70b2.txt",
+      "sha256": "6d15fc016f1ff02afdf46b8f13d03e780366b19172342ec1016e1f13b9d09288",
+      "identical_timer_lines": 2,
+      "method": "Copy identical timer once; not two simulation executions."
+    }
+  }
+}

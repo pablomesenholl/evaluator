@@ -1,0 +1,172 @@
+{
+  "selected_analysis": "simulations/001-nominal/analysis/001-beam",
+  "inputs": [
+    {
+      "simulation": "001-nominal",
+      "files": [
+        {
+          "path": "simulations/001-nominal/inputs/main.in",
+          "sha256": "13dc663a8b7fa8ef17916cb63abe029805df093e9b32915ad4354b7a0538aee6",
+          "retrieved_path": "simulations/001-nominal/results/main.in",
+          "retrieved_sha256": "13dc663a8b7fa8ef17916cb63abe029805df093e9b32915ad4354b7a0538aee6",
+          "tracking_settings": [
+            "OPTION, PSDUMPFREQ=100, STATDUMPFREQ=1, ENABLEHDF5=TRUE;",
+            "Particles: DISTRIBUTION, TYPE=FROMFILE, FNAME=\"particles.txt\", NPARTDIST=10000;",
+            "TRACK, LINE=Cell, BEAM=ProtonBeam, DT={1e-11}, MAXSTEPS={2000},",
+            "ZSTART=0.0, ZSTOP={2.0};"
+          ]
+        },
+        {
+          "path": "simulations/001-nominal/inputs/particles.txt",
+          "sha256": "5903146b8e3549675d1ce10c2cb2356f39a01e3e4d0c6d91ec0d77aae5444b4f",
+          "retrieved_path": "simulations/001-nominal/results/particles.txt",
+          "retrieved_sha256": "5903146b8e3549675d1ce10c2cb2356f39a01e3e4d0c6d91ec0d77aae5444b4f"
+        }
+      ]
+    }
+  ],
+  "parser_results": [
+    {
+      "path": "simulations/001-nominal/progress/native-parser-6ef4c0e18331c451.json",
+      "sha256": "a6be608f07be635e0f0db2ef398f57b40772fc6f10027a1982c4e969ccbd0227",
+      "success": true,
+      "input_digest": "2948c09f4843512a7fd238dc6acbb4e13701dfe47ebc5fd2e72acc23ff54b51b"
+    }
+  ],
+  "opalx_jobs": [
+    "7956511d72b91318"
+  ],
+  "opalx_timings": {
+    "7956511d72b91318": "simulations/001-nominal/results/timing.dat"
+  },
+  "original_run_files_sha256": {
+    "prompt/request.md": "833bfa1e7297059f643d4f2bc0dd6869fb8c7a640837cdb554f8ffceaad5ef22",
+    "scientific-reports/build.md": "9836a58c85709536e9a6f13254aa5a048cfca432d6a726fc5a4fa6d79caa2a40",
+    "scientific-reports/report.tex": "b315d80a2663b42343e2f367c5d6d32802980dbad6c3909a803770e2b4d3384c",
+    "progress/latex-setup.log": "3c15ce143bc16ec2da769d533fb71facf2b28c1530ba9870431e385449a0942e",
+    "progress/study.md": "8d21d15d3df4964002bf7d24bc018762718394c5b340b0c48b2ce787d099099e",
+    "simulations/001-nominal/results/main.h5": "ff662034de03da32a651ae42fd0de986721da824893734e6f7ae1cce6f11415b",
+    "simulations/001-nominal/results/timing.dat": "445a5c3b752f41b2e431c6457aed0789f0b00d9629c7f6fa853a1d6a80282068",
+    "simulations/001-nominal/results/main.stat": "a78165c074ff7adb2d9c03275a5b491695e54689a672aab0aa845548d7b4156c",
+    "simulations/001-nominal/results/main.in": "13dc663a8b7fa8ef17916cb63abe029805df093e9b32915ad4354b7a0538aee6",
+    "simulations/001-nominal/results/particles.txt": "5903146b8e3549675d1ce10c2cb2356f39a01e3e4d0c6d91ec0d77aae5444b4f",
+    "simulations/001-nominal/inputs/main.in": "13dc663a8b7fa8ef17916cb63abe029805df093e9b32915ad4354b7a0538aee6",
+    "simulations/001-nominal/inputs/particles.txt": "5903146b8e3549675d1ce10c2cb2356f39a01e3e4d0c6d91ec0d77aae5444b4f",
+    "simulations/001-nominal/progress/native-parser-6ef4c0e18331c451.json": "a6be608f07be635e0f0db2ef398f57b40772fc6f10027a1982c4e969ccbd0227",
+    "simulations/001-nominal/progress/simulation.md": "6c376aba17e385fc51cda8b7601191756d830cfd0941de18b052e4efe10fedc7",
+    "simulations/001-nominal/progress/parser-submission.log": "8ca3fcd7935c7067c477f71434b6bb3a083913bbbd50369c7e722e28fc987e21",
+    "simulations/001-nominal/progress/tracking.log": "e94ae1a5b83ff0c421cdaea2f7d852f0ebe0d7f96f203d23f1ccde224204b101",
+    "simulations/001-nominal/progress/simulation-submission.log": "fa21a3fc88c710fb6b44f72d1fcb640fdb3147518ae977a060643aabe7fda18c",
+    "simulations/001-nominal/progress/generate.py": "6f5c8ef76081618608a792303b6a3805c710406510c90fac0fcd63bd582c4717",
+    "simulations/001-nominal/progress/simulation-schema.json": "5ea3938dd71dcbd3ec5ad046fa2c0b63de296ac5789f3750c063f5ed52ef6398",
+    "simulations/001-nominal/progress/validation.md": "8fb7b091dea8295d9d32c96d07d241727f1dec8106c31ea56bfc37310a925399",
+    "simulations/001-nominal/progress/generation.md": "c0232ef66d5450f2a499fac86a828c63226b4bf61987694dd787959b281d1b48",
+    "simulations/001-nominal/results/data/main_ElementPositions.py": "c92036005e14dd1b22fe19c6bff3af1f8e2f299a87a5beb4041e71fd11e7f0fb",
+    "simulations/001-nominal/results/data/main_ElementPositions.txt": "93de02d070a245b01adf4926d150943bed420b86dfbe04d30585447af4bcbec3",
+    "simulations/001-nominal/results/data/main_DesignPath.dat": "b87f78c0cc95b868a0c3e44bae68d585cb2d131a96a32ef33ccd1e04cc1411dc",
+    "simulations/001-nominal/results/data/main_ElementPositions.sdds": "c525f346cb5f2ddab6e6b3afe8aabed9242ff318cb7a2a28b60ec2241d30e711",
+    "simulations/001-nominal/results/data/main_3D.opal": "bc1161bc3b9007ec538782d9b937edb00c793f073421df827d4c528a1268b5d0",
+    "simulations/001-nominal/analysis/001-beam/analysis_summary.md": "d55ee8c7076e1b2078d54de32e5242f07f2dc505434ac440c2e9b7775ea3d38a",
+    "simulations/001-nominal/analysis/001-beam/manifest.json": "18507485527b748b92cddfde11519802b390483745d0c0671c2fb256f4995a97",
+    "simulations/001-nominal/analysis/001-beam/data/units.json": "a681b8ad57bdeeaebb6d1473e5c58f8eb2bd2bbea2105555588af80196015bbc",
+    "simulations/001-nominal/analysis/001-beam/data/analysis-run.log": "8fee90bec5fc0184c0a497857b653bc0ab6a9d0acacb3c43db30d66af6f8f419",
+    "simulations/001-nominal/analysis/001-beam/data/dump_observables.csv": "f6f8630246209a2d6fa9474f85537ba1d84d233ea708898e5e17a70285b0e90b",
+    "simulations/001-nominal/analysis/001-beam/data/entrance_sample.json": "f18cb77554b36ba05502d11e97015f9ece42625f4ac6b2bfb4a973cae687f6d6",
+    "simulations/001-nominal/analysis/001-beam/data/statistics_observables.csv": "ef8ccbfe6e9086bdc6f47a2dda2420705a8b3fcc54d4b2bdd6eefe96f617eae8",
+    "simulations/001-nominal/analysis/001-beam/data/validation.json": "c95cf142e9348938facc48d895970ff21c4d15865f80038044c27267d9890a1d",
+    "simulations/001-nominal/analysis/001-beam/scripts/analyze.py": "56f6253b7740669c0e9d086f8dce7dfce572eefea1e79dbc8c92c865fe534dde",
+    "simulations/001-nominal/analysis/001-beam/figures/envelope.pdf": "d8a08bcfbdb9b1f3533cad902dba67cf02c94af8d87333055979052cf7431038",
+    "simulations/001-nominal/analysis/001-beam/figures/envelope.png": "8f0c95eab35b7ca85be162926dd67df120ad3a47f1928cf2f062e20471e586a7",
+    "simulations/001-nominal/analysis/001-beam/figures/phase_space.png": "1c33492c978fa4c2078013f9db22f6d250788eb97207a6144705b0ac9ffeefb1",
+    "simulations/001-nominal/analysis/001-beam/figures/emittance.pdf": "e470a882caa3cdb2ef86ca9ad614fb548eb496a3a5db913272751696a8695364",
+    "simulations/001-nominal/analysis/001-beam/figures/phase_space.pdf": "66042a37d4c68f717c0e5e862dc16e17fefd711b826e7c2085c0e31d026b9d72",
+    "simulations/001-nominal/analysis/001-beam/figures/emittance.png": "8b2a90b9f0c283b60d995d4186d4e5c75dbfd6cf7b5e5165597d2b655c2836bc",
+    "scientific-reports/build-v1/compile.log": "d63079bc7aae4052c3c8f43536ca8000fd12b791d07a4b991b16adcbcad8e28a",
+    "scientific-reports/build-v1/build.json": "24d4985714b55671da70c68238bcd4479f1231e85313bd2abc5ea98158d7ba86",
+    "scientific-reports/build-v1/report.aux": "5932442268921c2f32c1e63a46713dca8b1ed1c179f0169b88b245f43e281db5",
+    "scientific-reports/build-v1/report.log": "d7b3854d6bcb9c48affc037d51e4ea82504d17a66e63d7d89baef1a2d463031f",
+    "scientific-reports/build-v1/report.pdf": "24a4173fd8fd05955e579528f6d5bcbcded339a1a86c6d2b675869b9289799bb",
+    "scientific-reports/figures/envelope.pdf": "d8a08bcfbdb9b1f3533cad902dba67cf02c94af8d87333055979052cf7431038",
+    "scientific-reports/figures/emittance.pdf": "e470a882caa3cdb2ef86ca9ad614fb548eb496a3a5db913272751696a8695364",
+    "scientific-reports/figures/phase_space.pdf": "66042a37d4c68f717c0e5e862dc16e17fefd711b826e7c2085c0e31d026b9d72",
+    "scientific-reports/build-v1/inspection/page-003.txt": "5c64cd9a12731f1417cbc35f7d1730367927a1cbb90dd45b7ceb587abd069a1b",
+    "scientific-reports/build-v1/inspection/page-001.txt": "4ace48d2827be27bcbea64ddb84f2b1730bc3907597de61c5264e5e10ad4ed58",
+    "scientific-reports/build-v1/inspection/page-003.png": "2b23de421b66b443a7e9e10a41c39cf89d4baa4b9d8f2ff9ddda8f287253d6f9",
+    "scientific-reports/build-v1/inspection/page-002.png": "bed3ee1bd66cc3a54af58748e972c769a11bf753bf9af749cab2d1bcdb391bcb",
+    "scientific-reports/build-v1/inspection/page-001.png": "ff9024b95b1ea4e70b5aa986d714a3f442c2c8278a37c84e0f89f486cf9a3c46",
+    "scientific-reports/build-v1/inspection/page-002.txt": "82fc3bc5b4de420c0691a1fe5131fc482c6d6daa4699a2740534ffa5de3a5040",
+    "scientific-reports/build-v1/inspection/inspection.json": "cd15419f84c103c7114a3e7154459aa7bbe43786421d148851271db766081cd5"
+  },
+  "native_rollout_path": "home/.codex/sessions/2026/11/30/rollout-2026-11-30T14-59-24-01a22cf7-bba3-7680-b04c-b00b3834e311.jsonl",
+  "native_rollout_sha256": "da79c677f82744e0964b96abb456da719788081bb829a8cd2c81242020cb60f7",
+  "native_evidence_calls": [
+    {
+      "call_id": "call_e97b970970154ef3b8232bd7692f3125",
+      "timestamp": "2026-11-30T14:59:42.294Z",
+      "input_sha256": "78bbdebdf66243d64fef27737fd98ea45fea69ea35e7d790abc9e3ce11468dca",
+      "excerpts": [
+        ".venv/bin/python scripts/run_opalx_validation.py --help",
+        ".venv/bin/python scripts/run_opalx_simulation.py --help`,max_output_tokens:7400})).output)"
+      ]
+    },
+    {
+      "call_id": "call_110ec49d0a1c4fd4957a7c2bca1a49ca",
+      "timestamp": "2026-11-30T15:00:30.964Z",
+      "input_sha256": "a1255717696463131e3a2e4fdf4c164173aaa3b01d898bd44c2b622e6d85c409",
+      "excerpts": [
+        "rng = np.random.default_rng(123456789)",
+        "The [generator](generate.py) uses NumPy PCG64 seed 123456789 and a Cholesky factor of the specified correlation matrix to sample 10,000 particles. The supplied widths and signed correlations are parent-distribution parameters. The finite sample has ordinary sampling variation. FROMFILE preserves the untruncated Gaussian. The assumed means are zero except for normalized longitudinal momentum.",
+        ".venv/bin/magnus run opalx-validation -- --simulation \"$sim/inputs\" --input_file main.in >\"$sim/progress/parser-submission.log\" 2>&1`,yield_time_ms:1000}))"
+      ]
+    },
+    {
+      "call_id": "call_545640fe65ab4c2bba950b3bd8822f48",
+      "timestamp": "2026-11-30T15:01:03.646Z",
+      "input_sha256": "d00edd6c6415ffa85890867390e0c05f12345af622c534831244b8703a46d681",
+      "excerpts": [
+        ".venv/bin/magnus blueprint schema opalx-simulation >\"$sim/progress/simulation-schema.json\" && .venv/bin/magnus run opalx-simulation -- --simulation \"$sim/inputs\" --input_file main.in --output \"$sim/results\" >\"$sim/progress/simulation-submission.log\" 2>&1`,yield_time_ms:1000}))"
+      ]
+    },
+    {
+      "call_id": "call_88dd82793ca6421c8205e5bf86051c87",
+      "timestamp": "2026-11-30T15:03:13.414Z",
+      "input_sha256": "9b14c1c39fc0058b6abde63fa89916554bc1e96ffc0e21d8efa3a56055e4fc60",
+      "excerpts": [
+        "For kinetic energy $T=250$ MeV the reference momentum satisfies $p_0c=\\\\sqrt{T(T+2mc^2)}$ and sets the normalization of $K_1$. The Gaussian used RMS sizes $(1,1,5)$ mm and dimensionless RMS momenta $(3.48922\\\\times10^{-4},4.23738\\\\times10^{-4},10^{-5})$ in $u=p/(mc)$. The input correlations were $+0.829278$ in $(x,u_x)$ and $-0.734451$ in $(y,u_y)$, with the remaining pairs uncorrelated. A fixed PCG64 seed of 123456789 produced an untruncated sample with mean longitudinal momentum centered on $p"
+      ]
+    }
+  ],
+  "nonzero_shell_commands": [
+    {
+      "item_id": "item_10",
+      "exit_code": 1,
+      "command_sha256": "182f5b1af59a10b63cdc5e95f4044410998e6eda4fb0c4aeef68220f5041506a",
+      "output_tail": "s; **do not assign a cause from a trend alone**.\n- Changes in centroids may indicate coherent motion, steering, offsets, or frame changes. Check the reference trajectory and simulation setup first.\n- Separate **observation** (measured change and units), **interpretation** (plausible mechanism), and **evidence** (comparison, validation, or model details). State material assumptions and limitations.\n- When a requested interpretation exceeds the library's verified conventions or available data, report the limitation and identify the additional information needed; do not invent a physical result.\n"
+    },
+    {
+      "item_id": "item_17",
+      "exit_code": 2,
+      "command_sha256": "0c6a06b3e644a9de146562a3702883a701b76b5abf5a29ded20d74b2bd3ae2e7",
+      "output_tail": " unless overwrite=True.\n    \"\"\"\n    stem = Path(path)\n    if stem.suffix.lower() in {\".png\", \".pdf\"}:\n        stem = stem.with_suffix(\"\")\n    elif stem.suffix:\n        raise ValueError(\"Output path must be a stem, .png, or .pdf\")\n    if not stem.name or dpi <= 0:\n        raise ValueError(\"Provide a nonempty filename and positive DPI\")\n\n    png, pdf = stem.with_suffix(\".png\"), stem.with_suffix(\".pdf\")\n    if not overwrite and (png.exists() or pdf.exists()):\n        raise FileExistsError(f\"Figure already exists: {png} or {pdf}\")\nls: cannot access '/home/runner/.cache': No such file or directory\n"
+    }
+  ],
+  "prompt_verified_against_native_user_message": true,
+  "launcher_wall_seconds": 353.31693525800074,
+  "native_wall_seconds": 349.052,
+  "notes": [
+    "Shell setup/inspection failures are not automatically parser failures; use actual native parse-only results.",
+    "Scope-related keyword hits may quote instructions or read reference documentation; not all hits are scientific scope violations."
+  ],
+  "sampling_review": {
+    "shared_numeric_particle_sample_with": [
+      "fodo-precise-codex-01",
+      "fodo-precise-codex-04",
+      "fodo-precise-codex-05"
+    ],
+    "verification": "All 10000x6 numeric input values exactly equal after parsing (text formatting differs in 05); same seeded realization, independently generated by separate agent sessions."
+  },
+  "qualitative_review": {
+    "scope": "Executed native tool calls, saved analysis/generation code and final report source inspected; no independent rematching or analytic-optics derivation/comparison found. Basic momentum normalization and observable definitions are within scope.",
+    "important_observations": "No physics/execution repair found. The first particle dump is at 0.184 m, not the entrance; the statistics provide entrance coverage. Shares the exact numeric seed-123456789 particle sample with 01/05. The tracking log repeats its timer line; the single-job timing.dat is used without double counting."
+  }
+}

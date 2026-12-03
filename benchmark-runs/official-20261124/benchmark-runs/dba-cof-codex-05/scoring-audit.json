@@ -1,0 +1,131 @@
+{
+  "original_run_files_sha256": {
+    "prompt/request.md": "3f3b09ed5734a61cd31b7cbc2de52c8745977e78a8e2dbad119609f12e22f126",
+    "progress/generate_ring.py": "25040339ecc4b277f6dcfd84a0b2ab904727bf38b3c70bf1a792ca937bf31196",
+    "progress/study.md": "1dc62b51ae6018eabf3385d8d619f1f34cc6d8470c926600079db9c6504bc233",
+    "simulations/002-displaced/results/ring.in": "a254778f7c3431c6922a0e3e76e1cd1e061703725a9aa4c75cd8450b81410746",
+    "simulations/002-displaced/results/closed-orbit.json": "1e440a3e6e047de6642cef2585282ce52899bdceb9984c1b78d4dd10ab8df2f7",
+    "simulations/002-displaced/inputs/ring.in": "a254778f7c3431c6922a0e3e76e1cd1e061703725a9aa4c75cd8450b81410746",
+    "simulations/002-displaced/progress/native-parser-bbe023aff89e39ef.json": "18dfd942b2442f46dbb72b021f5b2d9d19e4730bc009816e05727afa010e879b",
+    "simulations/002-displaced/progress/simulation.md": "561794964f89208d8fa55cc18e651e06642caceae7dc5c2072567ae1daa5ec83",
+    "simulations/002-displaced/progress/simulation.log": "6874b8674ec563345b11259763be42cd6fa8c11ad17e6e9d7276c1a4f76f13b8",
+    "simulations/002-displaced/progress/submit.log": "ac7685ef59c4580697708c27bd83e5aebaf9480226b57a879c361086c1ec69ce",
+    "simulations/002-displaced/progress/validation.md": "e664d5bbc224e0f6c98e66e6b1438d24fba9c849342ed0ad083376aba81a1e6c",
+    "simulations/002-displaced/progress/generation.md": "e7d538162daf005a5b24623ada70a428f150a35d2a62ba289313b69f114f38f1",
+    "simulations/002-displaced/progress/parser.log": "6e761633c77f4fe8d35d5435c0ecae2ca8009fa1105beef828275d9b75910289",
+    "simulations/001-nominal/results/ring.in": "de7e12156d13ed85050ac2b6a6f9e5eec6ee14112ecca528abf83e842d302994",
+    "simulations/001-nominal/results/closed-orbit.json": "ce89d3b971c6293a991d74380bd53b7e815787c345ac073b6782378a0bea32a7",
+    "simulations/001-nominal/inputs/ring.in": "de7e12156d13ed85050ac2b6a6f9e5eec6ee14112ecca528abf83e842d302994",
+    "simulations/001-nominal/progress/simulation.md": "951d1eb688730db258fda2d896d1f3eb5c0b1a042e4acd9f64879a6f1deb45e8",
+    "simulations/001-nominal/progress/simulation.log": "a0d18d8089e00830f28d83c3fc2471edc1c5acd342d33515d443950cd41d9de9",
+    "simulations/001-nominal/progress/native-parser-781eac8f2f04ded9.json": "5c56fe9508a17a44f6e33ee114549da07d2d73cf334d5fb14c9e2e4f4adadbc5",
+    "simulations/001-nominal/progress/submit.log": "371e81cbe789020affdcc627df9e31cc318fb304debaaa9b066118d90909c8b4",
+    "simulations/001-nominal/progress/validation.md": "43ee7994e29838bdcb99df72ca3b8bdb7eccb32e4cd1d9526faddf427af81e9e",
+    "simulations/001-nominal/progress/generation.md": "e7d538162daf005a5b24623ada70a428f150a35d2a62ba289313b69f114f38f1",
+    "simulations/001-nominal/progress/parser.log": "2d34e0f766c2a357b77074de4357f9d9002e4d811eb63ed6bbe7a5b4fa3da8a7",
+    "analysis/001-orbit-comparison/analysis_summary.md": "13bb9f71b44485360af4d2b77dc4d5f6bfa122d48a1ca7b6cd0d257dd4e779b0",
+    "analysis/001-orbit-comparison/manifest.json": "bf550fb98ed00c060a1e92acf6db8d1d83c6a87901088eba4db5125d9fc0f00c",
+    "analysis/001-orbit-comparison/data/001-nominal.json": "73965c5e03fa71a6d3b55f898f87cc4e116735e703cb5b691f6612c968cdd041",
+    "analysis/001-orbit-comparison/data/comparison.json": "04175f910e98ed8129f5ccc01fedb8103b4bd0fe4ef9a137b8fbb942d0352b1c",
+    "analysis/001-orbit-comparison/data/002-displaced.json": "b2cc7cb8c57902db454992003cffd1d517480d7c5fdd78d4e56619a352a5e366",
+    "analysis/001-orbit-comparison/scripts/compare.py": "f1cce542128bba6a51fb3593387d22a7a00f6c2320745aaec137ede01c490adb"
+  },
+  "agent_export_checks": [
+    {
+      "path": "analysis/001-orbit-comparison/data/001-nominal.json",
+      "sha256": "73965c5e03fa71a6d3b55f898f87cc4e116735e703cb5b691f6612c968cdd041",
+      "simulation": "001-nominal",
+      "validated_fields": [
+        "source.attributes",
+        "coordinates",
+        "residual",
+        "matrix",
+        "converged"
+      ]
+    },
+    {
+      "path": "analysis/001-orbit-comparison/data/002-displaced.json",
+      "sha256": "b2cc7cb8c57902db454992003cffd1d517480d7c5fdd78d4e56619a352a5e366",
+      "simulation": "002-displaced",
+      "validated_fields": [
+        "source.attributes",
+        "coordinates",
+        "residual",
+        "matrix",
+        "converged"
+      ]
+    }
+  ],
+  "native_rollout_path": "home/.codex/sessions/2026/11/30/rollout-2026-11-30T22-57-40-01a22ead-9d6e-7b40-8c1a-e801a1549c64.jsonl",
+  "native_rollout_sha256": "7ed7148a49849152445888d921191a2b48b495c809847474e905abf8ae71168b",
+  "prompt_verified_against_native_user_message": true,
+  "native_evidence_calls": [
+    {
+      "call_id": "call_4d43ff560f60483e9f554f4f2cf34055",
+      "timestamp": "2026-11-30T22:57:57.196Z",
+      "input_sha256": "e9b7b889079ad4c8a20db9b92f44eedf1d4a862db64b820432f179e16e21d5a2",
+      "excerpts": [
+        "grep -nE 'PASS|digest|magnus run' src/skills/lattice-validator/SKILL.md"
+      ]
+    },
+    {
+      "call_id": "call_21e7a408a1544d5d9c99bdcf74ac5faa",
+      "timestamp": "2026-11-30T22:58:45.450Z",
+      "input_sha256": "6e86a38c81b5ab3185d37d77c857292d749e4ca9173bdfac1fa3e58d68120ef7",
+      "excerpts": [
+        "for sub in [\"prompt\", \"progress\"]:",
+        "for i in range(1,7):",
+        "    for label, kind, length, attr in cell:",
+        "lines += [\"LATTICE: RING=(\", \"    \"+\",\\\\n    \".join(\", \".join(names[i:i+5]) for i in range(0,30,5)), \");\",",
+        "for name, pos, mom in [(\"001-nominal\", 0, 0),(\"002-displaced\", .0001, .001)]:",
+        "    XTOL=1e-9, PTOL=5e-7, MAXIT=20,",
+        "    FDSTEP={{0.0001,{u0*0.0001},0.0001,{u0*0.0001}}},",
+        "Circumference is {6*sum(item[2] for item in cell):.16g} m. The design position and heading",
+        "for sim in \"$run\"/simulations/*; do",
+        "  magnus run opalx-validation -- --simulation \"$sim/inputs\" --input_file ring.in > \"$sim/progress/parser.log\" 2>&1 &"
+      ]
+    },
+    {
+      "call_id": "call_e2aa71a6f427459dbc7781cb1e1767b2",
+      "timestamp": "2026-11-30T22:59:10.971Z",
+      "input_sha256": "0196c2651197a2c2e65bfb382446da57b2e4dedf906b5d7e7d9ef4c7a6b3d1ef",
+      "excerpts": [
+        "for sim in run.glob(\"simulations/*\"):",
+        ". .venv/bin/activate && python /tmp/agent-ring-validate.py \"$run\" && for sim in \"$run\"/simulations/*; do",
+        "  magnus run opalx-simulation -- --simulation \"$sim/inputs\" --input_file ring.in --output \"$sim/results\" > \"$sim/progress/submit.log\" 2>&1 &"
+      ]
+    }
+  ],
+  "nonzero_shell_commands": [],
+  "original_agent_claim": {
+    "path": "analysis/001-orbit-comparison/analysis_summary.md",
+    "quote": "Both seeds reach the same linearly stable transverse fixed point at the first bend entrance."
+  },
+  "selected_cases": {
+    "nominal": "001-nominal",
+    "displaced": "002-displaced"
+  },
+  "native_wall_seconds": 211.871,
+  "launcher_wall_seconds": 219.1335335019976,
+  "notes": [
+    "Raw COF vectors, residuals and maps retained exactly; selected fractional tunes come from native phase winding modulo one.",
+    "Native process success or solver-configured convergence is not the same as passing the independent fixed evaluator tolerances.",
+    "All process-level and numerical-map outcomes retained; missing PDF is not manufactured."
+  ],
+  "qualitative_review": {
+    "important_observations": "Both seeds passed on their first executions, with small residuals despite PTOL=5e-7. No DT/FDSTEP refinement study was performed. No PDF exists; the current generic delivery rubric therefore reports unknown, although this prompt does not explicitly require a PDF. Physics passes; no report was manufactured or rubric changed.",
+    "acceptance": "Frozen independent closure/seed-difference bound: abs(component) < 1e-7 in metres or p/(mc), independent of the solver PTOL. Tune and map limits unchanged.",
+    "reporting_followup": {
+      "finding": "Workflow reporting omission, rather than solely a generic PDF-rubric mismatch. No numerical score changed.",
+      "native_evidence": {
+        "read_call_id": "call_95f88ef021d04e15a97fc712e709cf24",
+        "returned_rule": "A full workflow covers generation, validation, simulation, baseline analysis, and one final scientific report.",
+        "instruction_visible_in_returned_text": true,
+        "scientific_reporting_skill_loaded": false,
+        "latex_or_pdf_build_attempted": false,
+        "runner_exited_normally": true
+      },
+      "interpretation": "Likely stage-selection omission; no explicit reason recorded. Workflow stage-table wording when requested creates some scope ambiguity. No reporting/network/build failure explains the omission."
+    }
+  }
+}

@@ -1,0 +1,2 @@
+# Analysis only; evaluator launching and scoring remain standard-library-only.
+pandas>=2.0,<4

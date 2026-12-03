@@ -1,0 +1,41 @@
+{
+  "analysis_root": "simulations/002-exit-crossing/analysis/001-diagnostics",
+  "benchmark": "fodo-no-spacecharge-precise",
+  "columns": {
+    "statistics": {
+      "emit_nx": "emit_x",
+      "emit_ny": "emit_y",
+      "mean_x": "mean_x",
+      "mean_y": "mean_y",
+      "numParticles": "numParticles",
+      "rms_x": "rms_x",
+      "rms_y": "rms_y",
+      "s": "s",
+      "xpx": "xpx",
+      "ypy": "ypy"
+    }
+  },
+  "emittance_source": "statistics",
+  "files": {
+    "emittance_figure": "figures/emittance_evolution.png",
+    "envelope_figure": "figures/envelope_evolution.png",
+    "manifest": "manifest.json",
+    "snapshots": "data/snapshot_observables.csv",
+    "snapshots_metadata": "data/snapshot_observables.metadata.json",
+    "statistics": "data/tracking_observables.csv",
+    "statistics_metadata": "data/tracking_observables.csv.metadata.json"
+  },
+  "opalx_jobs": [
+    "085e597e89047b79",
+    "a37494fa9f2d237a"
+  ],
+  "opalx_timings": {
+    "085e597e89047b79": "simulations/002-exit-crossing/results/timing.dat",
+    "a37494fa9f2d237a": "simulations/001-nominal/results/timing.dat"
+  },
+  "run_files": {
+    "final_report": "scientific-reports/build-v1/report.pdf",
+    "study_record": "progress/study.md"
+  },
+  "run_id": "proton-fodo-20261129T151212Z"
+}

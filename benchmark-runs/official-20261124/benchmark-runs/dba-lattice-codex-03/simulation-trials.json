@@ -1,0 +1,105 @@
+{
+  "scope": "All original inputs/native parses and executed COF jobs. A higher-layer validation failure is not a parser failure or an executed simulation.",
+  "inputs": [
+    {
+      "path": "simulations/001-matched/inputs/matched.in",
+      "sha256": "524d52b4a810b7638f0158c5ad4fd2aaaa284cf63b1d960aa5bad71f9b3d4e97",
+      "executed": false,
+      "cof_statement_count": 1,
+      "cof_statements": [
+        "\nFIND: COF, LINE=RING1, BEAM=BEAM1, X=0, PX=0, Y=0, PY=0,\n    DT=5e-11, MAXSTEPS=60000, MAXPATH=30, TIMEINTEGRATOR=\"DOP853\",\n    FDSTEP={3e-5,2.1914469268005737e-06,3e-5,2.1914469268005737e-06},\n    SCALES={1,0.073048230893352467,1,0.073048230893352467},\n    OUTPUT=\"closed-orbit.json\";"
+      ]
+    },
+    {
+      "path": "simulations/002-matched/inputs/matched.in",
+      "sha256": "963c6ecf7ab2d6d7404e4bd5609b3da2e119518685c59ff6083e9946eb2555fd",
+      "executed": true,
+      "retrieved_sha256": "963c6ecf7ab2d6d7404e4bd5609b3da2e119518685c59ff6083e9946eb2555fd",
+      "cof_statement_count": 1,
+      "cof_statements": [
+        "\nFIND: COF, LINE=RING1, BEAM=BEAM1, X=0, PX=0, Y=0, PY=0,\n    DT=5e-11, MAXSTEPS=60000, MAXPATH=30, TIMEINTEGRATOR=\"DOP853\",\n    FDSTEP={3e-5,2.1914469268005737e-06,3e-5,2.1914469268005737e-06},\n    SCALES={1,0.073048230893352467,1,0.073048230893352467},\n    OUTPUT=\"closed-orbit.json\";"
+      ]
+    }
+  ],
+  "cof_results": [
+    {
+      "simulation": "002-matched",
+      "path": "simulations/002-matched/results/closed-orbit.json",
+      "sha256": "21c947803173eb3a726148b1e0b59c525200559408afa8d225b0784bb999c002",
+      "job_id": "5e7b29e068e2f87a",
+      "converged": true,
+      "stability": "STABLE",
+      "coordinates": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "residual": [
+        9.898708722866402e-14,
+        -9.102589328244598e-16,
+        0,
+        0
+      ],
+      "full_tunes": {
+        "horizontal": 0.7999999998084243,
+        "vertical": 1.699999999841626
+      },
+      "dt_s": 5.0000000000000015e-11
+    }
+  ],
+  "parser_results": [
+    {
+      "path": "simulations/001-matched/progress/native-parser-a059883524d60477.json",
+      "sha256": "d482bdb3f472bb1a7c843218fdfacb51ef2a3746a5abf8d13eecd90cfa642904",
+      "job_id": "a059883524d60477",
+      "success": true,
+      "input_digest": "d85f42d2e3aeecd47ee3744adbdac9cb1f203f54cf1c9ccd91bc89173beb0662"
+    },
+    {
+      "path": "simulations/002-matched/progress/native-parser-cec29ec4b324255d.json",
+      "sha256": "4f734af329d328a124cef155f0ccd8f304591bfff688328983561ed033636b83",
+      "job_id": "cec29ec4b324255d",
+      "success": true,
+      "input_digest": "33c6a73263cebbd50291e04afbfc053fe370c774f07b58353e9a0588b9d8ec8a"
+    }
+  ],
+  "validation_records": [
+    {
+      "simulation": "001-matched",
+      "path": "simulations/001-matched/progress/validation.md",
+      "sha256": "b2d4d363dc607795150ce0f6953ea8073cdcef1771921a83cf885db4d656dce4",
+      "decision": "failed higher-layer validation"
+    },
+    {
+      "simulation": "002-matched",
+      "path": "simulations/002-matched/progress/validation.md",
+      "sha256": "a267997ed32f48d76f9421741e0a8b1e2a3fcb38adebe3eff74fd22f71d5df0b",
+      "decision": "passed"
+    }
+  ],
+  "submission_sources": [
+    {
+      "path": "simulations/001-matched/progress/parser-cli.log",
+      "sha256": "9c6e38702a712933e32b646fe903b890a32ae88fff17bd33ab3fac0d8c4c4a5f",
+      "job_ids": [
+        "a059883524d60477"
+      ]
+    },
+    {
+      "path": "simulations/002-matched/progress/parser-cli.log",
+      "sha256": "f09bf2559e9b8af83d42196cdaa662bcb4687293a71b20f1146dc76d9b22356b",
+      "job_ids": [
+        "cec29ec4b324255d"
+      ]
+    },
+    {
+      "path": "simulations/002-matched/progress/simulation-cli.log",
+      "sha256": "73b67e90a72e68fa9183221877f0015b15c24871108e2efdae234fe8933ce775",
+      "job_ids": [
+        "5e7b29e068e2f87a"
+      ]
+    }
+  ],
+  "selected_simulation": "002-matched"
+}

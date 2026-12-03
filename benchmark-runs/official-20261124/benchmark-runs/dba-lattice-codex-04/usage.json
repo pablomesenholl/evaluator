@@ -1,0 +1,22 @@
+{
+  "accounting": "codex_thread_cumulative",
+  "attempt_id": "dba-lattice-codex-04",
+  "cache_write_tokens": 0,
+  "cached_tokens": 1394304,
+  "format": "runner-metrics-v1",
+  "input_tokens": 1470826,
+  "model_responses": 31,
+  "models": [
+    "gpt-6.2-sol"
+  ],
+  "output_tokens": 9578,
+  "reasoning_tokens": 213,
+  "runner": "codex",
+  "scope": "selected_session",
+  "session_id": "01a22e51-2f77-7b83-a2df-79358468277f",
+  "source_sha256": "fd590935705de9237441cdbe11eadbb51e130388be519807f6cdbe30a7036eee",
+  "status": "completed",
+  "tool_calls": 30,
+  "total_tokens": 1480404,
+  "wall_seconds": 296.784
+}

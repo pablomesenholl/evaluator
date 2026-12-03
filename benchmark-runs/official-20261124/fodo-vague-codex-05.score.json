@@ -1,0 +1,392 @@
+{
+  "attempt_id": "fodo-vague-codex-05",
+  "benchmark": "fodo-no-spacecharge-vague",
+  "checks": [
+    {
+      "absolute_error": 1.3560955387070806e-05,
+      "check": "end_of_tracking",
+      "observed": 2.000013560955387,
+      "reference": 2,
+      "source_role": "statistics",
+      "tolerance": 0.002,
+      "unit": "m",
+      "verdict": "pass"
+    },
+    {
+      "absolute_error": 0.2205421558190897,
+      "check": "envelope_curve_x",
+      "grid_points": 999,
+      "observed": 0.2205421558190897,
+      "reference": 0,
+      "source_role": "statistics",
+      "tolerance": 3,
+      "unit": "%",
+      "verdict": "pass"
+    },
+    {
+      "absolute_error": 1.6666391073562239e-06,
+      "check": "exit_size_x",
+      "observed": 0.0010016666391073562,
+      "reference": 0.001,
+      "s_m": 2,
+      "source_role": "statistics",
+      "tolerance": 3e-05,
+      "unit": "m",
+      "verdict": "pass"
+    },
+    {
+      "absolute_error": 1.4106769330010167,
+      "check": "envelope_curve_y",
+      "grid_points": 999,
+      "observed": 1.4106769330010167,
+      "reference": 0,
+      "source_role": "statistics",
+      "tolerance": 3,
+      "unit": "%",
+      "verdict": "pass"
+    },
+    {
+      "absolute_error": 1.3965080850894887e-05,
+      "check": "exit_size_y",
+      "observed": 0.0009860349191491051,
+      "reference": 0.001,
+      "s_m": 2,
+      "source_role": "statistics",
+      "tolerance": 3e-05,
+      "unit": "m",
+      "verdict": "pass"
+    },
+    {
+      "absolute_error": 0.06273183545280059,
+      "at_peak_m": 1.940933534640609e-07,
+      "check": "peak_emittance_drift_x",
+      "first_m": 1.939716714742866e-07,
+      "first_s_m": 0.00152452478668176,
+      "last_s_m": 2.000013560955387,
+      "observed": 0.06273183545280059,
+      "peak_s_m": 1.015485456981101,
+      "reference": 0,
+      "source_role": "statistics",
+      "tolerance": 0.5,
+      "unit": "%",
+      "verdict": "pass"
+    },
+    {
+      "absolute_error": 0.05949216431235804,
+      "at_peak_m": 2.840671820791459e-07,
+      "check": "peak_emittance_drift_y",
+      "first_m": 2.838982848450459e-07,
+      "first_s_m": 0.00152452478668176,
+      "last_s_m": 2.000013560955387,
+      "observed": 0.05949216431235804,
+      "peak_s_m": 1.019900381214169,
+      "reference": 0,
+      "source_role": "statistics",
+      "tolerance": 0.5,
+      "unit": "%",
+      "verdict": "pass"
+    },
+    {
+      "absolute_error": 1.0842021724855044e-19,
+      "check": "derived_sigma_px",
+      "observed": 0.0003489224661103876,
+      "reference": 0.0003489224661103877,
+      "source_role": "matching",
+      "tolerance": 3.489224661103877e-07,
+      "unit": "p/(mc)",
+      "verdict": "pass"
+    },
+    {
+      "absolute_error": 1.1102230246251565e-16,
+      "check": "derived_correlation_x",
+      "observed": 0.82927753437191,
+      "reference": 0.8292775343719101,
+      "source_role": "matching",
+      "tolerance": 0.001,
+      "unit": "1",
+      "verdict": "pass"
+    },
+    {
+      "absolute_error": 1.6263032587282567e-19,
+      "check": "derived_sigma_py",
+      "observed": 0.000423738012496619,
+      "reference": 0.00042373801249661914,
+      "source_role": "matching",
+      "tolerance": 4.2373801249661917e-07,
+      "unit": "p/(mc)",
+      "verdict": "pass"
+    },
+    {
+      "absolute_error": 2.220446049250313e-16,
+      "check": "derived_correlation_y",
+      "observed": -0.7344506003243251,
+      "reference": -0.7344506003243253,
+      "source_role": "matching",
+      "tolerance": 0.001,
+      "unit": "1",
+      "verdict": "pass"
+    },
+    {
+      "absolute_error": 0.00025124462065901655,
+      "check": "agent_analytic_envelope_x",
+      "observed": 0.00025124462065901655,
+      "reference": 0,
+      "source_role": "analytic_curve",
+      "tolerance": 0.1,
+      "unit": "%",
+      "verdict": "pass"
+    },
+    {
+      "absolute_error": 0.0002512446208083338,
+      "check": "agent_analytic_envelope_y",
+      "observed": 0.0002512446208083338,
+      "reference": 0,
+      "source_role": "analytic_curve",
+      "tolerance": 0.1,
+      "unit": "%",
+      "verdict": "pass"
+    }
+  ],
+  "declared_run_provenance": {
+    "agent_revision": "69a814d5bd5aa602649368fabccc397fa15a2615",
+    "model": "gpt-6.2-sol",
+    "prompt_sha256": "9152ebe980e82e0b5862956505475ae014c7fd092e70355c4c321a15280c2627",
+    "registered_at": "2026-11-30T22:27:18.667333+00:00",
+    "runner": "codex",
+    "session_id": "01a22e92-2f8c-73e0-9d56-0e244ba95085"
+  },
+  "delivery": {
+    "final_report": {
+      "status": "present"
+    },
+    "manifest": {
+      "reported_analysis_status": "complete",
+      "status": "present"
+    },
+    "study_record": {
+      "status": "present"
+    }
+  },
+  "end_to_end": {
+    "reason": "workflow, physics and required delivery verified",
+    "status": "success"
+  },
+  "evaluator_version": "0.7.0",
+  "mapping_sha256": "fd8360718e1c09df3128538c6066efa2420c91f152dc1ef299c5ba2866a664cd",
+  "metrics": {
+    "diagnostics": [],
+    "opalx_coverage": {
+      "basis": "execution_records",
+      "identified": 1,
+      "timed": 1,
+      "unresolved_execution_records": false
+    },
+    "opalx_jobs_seconds": {
+      "1d5c0299652c9060": 107.633
+    },
+    "runner_status": "completed",
+    "values": {
+      "approval_wait_seconds": null,
+      "attempt_elapsed_seconds": null,
+      "cache_write_tokens": 0,
+      "cached_tokens": 3755392,
+      "identified_simulations": 1,
+      "input_including_cache_tokens": null,
+      "input_tokens": 3859019,
+      "mapped_simulations": 1,
+      "model_requests": null,
+      "model_responses": 60,
+      "opalx_job_seconds_sum": 107.633,
+      "opalx_timed_subtotal_seconds": 107.633,
+      "output_tokens": 14581,
+      "parser_attempts": 2,
+      "parser_repair_iterations": 1,
+      "parser_unsuccessful": 1,
+      "reasoning_tokens": 740,
+      "tool_calls": 59,
+      "tool_errors": null,
+      "total_tokens": 3873600,
+      "wall_seconds": 432.98
+    }
+  },
+  "physics_diagnostics": [
+    {
+      "check": "initial_normalized_emittance_x",
+      "difference": -0.001019105981542201,
+      "observed": 0.1939716714742866,
+      "reference": 0.1949907774558288,
+      "s_m": 0.00152452478668176,
+      "source_role": "statistics",
+      "unit": "mm mrad"
+    },
+    {
+      "check": "initial_correlation_x",
+      "difference": -0.00042446132425966177,
+      "observed": 0.8274639451231617,
+      "reference": 0.8278884064474213,
+      "s_m": 0.00152452478668176,
+      "source_role": "statistics",
+      "unit": "1"
+    },
+    {
+      "check": "peak_centroid_x",
+      "difference": 7.798912192409112e-05,
+      "observed": 7.798912192409112e-05,
+      "reference": 0,
+      "s_m": 2.000013560955387,
+      "signed_centroid_m": 7.811949769554485e-08,
+      "source_role": "statistics",
+      "unit": "rms beam sizes"
+    },
+    {
+      "check": "initial_normalized_emittance_y",
+      "difference": -0.0036766663272514988,
+      "observed": 0.28389828484504587,
+      "reference": 0.28757495117229737,
+      "s_m": 0.00152452478668176,
+      "source_role": "statistics",
+      "unit": "mm mrad"
+    },
+    {
+      "check": "initial_correlation_y",
+      "difference": 0.001522509327272381,
+      "observed": -0.7305998624261679,
+      "reference": -0.7321223717534403,
+      "s_m": 0.00152452478668176,
+      "source_role": "statistics",
+      "unit": "1"
+    },
+    {
+      "check": "peak_centroid_y",
+      "difference": 3.074252981153895e-05,
+      "observed": 3.074252981153895e-05,
+      "reference": 0,
+      "s_m": 2.000013560955387,
+      "signed_centroid_m": -3.031304424881194e-08,
+      "source_role": "statistics",
+      "unit": "rms beam sizes"
+    }
+  ],
+  "physics_verdict": "pass",
+  "reference_sha256": "e07cb95dd08b040289af7227e3360f6754b0ce03264d549c8d5f4467e072547b",
+  "reference_status": "reviewed-v1",
+  "run": "matched-proton-cell-20261130T222845Z",
+  "schema_version": 2,
+  "sources": {
+    "analytic_curve": {
+      "columns": {
+        "rms_x": "sigma_x_m",
+        "rms_y": "sigma_y_m",
+        "s": "s_m"
+      },
+      "path": "analysis/linear-optics/data/envelope.csv",
+      "sha256": "d355b8bd2b8a9930773fad0e4a3bd0d63a85f9b234c01b8f0f074d5c80c9ecb7"
+    },
+    "final_report": {
+      "path": "scientific-reports/build-v1/matched-proton-cell.pdf",
+      "sha256": "6a49930cbd5bd93885e577fd1c88e81be8d0161fce2e589872dc4612995e7f71"
+    },
+    "manifest": {
+      "path": "analysis/linear-optics/manifest.json",
+      "sha256": "de6fd4d16a34297f106e822c3f277f1314fead07dc7ec9c1c32d0babe74f565d"
+    },
+    "matching": {
+      "path": "evaluator-review/matching.json",
+      "sha256": "c27541ba8d8a653ef1d8d5c1c75a8bca80aa4de2f4e7782324cc192f3380d715"
+    },
+    "parser/0/0": {
+      "path": "simulations/001-nominal/progress/native-parser-cfc401d76aed9c3e.json",
+      "sha256": "a326f84e164a0743417f636002e3e91db97bc7d755697b6d98b80121868391ea"
+    },
+    "parser/0/1": {
+      "path": "simulations/002-comment-syntax/progress/native-parser-e6ee4e4cc3c741ca.json",
+      "sha256": "f54b927a66284c308f35631296422e7fb974fbf5dda97828b53cc2aefb4cfcb8"
+    },
+    "run_prompt": {
+      "path": "prompt/request.md",
+      "sha256": "9152ebe980e82e0b5862956505475ae014c7fd092e70355c4c321a15280c2627"
+    },
+    "runner_record": {
+      "accounting": "codex_thread_cumulative",
+      "filename": "usage.json",
+      "models": [
+        "gpt-6.2-sol"
+      ],
+      "runner": "codex",
+      "scope": "session-wide",
+      "session_id": "01a22e92-2f8c-73e0-9d56-0e244ba95085",
+      "sha256": "9579fb9745d272ab8dc6a4c31d130a7be35b8854ed6bbe4efe191325f8577a4f",
+      "source_sha256": "673ae45b8378d96a13574aa7ea2fe2037c99c89417fda91c509a68dcd6724655"
+    },
+    "snapshots": {
+      "columns": {
+        "emit_nx": "emit_nx",
+        "emit_ny": "emit_ny",
+        "num_particles": "num_particles",
+        "s": "s"
+      },
+      "path": "evaluator-review/snapshots.csv",
+      "sha256": "60c3de8050bf58493a8bd007572bb5d769f170737cb31d91fc2322f031ecd484"
+    },
+    "statistics": {
+      "columns": {
+        "emit_nx": "emit_x",
+        "emit_ny": "emit_y",
+        "mean_x": "mean_x",
+        "mean_y": "mean_y",
+        "numParticles": "numParticles",
+        "rms_x": "rms_x",
+        "rms_y": "rms_y",
+        "s": "s",
+        "xpx": "xpx",
+        "ypy": "ypy"
+      },
+      "path": "evaluator-review/statistics.csv",
+      "sha256": "cac11988923172ada309c55b9b7d8e07896451ed4fd9348c36a6e20d741c2b43"
+    },
+    "statistics_metadata": {
+      "path": "evaluator-review/statistics.csv.metadata.json",
+      "sha256": "ac37d93da7eda54b4cad0768c039244179c87a829758fcc843ccb47d212a5a1a"
+    },
+    "study_record": {
+      "path": "progress/study.md",
+      "sha256": "fe4c2b0f64b546c0c8943191d4d4da9bcd68d1152b41cece3a690c4b35876920"
+    },
+    "timing/1d5c0299652c9060": {
+      "path": "simulations/002-comment-syntax/progress/tracking-backend.log",
+      "sha256": "16b69a5af3334b1e078527bc4a3f91d21faa54bf8103099fbf809815e8068c65"
+    }
+  },
+  "supplemental_checks": [
+    {
+      "absolute_error": 0.04773298646676416,
+      "at_peak_m": 1.940932928504595e-07,
+      "check": "peak_emittance_drift_x",
+      "first_m": 1.9400069052710477e-07,
+      "first_s_m": 0.09423793368108478,
+      "last_s_m": 2.0000135609553866,
+      "observed": 0.04773298646676416,
+      "peak_s_m": 1.1302734870408746,
+      "reference": 0,
+      "source_role": "snapshots",
+      "tolerance": 0.5,
+      "unit": "%",
+      "verdict": "pass"
+    },
+    {
+      "absolute_error": 0.052207781989910274,
+      "at_peak_m": 2.840671361869457e-07,
+      "check": "peak_emittance_drift_y",
+      "first_m": 2.839189084222085e-07,
+      "first_s_m": 0.09423793368108478,
+      "last_s_m": 2.0000135609553866,
+      "observed": 0.052207781989910274,
+      "peak_s_m": 1.2244585373463295,
+      "reference": 0,
+      "source_role": "snapshots",
+      "tolerance": 0.5,
+      "unit": "%",
+      "verdict": "pass"
+    }
+  ]
+}

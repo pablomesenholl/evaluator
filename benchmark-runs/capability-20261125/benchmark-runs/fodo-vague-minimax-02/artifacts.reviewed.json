@@ -1,0 +1,59 @@
+{
+  "analysis_root": "simulations/001-fodo-matched/analysis/001-analytic-comparison",
+  "benchmark": "fodo-no-spacecharge-vague",
+  "columns": {
+    "statistics": {
+      "emit_nx": "emit_x",
+      "emit_ny": "emit_y",
+      "mean_x": "mean_x",
+      "mean_y": "mean_y",
+      "numParticles": "numParticles",
+      "rms_x": "rms_x",
+      "rms_y": "rms_y",
+      "s": "s",
+      "xpx": "xpx",
+      "ypy": "ypy"
+    },
+    "analytic_curve": {
+      "s": "s_m",
+      "rms_x": "analytic_x_requested_m",
+      "rms_y": "analytic_y_requested_m"
+    }
+  },
+  "emittance_source": "statistics",
+  "files": {
+    "manifest": "manifest.json",
+    "statistics": "data/statistics.csv",
+    "statistics_metadata": "data/statistics.csv.metadata.json",
+    "analytic_curve": "data/envelope_comparison.csv"
+  },
+  "opalx_jobs": [
+    "b0288315d74e4312"
+  ],
+  "opalx_timings": {
+    "b0288315d74e4312": "simulations/001-fodo-matched/results/timing.dat"
+  },
+  "parser_chains": [
+    [
+      "simulations/001-fodo-matched/progress/native-parser-741ffc4896ceea00.json"
+    ]
+  ],
+  "run_files": {
+    "final_report": "scientific-reports/build-final/report.pdf",
+    "study_record": "progress/study.md",
+    "matching": "evaluator-review/matching.json",
+    "run_prompt": "prompt/prompt.md"
+  },
+  "run_id": "fodo-matched-gaussian-20261125T211612Z",
+  "units": {
+    "analytic_curve": {
+      "s_m": "m",
+      "analytic_x_requested_m": "m",
+      "analytic_y_requested_m": "m"
+    }
+  },
+  "attempt_id": "fodo-vague-minimax-02",
+  "runner": "minimax",
+  "session_id": "mvs_cef45aac66d54bb5869f93f1be29bda9",
+  "workflow_status": "completed"
+}

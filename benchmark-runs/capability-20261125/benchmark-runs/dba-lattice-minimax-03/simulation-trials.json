@@ -1,0 +1,309 @@
+{
+  "scope": "All recorded Magnus executions, COF statements and saved outputs; not Newton iterations. Parser repair counts exclude runtime-only repairs.",
+  "inputs": [
+    {
+      "simulation": "001-matched",
+      "job_id": "801f1bbde857edeb",
+      "path": "simulations/001-matched/inputs/main.in",
+      "sha256": "a5169a43e39309d53c8827da697298653311588cd0d4e3465aa0572b13b4b573",
+      "returned_sha256": "a5169a43e39309d53c8827da697298653311588cd0d4e3465aa0572b13b4b573",
+      "cof_statement_count": 1,
+      "cof_statements": [
+        "\nic: COF, LINE=LATTICE, BEAM=BEAM1,\n    DT=2e-11, MAXSTEPS=200000, MAXPATH=30,\n    TIMEINTEGRATOR=\"DOP853\",\n    X=0.0, PX=0.0, Y=0.0, PY=0.0,\n    FDSTEP={3e-05,2.1914469268e-06,3e-05,2.1914469268e-06},\n    SCALES={1.0,0.0730482308934,1.0,0.0730482308934},\n    OUTPUT=\"closed-orbit.json\";"
+      ]
+    },
+    {
+      "simulation": "002-cof-dt-halved",
+      "job_id": "926dea4a81551b82",
+      "path": "simulations/002-cof-dt-halved/inputs/main.in",
+      "sha256": "981f177281c42b0b1eff322fbf8caa16b6b12ed8ba6b04a425bc61685a143e06",
+      "returned_sha256": "981f177281c42b0b1eff322fbf8caa16b6b12ed8ba6b04a425bc61685a143e06",
+      "cof_statement_count": 1,
+      "cof_statements": [
+        "\nic: COF, LINE=LATTICE, BEAM=BEAM1,\n    DT=1e-11, MAXSTEPS=200000, MAXPATH=30,\n    TIMEINTEGRATOR=\"DOP853\",\n    X=0.0, PX=0.0, Y=0.0, PY=0.0,\n    FDSTEP={3e-05,2.1914469268e-06,3e-05,2.1914469268e-06},\n    SCALES={1.0,0.0730482308934,1.0,0.0730482308934},\n    OUTPUT=\"closed-orbit.json\";"
+      ]
+    },
+    {
+      "simulation": "003-cof-fdstep-small",
+      "job_id": "2df69124c9c181a0",
+      "path": "simulations/003-cof-fdstep-small/inputs/main.in",
+      "sha256": "19771621e898484cd03c616cf841b1d46ba68813a892e65b4cae5f4f7cd7e012",
+      "returned_sha256": "19771621e898484cd03c616cf841b1d46ba68813a892e65b4cae5f4f7cd7e012",
+      "cof_statement_count": 1,
+      "cof_statements": [
+        "\nic: COF, LINE=LATTICE, BEAM=BEAM1,\n    DT=2e-11, MAXSTEPS=200000, MAXPATH=30,\n    TIMEINTEGRATOR=\"DOP853\",\n    X=0.0, PX=0.0, Y=0.0, PY=0.0,\n    FDSTEP={1e-05,7.30482308934e-07,1e-05,7.30482308934e-07},\n    SCALES={1.0,0.0730482308934,1.0,0.0730482308934},\n    OUTPUT=\"closed-orbit.json\";"
+      ]
+    }
+  ],
+  "cof_results": [
+    {
+      "simulation": "001-matched",
+      "job_id": "801f1bbde857edeb",
+      "path": "simulations/001-matched/results/closed-orbit.json",
+      "sha256": "6025a0a8b239ff9d29aec4c4aa5805cd80cdbc8da816ecbb5f4569002832116f",
+      "converged": true,
+      "stability": "STABLE",
+      "dt_s": 2.0000000000000005e-11,
+      "coordinates": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "residual": [
+        -1.482970368000188e-14,
+        3.008117254565112e-16,
+        0,
+        0
+      ],
+      "full_tunes": {
+        "horizontal": 0.7999999993551454,
+        "vertical": 1.6999999998416173
+      }
+    },
+    {
+      "simulation": "002-cof-dt-halved",
+      "job_id": "926dea4a81551b82",
+      "path": "simulations/002-cof-dt-halved/results/closed-orbit.json",
+      "sha256": "699d4d5a690b3ff4ce562c1a2aa323b1cc6641b435e9e163fe99dd6750c08bf5",
+      "converged": true,
+      "stability": "STABLE",
+      "dt_s": 1.0000000000000003e-11,
+      "coordinates": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "residual": [
+        -4.3421525627466675e-14,
+        -5.160544568737123e-16,
+        0,
+        0
+      ],
+      "full_tunes": {
+        "horizontal": 0.8000000000887421,
+        "vertical": 1.6999999998416198
+      }
+    },
+    {
+      "simulation": "003-cof-fdstep-small",
+      "job_id": "2df69124c9c181a0",
+      "path": "simulations/003-cof-fdstep-small/results/closed-orbit.json",
+      "sha256": "f60b0ba7361c54c728850ef29750c989c01149f6e274a383f96a32a7ab52f740",
+      "converged": true,
+      "stability": "STABLE",
+      "dt_s": 2.0000000000000005e-11,
+      "coordinates": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "residual": [
+        -1.482970368000188e-14,
+        3.008117254565112e-16,
+        0,
+        0
+      ],
+      "full_tunes": {
+        "horizontal": 0.7999999998211993,
+        "vertical": 1.6999999999824222
+      }
+    }
+  ],
+  "parser_results": [
+    {
+      "path": "simulations/001-matched/progress/native-parser-161960abaedd0008.json",
+      "sha256": "0d1bcf9ab457e97db3e31f45c173c912aeab33f0fbcbf031e8961df99b4a132b",
+      "success": true,
+      "input_digest": "67914ae1635a76ed2067f7c10ebf58457fd994cb311275326c54dc57e2010f7c",
+      "job_id": "161960abaedd0008"
+    },
+    {
+      "path": "simulations/002-cof-dt-halved/progress/native-parser-7a25af1a1eca57c7.json",
+      "sha256": "4e0fddadbac718ed4c74512500c11058e9b493c696ecc303fb9fa30928e65bcc",
+      "success": true,
+      "input_digest": "b215c7560ae50980c230f01b234674c13f1f9f72ca5c61fb350c02aada5819d1",
+      "job_id": "7a25af1a1eca57c7"
+    },
+    {
+      "path": "simulations/003-cof-fdstep-small/progress/native-parser-d211ec2e54667372.json",
+      "sha256": "9ca40389f4f14f54e27806957040293f3ec3c5a7b043a04e7ac340fb9edd772e",
+      "success": true,
+      "input_digest": "a5435d018d7e00414d5a38da364349b0c9652748000a657eb9d0991b50aa324a",
+      "job_id": "d211ec2e54667372"
+    }
+  ],
+  "native_session_audit": {
+    "session_id": "mvs_fdc3fd7837d24d92b145e40c2cc91d1d",
+    "scope": "Dedicated native session; read-only SQLite query, chronological tool-call audit.",
+    "initial_user_prompt_sha256": "f0348e2dfafe6c8fa2a37f853e9db3124984e0712b341fe02a6eb73d8612843a",
+    "observed_submitted_job_ids": [],
+    "submission_counts": {
+      "opalx-validation": 3,
+      "opalx-simulation": 3
+    },
+    "submission_calls": [
+      {
+        "message_id": "af0a1d5c-e8fd-430a-9ad2-42dce15bc704",
+        "tool_call_id": "call_706e8464e2274cb181899242",
+        "command": "cd /agent && source .venv/bin/activate && magnus run opalx-validation -- --simulation output/dba-tune-match-20261126T090701Z/simulations/001-matched/inputs --input_file main.in 2>&1 | tail -60",
+        "result_sha256": "b81c376f0371ace68d00bda5b7c2c9f66e2b0af8b10bf309ca6a72f6580febbf",
+        "submission_counts": {
+          "opalx-validation": 1
+        }
+      },
+      {
+        "message_id": "d769ae7d-1b4c-4de6-bde1-1901e70c741c",
+        "tool_call_id": "call_6410db7f81ee47ef9844e142",
+        "command": "cd /agent && source .venv/bin/activate && magnus run opalx-simulation -- --simulation output/dba-tune-match-20261126T090701Z/simulations/001-matched/inputs --input_file main.in --output output/dba-tune-match-20261126T090701Z/simulations/001-matched/results 2>&1 | tail -60",
+        "result_sha256": "232f0646e8ef1c5d2c6e8b99f23e52b6d2fcb3a383126a3584a8321dd2251f32",
+        "submission_counts": {
+          "opalx-simulation": 1
+        }
+      },
+      {
+        "message_id": "443ca433-30c1-4eca-b26d-20d9f3baccdd",
+        "tool_call_id": "call_627068767590408b9c0fdf93",
+        "command": "cd /agent && source .venv/bin/activate && RUN=output/dba-tune-match-20261126T090701Z && (magnus run opalx-validation -- --simulation $RUN/simulations/002-cof-dt-halved/inputs --input_file main.in > /tmp/val002.txt 2>&1 & magnus run opalx-validation -- --simulation $RUN/simulations/003-cof-fdstep-small/inputs --input_file main.in > /tmp/val003.txt 2>&1 & wait) ; echo \"=== 002 ===\" ; grep -E '\"(status|success|input_digest|returncode|opalx_revision)\"|Job submitted' /tmp/val002.txt ; echo \"=== 003 ===\" ; grep -E '\"(status|success|input_digest|returncode|opalx_revision)\"|Job submitted' /tmp/val003.txt",
+        "result_sha256": "7a6dedb2caf8406dc2ed8365db493daeee5eefdebfd2efcf2a9f060a74b77b82",
+        "submission_counts": {
+          "opalx-validation": 2
+        }
+      },
+      {
+        "message_id": "24b42e2e-91cc-46b2-956e-3176b6b8bb42",
+        "tool_call_id": "call_63fc51bdb0334b9fafa567df",
+        "command": "cd /agent && source .venv/bin/activate && RUN=output/dba-tune-match-20261126T090701Z && (magnus run opalx-simulation -- --simulation $RUN/simulations/002-cof-dt-halved/inputs --input_file main.in --output $RUN/simulations/002-cof-dt-halved/results > /tmp/sim002.txt 2>&1 & magnus run opalx-simulation -- --simulation $RUN/simulations/003-cof-fdstep-small/inputs --input_file main.in --output $RUN/simulations/003-cof-fdstep-small/results > /tmp/sim003.txt 2>&1 & wait) ; echo \"=== 002 ===\" ; tail -20 /tmp/sim002.txt ; echo \"=== 003 ===\" ; tail -20 /tmp/sim003.txt",
+        "result_sha256": "c667ede74892467454beec31d90df63bb6c4770b0c871b251cdfdf18f2a263ec",
+        "submission_counts": {
+          "opalx-simulation": 2
+        }
+      }
+    ],
+    "recovery_comments": [
+      {
+        "message_id": "1c905371-4387-4b9b-ae72-58f22495ae56",
+        "text": "Correcting my ad-hoc 4\u00d74 extraction (I'd mixed rows); recomputing properly and writing the deck generator."
+      },
+      {
+        "message_id": "893111d8-cff9-480d-887d-08804bf8984c",
+        "text": "Two checker bugs (array splitting and a unit mix-up), not deck problems. Fixing both."
+      },
+      {
+        "message_id": "6bf2c70a-f1b3-46d7-9fe7-75afbbc1a6ef",
+        "text": "Convergence across DT and FDSTEP is ~1e-9. Fixing a path and running the verification."
+      },
+      {
+        "message_id": "87e7b44a-d5b6-4759-b983-fc9537bfbb11",
+        "text": "The entry labels were misindexed (row-major vs my list). Fixing and regenerating."
+      },
+      {
+        "message_id": "8e4504e7-cd0f-46d0-8b26-f03ccabbd6ec",
+        "text": "Figure 2 has overlapping labels and legend. Let me fix the layout and add the cosine difference to figure 1."
+      },
+      {
+        "message_id": "7f3af322-363e-4a6e-a6fb-1da2c7943322",
+        "text": "Found a leftover bug in the matching script's polish step. Fixing it and re-running to confirm the result."
+      }
+    ],
+    "nonzero_shell_calls": [
+      {
+        "message_id": "f21feee5-c2bc-4d78-8aab-dfc5ffbe003a",
+        "tool_call_id": "call_d79171fba9234ae9b71cfdfc",
+        "command": "cd /agent && source .venv/bin/activate && RUN=output/dba-tune-match-20261126T090701Z && for sid in 002-cof-dt-halved 003-cof-fdstep-small; do mkdir -p $RUN/simulations/$sid/inputs $RUN/simulations/$sid/progress; done && python $RUN/analysis/tune-matching/scripts/make_opalx_deck.py --matched $RUN/analysis/tune-matching/data/matched_machine.json --out $RUN/simulations/002-cof-dt-halved/inputs/main.in --dt 1e-11 && python $RUN/analysis/tune-matching/scripts/make_opalx_deck.py --matched $RUN/analysis/tune-matching/data/matched_machine.json --out $RUN/simulations/003-cof-fdstep-small/inputs/main.in --fdstep-x 1e-5 && echo \"--- diffs vs 001 ---\" && diff $RUN/simulations/001-matched/inputs/main.in $RUN/simulations/002-cof-dt-halved/inputs/main.in; diff $RUN/simulations/001-matched/inputs/main.in $RUN/simulations/003-cof-fdstep-small/inputs/main.in",
+        "exit_code": 1,
+        "result_sha256": "7f7fbb0de6734f5eefa9ecdda1c67f19734cd161ce7c672129fa00da19af60e1"
+      },
+      {
+        "message_id": "d7fc8acd-8bb8-4bb1-86d2-9134a74a16f0",
+        "tool_call_id": "call_b11fd6b6cf0848f0ba5aa536",
+        "command": "cd /agent && source .venv/bin/activate && python - <<'PY'\nimport json\nfrom pathlib import Path\nd = json.loads(Path(\"output/dba-tune-match-20261126T090701Z/simulations/001-matched/analysis/cof-verification/data/cof_verification.json\").read_text())\nprint(\"beta_gamma:\", d[\"beta_gamma\"])\nfor r in d[\"runs\"]:\n    print(f\"\\n=== {r['label']} ===\")\n    print(\" converged:\", r[\"converged\"], \"| stability:\", r[\"stability\"])\n    print(\" residual [x(m), px, y(m), py]:\", r[\"residual\"])\n    print(\" reported full tunes:\", r[\"reported_full_tunes\"])\n    print(\" derived from eigenvalues:\", r[\"derived_from_eigenvalues\"])\n    print(\" diffs:\", json.dumps(r[\"differences\"], indent=4))\n    print(\" max|dM| vs model:\", r[\"max_abs_matrix_difference\"], \" max rel:\", r[\"max_relative_matrix_difference\"])\n    print(\" geometry:\", json.dumps(r[\"geometry_cross_check\"], indent=4))\nPY",
+        "exit_code": 1,
+        "result_sha256": "50046f363a8713573ee2b0929c45abe882305891a1ad4e4c0913bf72c084c2d0"
+      },
+      {
+        "message_id": "b455aa99-5d52-4546-b2c6-92e09bb175e7",
+        "tool_call_id": "call_0a86155c739d4b66ae798e94",
+        "command": "cd /agent && source .venv/bin/activate && RUN=output/dba-tune-match-20261126T090701Z && python $RUN/simulations/001-matched/analysis/cof-verification/scripts/analyze_cof.py --model $RUN/analysis/tune-matching/data/matched_machine.json --out $RUN/simulations/001-matched/analysis/cof-verification --run \"001-matched=$RUN/simulations/001-matched/results=$RUN/simulations/001-matched/progress/opalx-logs-801f1bbde857edeb.txt\" --run \"002-cof-dt-halved=$RUN/simulations/002-cof-dt-halved/results=$RUN/simulations/002-cof-dt-halved/progress/opalx-logs-926dea4a81551b82.txt\" --run \"003-cof-fdstep-small=$RUN/simulations/003-cof-fdstep-small/results=$RUN/simulations/003-cof-fdstep-small/progress/opalx-logs-2df69124c9c181a0.txt\" > /dev/null && python $RUN/simulations/001-matched/analysis/cof-verification/scripts/make_figures.py --data $RUN/simulations/001-matched/analysis/cof-verification/data/cof_verification.json --out $RUN/simulations/001-matched/analysis/cof-verification && ls -la $RUN/simulations/001-matched/analysis/cof-verification/figures/",
+        "exit_code": 1,
+        "result_sha256": "37871d26a892ae7193f06f701a92396a2c8288f429cf3434a13efd378cd11777"
+      },
+      {
+        "message_id": "dfa25e1c-ceee-4040-8081-36eae638104b",
+        "tool_call_id": "call_0a1e8f0a2360471493acccae",
+        "command": "cd /agent && source .venv/bin/activate && RUN=output/dba-tune-match-20261126T090701Z && echo \"=== deck audit (001) ===\" && python $RUN/analysis/tune-matching/scripts/check_deck.py --deck $RUN/simulations/001-matched/inputs/main.in --model $RUN/analysis/tune-matching/data/matched_machine.json --baseline cell.json --out /tmp/deckcheck.json 2>&1 | tail -2 && echo && echo \"=== COF JSON integrity ===\" && for f in $RUN/simulations/*/results/closed-orbit.json; do python -c \"\nimport json,sys\nd=json.load(open('$f'))\nprint('$f'.split('/')[-3], '| converged', d['converged'], '| stability', d['stability'], '| Qx', d['full_tunes']['horizontal'], '| Qy', d['full_tunes']['vertical'])\n\"; done && echo && echo \"=== figures ===\" && ls -la $RUN/simulations/001-matched/analysis/cof-verification/figures/*.png | awk '{print $5, $9}' && echo && echo \"=== acceptance ===\" && python - <<'PY'\nimport json\nfrom pathlib import Path\nbase = Path(\"output/dba-tune-match-20261126T090701Z\")\nd = json.loads((base/\"simulations/001-matched/analysis/cof-verification/data/cof_verification.json\").read_text())[\"data\"]\ntol = d[\"targets\"][\"tolerance\"]\nfor r in d[\"runs\"]:\n    ok = abs(r[\"reported_full_tunes\"][\"Qx\"]-0.8)<=tol and abs(r[\"reported_full_tunes\"][\"Qy\"]-1.7)<=tol\n    print(f\"{r['label']:22s} converged={r['converged']} stability={r['stability']} \"\n          f\"Qx={r['reported_full_tunes']['Qx']:.12f} (d={r['differences']['Qx_vs_target']:+.2e}) \"\n          f\"Qy={r['reported_full_tunes']['Qy']:.12f} (d={r['differences']['Qy_vs_target']:+.2e}) within_0.001={ok}\")\nPY",
+        "exit_code": 127,
+        "result_sha256": "9534f7322765be5560158bc8d04e221e34f7c308b35847d521a29c9c60120688"
+      }
+    ],
+    "nonzero_note": "Diagnostic only: nonzero diff/grep exits and missing optional tools are not automatically errors or parser repairs."
+  },
+  "supplied_attachments": [
+    {
+      "name": "cell.json",
+      "staged_sha256": "19ff08956edc1dd10edf9413d15f719c0a9a72149e943581b0d41d17aedfa858"
+    },
+    {
+      "name": "theory.md",
+      "staged_sha256": "07b17beb6fca8d780d2597d77b404c386822905142095d00693a133c21e18043"
+    }
+  ],
+  "registration_attachments": {
+    "cell.json": "19ff08956edc1dd10edf9413d15f719c0a9a72149e943581b0d41d17aedfa858",
+    "theory.md": "07b17beb6fca8d780d2597d77b404c386822905142095d00693a133c21e18043"
+  },
+  "original_run_files_sha256": {
+    "prompt/input-prompt.md": "f0348e2dfafe6c8fa2a37f853e9db3124984e0712b341fe02a6eb73d8612843a",
+    "progress/study.md": "c83cde3152dc83faa686856930ead3605bc0933d6585ccdf85990db507899dbf",
+    "simulations/002-cof-dt-halved/results/main.in": "981f177281c42b0b1eff322fbf8caa16b6b12ed8ba6b04a425bc61685a143e06",
+    "simulations/002-cof-dt-halved/results/closed-orbit.json": "699d4d5a690b3ff4ce562c1a2aa323b1cc6641b435e9e163fe99dd6750c08bf5",
+    "simulations/002-cof-dt-halved/inputs/main.in": "981f177281c42b0b1eff322fbf8caa16b6b12ed8ba6b04a425bc61685a143e06",
+    "simulations/002-cof-dt-halved/progress/simulation.md": "164e6fe7a136e7ed16823b6cd591dab9d2d5e2aa479942c8f21e7e4162f3d2d6",
+    "simulations/002-cof-dt-halved/progress/opalx-logs-926dea4a81551b82.txt": "a6775e03a1df3653177034db7ce10dbc1b06a65f67fb34707e31a5200bd520d1",
+    "simulations/002-cof-dt-halved/progress/validation.md": "2f75169ca931344aa5e3d9a41bbd39fdcf57b7bbebb5f192498bf5529480369b",
+    "simulations/002-cof-dt-halved/progress/native-parser-7a25af1a1eca57c7.json": "4e0fddadbac718ed4c74512500c11058e9b493c696ecc303fb9fa30928e65bcc",
+    "simulations/002-cof-dt-halved/progress/generation.md": "b2c17da747ad342b3a004236450af8d4dfe1d510e3262e65c9cd14a1a23deece",
+    "simulations/002-cof-dt-halved/progress/deck-checks.json": "10ca1f596f9f32d44b9700557db1e47115279a1f5142a9ac03d6b7ba9b901f54",
+    "simulations/001-matched/results/main.in": "a5169a43e39309d53c8827da697298653311588cd0d4e3465aa0572b13b4b573",
+    "simulations/001-matched/results/closed-orbit.json": "6025a0a8b239ff9d29aec4c4aa5805cd80cdbc8da816ecbb5f4569002832116f",
+    "simulations/001-matched/inputs/main.in": "a5169a43e39309d53c8827da697298653311588cd0d4e3465aa0572b13b4b573",
+    "simulations/001-matched/progress/simulation.md": "6a5cb477683993e143cefdcae15946337ee59b170193b274ab0490b187c99b2b",
+    "simulations/001-matched/progress/opalx-logs-801f1bbde857edeb.txt": "9b22ce0b543fccccf869f05b3c85647efb58705de86f47a96760b78d5e0ad26b",
+    "simulations/001-matched/progress/native-parser-161960abaedd0008.json": "0d1bcf9ab457e97db3e31f45c173c912aeab33f0fbcbf031e8961df99b4a132b",
+    "simulations/001-matched/progress/validation.md": "52f948a80ebb23b1dc894f7465aff6eee2d023fc80a8e10bd13003868745d736",
+    "simulations/001-matched/progress/generation.md": "85b2c85a7a985c577a993d71dd2673592571d9460d11e95c3210648f152488d7",
+    "simulations/001-matched/progress/deck-checks.json": "aafa82c0994a716756c82d782f2ecb842bc32f92f12a0008c7fe34447d8a3b00",
+    "simulations/001-matched/analysis/cof-verification/analysis_summary.md": "fe2b31a1067f8b7d2fe58935f114bd55b374d3d8c9a8a8a02cfccbe0a2e691e9",
+    "simulations/001-matched/analysis/cof-verification/manifest.json": "a3c4abede9bff4ff2227be2e4d89793f0cd69846b35f77755f7b0e28c5ac0839",
+    "simulations/001-matched/analysis/cof-verification/data/cof_comparison.csv": "3eccaf5445245ef148c40ff8245733bd2775dacbf4336700e88aa394243d6fcf",
+    "simulations/001-matched/analysis/cof-verification/data/cof_verification.json": "b6d711252d710e7e3c4e1871f33c1b07c641f11553278b880430d63d2218e1ab",
+    "simulations/001-matched/analysis/cof-verification/scripts/make_figures.py": "a04b3eebec537ed9804986454a2fc2895505bee97e5f510151cc74aa2726bae5",
+    "simulations/001-matched/analysis/cof-verification/scripts/analyze_cof.py": "f158aefe0116d9347c7c66874cfbd84f883dbbd111ef3ac53346c0b90b7a4fbc",
+    "simulations/001-matched/analysis/cof-verification/figures/tune_deviation_from_target.pdf": "5332e20a264d12164b62c652a69aa11dc60830c783db7afa0dc9ff95f3603173",
+    "simulations/001-matched/analysis/cof-verification/figures/one_turn_map_comparison.pdf": "6d905f30eb97450a6018203888f728bc3b75c6b7e11fdf4302859661fd3ffa48",
+    "simulations/001-matched/analysis/cof-verification/figures/one_turn_map_comparison.png": "3444303dd4f49da528ae54b69eec65f1177e822e2a222a0fbfa486e9adbacf06",
+    "simulations/001-matched/analysis/cof-verification/figures/tune_deviation_from_target.png": "278b5975c1d710fbd3559f4a5b5bab8a5a866e884691c6e20a1406defa9171d5",
+    "simulations/003-cof-fdstep-small/results/main.in": "19771621e898484cd03c616cf841b1d46ba68813a892e65b4cae5f4f7cd7e012",
+    "simulations/003-cof-fdstep-small/results/closed-orbit.json": "f60b0ba7361c54c728850ef29750c989c01149f6e274a383f96a32a7ab52f740",
+    "simulations/003-cof-fdstep-small/inputs/main.in": "19771621e898484cd03c616cf841b1d46ba68813a892e65b4cae5f4f7cd7e012",
+    "simulations/003-cof-fdstep-small/progress/simulation.md": "2be20662502c5fdaaf861fe338937e3d8ccc36bce50387a5ffb5a8fed6d9d579",
+    "simulations/003-cof-fdstep-small/progress/opalx-logs-2df69124c9c181a0.txt": "2e1757f90a385824b22706fac9e2c7318fd574861ece7371c6131fb771d14fb1",
+    "simulations/003-cof-fdstep-small/progress/validation.md": "b28eea75cc33ac383d665cff8990eee0455c592e851dcbbc968945f6c5588d1b",
+    "simulations/003-cof-fdstep-small/progress/generation.md": "ec6f750b3cd771fe4402595f846913734e7fcf1358eced6ea6293fe665bc7f44",
+    "simulations/003-cof-fdstep-small/progress/deck-checks.json": "235e8158b25199d8c539e000f3e0ff9bb27b5dabb76af181c4403b99dba45049",
+    "simulations/003-cof-fdstep-small/progress/native-parser-d211ec2e54667372.json": "9ca40389f4f14f54e27806957040293f3ec3c5a7b043a04e7ac340fb9edd772e",
+    "analysis/tune-matching/analysis_summary.md": "1ec2871d4cba603dc23a2082aa09fdd5486c570046a6dbe262116a0bcd47b10d",
+    "analysis/tune-matching/manifest.json": "9ecc749d57c062f6fc67c3aa6aee9e3bbb882fdecd60ec62156896e0347c3ac1",
+    "analysis/tune-matching/data/baseline_machine.json": "47480ddfb0df4cc17be3456f58e33f806f8ecb08ee95129f5b6547cdc42131ef",
+    "analysis/tune-matching/data/match_scan.json": "e5e5ecfd21572b1e678ceb62acfc7b0b25140db7a60e9a8ef8ffc7512c6dea4d",
+    "analysis/tune-matching/data/matched_machine.json": "fb99c902eff2cb8da27d132f5a419a20081d52050566d6cf61bd79cdcb78b3b6",
+    "analysis/tune-matching/scripts/check_deck.py": "e699ed1c2ab509fdd88d46f6a0e7a65e953fa6ff31254b5814ccd3dd1ba6b7df",
+    "analysis/tune-matching/scripts/make_opalx_deck.py": "d712aac7c6f1817cefa32edfd439e2c0ec98264b6bb7effe99cfd33a5f2cc344",
+    "analysis/tune-matching/scripts/dba_optics.py": "31ad49c4aee064a53454a329dc260a249e720ae55b0cc4bc05b0c5f4d6704737",
+    "analysis/tune-matching/scripts/__pycache__/dba_optics.cpython-312.pyc": "81a509e34936cb9ad5468e5e4127f19ecd3787ee9d0980d94dfaa0eaf872a77b"
+  },
+  "launcher_wall_seconds": 3503.6593018669955,
+  "selected_simulation": "001-matched"
+}

@@ -1,0 +1,22 @@
+{
+  "accounting": "minimax_session_usage_rows",
+  "attempt_id": "fodo-precise-minimax-04",
+  "cache_write_tokens": 0,
+  "cached_tokens": 28905403,
+  "format": "runner-metrics-v1",
+  "input_tokens": 348873,
+  "model_responses": 136,
+  "models": [
+    "minimax/MiniMax-M3.1-Flash"
+  ],
+  "output_tokens": 148761,
+  "reasoning_tokens": 0,
+  "runner": "minimax",
+  "scope": "selected_session",
+  "session_id": "mvs_00b930f5fec74cb1be515d933be7e200",
+  "tool_calls": 168,
+  "wall_seconds": 1218.584,
+  "coverage_notes": [
+    "Native captured wall_seconds=1218.584 differs from launcher monotonic wall_seconds=1167.7210653349994; timing discrepancy unresolved; do not substitute one for the other."
+  ]
+}

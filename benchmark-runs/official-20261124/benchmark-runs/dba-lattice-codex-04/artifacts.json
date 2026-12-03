@@ -1,0 +1,12 @@
+{
+  "benchmark": "dba-lattice",
+  "run_id": "six-cell-tune-match-20261130T211804Z",
+  "analysis_root": ".",
+  "files": {
+    "manifest": "simulations/001-matched/analysis/001-cof-verification/manifest.json",
+    "baseline": "analysis/001-hamiltonian/data/baseline.json",
+    "matched": "analysis/001-hamiltonian/data/matched.json",
+    "cof": "simulations/001-matched/results/closed-orbit.json"
+  },
+  "mapping_provenance": "Manual initial draft after automatic map failed; see mapping-log.txt. Not an automatic mapping result."
+}

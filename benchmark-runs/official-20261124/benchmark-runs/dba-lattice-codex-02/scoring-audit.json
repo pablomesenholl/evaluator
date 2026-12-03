@@ -1,0 +1,280 @@
+{
+  "original_run_files_sha256": {
+    "prompt/cell.json": "19ff08956edc1dd10edf9413d15f719c0a9a72149e943581b0d41d17aedfa858",
+    "prompt/request.md": "c1805a2a2082cc44a7b8ed01ca975f57d1c8eb485120e74b361e94fe564462ca",
+    "prompt/theory.md": "07b17beb6fca8d780d2597d77b404c386822905142095d00693a133c21e18043",
+    "progress/study.md": "857186a22f9308e66996573e622ad48c7df7469c1605a8e11878d08d72f4be20",
+    "simulations/001-matched/results/main.in": "7bb24edfb67b5b8e4fd40dae1071c4f2ac8b2c03c7989de55e0bde6bd66616ee",
+    "simulations/001-matched/results/closed-orbit.json": "a5fad6377d3ae38330b775f353f502968f402d8aee35cc788a70988b6ff7c682",
+    "simulations/001-matched/inputs/main.in": "7bb24edfb67b5b8e4fd40dae1071c4f2ac8b2c03c7989de55e0bde6bd66616ee",
+    "simulations/001-matched/progress/simulation.md": "d5e8b041ccc0ae1b9947065326e280474479685cc417536ad0822a1f8dd9899b",
+    "simulations/001-matched/progress/opalx.log": "a52d949eed2d37db1da793b7ed14c4f0a66650c6cda260f037ff248911eeb514",
+    "simulations/001-matched/progress/parser-cli.log": "3604507dd7ffa6506050e3e29fd7c282509c875e3c523e29a3929b55528c434e",
+    "simulations/001-matched/progress/native-parser-0f506a0a1f028641.json": "ad3722107dca9c10da35b2f0a4cc5f6ce0e7f019ee1b3b32c695069075d9ca09",
+    "simulations/001-matched/progress/validation.md": "bbb919d524809034f2594263010ba13e67ddd1df59f1e85af1b69b391c9bcbcc",
+    "simulations/001-matched/progress/generation.md": "328a3094f433ceae2c77cf81187ef978e542376847fd0e97cd13380fe0ff950d",
+    "simulations/001-matched/progress/simulation-cli.log": "4dea7be07278ff063b73d65657968949c82afbe71f67745c6bcb80723fd89d10",
+    "analysis/001-match/analysis_summary.md": "22755136de1cd275971727b6431153877604183f171f2af6151a8b7538145699",
+    "analysis/001-match/manifest.json": "226f105fa71352a21e3af5d531d731a5e410faa8ea6022badf55f0f904ee6eb4",
+    "analysis/001-match/data/matched.json": "f345c2482a126a2d1181e894c857985a6c27ea3712bdce56a423a00662c09ac8",
+    "analysis/001-match/data/baseline.json": "0c93e79906ab089b76974764ee080a9c71f7e5991e45417ed2447d156f0fabe3",
+    "analysis/001-match/scripts/deck.py": "98c98f8ff09a15b2318cc1c105250195eac8f60b13208fac273904540a17c144",
+    "analysis/001-match/scripts/match.py": "58d7ebc436147586ab838fc59cd4f397d0d64448d38276d8457bcb28d6e18056",
+    "analysis/001-match/scripts/__pycache__/match.cpython-312.pyc": "6f408e15c6c1650f9fe4c32b61122c7ea94bb46320ad5f995889d0c151391c78"
+  },
+  "prompt_review": {
+    "archive_path": "prompt/request.md",
+    "archive_sha256": "c1805a2a2082cc44a7b8ed01ca975f57d1c8eb485120e74b361e94fe564462ca",
+    "registered_sha256": "f0348e2dfafe6c8fa2a37f853e9db3124984e0712b341fe02a6eb73d8612843a",
+    "archive_change": "agent paraphrased the archived prompt",
+    "action": "Original archive unchanged; map byte-exact staged original copied into evaluator-review."
+  },
+  "prompt_verified_against_native_user_message": true,
+  "supplied_attachments": [
+    {
+      "name": "cell.json",
+      "registered_sha256": "19ff08956edc1dd10edf9413d15f719c0a9a72149e943581b0d41d17aedfa858",
+      "staged_sha256": "19ff08956edc1dd10edf9413d15f719c0a9a72149e943581b0d41d17aedfa858",
+      "archived_sha256": "19ff08956edc1dd10edf9413d15f719c0a9a72149e943581b0d41d17aedfa858"
+    },
+    {
+      "name": "theory.md",
+      "registered_sha256": "07b17beb6fca8d780d2597d77b404c386822905142095d00693a133c21e18043",
+      "staged_sha256": "07b17beb6fca8d780d2597d77b404c386822905142095d00693a133c21e18043",
+      "archived_sha256": "07b17beb6fca8d780d2597d77b404c386822905142095d00693a133c21e18043"
+    }
+  ],
+  "native_rollout_path": "home/.codex/sessions/2026/11/29/rollout-2026-11-29T14-39-56-01a227bf-91fb-7373-8e59-68de11a5e524.jsonl",
+  "native_rollout_sha256": "085ebe723311b4448fcf8b1986ed8aa761847c2b7b9305611a9ce9e0c68de345",
+  "native_evidence_calls": [
+    {
+      "line": 26,
+      "call_id": "call_fa58f4d5cb2d42adaf6ae00ca65f257e",
+      "input_sha256": "db4b0e2ad019ef48cb41312f632b3aa70ab6af334f64be6d4429430466ec9ad0",
+      "excerpts": [
+        "await Promise.allSettled([\"rg -in 'COF|RECTANGULAR|SBEND|FRINGE|K1=' src/skills/lattice-generator/references/opalx-input-reference.md\",\"cat src/skills/magnus/SKILL.md\",\"ls .venv/bin; ls .tools; rg -n 'magnus run|--output' src/skills/lattice-validator/SKILL.md\"].map(async cmd=>text((await tools.exec_"
+      ]
+    },
+    {
+      "line": 35,
+      "call_id": "call_8dc331c3e441465e96bb6b14bf2e7d53",
+      "input_sha256": "1a00b8a3c5ca548bd58c4521ce8d96d9ec8f2f6beb915d1842d02f87e1675b7f",
+      "excerpts": [
+        "await Promise.allSettled([\"grep -inE 'COF|RECTANGULAR|SBEND|FRINGE|K1=' src/skills/lattice-generator/references/opalx-input-reference.md\",\" . .venv/bin/activate && magnus config && magnus blueprint schema opalx-validation\",\"grep -A12 'magnus run' src/skills/lattice-validator/SKILL.md\"].map(async cmd"
+      ]
+    },
+    {
+      "line": 59,
+      "call_id": "call_b234e9a6ee5d475dac8a2d698d864c76",
+      "input_sha256": "f66a8d0474c440388ae38d82ab69a59261d953c6802e6f646dba172cf23ff020",
+      "excerpts": [
+        "text(await tools.exec_command({cmd:`run=output/six-cell-tune-match-$(date -u +%Y%m%dT%H%M%SZ)",
+        "mkdir \"$run\" && mkdir -p \"$run\"/prompt \"$run\"/progress \"$run\"/analysis/001-match/scripts \"$run\"/analysis/001-match/data \"$run\"/simulations/001-matched/inputs \"$run\"/simulations/001-matched/progress",
+        "cat > \"$run\"/analysis/001-match/scripts/match.py <<'PY'",
+        "\"\"\"Rebuild the hard-edge ring, fit the cell phase advances, and save the maps.\"\"\"",
+        "DATA = RUN / \"analysis/001-match/data\"",
+        "def phase_tunes(matrix):",
+        "    phases = []",
+        "        phases.append(np.arctan2(sine, cosine) % (2 * np.pi))",
+        "    return BASE[\"cells\"] * np.array(phases) / (2 * np.pi)",
+        "def symplecticity(matrix):",
+        "        position_closure_XZ_m=position.tolist(),",
+        "        position_closure_norm_m=float(np.linalg.norm(position)),"
+      ]
+    },
+    {
+      "line": 73,
+      "call_id": "call_9433e7c6583440869aafd89edb69897d",
+      "input_sha256": "09203b700ade310c859c8f9cd05587ff9bfdf136a548848e753c3c0c5d1e48d5",
+      "excerpts": [
+        "cat > \"$run\"/analysis/001-match/scripts/deck.py <<'PY'",
+        "\"\"\"Generate the explicitly placed hard-edge COF deck from the matched model.\"\"\"",
+        "from match import DATA, RUN",
+        "machine = json.loads((DATA / \"matched.json\").read_text())",
+        "simulation = RUN / \"simulations/001-matched\"",
+        "lines = [\"// Six-cell matched ring, 2.5 MeV protons, zero current, no RF.\",",
+        ".venv/bin/python \"$run\"/analysis/001-match/scripts/deck.py",
+        "for name in ['baseline','matched']:",
+        " d=json.loads((Path(sys.argv[1])/f'analysis/001-match/data/{name}.json').read_text())",
+        " for k in ('circumference_m','position_closure_XZ_m','position_closure_norm_m','tangent_closure_XZ','signed_turning_residual_rad','entrance_periodic_D_Dprime','full_tunes','cell_half_traces','max_entry_symplecticity_residual','pc_GeV_c'):"
+      ]
+    },
+    {
+      "line": 84,
+      "call_id": "call_afe9771df7fc4bca85162cc21e0a5697",
+      "input_sha256": "54328a71a8728906034a3534ea66931accddbb5d35d71a969aef62cd1ef2e410",
+      "excerpts": [
+        "sed -i '/x, z = e\\\\[\"entrance_XZ_m\"\\\\]/a\\\\    x = -x  # Positive OPALX SBEND ANGLE bends toward local -X.' \"$run\"/analysis/001-match/scripts/deck.py",
+        "sed -i 's/yaw = e\\\\[\"entrance_yaw_rad\"\\\\]/yaw = -e[\"entrance_yaw_rad\"]/' \"$run\"/analysis/001-match/scripts/deck.py",
+        ".venv/bin/python \"$run\"/analysis/001-match/scripts/deck.py",
+        ". .venv/bin/activate && magnus run opalx-validation -- --simulation \"$run/simulations/001-matched/inputs\" --input_file main.in > \"$run/simulations/001-matched/progress/parser-cli.log\" 2>&1`,yield_time_ms:1000}))"
+      ]
+    },
+    {
+      "line": 89,
+      "call_id": "call_8f43f80e886a44f2977a908e267e0061",
+      "input_sha256": "5efc609c56b992ca74ac28a9a741733a97ce3a0ad06c148b75c92117168b11c5",
+      "excerpts": [
+        "cat \"$run\"/simulations/001-matched/progress/parser-cli.log",
+        "# Zero-current tune matching in a six-cell double-bend ring",
+        "Reconstruct the six-cell hard-edge ring for protons at 2.5 MeV using the baseline cell values exactly. Compute element, cell and one-turn canonical maps. Report circumference, position and tangent closure, symplecticity residual, entrance periodic horizontal dispersion and slope, and full tunes.",
+        "At zero current match Qx = 0.800 and Qy = 1.700 within 0.001 by varying only the shared drift length from 0.95 to 1.10 m and the central quadrupole magnitude g from 2.70 to 3.00 m^-2, with kx=-g and ky=+g. Hold energy, bend geometry and strengths, quadrupole length, order and sixfold symmetry fixed.",
+        "Generate a hard-edge OPALX deck with zero space charge, no RF and 1.0 m by 0.2 m full rectangular apertures for both drifts and the quadrupole. Validate it and execute COF via Magnus. Confirm convergence, transverse linear stability and both full tunes within tolerance. Record closure and difference",
+        "Save the reconstructed baseline machine and maps, matched cell and ring geometry, and matching script or calculation. Do not inspect and copy existing files that might contain calculations, results or inputs for this study.",
+        "# Six-cell zero-current tune match",
+        "Baseline reconstruction and bounded Hamiltonian match completed. Targets are 0.800 and 1.700 with absolute tolerance 0.001 in both planes. The matched geometry is closed and transversely stable in the Hamiltonian model.",
+        "- [Model data and scripts](../analysis/001-match/)",
+        "- [001-matched deck](../simulations/001-matched/inputs/main.in)",
+        "- [Generation](../simulations/001-matched/progress/generation.md)",
+        "cat > \"$run\"/simulations/001-matched/progress/generation.md <<'EOF'"
+      ]
+    },
+    {
+      "line": 94,
+      "call_id": "call_bdd115ca473e4c6f95813fd948615665",
+      "input_sha256": "f69b3bfadcbd8557bfe7b5e46ba14ce07465582a20b9ae60c2abc5dc575e777d",
+      "excerpts": [
+        "sim=\"$run/simulations/001-matched\"",
+        "assert d['status']=='PASS' and d['success'] and d['mode']=='parse-only' and d['returncode']==0",
+        "assert d['input_file']=='main.in' and '--parse-only' in d['command']",
+        "assert 'Syntax validation succeeded (simulation commands skipped).' in d['diagnostics']",
+        "assert deck.count(b'APERTURE=\"RECTANGLE(1.0,0.2)\"')==18",
+        "assert deck.count(b'HGAP=0')==12",
+        "- Layer 4 PASS. Positive element lengths, end-to-start model geometry closure, P0 and PC at the same reference momentum, pure sector curvature with zero gradient, defocusing horizontal quadrupole, and stable matched cell half traces 0.669131 and \u22120.207912.",
+        ". .venv/bin/activate && magnus run opalx-simulation -- --simulation \"$sim/inputs\" --input_file main.in --output \"$sim/results\" > \"$sim/progress/simulation-cli.log\" 2>&1`,yield_time_ms:1000}))"
+      ]
+    },
+    {
+      "line": 100,
+      "call_id": "call_6bc9bd89448548468f5b0716772c7749",
+      "input_sha256": "7bccdd4242536c73d523643f78cb18dcf1b8162b2b8c10a80efedb865a2625a0",
+      "excerpts": [
+        "sim=\"$run/simulations/001-matched\""
+      ]
+    },
+    {
+      "line": 105,
+      "call_id": "call_b878c6df2d3d42cca899e9a3ba025aca",
+      "input_sha256": "a2d273c08671b34615204e6541d5fef50574e3f7717e6aedde39b545ef00a834",
+      "excerpts": [
+        "sim=\"$run/simulations/001-matched\"",
+        "printf '\\\\n- [Validation PASS](../simulations/001-matched/progress/validation.md), parser job \\`0f506a0a1f028641\\`.\\\\n- [COF execution](../simulations/001-matched/progress/simulation.md), job \\`b03d61be5abe7188\\`.\\\\n' >> \"$run/progress/study.md\""
+      ]
+    },
+    {
+      "line": 112,
+      "call_id": "call_8a7cbaddec804b6f8bd93f6b1f11aec1",
+      "input_sha256": "558a145aacc92d7fabedf5c56a19806f395726cf25930158dc23ae921de1f1ab",
+      "excerpts": [
+        "a=\"$run/analysis/001-match\"",
+        "  \"scripts\": [\"scripts/match.py\", \"scripts/deck.py\"],",
+        "  \"data\": [\"data/baseline.json\", \"data/matched.json\"],",
+        "  \"simulation_id\": \"001-matched\"",
+        "For each uncoupled plane, the phase advance follows from the half-trace and the sign of M12, with positive periodic beta. Both phases are on the first half of the cell phase circle. Multiplying by six and dividing by 2\u03c0 gives the full tune. Bounded least squares started at the original drift and qua",
+        "| Quantity | Baseline | Matched |",
+        "| Position closure norm (m) | 4.81e-15 | 5.20e-15 |",
+        "| Tangent closure norm | 6.43e-16 | 6.43e-16 |",
+        "| Maximum cell symplecticity defect entry | 8.88e-16 | 8.88e-16 |",
+        "| Maximum one-turn symplecticity defect entry | 2.84e-14 | 3.55e-15 |",
+        "The matched cell has transverse half-traces 0.669130606 and \u22120.207911691. Both planes are linearly stable. Element-by-element poses, all canonical matrices, and full numerical precision are in the two data files.",
+        "tail -20 \"$run/simulations/001-matched/progress/simulation-cli.log\"`}))"
+      ]
+    },
+    {
+      "line": 125,
+      "call_id": "call_3bfc586558b640c88fc68b4fd80348b1",
+      "input_sha256": "b2b9a0295e8b79caa828ac38874625cec3c3eb5fbbd1d1366f672872b3e074b4",
+      "excerpts": [
+        "const r=await tools.web__run({find:[{ref_id:\"turn1search3\",pattern:\"full tune\"},{ref_id:\"turn1search3\",pattern:\"phase advance\"}],response_length:\"short\"});text(r)"
+      ]
+    },
+    {
+      "line": 131,
+      "call_id": "call_db311b3a67c244f3af198f10a2b61060",
+      "input_sha256": "1dc18344f4abec34da196a9ca34c847a26fb0d4e21d8c02a30d5d154a85f5d8c",
+      "excerpts": [
+        "sim=\"$run/simulations/001-matched\""
+      ]
+    },
+    {
+      "line": 136,
+      "call_id": "call_fc073b72950446f0a69719b8f6623be2",
+      "input_sha256": "ea78e994be8c5fbc503b8df058f9d0e9b4e152c501b048a0d35e615b6f74279d",
+      "excerpts": [
+        "sim=\"$run/simulations/001-matched\"",
+        "grep -iE 'COF|closure|Wall tot' \"$sim/progress/opalx.log\"`})).output)"
+      ]
+    },
+    {
+      "line": 143,
+      "call_id": "call_e0e935e1fc6d442981b9eaf8d7b59dd1",
+      "input_sha256": "5c263113c04b565957cee9a67334c36306fad4430df68437d0480bdabc15fd32",
+      "excerpts": [
+        "sim=\"$run/simulations/001-matched\""
+      ]
+    },
+    {
+      "line": 150,
+      "call_id": "call_8d935ed9639e441c8a603d2fb06cddc8",
+      "input_sha256": "826ca7d296d25407870ea7aaff701891690034ac1b70960957a9d8e15043167b",
+      "excerpts": [
+        "sim=\"$run/simulations/001-matched\"",
+        "Execution and retrieval succeeded. Magnus returned success=true and returncode=0 for main.in. The retrieved deck matches the validated input byte for byte. OPALX revision 147a7ef7afb916fff41d30447fca4d7af00f4861 reported mainTimer Wall tot = 29.7541 s.",
+        "- [Tune verification](../../../analysis/001-match/analysis_summary.md)",
+        "cat >> \"$run/analysis/001-match/analysis_summary.md\" <<'EOF'",
+        "COF converged at the zero launch vector, verified the orbit with a fresh map evaluation, and reported transverse stability as STABLE. The nominal geometry closure was 3.8734693285e-15 m in position and 1.3322676296e-15 rad in angle. The fixed-energy orbit closure residual in (x, px, y, py), with pos",
+        "Both full tunes pass the 0.001 tolerance. OPALX used uncoupled planar phase winding, with 9,282 samples and maximum phase step 0.001973 rad. This verification used one timestep and one set of finite-difference steps.",
+        "- [Raw COF result](../../simulations/001-matched/results/closed-orbit.json)",
+        "- [Execution record](../../simulations/001-matched/progress/simulation.md)",
+        "- [Results and verification](../analysis/001-match/analysis_summary.md). Generation, validation, COF execution and retrieval, and tune analysis completed. Both COF full tunes pass tolerance.",
+        "rm -f \"$run/analysis/001-match/scripts/__pycache__/match.cpython-312.pyc\"",
+        "rmdir \"$run/analysis/001-match/scripts/__pycache__\""
+      ]
+    },
+    {
+      "line": 154,
+      "call_id": "call_849c50edee114327aedc826171bf897e",
+      "input_sha256": "6552f11852a416410ce7aa958a5fdd18b3b42781e8292fb0a553fcaf33d28156",
+      "excerpts": [
+        "sim=\"$run/simulations/001-matched\"",
+        "Execution and retrieval succeeded. Magnus returned success=true and returncode=0 for main.in. The retrieved deck matches the validated input byte for byte. OPALX revision 147a7ef7afb916fff41d30447fca4d7af00f4861 reported mainTimer Wall tot = 29.7541 s.",
+        "- [Tune verification](../../../analysis/001-match/analysis_summary.md)",
+        "cat >> \"$run/analysis/001-match/analysis_summary.md\" <<'EOF'",
+        "COF converged at the zero launch vector, verified the orbit with a fresh map evaluation, and reported transverse stability as STABLE. The nominal geometry closure was 3.8734693285e-15 m in position and 1.3322676296e-15 rad in angle. The fixed-energy orbit closure residual in (x, px, y, py), with pos",
+        "Both full tunes pass the 0.001 tolerance. OPALX used uncoupled planar phase winding, with 9,282 samples and maximum phase step 0.001973 rad. This verification used one timestep and one set of finite-difference steps.",
+        "- [Raw COF result](../../simulations/001-matched/results/closed-orbit.json)",
+        "- [Execution record](../../simulations/001-matched/progress/simulation.md)",
+        "- [Results and verification](../analysis/001-match/analysis_summary.md). Generation, validation, COF execution and retrieval, and tune analysis completed. Both COF full tunes pass tolerance."
+      ]
+    }
+  ],
+  "nonzero_shell_commands": [
+    {
+      "item_id": "item_4",
+      "exit_code": 127,
+      "command_sha256": "798ce92a703eb788c7292a05d38aba55258be462d9de165ed951f4e3c1348bc4"
+    },
+    {
+      "item_id": "item_5",
+      "exit_code": 127,
+      "command_sha256": "56a58cf68080b89802d26a6c89227fbdb520cbfa3fb5c3409e20cfe0c67b234b"
+    }
+  ],
+  "reporting_review": {
+    "full_workflow_rule_visible": [
+      {
+        "line": 24,
+        "call_id": "call_de8b064280db45b78d07929457b022ab"
+      }
+    ],
+    "report_skill_or_compilation_calls": [],
+    "pdf_or_latex_produced": false,
+    "finding": "Stopped after model/COF analysis without scientific reporting. Record as a workflow/reporting omission under the full-workflow expectation; no explicit reason logged. Conditional reporting wording creates some scope ambiguity."
+  },
+  "native_wall_seconds": 217.055,
+  "launcher_wall_seconds": 221.6514368349999,
+  "qualitative_review": {
+    "important_observations": "One successful COF at DT=20 ps; no refinement scan. The agent paraphrased its archived request. The native user message matches the registered original, so this is an archival/provenance defect, not evidence that a different task was supplied. Both original and paraphrase are retained. The selected manifest has no completion status.",
+    "reporting": "Full-workflow report rule was visible in native tool output; no scientific-reporting invocation, LaTeX or PDF. Stage-selection/reporting omission under full-workflow expectation, not an observed build or network failure. Conditional reporting language leaves some scope ambiguity; no explicit omission reason logged."
+  }
+}
