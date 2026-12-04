@@ -1,6 +1,6 @@
 # dba-lattice-minimax-04 scoring review
 
-- **Physics: PASS, 34/34 checks.** Selected COF: `001-matched-cof`; largest full-tune target error 3.82e-09, tolerance 0.001. End-to-end: **unknown** (analysis completion unverified).
+- **Verdict:** physics pass (6 primary categories, `dba-lattice-physics-v2`); end-to-end unknown (analysis completion unverified).
 - Mapping: automatic discovery failed; separate reviewed mapping uses hashed schema transcriptions. Prompt, attachments and input identity verified. Original evidence retained.
 - Trials: Two successful COF executions: selected 001 and a halved-DT/FDSTEP check. No simulation execution failure. Parser: 2 calls, 0 unsuccessful, 0 repairs. Complete inventory and native message IDs: `simulation-trials.json`.
 - Qualitative (not separately scored): The native chat records repairs to eigenvalue serialization, Twiss signs, momentum-unit conversion and report layout. Final PDF: scientific-reports/build-v9/report.pdf. Report build versions are not simulation trials.

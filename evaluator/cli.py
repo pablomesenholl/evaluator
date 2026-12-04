@@ -8,7 +8,7 @@ import sys
 import sqlite3
 from pathlib import Path
 
-from . import __version__, capture, cohort, dba, fodo, fodo_v2, lattice, turns, vague, mapping as automap, metrics, register
+from . import __version__, capture, cohort, dba, dba_v2, fodo, fodo_v2, lattice, turns, vague, mapping as automap, metrics, register
 from .artifacts import Artifacts, digest, json_object
 from .checks import unavailable
 
@@ -115,7 +115,14 @@ def score(run, mapping_path, reference_path=None, telemetry=None, session=None, 
             raise ValueError("archived run prompt differs from registered prompt")
     supplemental = []
     diagnostics = []
-    if benchmark == "dba-cof":
+    if benchmark in dba_v2.REVISIONS and reference.get("scoring_revision") == dba_v2.REVISIONS[benchmark]:
+        dba_v2.validate_reference(reference)
+        if benchmark == "dba-cof":
+            checks, diagnostics = dba_v2.score_cof(artifacts, reference, mapping.get("dba_cases"))
+        else:
+            checks, diagnostics = dba_v2.score_lattice(artifacts, reference, mapping.get("cof_simulation"))
+        figures = ()
+    elif benchmark == "dba-cof":
         dba.validate_reference(reference)
         checks = dba.score(artifacts, reference, mapping.get("dba_cases"))
         figures = ()
@@ -157,7 +164,8 @@ def score(run, mapping_path, reference_path=None, telemetry=None, session=None, 
             delivery[role] = {"status": "unavailable", "diagnostic": str(exc)}
 
     verdicts = {item["verdict"] for item in checks}
-    order = ("fail", "unscorable", "pass") if reference.get("scoring_revision") == fodo_v2.REVISION else ("unscorable", "fail", "pass")
+    revised = reference.get("scoring_revision") in (fodo_v2.REVISION, *dba_v2.REVISIONS.values())
+    order = ("fail", "unscorable", "pass") if revised else ("unscorable", "fail", "pass")
     verdict = next(v for v in order if v in verdicts)
     measurements = metrics.collect(artifacts, mapping, telemetry, session, ident=ident, provenance=provenance)
     if registration and registration.get("turn_claim"):
@@ -173,6 +181,8 @@ def score(run, mapping_path, reference_path=None, telemetry=None, session=None, 
                 physics_verdict=verdict, physics_diagnostics=diagnostics, checks=checks, supplemental_checks=supplemental, delivery=delivery, sources=artifacts.sources)
     if benchmark.startswith("fodo-"):
         report["scoring_revision"] = reference.get("scoring_revision", "fodo-physics-v1")
+    elif revised:
+        report["scoring_revision"] = reference["scoring_revision"]
     if completion_policy != cohort.LEGACY_COMPLETION_POLICY:
         report["completion_policy"] = completion_policy
     return report
@@ -187,6 +197,9 @@ def display(report):
     for item in report["checks"] + report["supplemental_checks"]:
         if item.get("diagnostic"):
             detail = item["diagnostic"]
+        elif item.get("observed") is None:
+            detail = "; ".join(m.get("diagnostic", "missing evidence") for m in item.get("measurements", [])
+                               if m["verdict"] == "unscorable") or "missing numerical evidence"
         else:
             detail = (f"{item['observed']:.6g} {item['unit']}  "
                       f"(expected {item['reference']:.6g} ± {item['tolerance']:.4g})")
@@ -195,7 +208,9 @@ def display(report):
     for item in report["physics_diagnostics"]:
         detail = item.get("diagnostic")
         if detail is None:
-            if "contributes_to_physics_success" in item:
+            if "metric_category" in item:
+                detail = f"{item['observed']:.6g} {item['unit']} (diagnostic only)" if item.get("observed") is not None else "unavailable (diagnostic only)"
+            elif "contributes_to_physics_success" in item:
                 detail = f"{item['observed']:.6g} {item['unit']} at {item['peak_s_m']} m (diagnostic only)"
             else:
                 detail = (f"{item['observed']:.6g} {item['unit']} at {item['s_m']:.6g} m "

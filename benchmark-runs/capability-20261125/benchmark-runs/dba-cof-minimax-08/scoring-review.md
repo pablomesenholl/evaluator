@@ -1,8 +1,6 @@
 # dba-cof-minimax-08
 
-- **Verdict:** all 27 physics checks pass for report-designated final pair `005` / `006`.
-  End-to-end unknown: report is Markdown, no PDF or analysis manifest was produced.
-  Original report/analysis are retained; no missing deliverables were manufactured.
+- **Verdict:** physics pass (6 primary categories, `dba-cof-physics-v2`); end-to-end unknown (manifest unmapped, final_report unmapped, analysis completion unverified).
 - **Simulation trials:** 8 execution jobs, 24 COF statements: 23 saved converged
   outputs (12 STABLE, 9 UNSTABLE, 2 NON_UNIT_CIRCLE), plus one aborted K1=0 diagnostic
   probe (exit 156, singular M-I). Report's "23 COF" count excludes this failed probe.

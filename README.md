@@ -33,8 +33,8 @@ Open `results/data/benchmark-overview.xlsx` for the filtered Excel overview, or
 The [dataset](benchmark-runs/README.md) contains 40 scored runs: five per benchmark
 for each runner, with scores, mappings, telemetry, reviews and lossless raw-data
 archives. Authentication files, runner caches and installed runtimes are excluded.
-The sample contains completed executions, including physics failures and incomplete
-scientific evidence. It is a capability sample, not an infrastructure-reliability estimate.
+All retained runs pass the current physics criteria; some have incomplete workflow
+or reporting evidence. This capability sample does not estimate infrastructure reliability.
 FODO physics uses revision 2, with a 5% absolute normalized-emittance limit
 independently calibrated at 10,000 particles. Current scores are registered in each cohort;
 see [scoring definitions and limitations](docs/scoring.md).
@@ -57,7 +57,8 @@ python3 results/rescore_fodo.py
 python3 results/collect.py --excel
 ```
 
-This uses saved telemetry and makes no model or simulation calls. The current
+For the 20 DBA reports, use `python3 results/rescore_dba.py` after restoration.
+Both commands use saved telemetry and make no model or simulation calls. The current
 reports and mappings sit beside their runs; earlier versions are in Git history.
 
 Score exit codes are 0 (physics passes), 1 (physics fails), and 2 (unscorable/error).

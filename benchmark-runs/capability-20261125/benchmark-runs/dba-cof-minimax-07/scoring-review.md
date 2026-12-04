@@ -1,7 +1,6 @@
 # dba-cof-minimax-07
 
-- **Verdict:** all 27 checks pass; automated end-to-end success. Delivered pair
-  `003-nominal-canonical` / `004-displaced-canonical`, both converged/STABLE.
+- **Verdict:** physics pass (6 primary categories, `dba-cof-physics-v2`); end-to-end success (workflow, physics and required delivery verified).
 - **Simulation trials:** 4 execution jobs and 4 COF outputs, all STABLE at DT=5e-12 s,
   FD position step=3e-5 m. Original `001` / `002` were rerun only to change output
   filenames for postprocess discovery; results are byte-identical to `003` / `004`.

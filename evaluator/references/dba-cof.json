@@ -1,7 +1,7 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "benchmark": "dba-cof",
-  "status": "reviewed-v1",
+  "status": "reviewed-v2",
   "provenance": {
     "repository": "opalx-simulations",
     "directory": "dba-cof-1",
@@ -37,14 +37,8 @@
       -0.37083133620191705
     ]
   ],
-  "principal_tunes": [
-    0.2298924308671466,
-    0.31046360297978914
-  ],
   "design_p_mc": 490.23677597553325,
   "map_tolerance": 1e-06,
-  "closure_position_m": 1e-07,
-  "closure_momentum_mc": 1e-07,
   "tune_tolerance": 1e-06,
   "calibration": {
     "version": "official-v1",
@@ -53,5 +47,22 @@
     "report_sha256": "172e24eb9be2aa0ade31579ec166b9663e531e6fe515c34bff87ba56b43d1cd7",
     "batch_sha256": "6f4a353c2792e2c82e3b5cb5b6ea0684390c8ced299b6525b40d47ae4c849067",
     "scope": "Independent hard-edge zero-current analytic model and native OPALX checks."
+  },
+  "scoring_revision": "dba-cof-physics-v2",
+  "characteristic_length_m": 1.0,
+  "closure_tolerance": 1e-07,
+  "seed_agreement_tolerance": 1e-07,
+  "oriented_fractional_tunes": [
+    0.7701075691328535,
+    0.6895363970202106
+  ],
+  "closure_validation": {
+    "path": "baselines/dba-physics-v2/calibration.json",
+    "report_sha256": "1ddeb5d6569c46ed7e77ed7f6a2124db77f8e30ba6895268cdb77221cb635d57",
+    "scope": "Six independent electron cases, three seed pairs and two independent proton cases; prescribed criterion, no tolerance fitting"
+  },
+  "oriented_tune_provenance": {
+    "path": "baselines/official-20261124/calibration/dba-cof-1/analytic/tunes.json",
+    "sha256": "5943ea1679ad8bef86153fb307bcf746fd38d744c699e0f2b9e7a258917ebb5d"
   }
 }

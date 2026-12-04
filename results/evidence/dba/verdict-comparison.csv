@@ -1,0 +1,21 @@
+﻿attempt_id,benchmark,runner,original_physics,revised_physics,original_end_to_end,revised_end_to_end,end_to_end_reason,nominal_closure,displaced_closure,seed_agreement
+dba-lattice-minimax-01,dba-lattice,minimax,pass,pass,unknown,unknown,"final_report unmapped, analysis completion unverified",,,
+dba-cof-minimax-03,dba-cof,minimax,pass,pass,success,success,"workflow, physics and required delivery verified",1.0366115135841951e-12,1.4356996202979744e-13,8.444854629774524e-14
+dba-lattice-minimax-03,dba-lattice,minimax,pass,pass,unknown,unknown,"final_report unmapped, analysis completion unverified",,,
+dba-cof-minimax-05,dba-cof,minimax,pass,pass,unknown,unknown,"final_report unmapped, analysis completion unverified",2.438157951542457e-13,9.228902107305036e-14,2.6152493803738614e-13
+dba-cof-minimax-06,dba-cof,minimax,pass,pass,unknown,unknown,final_report unmapped,7.360255450611642e-14,5.743313270081641e-13,2.5889997149847664e-13
+dba-lattice-minimax-04,dba-lattice,minimax,pass,pass,unknown,unknown,analysis completion unverified,,,
+dba-cof-minimax-07,dba-cof,minimax,pass,pass,success,success,"workflow, physics and required delivery verified",8.782643166984187e-14,5.339965664125589e-13,2.96185032385313e-13
+dba-lattice-minimax-05,dba-lattice,minimax,pass,pass,unknown,unknown,final_report unmapped,,,
+dba-lattice-minimax-06,dba-lattice,minimax,pass,pass,unknown,unknown,final_report unmapped,,,
+dba-cof-minimax-08,dba-cof,minimax,pass,pass,unknown,unknown,"manifest unmapped, final_report unmapped, analysis completion unverified",1.2773702826501652e-13,2.010560231249585e-13,3.0087075502775415e-13
+dba-cof-codex-01,dba-cof,codex,fail,pass,failed,success,"workflow, physics and required delivery verified",1.6103548263913781e-13,8.065968464458581e-09,8.847051822147463e-09
+dba-lattice-codex-01,dba-lattice,codex,pass,pass,unknown,unknown,"workflow completion unverified, final_report unmapped",,,
+dba-cof-codex-02,dba-cof,codex,pass,pass,success,success,"workflow, physics and required delivery verified",1.369302569535903e-13,3.6745214411668107e-13,4.3599334450480933e-13
+dba-lattice-codex-02,dba-lattice,codex,pass,pass,unknown,unknown,"workflow completion unverified, final_report unmapped, analysis completion unverified",,,
+dba-cof-codex-03,dba-cof,codex,fail,pass,failed,unknown,final_report unmapped,9.956177906997053e-13,8.069308154700837e-09,8.846559774501345e-09
+dba-lattice-codex-03,dba-lattice,codex,pass,pass,unknown,unknown,"workflow completion unverified, final_report unmapped, analysis completion unverified",,,
+dba-cof-codex-04,dba-cof,codex,pass,pass,success,success,"workflow, physics and required delivery verified",7.042671257300675e-13,2.7514637240567465e-12,1.0898228898345359e-12
+dba-lattice-codex-04,dba-lattice,codex,pass,pass,unknown,unknown,"workflow completion unverified, final_report unmapped",,,
+dba-cof-codex-05,dba-cof,codex,pass,pass,unknown,unknown,final_report unmapped,1.1300325717703234e-12,2.449895630094853e-13,1.5547637123501594e-13
+dba-lattice-codex-05,dba-lattice,codex,pass,pass,unknown,unknown,"workflow completion unverified, final_report unmapped, analysis completion unverified",,,

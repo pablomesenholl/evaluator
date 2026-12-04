@@ -22,6 +22,7 @@ CORE_COLUMNS = ["attempt_id", "runner", "benchmark", "model", "physics_verdict",
 NOTES = [
     ("Overview", "One row per scored attempt (40 retained runs). This is the runs dataframe, with columns reordered for reading; filter runner and benchmark in the header. Source metadata and per-check reference/unit/tolerance columns are grouped and hidden initially; expand the + controls to see all columns."),
     ("Physics checks", "Every primary check also appears in Overview as physics__CHECK__observed/reference/unit/tolerance/verdict. This sheet provides the full detailed evidence and supplemental checks."),
+    ("DBA categories", "DBA v2 has six primary categories per benchmark. Physics measurements contains the per-plane, per-seed and per-lattice details. Lattice dispersion is diagnostic only. Numerical category maxima use available evidence; an incomplete category never passes."),
     ("Blank cells", "Missing, unavailable or inapplicable values remain blank; they are not zero. DBA additional repair metrics have not been audited and remain blank."),
     ("Input repairs", "Layers 2/3/4 are structural-semantic / specification / physical-consistency checks. Only confirmed lattice-input changes are counted; analysis, report, shell and checker repairs are excluded."),
     ("No double counting", "Other-validation counts exclude native parser repairs. Total = parser repairs + other-validation repairs. Runtime-detected input repairs are a subset of other-validation repairs, not an extra summand."),
@@ -96,7 +97,7 @@ def write_workbook(tables, path):
     primary = [name for name in runs if name.startswith("physics__")]
     remaining = [name for name in runs if name not in first and name not in primary]
     overview = sheet("Overview", runs[first + primary + remaining], "BenchmarkRuns")
-    visible = set(first) | {name for name in primary if name.endswith("__observed")}
+    visible = set(first) | {name for name in primary if name.endswith("__observed") and name.count("__") == 2}
     hidden_start = None
     headers = first + primary + remaining
     for i in range(1, len(headers) + 2):
@@ -108,6 +109,8 @@ def write_workbook(tables, path):
             hidden_start = None
     overview.sheet_properties.outlinePr.summaryRight = False
     sheet("Physics checks", tables["checks"], "PhysicsChecks")
+    if "physics_measurements" in tables:
+        sheet("Physics measurements", tables["physics_measurements"], "PhysicsMeasurements")
     if "input_repairs" in tables:
         sheet("Input repair events", tables["input_repairs"], "InputRepairEvents")
     notes = workbook.create_sheet("Notes")

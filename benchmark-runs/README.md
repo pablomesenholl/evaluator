@@ -9,7 +9,8 @@ Each cohort contains one current score report per attempt, plus launch records,
 logs, automatic and reviewed mappings, telemetry, scientific audits and short
 per-run reviews. Reports are the files named by `cohort.json`.
 FODO uses physics revision 2, completed analytical evidence and reviewed input-repair
-metrics. The [supporting evidence](../results/evidence/fodo/README.md) is stored
+metrics. DBA uses its compact physics-v2 categories; see the
+[DBA verdict comparison](../results/evidence/dba/README.md). The [supporting evidence](../results/evidence/fodo/README.md) is stored
 outside the unchanged raw-data archives. Earlier scores are available in Git history.
 
 ## Restore raw evidence
@@ -61,7 +62,9 @@ python3 results/rescore_fodo.py
 ```
 
 This stages the saved evaluator-owned evidence derivatives and recomputes the
-registered FODO reports. DBA reports are unchanged. See
+registered FODO reports. Recompute the 20 DBA reports with
+`python3 results/rescore_dba.py`; historical replay and resource consistency are
+checked before writing. See
 [results/README.md](../results/README.md) for the combined/model-specific tables.
 
 The archive builder is a publication tool for an operator with the original local

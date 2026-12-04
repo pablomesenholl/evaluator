@@ -1,8 +1,6 @@
 # dba-cof-minimax-05
 
-- **Verdict:** all 27 physics checks pass. End-to-end unknown: no PDF was produced
-  (agent says none requested); manifest says `success`, unrecognized by the scorer.
-  Requested nominal/displaced pair is `001` / `002`, not alternative slope seed `003`.
+- **Verdict:** physics pass (6 primary categories, `dba-cof-physics-v2`); end-to-end unknown (final_report unmapped, analysis completion unverified).
 - **Simulation trials:** 5 executions, 5 COF outputs, all converged/STABLE on first
   settings. Baseline DT=5e-12 s, FD position step=3e-5 m. Additional trials: displaced
   momentum interpreted as 1 mrad, half DT, half FDSTEP. No stability rescue required.

@@ -114,13 +114,13 @@ class ReferenceBaselineTests(unittest.TestCase):
         roles['comparison'] = {'coordinate_order': dba.ORDER, 'units': dba.UNITS, 'rows': rows,
                                'same_orbit_within_solver_tolerances': all(
                                    abs(a-b) < 1e-7 for a, b in zip(rows[0]['coordinates'], rows[1]['coordinates']))}
-        checks = dba.score(Evidence(roles), load(ROOT / 'evaluator/references/dba-cof.json'),
+        checks = dba.score(Evidence(roles), load(ROOT / 'evaluator/references/historical/dba-cof-v1.json'),
                            {'nominal': 'nominal', 'displaced': 'displaced'})
         self.assertEqual(len(checks), 27)
         self.assertTrue(all(c['verdict'] == 'pass' for c in checks), checks)
 
     def test_proton_analytic_machines_and_native_matched_tunes_pass(self):
-        ref = load(ROOT / 'evaluator/references/dba-lattice.json')
+        ref = load(ROOT / 'evaluator/references/historical/dba-lattice-v1.json')
         roles = {}
         for case in ('baseline', 'matched'):
             machine = load(BUNDLE / 'calibration/dba-lattice/analytic' / (case + '-machine.json'))

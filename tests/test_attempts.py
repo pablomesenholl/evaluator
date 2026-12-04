@@ -59,7 +59,8 @@ class AttemptTests(unittest.TestCase):
         self.assertIsNone(vals["opalx_job_seconds_sum"])
 
     def test_dba_profile(self):
-        ref = json.loads((Path(dba.__file__).parent / "references/dba-cof.json").read_text())
+        reference_path = Path(dba.__file__).parent / "references/historical/dba-cof-v1.json"
+        ref = json.loads(reference_path.read_text())
         scale = [1, ref["design_p_mc"], 1, ref["design_p_mc"]]
         matrix = [[val * scale[i]/scale[j] for j, val in enumerate(row)]
                   for i, row in enumerate(ref["slope_map"])]
@@ -77,19 +78,19 @@ class AttemptTests(unittest.TestCase):
                     same_orbit_within_solver_tolerances=True)
         self.write("comparison.json", comp)
         mapping = self.write("map", dict(benchmark="dba-cof", files=files, dba_cases=cases))
-        self.assertEqual(score(self.root, mapping)["physics_verdict"], "pass")
+        self.assertEqual(score(self.root, mapping, reference_path=reference_path)["physics_verdict"], "pass")
         rows[0]["residual"][0] = ref["closure_position_m"]
         rows[1]["fractional_tunes_xy"][1] = 0.0
         matrix[0][0] += .01
         self.write("d", data)
         self.write("comparison.json", comp)
-        report = score(self.root, mapping)
+        report = score(self.root, mapping, reference_path=reference_path)
         self.assertEqual(report["physics_verdict"], "fail")
         self.assertCountEqual([r["check"] for r in report["checks"] if r["verdict"] == "fail"],
                               ["nominal_residual_x", "displaced_principal_qy", "displaced_fractional_qy", "displaced_max_map_error"])
         rows[1]["fractional_tunes_xy"] = None
         self.write("comparison.json", comp)
-        self.assertEqual(score(self.root, mapping)["physics_verdict"], "unscorable")
+        self.assertEqual(score(self.root, mapping, reference_path=reference_path)["physics_verdict"], "unscorable")
 
     def test_cohort_with_failed_unknown_and_duplicate_attempts(self):
         self.write("score", dict(attempt_id="a", benchmark="dba-cof", declared_run_provenance={},

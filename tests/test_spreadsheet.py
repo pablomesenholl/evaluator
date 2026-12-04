@@ -22,7 +22,9 @@ class SpreadsheetTests(unittest.TestCase):
                                       parser_repair_iterations=0, output_tokens=None, comment='=1+1',
                                       envelope_rms_error_x_pct=.000000001)])
             checks = pd.DataFrame([dict(check='envelope', observed=0, unit='%', verdict='pass')])
-            write_workbook(dict(runs=runs, checks=checks, input_repairs=pd.DataFrame(columns=['attempt_id'])), path)
+            measurements = pd.DataFrame([dict(category='opalx_full_tune_error', check='y', observed=-.0001)])
+            write_workbook(dict(runs=runs, checks=checks, physics_measurements=measurements,
+                                input_repairs=pd.DataFrame(columns=['attempt_id'])), path)
             book = load_workbook(path, data_only=False)
             sheet = book['Overview']
             self.assertEqual(sheet.max_row, 2)
@@ -39,6 +41,7 @@ class SpreadsheetTests(unittest.TestCase):
             self.assertIn('E+', value('envelope_rms_error_x_pct').number_format)
             self.assertIn('BenchmarkRuns', sheet.tables)
             self.assertIn('Physics checks', book.sheetnames)
+            self.assertEqual(book['Physics measurements'].cell(2, 3).value, -.0001)
             self.assertIn('Notes', book.sheetnames)
 
 

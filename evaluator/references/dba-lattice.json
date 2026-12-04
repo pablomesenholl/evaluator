@@ -1,7 +1,7 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "benchmark": "dba-lattice",
-  "status": "reviewed-v1",
+  "status": "reviewed-v2",
   "provenance": {
     "dba-lattice/model/machine.json": "dbb7ca03a7ec857cf53b8c5a1735fb5073489d91e5a4dd5966eaaa8808b04362",
     "dba-lattice/model/cell.json": "19ff08956edc1dd10edf9413d15f719c0a9a72149e943581b0d41d17aedfa858",
@@ -13,8 +13,6 @@
     1.7
   ],
   "tune_tolerance": 0.001,
-  "closure_position_m": 1e-07,
-  "closure_momentum_mc": 1e-07,
   "drift_bounds_m": [
     0.95,
     1.1
@@ -28,26 +26,8 @@
       0.7701075691328535,
       1.6895363970202109
     ],
-    "periodic_dispersion_m_and_slope": [
-      9.337460094228824,
-      -3.330669073875468e-16
-    ],
-    "circumference_m": 25.766370614359165,
     "drift_length_m": 1.0,
     "g_m2": 2.84
-  },
-  "matched": {
-    "full_tunes": [
-      0.8,
-      1.7
-    ],
-    "periodic_dispersion_m_and_slope": [
-      8.881989234923422,
-      0.0
-    ],
-    "circumference_m": 26.236495210087448,
-    "drift_length_m": 1.039177049644023,
-    "g_m2": 2.81364535956628
   },
   "calibration": {
     "version": "official-v1",
@@ -56,5 +36,35 @@
     "report_sha256": "b5027fa4ef05adcc8e6af3cd2ae9427f2bb3b779d02989d094e64b1bfb6c87b3",
     "batch_sha256": "6c9c917c8d50d66b55f7580e34e6e9b159536f6dd20518040205f9dcfa94a58c",
     "scope": "Independent hard-edge zero-current analytic model and native OPALX checks."
+  },
+  "scoring_revision": "dba-lattice-physics-v2",
+  "characteristic_length_m": 1.0,
+  "design_p_mc": 0.07304823084391622,
+  "closure_tolerance": 1e-07,
+  "baseline_parameter_tolerance": 1e-10,
+  "geometric_position_tolerance_m": 1e-07,
+  "geometric_tangent_tolerance": 1e-07,
+  "symplecticity_tolerance": 1e-08,
+  "fixed_model_assumptions": {
+    "cells": 6,
+    "particle": "proton",
+    "kinetic_energy_MeV": 2.5,
+    "sequence": "B1-D1-Q-D2-B2",
+    "bend_length_m": 1.0471975511965976,
+    "bend_curvature_per_m": 0.5,
+    "quadrupole_length_m": 0.2,
+    "quadrupole_kx_m2": "-g",
+    "quadrupole_ky_m2": "g",
+    "current_A": 0.0
+  },
+  "momentum_provenance": {
+    "path": "baselines/official-20261124/calibration/dba-lattice/analytic/baseline-machine.json",
+    "sha256": "42572affbf31db0d11f86177807442bea537855266dada589e1003b82b76b9eb",
+    "definition": "beta0 * gamma0 from the full-precision archived independent 2.5 MeV proton optics"
+  },
+  "closure_validation": {
+    "path": "baselines/dba-physics-v2/calibration.json",
+    "report_sha256": "1ddeb5d6569c46ed7e77ed7f6a2124db77f8e30ba6895268cdb77221cb635d57",
+    "scope": "Six independent electron cases, three seed pairs and two independent proton cases; prescribed criterion, no tolerance fitting"
   }
 }

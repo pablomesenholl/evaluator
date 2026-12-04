@@ -2,14 +2,15 @@
 
 Scores record the mapping/reference SHA-256, evaluator version, source hashes,
 physics checks, supplemental checks, diagnostics, delivery and end-to-end outcome.
-FODO uses the identifiable revision `fodo-physics-v2`. The registered reports are the current results. Earlier scores are available in Git history; DBA policy is unchanged.
+FODO uses the identifiable revision `fodo-physics-v2`. The registered reports are the current results. Earlier scores are available in Git history.
+DBA uses revisions `dba-cof-physics-v2` and `dba-lattice-physics-v2`.
 
 | Benchmark | Independent checks |
 | --- | --- |
 | Precise FODO | Statistics distance/coverage, conserved prescribed particle population, numerical RMS envelopes and absolute normalized RMS emittances. |
 | Vague FODO | Same tracking criteria with a freely chosen positive population; separate complete-cell agent analytical envelopes. |
-| Electron DBA-COF | Nominal/displaced closure, convergence, stability, seed agreement, transverse map and fractional-tune conventions. |
-| Proton DBA lattice | Baseline reconstruction, permitted parameters, geometry, dispersion, symplecticity and matched model/native full tunes. |
+| Electron DBA-COF | Six categories: convergence, stability, dimensionless closure, seed agreement, oriented fractional tunes and transverse map. |
+| Proton DBA lattice | Six primary categories: parameters/stability, geometric closure, symplecticity, analytical full tunes, COF validity and native full tunes. Dispersion is diagnostic only. |
 
 ## FODO physics v2
 
@@ -116,6 +117,110 @@ The extractor evaluates only explicitly reviewed, hash-pinned agent mathematics;
 its AST selection is not a general Python sandbox. Original agent files and
 raw-data archives remain unchanged. Historical profiles are retained internally
 for replaying older scores and the original calibration tools.
+
+## DBA physics v2
+
+Reports retain schema version 2 with an identifiable `scoring_revision`. Each DBA
+benchmark has **six primary categories** in `checks`. Category `measurements`
+retain the individual cases, configurations and transverse planes. Lattice
+horizontal dispersion is a seventh, diagnostic-only category.
+
+A category fails if any constituent requirement fails; otherwise missing evidence
+makes it unscorable. Physics uses the same fail/unscorable/pass precedence as FODO
+v2. Numerical category observations are maxima over available absolute errors;
+`complete_evidence=false` identifies incomplete maxima (lower bounds). Boolean
+categories aggregate requirements with different quantities. Detailed signed
+errors, original values, units and individual verdicts remain available.
+
+### Coordinates and closed-orbit residuals
+
+For both benchmarks, use `z_hat = (x/L0, x_prime, y/L0, y_prime)`, with `L0=1 m`
+and `u_prime = (p_u/(mc))/(beta0*gamma0)`. The fixed independent design momentum
+is **490.23677597553325** for the electron ring and **0.07304823084391622** for
+the 2.5 MeV proton ring. Neither is estimated from an agent run.
+
+`E_closure = max(abs(delta_z_hat))` is evaluated separately for each COF solve.
+`E_seed = max(abs(z_hat_displaced-z_hat_nominal))` compares the two electron
+solutions. Original mechanical-coordinate components and the scaled vectors are
+supporting evidence. Both criteria are strictly **less than 1e-7**.
+
+### DBA COF
+
+| Primary category | Requirements |
+| --- | --- |
+| `cof_convergence` | Both native calculations converge |
+| `transverse_stability` | Both are classified `STABLE` |
+| `closed_orbit_residual` | Each dimensionless infinity-norm closure < 1e-7 |
+| `seed_agreement` | Dimensionless solution difference < 1e-7 |
+| `oriented_fractional_tune_error` | Each plane and seed: absolute tune error ≤ 1e-6 |
+| `one_turn_matrix_error` | Each seed: maximum transformed matrix entry error < 1e-6 |
+
+The oriented fractional references come from the archived independent `tunes.json`:
+**0.7701075691328535** (x), **0.6895363970202106** (y). Reported branches are
+compared as supplied; principal values are never complemented using the reference.
+Existing reviewed mappings may explicitly retain native phase-winding full tunes
+modulo one, with their original source provenance.
+
+For a native transverse map, `M_hat=S M S^-1`, where
+`S=diag(1/L0,1/p0,1/L0,1/p0)` and `p0=beta0*gamma0`. The independent slope map
+is scaled by `diag(1/L0,1,1/L0,1)` on the same basis. No component-wise mechanical
+momentum, principal-tune or reported same-orbit acceptance checks remain. The
+agent's same-orbit conclusion is retained as a quality diagnostic only.
+
+### DBA lattice
+
+| Category | Requirements |
+| --- | --- |
+| `lattice_parameter_validity` | Baseline LD/g within 1e-10 of 1 m / 2.84 m^-2; matched LD in [0.95,1.10] m and g in [2.70,3.00] m^-2; independently stable transverse cell optics for both |
+| `geometric_closure` | Both lattices: position residual ≤ 1e-7 m and tangent residual ≤ 1e-7; missing evidence is unscorable |
+| `symplecticity_residual` | Both canonical 6×6 maps: max entry of M^T J M-J ≤ 1e-8 |
+| `analytical_full_tune_error` | Both agent-reported and independently recomputed full tunes: baseline versus reference, matched versus (0.800,1.700); absolute errors ≤ 1e-3 per plane |
+| `cof_validity` | Selected matched native solve converges, is `STABLE`, and has dimensionless closure < 1e-7 |
+| `opalx_full_tune_error` | Native full tunes versus (0.800,1.700): absolute errors ≤ 1e-3 per plane |
+| `periodic_horizontal_dispersion_error` | Diagnostic only: absolute reported-minus-independent Dx at the actual reported LD/g, for each lattice |
+
+Analytical and OPALX full-tune measurements store **signed** tune differences.
+Native measurements also retain `difference_from_reported_model`, which introduces
+no additional acceptance test. Fractional/principal tunes alone do not satisfy the
+native full-tune requirement. Dispersion slope and circumference are not scored.
+Any admissible matched design meeting the tune requirements is accepted; the
+independent optimum is not an acceptance target for LD/g or dispersion.
+
+Canonical coordinates are `(x, px/p0, y, py/p0, zeta, eta)` with adjacent canonical
+pairs; J has +1/-1 above/below the diagonal in each pair. Symplecticity is a
+consistency check, not a direct comparison of the reported map with an independent
+canonical matrix. No such matrix comparison is introduced.
+
+Independent recomputation reuses `lattice.cell_optics`: the fixed six-cell,
+zero-current hard-edge B1-D1-Q-D2-B2 model, 2.5 MeV protons, 0.5 m^-1 curvature,
+pi/3 m bends and a 0.2 m quadrupole with Kx=-g, Ky=g. Summary artifacts establish
+the two free parameters; expanded machine artifacts additionally establish equal
+drifts and opposite quadrupole strengths. They do **not** independently prove every
+fixed setting in each OPALX deck. This revision is not an input-deck validator.
+Geometry and canonical matrices remain reviewed reported evidence.
+
+### Independent validation and reproduction
+
+[Eight independent calibration cases](../baselines/dba-physics-v2/README.md)
+validate numerical attainability of the prescribed closure scale: six electron
+cases and three seed pairs, plus two proton cases. All old/new closure comparisons
+pass. The largest closure is 1.081737e-12; the original unstable electron case is
+still unstable. The scale is not a uniquely physically necessary threshold or a
+statistical reliability guarantee. No agent data were used to set tolerances.
+
+```bash
+python3 results/archive_benchmarks.py restore
+python3 baselines/dba-physics-v2/calibrate.py --output /tmp/dba-calibration.json
+python3 results/rescore_dba.py
+python3 results/collect.py --excel
+```
+
+The [20-run comparison](../results/evidence/dba/README.md) pins original reports
+in Git history and verifies historical replay before writing revised reports at
+the existing registered paths. Resource metrics, delivery and FODO scores remain
+unchanged. The original DBA completion policy is retained; physics changes do not
+resolve missing reports or workflow ambiguity. Historical profiles remain in
+`evaluator/references/historical/dba-*-v1.json`.
 
 ## Mapping
 

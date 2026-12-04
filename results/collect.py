@@ -21,7 +21,7 @@ if not __package__:
 DEFAULT_COHORTS = [ROOT / "benchmark-runs" / name / "cohort.json"
                    for name in ("official-20261124", "capability-20261125")]
 IDENTITY = ("cohort", "attempt_id", "benchmark", "runner", "model")
-TABLES = ("runs", "checks", "physics_diagnostics", "opalx_jobs", "delivery",
+TABLES = ("runs", "checks", "physics_measurements", "physics_diagnostics", "opalx_jobs", "delivery",
           "simulation_trials", "audit_records", "input_repairs")
 FODO_REVISION = "fodo-physics-v2"
 
@@ -209,6 +209,27 @@ def collect(cohorts=None):
                 names.add(name)
                 for field in ("observed", "reference", "unit", "tolerance", "verdict"):
                     row["physics__" + name + "__" + field] = check.get(field)
+                for field in ("complete_evidence", "comparison"):
+                    if field in check:
+                        row["physics__" + name + "__" + field] = check[field]
+            # DBA v2 keeps six primary categories; detailed values are neither
+            # separate acceptance categories nor lost in opaque JSON cells.
+            for field, scope in (("checks", "primary"), ("physics_diagnostics", "diagnostic")):
+                for category in score.get(field, []):
+                    category_name = category["check"]
+                    seen_measurements = set()
+                    for measurement in category.get("measurements", []):
+                        name = measurement["check"]
+                        if name in seen_measurements:
+                            raise ValueError(f"{score_path}: duplicate measurement {category_name}/{name}")
+                        seen_measurements.add(name)
+                        rows["physics_measurements"].append({**measurement, **identity,
+                                                             "category": category_name, "scope": scope})
+                        prefix = ("physics__" if scope == "primary" else "diagnostic__") + category_name + "__" + name + "__"
+                        for key in ("observed", "reference", "unit", "tolerance", "verdict", "reported_tune",
+                                    "reference_tune", "difference_from_reported_model"):
+                            if key in measurement:
+                                row[prefix + key] = measurement[key]
             if score.get("scoring_revision") == FODO_REVISION:
                 for check in score["checks"]:
                     name = check["check"]
@@ -272,7 +293,7 @@ def collect(cohorts=None):
     tables = {}
     for name, records in rows.items():
         frame = pd.json_normalize(records, sep="__") if records else pd.DataFrame(columns=IDENTITY)
-        if name in ("checks", "physics_diagnostics"):
+        if name in ("checks", "physics_measurements", "physics_diagnostics"):
             # Boolean/string verdict observations must not contaminate plot columns.
             for field in ("observed", "reference"):
                 if field in frame:

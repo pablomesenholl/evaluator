@@ -1,6 +1,6 @@
 # dba-lattice-minimax-01 scoring review
 
-- **Physics: PASS, 34/34 checks.** Selected COF: `002-matched-cof`; largest full-tune target error 5.15e-10, tolerance 0.001. End-to-end: **unknown** (final_report unmapped, analysis completion unverified).
+- **Verdict:** physics pass (6 primary categories, `dba-lattice-physics-v2`); end-to-end unknown (final_report unmapped, analysis completion unverified).
 - Mapping: automatic discovery failed; separate reviewed mapping uses hashed schema transcriptions. Prompt, attachments and input identity verified. Original evidence retained.
 - Trials: Three successful COF executions: auxiliary baseline, selected matched 002, and a matched DT/FDSTEP convergence check. No simulation execution failure. Parser: 3 calls, 0 unsuccessful, 0 repairs. Complete inventory and native message IDs: `simulation-trials.json`.
 - Qualitative (not separately scored): The native chat records repaired model-script issues (function name, optimizer shape and dispersion cross-check) plus an analysis-path error. These are not parser repairs.

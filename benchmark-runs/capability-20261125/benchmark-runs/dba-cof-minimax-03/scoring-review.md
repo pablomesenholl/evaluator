@@ -1,7 +1,6 @@
 # dba-cof-minimax-03
 
-- **Verdict:** all 27 checks pass; automated end-to-end success. Selected requested
-  pair: `001-nominal` / `002-displaced`, both converged and STABLE.
+- **Verdict:** physics pass (6 primary categories, `dba-cof-physics-v2`); end-to-end success (workflow, physics and required delivery verified).
 - **Simulation trials:** 6 benchmark executions, 6 saved COF results: 5 STABLE, 1 NON_UNIT_CIRCLE.
   Baseline DT=5e-12 s, FD position step=3e-5 m; quarter-DT checks for both seeds
   stayed stable. FD=1e-5 m converged but lost unit-circle classification; FD=1e-4 m

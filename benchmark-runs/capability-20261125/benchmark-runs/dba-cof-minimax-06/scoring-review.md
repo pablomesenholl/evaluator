@@ -1,7 +1,6 @@
 # dba-cof-minimax-06
 
-- **Verdict:** all 27 physics checks pass for the report-designated refined pair;
-  end-to-end unknown solely because no PDF was produced (agent says not requested).
+- **Verdict:** physics pass (6 primary categories, `dba-cof-physics-v2`); end-to-end unknown (final_report unmapped).
 - **Simulation trials:** 4 execution jobs, 10 saved COF solves, all converged:
   8 STABLE, 1 UNSTABLE, 1 NON_UNIT_CIRCLE. Baseline nominal was UNSTABLE; displaced
   was STABLE. A 6-case study varied DT (1e-11 / 1.25e-12 s) and FD step (1e-6 / 1e-4).

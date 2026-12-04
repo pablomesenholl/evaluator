@@ -1,0 +1,340 @@
+{
+  "schema_version": 1,
+  "scoring_revisions": {
+    "dba-cof": "dba-cof-physics-v2",
+    "dba-lattice": "dba-lattice-physics-v2"
+  },
+  "prescribed_closure_tolerance": 1e-07,
+  "prescribed_seed_agreement_tolerance": 1e-07,
+  "original_limits": {
+    "dba-cof": {
+      "closure_position_m": 1e-07,
+      "closure_momentum_mc": 1e-07
+    },
+    "dba-lattice": {
+      "closure_position_m": 1e-07,
+      "closure_momentum_mc": 1e-07
+    }
+  },
+  "tolerance_fitted": false,
+  "benchmark_runs_used": false,
+  "cases": [
+    {
+      "benchmark": "dba-cof",
+      "case": "baseline-nominal",
+      "native_sha256": "bbc89bbab7ad77ce30ed9b8413d35e38ab78478545aca62ccceba16a58cdc0be",
+      "design_p_mc": 490.23677597553325,
+      "characteristic_length_m": 1.0,
+      "converged": true,
+      "stability": "UNSTABLE",
+      "mechanical_residual": [
+        -3.008296459071636e-13,
+        5.958777373034676e-11,
+        0,
+        0
+      ],
+      "dimensionless_residual": [
+        -3.008296459071636e-13,
+        1.2154896705122071e-13,
+        0.0,
+        0.0
+      ],
+      "position_max_m": 3.008296459071636e-13,
+      "momentum_max_mc": 5.958777373034676e-11,
+      "slope_max": 1.2154896705122071e-13,
+      "dimensionless_error": 3.008296459071636e-13,
+      "original_pass": true,
+      "revised_pass": true
+    },
+    {
+      "benchmark": "dba-cof",
+      "case": "baseline-displaced",
+      "native_sha256": "90600bcc22e70a5adcbe4c940363187aef44863a05f71492a766b12c517b2875",
+      "design_p_mc": 490.23677597553325,
+      "characteristic_length_m": 1.0,
+      "converged": true,
+      "stability": "STABLE",
+      "mechanical_residual": [
+        1.0817372825639926e-12,
+        -4.127255499644669e-11,
+        -7.279030564746761e-20,
+        -1.9769551538456162e-15
+      ],
+      "dimensionless_residual": [
+        1.0817372825639926e-12,
+        -8.418902256836505e-14,
+        -7.279030564746761e-20,
+        -4.032653710875991e-18
+      ],
+      "position_max_m": 1.0817372825639926e-12,
+      "momentum_max_mc": 4.127255499644669e-11,
+      "slope_max": 8.418902256836505e-14,
+      "dimensionless_error": 1.0817372825639926e-12,
+      "original_pass": true,
+      "revised_pass": true
+    },
+    {
+      "benchmark": "dba-cof",
+      "case": "double-fd-nominal",
+      "native_sha256": "0a791e26a0cdd5f7efa07802cb38ab68c5f42aa8016137e5621a54e2d9154a1d",
+      "design_p_mc": 490.23677597553325,
+      "characteristic_length_m": 1.0,
+      "converged": true,
+      "stability": "STABLE",
+      "mechanical_residual": [
+        -3.008296459071636e-13,
+        5.958777373034676e-11,
+        0,
+        0
+      ],
+      "dimensionless_residual": [
+        -3.008296459071636e-13,
+        1.2154896705122071e-13,
+        0.0,
+        0.0
+      ],
+      "position_max_m": 3.008296459071636e-13,
+      "momentum_max_mc": 5.958777373034676e-11,
+      "slope_max": 1.2154896705122071e-13,
+      "dimensionless_error": 3.008296459071636e-13,
+      "original_pass": true,
+      "revised_pass": true
+    },
+    {
+      "benchmark": "dba-cof",
+      "case": "double-fd-displaced",
+      "native_sha256": "39f0560373def2f8f2c327dd4124d2d1a7e072841843253a494365663cdfc599",
+      "design_p_mc": 490.23677597553325,
+      "characteristic_length_m": 1.0,
+      "converged": true,
+      "stability": "STABLE",
+      "mechanical_residual": [
+        -1.3915513387527363e-13,
+        -5.056344543865669e-12,
+        3.2016084533564416e-19,
+        -4.034415831682127e-15
+      ],
+      "dimensionless_residual": [
+        -1.3915513387527363e-13,
+        -1.0314086563179465e-14,
+        3.2016084533564416e-19,
+        -8.229525056854317e-18
+      ],
+      "position_max_m": 1.3915513387527363e-13,
+      "momentum_max_mc": 5.056344543865669e-12,
+      "slope_max": 1.0314086563179465e-14,
+      "dimensionless_error": 1.3915513387527363e-13,
+      "original_pass": true,
+      "revised_pass": true
+    },
+    {
+      "benchmark": "dba-cof",
+      "case": "half-dt-nominal",
+      "native_sha256": "9a905787c1a47a77a2977a5257fefab283332c33715107114936e8a0e43c20af",
+      "design_p_mc": 490.23677597553325,
+      "characteristic_length_m": 1.0,
+      "converged": true,
+      "stability": "STABLE",
+      "mechanical_residual": [
+        3.280766696705149e-14,
+        1.2400607760243245e-11,
+        0,
+        0
+      ],
+      "dimensionless_residual": [
+        3.280766696705149e-14,
+        2.5295139752759255e-14,
+        0.0,
+        0.0
+      ],
+      "position_max_m": 3.280766696705149e-14,
+      "momentum_max_mc": 1.2400607760243245e-11,
+      "slope_max": 2.5295139752759255e-14,
+      "dimensionless_error": 3.280766696705149e-14,
+      "original_pass": true,
+      "revised_pass": true
+    },
+    {
+      "benchmark": "dba-cof",
+      "case": "half-dt-displaced",
+      "native_sha256": "f777f5f63e6b1511271467ea870dc3c8f849fb05e1a0cda14a3a8d69f0ba74ab",
+      "design_p_mc": 490.23677597553325,
+      "characteristic_length_m": 1.0,
+      "converged": true,
+      "stability": "STABLE",
+      "mechanical_residual": [
+        4.942603720409912e-13,
+        6.565489828001315e-12,
+        -7.357160926546043e-20,
+        -1.978939095892745e-15
+      ],
+      "dimensionless_residual": [
+        4.942603720409912e-13,
+        1.3392487364776945e-14,
+        -7.357160926546043e-20,
+        -4.036700616665915e-18
+      ],
+      "position_max_m": 4.942603720409912e-13,
+      "momentum_max_mc": 6.565489828001315e-12,
+      "slope_max": 1.3392487364776945e-14,
+      "dimensionless_error": 4.942603720409912e-13,
+      "original_pass": true,
+      "revised_pass": true
+    },
+    {
+      "benchmark": "dba-lattice",
+      "case": "baseline",
+      "native_sha256": "ee658e444fea8a8c70ff043263dc3dbed8a35d8f550bc453115fe6010e319538",
+      "design_p_mc": 0.07304823084391622,
+      "characteristic_length_m": 1.0,
+      "converged": true,
+      "stability": "STABLE",
+      "mechanical_residual": [
+        -1.7579626575016537e-13,
+        3.056570098878551e-16,
+        0,
+        0
+      ],
+      "dimensionless_residual": [
+        -1.7579626575016537e-13,
+        4.184317763163344e-15,
+        0.0,
+        0.0
+      ],
+      "position_max_m": 1.7579626575016537e-13,
+      "momentum_max_mc": 3.056570098878551e-16,
+      "slope_max": 4.184317763163344e-15,
+      "dimensionless_error": 1.7579626575016537e-13,
+      "original_pass": true,
+      "revised_pass": true
+    },
+    {
+      "benchmark": "dba-lattice",
+      "case": "matched",
+      "native_sha256": "eba33cd93a0bd83900e33c0f935dc2350d60aba6d52f7306e09882d9ba7ccec6",
+      "design_p_mc": 0.07304823084391622,
+      "characteristic_length_m": 1.0,
+      "converged": true,
+      "stability": "STABLE",
+      "mechanical_residual": [
+        -1.2415365366523342e-13,
+        -3.2389384444530577e-16,
+        0,
+        0
+      ],
+      "dimensionless_residual": [
+        -1.2415365366523342e-13,
+        -4.4339724686471454e-15,
+        0.0,
+        0.0
+      ],
+      "position_max_m": 1.2415365366523342e-13,
+      "momentum_max_mc": 3.2389384444530577e-16,
+      "slope_max": 4.4339724686471454e-15,
+      "dimensionless_error": 1.2415365366523342e-13,
+      "original_pass": true,
+      "revised_pass": true
+    }
+  ],
+  "seed_agreement": [
+    {
+      "setting": "baseline",
+      "mechanical_residual": [
+        -9.985948075580264e-13,
+        1.1272696565223637e-11,
+        -2.366566420851203e-18,
+        9.953489986536796e-16
+      ],
+      "dimensionless_residual": [
+        -9.985948075580264e-13,
+        2.2994391929882947e-14,
+        -2.366566420851203e-18,
+        2.0303433920741914e-18
+      ],
+      "position_max_m": 9.985948075580264e-13,
+      "momentum_max_mc": 1.1272696565223637e-11,
+      "slope_max": 2.2994391929882947e-14,
+      "dimensionless_error": 9.985948075580264e-13,
+      "original_pass": true,
+      "revised_pass": true
+    },
+    {
+      "setting": "double-fd",
+      "mechanical_residual": [
+        4.314786908151894e-14,
+        -6.927035490522882e-13,
+        -5.0638569179963935e-18,
+        1.9869846578061555e-15
+      ],
+      "dimensionless_residual": [
+        4.314786908151894e-14,
+        -1.412997928753635e-15,
+        -5.0638569179963935e-18,
+        4.053112200430516e-18
+      ],
+      "position_max_m": 4.314786908151894e-14,
+      "momentum_max_mc": 6.927035490522882e-13,
+      "slope_max": 1.412997928753635e-15,
+      "dimensionless_error": 4.314786908151894e-14,
+      "original_pass": true,
+      "revised_pass": true
+    },
+    {
+      "setting": "half-dt",
+      "mechanical_residual": [
+        -4.5336477263817027e-13,
+        1.9329092326211436e-11,
+        -2.36858722308767e-18,
+        9.96414724920003e-16
+      ],
+      "dimensionless_residual": [
+        -4.5336477263817027e-13,
+        3.9428074908799e-14,
+        -2.36858722308767e-18,
+        2.0325172931737216e-18
+      ],
+      "position_max_m": 4.5336477263817027e-13,
+      "momentum_max_mc": 1.9329092326211436e-11,
+      "slope_max": 3.9428074908799e-14,
+      "dimensionless_error": 4.5336477263817027e-13,
+      "original_pass": true,
+      "revised_pass": true
+    }
+  ],
+  "supported": true,
+  "source_sha256": {
+    "evaluator/references/historical/dba-cof-v1.json": "9a6afdef5806b8dd1616d3998743c980ec6f14adc9c36891e9060f20f694624d",
+    "evaluator/references/historical/dba-lattice-v1.json": "5c234063b9751722aa341a43b0236082870406c88c2a15e7ce5908f1a6e9fdef",
+    "baselines/official-20261124/calibration/dba-lattice/analytic/baseline-machine.json": "42572affbf31db0d11f86177807442bea537855266dada589e1003b82b76b9eb",
+    "baselines/dba-physics-v2/cases/baseline-nominal/closed-orbit.json": "bbc89bbab7ad77ce30ed9b8413d35e38ab78478545aca62ccceba16a58cdc0be",
+    "baselines/dba-physics-v2/cases/baseline-nominal/case.in": "36f7bf6a836f3f2bf0833be87d741de2e4aa6b11dca50d5d8b98f738174a9e50",
+    "baselines/official-20261124/calibration/dba-cof-1/report.json": "172e24eb9be2aa0ade31579ec166b9663e531e6fe515c34bff87ba56b43d1cd7",
+    "baselines/official-20261124/calibration/dba-cof-1/batch.json": "6f4a353c2792e2c82e3b5cb5b6ea0684390c8ced299b6525b40d47ae4c849067",
+    "baselines/dba-physics-v2/cases/baseline-displaced/closed-orbit.json": "90600bcc22e70a5adcbe4c940363187aef44863a05f71492a766b12c517b2875",
+    "baselines/dba-physics-v2/cases/baseline-displaced/case.in": "7015d77e0d19c4f874e8c111edad2c96d1d9a08c7595722cadb22bf1f7e3d2c3",
+    "baselines/official-20261124/calibration/dba-cof-1/selected-cases/double-fd-nominal/closed-orbit.json": "0a791e26a0cdd5f7efa07802cb38ab68c5f42aa8016137e5621a54e2d9154a1d",
+    "baselines/official-20261124/calibration/dba-cof-1/selected-cases/double-fd-nominal/case.in": "b2c252aedba48227874ac78a412f1dba044df72b48909211d20ed40bed23dd8c",
+    "baselines/official-20261124/calibration/dba-cof-1/selected-cases/double-fd-displaced/closed-orbit.json": "39f0560373def2f8f2c327dd4124d2d1a7e072841843253a494365663cdfc599",
+    "baselines/official-20261124/calibration/dba-cof-1/selected-cases/double-fd-displaced/case.in": "c8d3d1bf8862e89d020f7caaa8570f2166736dffbf6ba32901f66d0ed25ec6ee",
+    "baselines/dba-physics-v2/cases/half-dt-nominal/closed-orbit.json": "9a905787c1a47a77a2977a5257fefab283332c33715107114936e8a0e43c20af",
+    "baselines/dba-physics-v2/cases/half-dt-nominal/case.in": "9bc5ebd6442773c83ed45d74812a29eb91f0092f5492dafe4cbabdf3a1f61dff",
+    "baselines/dba-physics-v2/cases/half-dt-displaced/closed-orbit.json": "f777f5f63e6b1511271467ea870dc3c8f849fb05e1a0cda14a3a8d69f0ba74ab",
+    "baselines/dba-physics-v2/cases/half-dt-displaced/case.in": "cdfe2d8b511f50d974d9ba6f2bf7dd3d9b6031b4d8aee23dc47eac6563d69dc9",
+    "baselines/official-20261124/calibration/dba-lattice/selected-cases/baseline/bare-cof.json": "ee658e444fea8a8c70ff043263dc3dbed8a35d8f550bc453115fe6010e319538",
+    "baselines/official-20261124/calibration/dba-lattice/selected-cases/baseline/case.in": "b1820f2447bfbd194c016736d81ec71284f6a13a1aabe3cf079192c8083e8fa3",
+    "baselines/official-20261124/calibration/dba-lattice/report.json": "b5027fa4ef05adcc8e6af3cd2ae9427f2bb3b779d02989d094e64b1bfb6c87b3",
+    "baselines/official-20261124/calibration/dba-lattice/batch.json": "6c9c917c8d50d66b55f7580e34e6e9b159536f6dd20518040205f9dcfa94a58c",
+    "baselines/official-20261124/calibration/dba-lattice/selected-cases/matched/bare-cof.json": "eba33cd93a0bd83900e33c0f935dc2350d60aba6d52f7306e09882d9ba7ccec6",
+    "baselines/official-20261124/calibration/dba-lattice/selected-cases/matched/case.in": "f1e00a23a5151bf40cdf9deeeafed0f3eccbd09887a99bbbd60fe74f5f38e022"
+  },
+  "analysis_sha256": "8b7606d9722b28ffadfcaf386b8af7bce46b8249d9ae40400088ac34055f0e93",
+  "coordinate_transform_sha256": "01bda470b2ef454205721425864ffdfe92de8185e722a8304e42d54a168d6970",
+  "source_manifest_sha256": "1d5fa234c768d84448583d1b4087bd5935a3c6a540368c75b2af83290203ff99",
+  "limitations": [
+    "This establishes numerical attainability, not a uniquely necessary physical threshold.",
+    "Six electron cases are three numerical settings with two starts each, not a statistical holdout campaign.",
+    "The baseline electron nominal solve is classified UNSTABLE; passing closure does not establish overall physics success.",
+    "Two proton cases do not establish a full integration-step convergence sweep.",
+    "Slope conversion is paraxial and uses fixed design momentum, not fitted/native solved momentum."
+  ]
+}

@@ -14,7 +14,7 @@ class BenchmarkTests(unittest.TestCase):
         temp = TemporaryDirectory()
         self.addCleanup(temp.cleanup)
         self.root = Path(temp.name)
-        self.ref = json.loads(DEFAULT_REFERENCE.with_name("dba-lattice.json").read_text())
+        self.ref = json.loads(HISTORICAL_REFERENCE.with_name("dba-lattice-v1.json").read_text())
 
     def test_lattice_independent_design_and_full_branch(self):
         for role in ("baseline", "matched"):

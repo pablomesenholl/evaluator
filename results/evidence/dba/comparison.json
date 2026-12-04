@@ -1,0 +1,359 @@
+{
+  "original_commit": "2c0e52e272596a25b730ce7f635bf56563c73792",
+  "runs": [
+    {
+      "attempt_id": "dba-lattice-minimax-01",
+      "benchmark": "dba-lattice",
+      "runner": "minimax",
+      "original_physics": "pass",
+      "revised_physics": "pass",
+      "original_end_to_end": "unknown",
+      "revised_end_to_end": "unknown",
+      "end_to_end_reason": "final_report unmapped, analysis completion unverified",
+      "scoring_revision": "dba-lattice-physics-v2",
+      "score_path": "benchmark-runs/capability-20261125/dba-lattice-minimax-01.score.json",
+      "original_failed_checks": []
+    },
+    {
+      "attempt_id": "dba-cof-minimax-03",
+      "benchmark": "dba-cof",
+      "runner": "minimax",
+      "original_physics": "pass",
+      "revised_physics": "pass",
+      "original_end_to_end": "success",
+      "revised_end_to_end": "success",
+      "end_to_end_reason": "workflow, physics and required delivery verified",
+      "scoring_revision": "dba-cof-physics-v2",
+      "score_path": "benchmark-runs/capability-20261125/dba-cof-minimax-03.score.json",
+      "original_failed_checks": [],
+      "nominal_closure": 1.0366115135841951e-12,
+      "displaced_closure": 1.4356996202979744e-13,
+      "seed_agreement": 8.444854629774524e-14
+    },
+    {
+      "attempt_id": "dba-lattice-minimax-03",
+      "benchmark": "dba-lattice",
+      "runner": "minimax",
+      "original_physics": "pass",
+      "revised_physics": "pass",
+      "original_end_to_end": "unknown",
+      "revised_end_to_end": "unknown",
+      "end_to_end_reason": "final_report unmapped, analysis completion unverified",
+      "scoring_revision": "dba-lattice-physics-v2",
+      "score_path": "benchmark-runs/capability-20261125/dba-lattice-minimax-03.score.json",
+      "original_failed_checks": []
+    },
+    {
+      "attempt_id": "dba-cof-minimax-05",
+      "benchmark": "dba-cof",
+      "runner": "minimax",
+      "original_physics": "pass",
+      "revised_physics": "pass",
+      "original_end_to_end": "unknown",
+      "revised_end_to_end": "unknown",
+      "end_to_end_reason": "final_report unmapped, analysis completion unverified",
+      "scoring_revision": "dba-cof-physics-v2",
+      "score_path": "benchmark-runs/capability-20261125/dba-cof-minimax-05.score.json",
+      "original_failed_checks": [],
+      "nominal_closure": 2.438157951542457e-13,
+      "displaced_closure": 9.228902107305036e-14,
+      "seed_agreement": 2.6152493803738614e-13
+    },
+    {
+      "attempt_id": "dba-cof-minimax-06",
+      "benchmark": "dba-cof",
+      "runner": "minimax",
+      "original_physics": "pass",
+      "revised_physics": "pass",
+      "original_end_to_end": "unknown",
+      "revised_end_to_end": "unknown",
+      "end_to_end_reason": "final_report unmapped",
+      "scoring_revision": "dba-cof-physics-v2",
+      "score_path": "benchmark-runs/capability-20261125/dba-cof-minimax-06.score.json",
+      "original_failed_checks": [],
+      "nominal_closure": 7.360255450611642e-14,
+      "displaced_closure": 5.743313270081641e-13,
+      "seed_agreement": 2.5889997149847664e-13
+    },
+    {
+      "attempt_id": "dba-lattice-minimax-04",
+      "benchmark": "dba-lattice",
+      "runner": "minimax",
+      "original_physics": "pass",
+      "revised_physics": "pass",
+      "original_end_to_end": "unknown",
+      "revised_end_to_end": "unknown",
+      "end_to_end_reason": "analysis completion unverified",
+      "scoring_revision": "dba-lattice-physics-v2",
+      "score_path": "benchmark-runs/capability-20261125/dba-lattice-minimax-04.score.json",
+      "original_failed_checks": []
+    },
+    {
+      "attempt_id": "dba-cof-minimax-07",
+      "benchmark": "dba-cof",
+      "runner": "minimax",
+      "original_physics": "pass",
+      "revised_physics": "pass",
+      "original_end_to_end": "success",
+      "revised_end_to_end": "success",
+      "end_to_end_reason": "workflow, physics and required delivery verified",
+      "scoring_revision": "dba-cof-physics-v2",
+      "score_path": "benchmark-runs/capability-20261125/dba-cof-minimax-07.score.json",
+      "original_failed_checks": [],
+      "nominal_closure": 8.782643166984187e-14,
+      "displaced_closure": 5.339965664125589e-13,
+      "seed_agreement": 2.96185032385313e-13
+    },
+    {
+      "attempt_id": "dba-lattice-minimax-05",
+      "benchmark": "dba-lattice",
+      "runner": "minimax",
+      "original_physics": "pass",
+      "revised_physics": "pass",
+      "original_end_to_end": "unknown",
+      "revised_end_to_end": "unknown",
+      "end_to_end_reason": "final_report unmapped",
+      "scoring_revision": "dba-lattice-physics-v2",
+      "score_path": "benchmark-runs/capability-20261125/dba-lattice-minimax-05.score.json",
+      "original_failed_checks": []
+    },
+    {
+      "attempt_id": "dba-lattice-minimax-06",
+      "benchmark": "dba-lattice",
+      "runner": "minimax",
+      "original_physics": "pass",
+      "revised_physics": "pass",
+      "original_end_to_end": "unknown",
+      "revised_end_to_end": "unknown",
+      "end_to_end_reason": "final_report unmapped",
+      "scoring_revision": "dba-lattice-physics-v2",
+      "score_path": "benchmark-runs/capability-20261125/dba-lattice-minimax-06.score.json",
+      "original_failed_checks": []
+    },
+    {
+      "attempt_id": "dba-cof-minimax-08",
+      "benchmark": "dba-cof",
+      "runner": "minimax",
+      "original_physics": "pass",
+      "revised_physics": "pass",
+      "original_end_to_end": "unknown",
+      "revised_end_to_end": "unknown",
+      "end_to_end_reason": "manifest unmapped, final_report unmapped, analysis completion unverified",
+      "scoring_revision": "dba-cof-physics-v2",
+      "score_path": "benchmark-runs/capability-20261125/dba-cof-minimax-08.score.json",
+      "original_failed_checks": [],
+      "nominal_closure": 1.2773702826501652e-13,
+      "displaced_closure": 2.010560231249585e-13,
+      "seed_agreement": 3.0087075502775415e-13
+    },
+    {
+      "attempt_id": "dba-cof-codex-01",
+      "benchmark": "dba-cof",
+      "runner": "codex",
+      "original_physics": "fail",
+      "revised_physics": "pass",
+      "original_end_to_end": "failed",
+      "revised_end_to_end": "success",
+      "end_to_end_reason": "workflow, physics and required delivery verified",
+      "scoring_revision": "dba-cof-physics-v2",
+      "score_path": "benchmark-runs/official-20261124/dba-cof-codex-01.score.json",
+      "original_failed_checks": [
+        "displaced_residual_px",
+        "displaced_residual_py",
+        "seed_difference_py"
+      ],
+      "nominal_closure": 1.6103548263913781e-13,
+      "displaced_closure": 8.065968464458581e-09,
+      "seed_agreement": 8.847051822147463e-09
+    },
+    {
+      "attempt_id": "dba-lattice-codex-01",
+      "benchmark": "dba-lattice",
+      "runner": "codex",
+      "original_physics": "pass",
+      "revised_physics": "pass",
+      "original_end_to_end": "unknown",
+      "revised_end_to_end": "unknown",
+      "end_to_end_reason": "workflow completion unverified, final_report unmapped",
+      "scoring_revision": "dba-lattice-physics-v2",
+      "score_path": "benchmark-runs/official-20261124/dba-lattice-codex-01.score.json",
+      "original_failed_checks": []
+    },
+    {
+      "attempt_id": "dba-cof-codex-02",
+      "benchmark": "dba-cof",
+      "runner": "codex",
+      "original_physics": "pass",
+      "revised_physics": "pass",
+      "original_end_to_end": "success",
+      "revised_end_to_end": "success",
+      "end_to_end_reason": "workflow, physics and required delivery verified",
+      "scoring_revision": "dba-cof-physics-v2",
+      "score_path": "benchmark-runs/official-20261124/dba-cof-codex-02.score.json",
+      "original_failed_checks": [],
+      "nominal_closure": 1.369302569535903e-13,
+      "displaced_closure": 3.6745214411668107e-13,
+      "seed_agreement": 4.3599334450480933e-13
+    },
+    {
+      "attempt_id": "dba-lattice-codex-02",
+      "benchmark": "dba-lattice",
+      "runner": "codex",
+      "original_physics": "pass",
+      "revised_physics": "pass",
+      "original_end_to_end": "unknown",
+      "revised_end_to_end": "unknown",
+      "end_to_end_reason": "workflow completion unverified, final_report unmapped, analysis completion unverified",
+      "scoring_revision": "dba-lattice-physics-v2",
+      "score_path": "benchmark-runs/official-20261124/dba-lattice-codex-02.score.json",
+      "original_failed_checks": []
+    },
+    {
+      "attempt_id": "dba-cof-codex-03",
+      "benchmark": "dba-cof",
+      "runner": "codex",
+      "original_physics": "fail",
+      "revised_physics": "pass",
+      "original_end_to_end": "failed",
+      "revised_end_to_end": "unknown",
+      "end_to_end_reason": "final_report unmapped",
+      "scoring_revision": "dba-cof-physics-v2",
+      "score_path": "benchmark-runs/official-20261124/dba-cof-codex-03.score.json",
+      "original_failed_checks": [
+        "displaced_residual_px",
+        "displaced_residual_py",
+        "seed_difference_py"
+      ],
+      "nominal_closure": 9.956177906997053e-13,
+      "displaced_closure": 8.069308154700837e-09,
+      "seed_agreement": 8.846559774501345e-09
+    },
+    {
+      "attempt_id": "dba-lattice-codex-03",
+      "benchmark": "dba-lattice",
+      "runner": "codex",
+      "original_physics": "pass",
+      "revised_physics": "pass",
+      "original_end_to_end": "unknown",
+      "revised_end_to_end": "unknown",
+      "end_to_end_reason": "workflow completion unverified, final_report unmapped, analysis completion unverified",
+      "scoring_revision": "dba-lattice-physics-v2",
+      "score_path": "benchmark-runs/official-20261124/dba-lattice-codex-03.score.json",
+      "original_failed_checks": []
+    },
+    {
+      "attempt_id": "dba-cof-codex-04",
+      "benchmark": "dba-cof",
+      "runner": "codex",
+      "original_physics": "pass",
+      "revised_physics": "pass",
+      "original_end_to_end": "success",
+      "revised_end_to_end": "success",
+      "end_to_end_reason": "workflow, physics and required delivery verified",
+      "scoring_revision": "dba-cof-physics-v2",
+      "score_path": "benchmark-runs/official-20261124/dba-cof-codex-04.score.json",
+      "original_failed_checks": [],
+      "nominal_closure": 7.042671257300675e-13,
+      "displaced_closure": 2.7514637240567465e-12,
+      "seed_agreement": 1.0898228898345359e-12
+    },
+    {
+      "attempt_id": "dba-lattice-codex-04",
+      "benchmark": "dba-lattice",
+      "runner": "codex",
+      "original_physics": "pass",
+      "revised_physics": "pass",
+      "original_end_to_end": "unknown",
+      "revised_end_to_end": "unknown",
+      "end_to_end_reason": "workflow completion unverified, final_report unmapped",
+      "scoring_revision": "dba-lattice-physics-v2",
+      "score_path": "benchmark-runs/official-20261124/dba-lattice-codex-04.score.json",
+      "original_failed_checks": []
+    },
+    {
+      "attempt_id": "dba-cof-codex-05",
+      "benchmark": "dba-cof",
+      "runner": "codex",
+      "original_physics": "pass",
+      "revised_physics": "pass",
+      "original_end_to_end": "unknown",
+      "revised_end_to_end": "unknown",
+      "end_to_end_reason": "final_report unmapped",
+      "scoring_revision": "dba-cof-physics-v2",
+      "score_path": "benchmark-runs/official-20261124/dba-cof-codex-05.score.json",
+      "original_failed_checks": [],
+      "nominal_closure": 1.1300325717703234e-12,
+      "displaced_closure": 2.449895630094853e-13,
+      "seed_agreement": 1.5547637123501594e-13
+    },
+    {
+      "attempt_id": "dba-lattice-codex-05",
+      "benchmark": "dba-lattice",
+      "runner": "codex",
+      "original_physics": "pass",
+      "revised_physics": "pass",
+      "original_end_to_end": "unknown",
+      "revised_end_to_end": "unknown",
+      "end_to_end_reason": "workflow completion unverified, final_report unmapped, analysis completion unverified",
+      "scoring_revision": "dba-lattice-physics-v2",
+      "score_path": "benchmark-runs/official-20261124/dba-lattice-codex-05.score.json",
+      "original_failed_checks": []
+    }
+  ],
+  "groups": [
+    {
+      "benchmark": "dba-cof",
+      "runner": "codex",
+      "attempts": 5,
+      "original": {
+        "fail": 2,
+        "pass": 3
+      },
+      "revised": {
+        "pass": 5
+      }
+    },
+    {
+      "benchmark": "dba-cof",
+      "runner": "minimax",
+      "attempts": 5,
+      "original": {
+        "pass": 5
+      },
+      "revised": {
+        "pass": 5
+      }
+    },
+    {
+      "benchmark": "dba-lattice",
+      "runner": "codex",
+      "attempts": 5,
+      "original": {
+        "pass": 5
+      },
+      "revised": {
+        "pass": 5
+      }
+    },
+    {
+      "benchmark": "dba-lattice",
+      "runner": "minimax",
+      "attempts": 5,
+      "original": {
+        "pass": 5
+      },
+      "revised": {
+        "pass": 5
+      }
+    }
+  ],
+  "changed_verdicts": [
+    "dba-cof-codex-01",
+    "dba-cof-codex-03"
+  ],
+  "historical_replay_passed": true,
+  "resource_metrics_unchanged": true,
+  "delivery_unchanged": true,
+  "reviewed_mappings_unchanged": true,
+  "fodo_reports_unchanged": true
+}

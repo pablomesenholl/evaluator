@@ -205,6 +205,34 @@ class ResultsTests(unittest.TestCase):
         self.assertEqual(row.scoring_review_revision, "fodo-physics-v2")
         self.assertFalse(tables["checks"]["check"].str.contains("exit_size").any())
 
+    def test_dba_categories_keep_signed_details_without_extra_primary_categories(self):
+        cohort = self.cohort("official")
+        roster = json.loads(cohort.read_text())
+        roster["attempts"][0]["benchmark"] = "dba-lattice"
+        self.write(cohort, roster)
+        path = cohort.parent / "attempt.score.json"
+        score = json.loads(path.read_text())
+        score.update(benchmark="dba-lattice", scoring_revision="dba-lattice-physics-v2")
+        score["checks"] = [dict(check="opalx_full_tune_error", observed=.0005, reference=0,
+            unit="turns/turn", tolerance=.001, verdict="pass", complete_evidence=True,
+            measurements=[dict(check="y", observed=-.0005, reference=0, verdict="pass", unit="turns/turn",
+                               difference_from_reported_model=-.0004)])]
+        score["physics_diagnostics"] = [dict(check="periodic_horizontal_dispersion_error", observed=4.,
+            verdict="diagnostic", contributes_to_physics_success=False,
+            measurements=[dict(check="matched", observed=4., unit="m", verdict="diagnostic")])]
+        self.write(path, score)
+        tables, _ = collect([cohort])
+        row = tables["runs"].iloc[0]
+        self.assertEqual(row.primary_checks, 1)
+        self.assertEqual(row["physics__opalx_full_tune_error__y__observed"], -.0005)
+        self.assertTrue(row["physics__opalx_full_tune_error__complete_evidence"])
+        self.assertEqual(row["physics__opalx_full_tune_error__y__difference_from_reported_model"], -.0004)
+        self.assertEqual(row["diagnostic__periodic_horizontal_dispersion_error__matched__observed"], 4.)
+        details = tables["physics_measurements"]
+        self.assertEqual(len(details), 2)
+        self.assertEqual(set(details.scope), {"primary", "diagnostic"})
+        self.assertEqual(details.loc[details.scope == "primary", "observed_numeric"].iloc[0], -.0005)
+
 
 if __name__ == "__main__":
     unittest.main()

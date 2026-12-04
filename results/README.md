@@ -1,8 +1,8 @@
 # Benchmark results
 
-The dataset contains 40 scored executions: five per benchmark and runner. Physics
-failures and unknown end-to-end outcomes remain included; excluded infrastructure
-failures and unscored attempts are omitted. Each cohort's `report` field identifies
+The dataset contains 40 scored executions: five per benchmark and runner. The collector
+does not filter by physics or end-to-end verdict. Excluded infrastructure failures
+and unscored attempts are omitted. Each cohort's `report` field identifies
 the current score. The collector reads these reports without rescoring.
 
 ## Open the overview
@@ -20,7 +20,7 @@ Open **`results/data/benchmark-overview.xlsx`** in Excel. The **Overview** sheet
 contains one row per run, including physics checks, timing, tokens, simulation and
 repair counts, deliverables and provenance. Filter by runner or benchmark. Detailed
 metadata columns are grouped and initially hidden; expand them with Excel's `+`
-controls. Additional sheets show physics checks, input repairs and metric notes.
+controls. Additional sheets show physics checks, detailed DBA measurements, input repairs and metric notes.
 
 **`results/data/runs.csv`** contains the same complete dataframe. CSVs use UTF-8
 BOM; if Excel puts everything in one column, import with the comma delimiter.
@@ -36,6 +36,7 @@ Without `--excel`, only CSVs are written and any stale workbook is removed.
 | `runs` | Complete overview, with primary `physics__…`, supplemental `supplemental__…` and diagnostic `diagnostic__…` columns |
 | `codex`, `minimax` | Model-specific subsets with the same columns |
 | `checks` | Detailed primary and supplemental checks; relative errors are percentages |
+| `physics_measurements` | DBA per-plane, per-seed and per-lattice values, grouped by `category` and `scope` |
 | `physics_diagnostics` | Diagnostics that do not determine physics success |
 | `opalx_jobs` | Available per-job simulator wall times |
 | `delivery` | Required-deliverable statuses |
@@ -79,7 +80,9 @@ print(runs.groupby(["benchmark", "runner"]).agg(
   have reviewed counts: seven parser repairs and three additional layer-2 repairs,
   affecting seven runs. DBA additional repair counts remain unavailable.
 - Physics and end-to-end success are separate. FODO uses physics revision 2;
-  all 20 FODO runs pass both. DBA reporting ambiguities remain visible in reviews.
+  all 20 FODO runs pass both. DBA v2 has six primary categories per benchmark;
+  dispersion is diagnostic only. All 20 DBA runs pass physics, while reporting
+  ambiguities remain visible in end-to-end outcomes and reviews.
   Check coverage flags before comparing continuous errors from partial histories.
 
 [Scoring definitions](../docs/scoring.md) explain the physics criteria and
@@ -92,3 +95,17 @@ python3 results/rescore_fodo.py
 
 Use `--extract-analytical` with NumPy to reproduce the nine full-cell analytical
 exports too. These operations do not launch agents or simulations.
+
+To reproduce the DBA revisions after restoration (requires the published Git history):
+
+```bash
+python3 results/rescore_dba.py
+```
+
+DBA category aggregates use `physics__CATEGORY__observed`; detailed values use
+`physics__CATEGORY__MEASUREMENT__observed` in the same `runs` dataframe. The
+`physics_measurements` table and **Physics measurements** workbook sheet provide
+the corresponding long-form data. Signed full-tune differences have unit
+`turns/turn`, not percent. Numerical category maxima with `complete_evidence=false`
+are incomplete lower bounds, not accepted full measurements. See the
+[original/revised verdict comparison](evidence/dba/README.md).
