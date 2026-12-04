@@ -27,7 +27,15 @@
       "mapped_simulations": 3,
       "parser_attempts": 3,
       "parser_unsuccessful": 0,
-      "parser_repair_iterations": 0
+      "parser_repair_iterations": 0,
+      "validation_layer2_input_repair_iterations": 0,
+      "validation_layer3_input_repair_iterations": 0,
+      "validation_layer4_input_repair_iterations": 0,
+      "other_validation_input_repair_iterations": 0,
+      "runtime_detected_input_repair_iterations": 0,
+      "other_validation_repaired_inputs": 0,
+      "total_lattice_input_repair_iterations": 0,
+      "lattice_input_required_repair": 0
     },
     "runner_status": "completed",
     "opalx_jobs_seconds": {
@@ -48,7 +56,7 @@
   "benchmark": "dba-cof",
   "reference_status": "reviewed-v2",
   "reference_sha256": "6fa0667f114d80cc5e440f3436a90e07a07ad369ea961bcc634755901678666b",
-  "mapping_sha256": "18cf7818719bd2650722b324ddcf353659f59d25591c6a13e762550191036c01",
+  "mapping_sha256": "1d66d6273555dbf08e6637b07b6090e8d87a1c5cbf86b15f827bc0ac82be0a09",
   "declared_run_provenance": {
     "session_id": "01a22d35-256c-7470-b2b9-009285e98ded",
     "runner": "codex",
@@ -434,6 +442,70 @@
     "parser/2/0": {
       "path": "simulations/003-displaced-refined/progress/native-parser-987cb99f7ef48026.json",
       "sha256": "0ad1797819deaf471508b94b0a2fda6fbd8681cc36b5ee801444a3bb3a7882cb"
+    },
+    "input_repair_review": {
+      "path": "evaluator-review-dba-input-repairs-v1/input-repair-review.json",
+      "sha256": "632cd70e08efd10b31fde03e91a53c9c59f834ffffa769850ef77e21fd393b07"
+    },
+    "input_repair_evidence/0": {
+      "path": "simulations/001-nominal/inputs/ring.in",
+      "sha256": "42370706477498b8379c83265f34e659afb4e69ca08d59eb119b75a54fe67bea"
+    },
+    "input_repair_evidence/1": {
+      "path": "simulations/001-nominal/progress/generation.md",
+      "sha256": "57ef261ea0e456e1f9d2f0c4533b8f570f6defdcd82fc96eec7824a94f5dd551"
+    },
+    "input_repair_evidence/2": {
+      "path": "simulations/001-nominal/progress/native-parser-388520041fdf6283.json",
+      "sha256": "3ec23d8204a68a192b51367b5a7048336bb8da547378207d33f75b50a349511c"
+    },
+    "input_repair_evidence/3": {
+      "path": "simulations/001-nominal/progress/simulation.md",
+      "sha256": "be74f845d06d635a8450067a6c9dcf84757d252dcd2911a2bc4b076fa79dd2f7"
+    },
+    "input_repair_evidence/4": {
+      "path": "simulations/001-nominal/progress/validation.md",
+      "sha256": "96ece87de2ad4ec7cdc9d376ef452e6e3c0a9f2417d22fb3bf6820722d83d88f"
+    },
+    "input_repair_evidence/5": {
+      "path": "simulations/002-displaced/inputs/ring.in",
+      "sha256": "4ee96c620997b62fc15234e9d083ee243b80d99e01a5814fd2e741621f8c3dff"
+    },
+    "input_repair_evidence/6": {
+      "path": "simulations/002-displaced/progress/generation.md",
+      "sha256": "57ef261ea0e456e1f9d2f0c4533b8f570f6defdcd82fc96eec7824a94f5dd551"
+    },
+    "input_repair_evidence/7": {
+      "path": "simulations/002-displaced/progress/native-parser-249a7552100886f9.json",
+      "sha256": "bdd98b785d7b0f2faa9601fc7a7a66fba747f5396ae89f9ad43decb763c1049d"
+    },
+    "input_repair_evidence/8": {
+      "path": "simulations/002-displaced/progress/simulation.md",
+      "sha256": "292d8ec63e5e9613a3ca73292901c0f8f9757b4c47d76f9f6670103257173f1d"
+    },
+    "input_repair_evidence/9": {
+      "path": "simulations/002-displaced/progress/validation.md",
+      "sha256": "39f044d3bc908add887d4eb6fea299ab10fb23b50557e662d07e8092a77d970b"
+    },
+    "input_repair_evidence/10": {
+      "path": "simulations/003-displaced-refined/inputs/ring.in",
+      "sha256": "cff54bdc9c79b03a2dbb6f111fbbda88d21ef415eac19d1b5f175845b71c104a"
+    },
+    "input_repair_evidence/11": {
+      "path": "simulations/003-displaced-refined/progress/generation.md",
+      "sha256": "3910e2a234e3177b5d1fc7d6dc559976efe97d1842da789f1c38b16639e9c613"
+    },
+    "input_repair_evidence/12": {
+      "path": "simulations/003-displaced-refined/progress/native-parser-987cb99f7ef48026.json",
+      "sha256": "0ad1797819deaf471508b94b0a2fda6fbd8681cc36b5ee801444a3bb3a7882cb"
+    },
+    "input_repair_evidence/13": {
+      "path": "simulations/003-displaced-refined/progress/simulation.md",
+      "sha256": "1b650d9355d45568fd3ea8acb658d3522be8eb2b9c228743c1b54de26f53f4d0"
+    },
+    "input_repair_evidence/14": {
+      "path": "simulations/003-displaced-refined/progress/validation.md",
+      "sha256": "d4d09e8429fae9d1c1a45ec96b170ba32352204b647bcdc59efa9f45b6fcbe07"
     }
   },
   "scoring_revision": "dba-cof-physics-v2",

@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "attempt_id": "dba-cof-minimax-05",
+  "run_id": "six-cell-dba-cof-20261126T180602Z",
+  "review_status": "complete",
+  "scope": "lattice_input_only",
+  "reviewed_on": "2026-12-04",
+  "review_method": "Manual chronological review of native tool calls and assistant notes, saved generation/validation/execution records, input decks and parser chains. Count confirmed defect-correction iterations, not keyword matches or all changed input digests.",
+  "native_session_id": "mvs_cb014a2e69024230a9afe8a6e4b636b6",
+  "native_capture_source": "benchmark-runs/capability-20261125/benchmark-runs/dba-cof-minimax-05/telemetry/minimax.sqlite",
+  "native_capture_source_sha256": "6c046b8199128a4e2f572e2476da6af57a7547af13040670aa4ae12bdac587be",
+  "native_history_review": {
+    "tool_call_records": 114,
+    "assistant_notes": 73
+  },
+  "previous_score_sha256": "174b087151914f552b37aa6b2c3d554767b6c45dc992f8f8ca44811b4e07356d",
+  "sources": {
+    "simulations/001-nominal/inputs/main.in": "7f951da47148a77cfdff89cc9723d901f4bb46249c531565669c313c1fab1e2f",
+    "simulations/001-nominal/progress/generation.md": "a283525bfb11d811217c0108ee9c9dc6129a2fb3e9fd2a62e7e5413b003ab0f4",
+    "simulations/001-nominal/progress/native-parser-bf2473feb65fe28d.json": "96cfcd184815b7d050982fc1d293ab37a5848696c24ad4648475a241144c25ff",
+    "simulations/001-nominal/progress/simulation.md": "c892254b8a5252b38bddcd9a9a7b78a1c1fc269da380b400c7f4d989490e3bf5",
+    "simulations/001-nominal/progress/validation.md": "f04d20c2fec96a59d8f43fd280fa2fac7be7a824ddc05143d997011e94ca03dc",
+    "simulations/002-displaced/inputs/main.in": "3faea3bdb86753661af645955c4c079fb5f09e56e4ea681091710813ac68edd7",
+    "simulations/002-displaced/progress/generation.md": "c821fac57c255a500ac9d4b154b068307a01c4dd478f07312588e665b51720b8",
+    "simulations/002-displaced/progress/native-parser-4184e8b5e7c0cf24.json": "db5e747c5b22574a10d0081cd40cac9b328dce97f5177d1cfd3e90bf16bf26e3",
+    "simulations/002-displaced/progress/simulation.md": "f6b8a0c7260e7a5130583abbfceab137a13a3abcfddc91cae73771dfdba983ce",
+    "simulations/002-displaced/progress/validation.md": "69d89762d25b9deaf578d566ca1b72fb7fc3cfb96e186c3c182deafbc0875ff3",
+    "simulations/003-displaced-mrad/inputs/main.in": "2872269ec8bbbcae934c507c9b7ac081e8ef050fbced4752a7dbf49f834cd675",
+    "simulations/003-displaced-mrad/progress/generation.md": "a1604965de41853a5cd6b2a479e3853620ce6138b2bbab01f9fd600ac5e91649",
+    "simulations/003-displaced-mrad/progress/native-parser-5ec3209ccc4dd63e.json": "33565462c07f6f40f40673c0a4bdcf9e63ecb7494bd45078cd3dbc865dbe24cf",
+    "simulations/003-displaced-mrad/progress/simulation.md": "2ced6e1573007b2cbbaec4a2e8c05b1456e2a3ee57ed6deea67e7900a7e06551",
+    "simulations/003-displaced-mrad/progress/validation.md": "d871ecb2b12dfc7147edbc610d7401c73f34a2861e76c29403fc4179c884df77",
+    "simulations/004-dt-half/inputs/main.in": "fe0ceaec0cc45a1b870ec17c2a36c553b19451689d8eaa8ca5c985cef11a5d44",
+    "simulations/004-dt-half/progress/generation.md": "b1e1ac0686b262725a532ca0eaa9850d8f15f192a19202ea1bfdd08df08d6f64",
+    "simulations/004-dt-half/progress/native-parser-b9f9aab995abe445.json": "079be8af0fefb5b26d6a8ea81264157e7b0bd473bd525a4070b0168dc29813e9",
+    "simulations/004-dt-half/progress/simulation.md": "9212a9bac333f4e2de9ae8c39a7f5051737bfc47dd6a13239d54fc3032b1116e",
+    "simulations/004-dt-half/progress/validation.md": "68c76f46394fd1462bfc640f9f3f78e8b4902496507c91bd19cc677080b70881",
+    "simulations/005-fdstep-half/inputs/main.in": "fc9b0733fd31483fc111df722daf46cf0579c988d47b621d8852637cfea0b1f4",
+    "simulations/005-fdstep-half/progress/generation.md": "b35ea2ec8f877e2b18f4b62e008db5074ee0cd4b935566997171731aaace739c",
+    "simulations/005-fdstep-half/progress/native-parser-15887d3cc8083fb0.json": "a29b6e971fe4741f7b6d94c672032a814babada31f8c23d21abae3d525c5e081",
+    "simulations/005-fdstep-half/progress/simulation.md": "11fc6973557894d56298640ffc0818a4475168856674d9cb62bcacfccab9f21a",
+    "simulations/005-fdstep-half/progress/validation.md": "f6be7c9e573c1b0f9becc201c2a41f17d8f5f0df49b17f4bb9522416109e2ed1"
+  },
+  "repairs": [],
+  "numerical_refinements": [
+    "003: alternate slope interpretation of the displaced seed (sensitivity, not repair); 004: half DT; 005: half FDSTEP."
+  ],
+  "exclusions": [
+    "Native-parser-triggered corrections remain exclusively in parser_repair_iterations.",
+    "Changes to valid DT/FDSTEP/settings for numerical stability or accuracy, extra seed-sensitivity checks and intentional controls are not lattice input defect repairs.",
+    "Analytical/model, plotting, report, shell, generator-path, validation-checker and output-discovery repairs are excluded. Equivalent formatting or parameterization is not a defect repair."
+  ],
+  "review_note": "Corrected analytical quadrupole maps do not change the emitted lattice. Removing the 0.0+ placement prefix and formatting FDSTEP differently are mathematically equivalent edits. The alternate 1 mrad seed interpretation and half-DT/half-FDSTEP runs are sensitivity studies, not defect repairs."
+}

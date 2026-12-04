@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "attempt_id": "dba-lattice-minimax-04",
+  "run_id": "dba-tune-match-20261126T203737Z",
+  "review_status": "complete",
+  "scope": "lattice_input_only",
+  "reviewed_on": "2026-12-04",
+  "review_method": "Manual chronological review of native tool calls and assistant notes, saved generation/validation/execution records, input decks and parser chains. Count confirmed defect-correction iterations, not keyword matches or all changed input digests.",
+  "native_session_id": "mvs_5a2eeea0f0f14f38937ba9c4b8f6e37b",
+  "native_capture_source": "benchmark-runs/capability-20261125/benchmark-runs/dba-lattice-minimax-04/telemetry/minimax.sqlite",
+  "native_capture_source_sha256": "8dd2783f8c59345a146e9d58b44d5ab483359a31f965fd61558dd0bffbdd49d7",
+  "native_history_review": {
+    "tool_call_records": 208,
+    "assistant_notes": 105
+  },
+  "previous_score_sha256": "9bf7f4c8f1a6af4041c9c101e9eae17b8080e8ff543a6523033a56f3528a58aa",
+  "sources": {
+    "simulations/001-matched-cof/inputs/dba-cof.in": "c988a42d62598b4570316bebc794515235cd2cf21213f7221bb7f579bdef6dfc",
+    "simulations/001-matched-cof/progress/generation.md": "2adc93556dfc393a9c3917a361d4ab57bdabe53a9cb5b89aa80a095ef84e51b7",
+    "simulations/001-matched-cof/progress/native-parser-5d77d8c4344b1ff3.json": "ed54bbe7409bb8bee2a7dcb6140825b438aedd4edc05b4fb155235b1b6c6aa69",
+    "simulations/001-matched-cof/progress/simulation.md": "4bc9d3cddd6907a325167488fd95fb18b50de21df9e4538f1db19fd20fb69add",
+    "simulations/001-matched-cof/progress/validation.md": "165e468a7f0172ce080847d7e66278b08df452b7446ba29268f0494fac2d1f7f",
+    "simulations/002-dt-convergence/inputs/dba-cof.in": "06d32b7c7ba784a93f0f0a731c2baf3d5d8cc1da5e4a795fb13fa9eec11940d9",
+    "simulations/002-dt-convergence/progress/generation.md": "9106d9557921849149df909730a092548e24b7fe7fe24e7ae1ec91ad13f9280f",
+    "simulations/002-dt-convergence/progress/native-parser-258b1bcb0e8957dc.json": "d089be4e22a3f4ddb2264d670b4853281392cd495a30ac7ca23ffa935cec0f66",
+    "simulations/002-dt-convergence/progress/simulation.md": "ebddd1e58426af8d29b8537f3fcb150db7909071f8bb24da44e55a180815099c",
+    "simulations/002-dt-convergence/progress/validation.md": "d1ae587ac756b663a213106568f367688d80be953437b41e07ec542345904e04"
+  },
+  "repairs": [],
+  "numerical_refinements": [
+    "002: matched COF with varied DT/FDSTEP."
+  ],
+  "exclusions": [
+    "Native-parser-triggered corrections remain exclusively in parser_repair_iterations.",
+    "Changes to valid DT/FDSTEP/settings for numerical stability or accuracy, extra seed-sensitivity checks and intentional controls are not lattice input defect repairs.",
+    "Analytical/model, plotting, report, shell, generator-path, validation-checker and output-discovery repairs are excluded. Equivalent formatting or parameterization is not a defect repair."
+  ],
+  "review_note": "Analytical Twiss/dispersion and COF comparison coordinate conversions were corrected without changing the lattice input. Generator parameterization and restoration of the 1e-5 literal preserve numerical values. One DT/FDSTEP variant is a numerical study."
+}

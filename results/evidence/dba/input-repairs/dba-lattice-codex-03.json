@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "attempt_id": "dba-lattice-codex-03",
+  "run_id": "dba-tune-match-20261130T144915Z",
+  "review_status": "complete",
+  "scope": "lattice_input_only",
+  "reviewed_on": "2026-12-04",
+  "review_method": "Manual chronological review of native tool calls and assistant notes, saved generation/validation/execution records, input decks and parser chains. Count confirmed defect-correction iterations, not keyword matches or all changed input digests.",
+  "native_session_id": "01a22ced-a0e6-7081-bb91-50b2f38790b3",
+  "native_capture_source": "benchmark-runs/official-20261124/benchmark-runs/dba-lattice-codex-03/telemetry/codex.jsonl",
+  "native_capture_source_sha256": "f36ab7025360296a24a917487fa724b9aa54feefa316e7b971fdb10ba5fc2c7d",
+  "native_history_review": {
+    "tool_call_records": 30,
+    "assistant_notes": 5
+  },
+  "previous_score_sha256": "f446fb2ccdb8ebfd8c16391881bde452ef2b51e2631d5f6eb56ea4f58624333e",
+  "sources": {
+    "simulations/001-matched/inputs/matched.in": "524d52b4a810b7638f0158c5ad4fd2aaaa284cf63b1d960aa5bad71f9b3d4e97",
+    "simulations/001-matched/progress/generation.md": "c4ab33b17e334ed912a74a32604405789ede370baae6c710d126bb564577bad1",
+    "simulations/001-matched/progress/native-parser-a059883524d60477.json": "d482bdb3f472bb1a7c843218fdfacb51ef2a3746a5abf8d13eecd90cfa642904",
+    "simulations/001-matched/progress/validation.md": "b2d4d363dc607795150ce0f6953ea8073cdcef1771921a83cf885db4d656dce4",
+    "simulations/002-matched/inputs/matched.in": "963c6ecf7ab2d6d7404e4bd5609b3da2e119518685c59ff6083e9946eb2555fd",
+    "simulations/002-matched/progress/generation.md": "1e623198222ee57c3fca62bd29b84d01d1f002792eaffdfad18acccd0e539c9b",
+    "simulations/002-matched/progress/native-parser-cec29ec4b324255d.json": "4f734af329d328a124cef155f0ccd8f304591bfff688328983561ed033636b83",
+    "simulations/002-matched/progress/simulation.md": "ca6c54f821c150b812f20be3ebcd8cccb71ac09fddd120ee4b92e52b02939ea3",
+    "simulations/002-matched/progress/validation.md": "a267997ed32f48d76f9421741e0a8b1e2a3fcb38adebe3eff74fd22f71d5df0b"
+  },
+  "repairs": [
+    {
+      "id": "bend-placement-sign",
+      "kind": "lattice_input_change",
+      "layer": 2,
+      "detected_at": "validation",
+      "parser_repair_already_counted": false,
+      "input_lineage": "001-matched -> 002-matched",
+      "affected_inputs": [
+        "simulations/001-matched/inputs/matched.in",
+        "simulations/002-matched/inputs/matched.in"
+      ],
+      "before_digest": "d85f42d2e3aeecd47ee3744adbdac9cb1f203f54cf1c9ccd91bc89173beb0662",
+      "after_digest": "33c6a73263cebbd50291e04afbfc053fe370c774f07b58353e9a0588b9d8ec8a",
+      "digest_basis": "native_parser_input_bundle",
+      "finding": "Structural validation found that bend displacement in global X had the opposite sign, breaking entrance/exit continuity.",
+      "correction": "Regenerate the same matched lattice with corrected global X bend displacements.",
+      "evidence": [
+        "simulations/001-matched/progress/native-parser-a059883524d60477.json",
+        "simulations/002-matched/progress/native-parser-cec29ec4b324255d.json",
+        "simulations/001-matched/progress/validation.md",
+        "simulations/002-matched/progress/validation.md"
+      ]
+    }
+  ],
+  "numerical_refinements": [],
+  "exclusions": [
+    "Native-parser-triggered corrections remain exclusively in parser_repair_iterations.",
+    "Changes to valid DT/FDSTEP/settings for numerical stability or accuracy, extra seed-sensitivity checks and intentional controls are not lattice input defect repairs.",
+    "Analytical/model, plotting, report, shell, generator-path, validation-checker and output-discovery repairs are excluded. Equivalent formatting or parameterization is not a defect repair."
+  ],
+  "review_note": "One geometry input repair after structural validation: reverse the erroneous global X bend displacement. Layers 2/3/4 flag the same defect, counted once at the first detecting layer (2). Parser-output JSON extraction fixes are not input repairs."
+}

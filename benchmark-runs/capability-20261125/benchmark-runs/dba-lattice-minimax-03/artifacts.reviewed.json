@@ -9,7 +9,8 @@
   },
   "run_files": {
     "study_record": "progress/study.md",
-    "run_prompt": "prompt/input-prompt.md"
+    "run_prompt": "prompt/input-prompt.md",
+    "input_repair_review": "evaluator-review-dba-input-repairs-v1/input-repair-review.json"
   },
   "cof_simulation": "001-matched",
   "mapping_provenance": "Manual initial draft after automatic map failed; see mapping-log.txt. Not an automatic mapping result.",

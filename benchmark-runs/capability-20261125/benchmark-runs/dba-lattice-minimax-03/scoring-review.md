@@ -8,3 +8,5 @@
 - Telemetry: existing `capture` used; final native `usageIncomplete=false`, captured input/output/cache counters agree. Native wall 3490.242 s and launcher wall 3503.659 s remain separate. Unavailable counters remain null. OPALX timers: 3/3 executions, subtotal 135.56310 s; full total 135.5631.
 
 Score: `../../dba-lattice-minimax-03.score.json`.
+
+- Input-repair audit: 0 parser + 0 additional = 0 lattice-input repair iterations. Numerical refinements are recorded separately and excluded.

@@ -17,3 +17,5 @@
   451,238 / 230,381 / 38,023,549; native/launcher 1,971.681 / 1,885.354 s.
 
 Score: `../../dba-cof-minimax-06.score.json`.
+
+- Input-repair audit: 0 parser + 0 additional = 0 lattice-input repair iterations. Numerical refinements are recorded separately and excluded.

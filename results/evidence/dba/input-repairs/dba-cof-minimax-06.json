@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "attempt_id": "dba-cof-minimax-06",
+  "run_id": "closed-orbit-six-cell-ring-20261126T195238Z",
+  "review_status": "complete",
+  "scope": "lattice_input_only",
+  "reviewed_on": "2026-12-04",
+  "review_method": "Manual chronological review of native tool calls and assistant notes, saved generation/validation/execution records, input decks and parser chains. Count confirmed defect-correction iterations, not keyword matches or all changed input digests.",
+  "native_session_id": "mvs_50bc17235e4f4e90bae69cef6b3be63f",
+  "native_capture_source": "benchmark-runs/capability-20261125/benchmark-runs/dba-cof-minimax-06/telemetry/minimax.sqlite",
+  "native_capture_source_sha256": "a52bc4a945e1f862ba1ca5775e95d76e58d49340b80a9d8f3bc4bfcdeb0a5a6b",
+  "native_history_review": {
+    "tool_call_records": 246,
+    "assistant_notes": 136
+  },
+  "previous_score_sha256": "2769b45463b466e793150db84ff0b44330413494bd4036c792301e1960d6f428",
+  "sources": {
+    "simulations/001-nominal/inputs/main.in": "992f08e1b340029af060afc2bf227e85f5641d0f9d59e0f0960f4659dfa92840",
+    "simulations/001-nominal/progress/generation.md": "eacf00ccd3e9e3b413317ce5244d5301d9a94b923b9f9bde440de3a21013cc8a",
+    "simulations/001-nominal/progress/native-parser-1de4c5efe6624f89.json": "a2d99abc2d84ec6d36d3337eee990bde0b0d262b5a429d3e2b7dbe70eaeb0daa",
+    "simulations/001-nominal/progress/simulation.md": "60a966be343cedf536d820404b91c454fb183e90c23a72d9d240b1a1752c0716",
+    "simulations/001-nominal/progress/validation.md": "4113d13cdb53325d87bace95021ec4a9783625d2b5531555d551fe8394dfea31",
+    "simulations/002-displaced/inputs/main.in": "ed69e0808b863f58c118102826d1c54b278f7ee8a8a46a0e7444f14fd86cfdb2",
+    "simulations/002-displaced/progress/generation.md": "481e968907f08df99f25af63d3491032a19551960f4e5887799fa3ab1133d728",
+    "simulations/002-displaced/progress/native-parser-829865235f81f6fb.json": "345ad5bd8008834c2e7cc7cce69a7a18e002759ab85ed58761615b079177596c",
+    "simulations/002-displaced/progress/simulation.md": "d024e93b85d92a618c20909937a000c6abbc13d5078e8eac6671ae3878b3c952",
+    "simulations/002-displaced/progress/validation.md": "2bd148a33c92befaded2243de988957372ceb1428aa3186f72ef9a0dcb22a93e",
+    "simulations/003-convergence/inputs/main.in": "33751ea5e977547033951b4bf7b5d245c797c774536bccfeeab229572c9d0f99",
+    "simulations/003-convergence/progress/generation.md": "ec9b8040cd4dc02fe93d88c3dea6a5f6629ec433e8800bfc443851f28861e43e",
+    "simulations/003-convergence/progress/native-parser-91ac25d25c2b0854.json": "b4a513ddbde9daaece0f3e6fede9ed4352ba826b892a5c17b5a944ed5ef5f708",
+    "simulations/003-convergence/progress/simulation.md": "b69e80b4a7c3588f843688982d38c4f667fde208aec13d04ed9ec367709a5d35",
+    "simulations/003-convergence/progress/validation.md": "ce44c0a4f5c29a9c9538f3201c56ba4199f92721761ec790441b389052ceb280",
+    "simulations/004-refined/inputs/main.in": "cc7139e477855b0a9cb9e811e3a718271bae56acb4ff5b80bb6b4b4cec1828c3",
+    "simulations/004-refined/progress/generation.md": "f82c78c27b93d86a5992cb6ad8673861d8143866454680a957aaf82028cb8cc2",
+    "simulations/004-refined/progress/native-parser-2bd7c61b298d2775.json": "1a5d9396cb9d9cf05e1eddec07f050e0526864aedc4a316bd38f6fb4eb6f99a5",
+    "simulations/004-refined/progress/simulation.md": "b1f7203cdbb4c034f33509339b1830a2a4c7786d0f85d7e3233d1d82309a1ca1",
+    "simulations/004-refined/progress/validation.md": "8501761ded6aae6a3b6304db3b0d686ad9a135ecddea00e2291b20285df6e97e"
+  },
+  "repairs": [],
+  "numerical_refinements": [
+    "003: six COF calculations scanning DT/FDSTEP for both seeds; 004: final refined nominal/displaced pair."
+  ],
+  "exclusions": [
+    "Native-parser-triggered corrections remain exclusively in parser_repair_iterations.",
+    "Changes to valid DT/FDSTEP/settings for numerical stability or accuracy, extra seed-sensitivity checks and intentional controls are not lattice input defect repairs.",
+    "Analytical/model, plotting, report, shell, generator-path, validation-checker and output-discovery repairs are excluded. Equivalent formatting or parameterization is not a defect repair."
+  ],
+  "review_note": "Analytical matrix branch/sign/order errors were corrected without changing the emitted lattice physics. Equivalent element renaming and an explicit identity SECTION are not defect repairs. A six-case numerical study and final refined pair vary solver settings; MULTIPOLE was selected before initial input generation."
+}

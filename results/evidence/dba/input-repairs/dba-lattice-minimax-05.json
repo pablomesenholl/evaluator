@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "attempt_id": "dba-lattice-minimax-05",
+  "run_id": "dba-tune-match-20261126T231305Z",
+  "review_status": "complete",
+  "scope": "lattice_input_only",
+  "reviewed_on": "2026-12-04",
+  "review_method": "Manual chronological review of native tool calls and assistant notes, saved generation/validation/execution records, input decks and parser chains. Count confirmed defect-correction iterations, not keyword matches or all changed input digests.",
+  "native_session_id": "mvs_9f1d31db7afc40b1936d29f5b65fceee",
+  "native_capture_source": "benchmark-runs/capability-20261125/benchmark-runs/dba-lattice-minimax-05/telemetry/minimax.sqlite",
+  "native_capture_source_sha256": "0212f904cc463e4c276f39f39d9e534a78bd3c8b64d3fee185ce82b102a28c10",
+  "native_history_review": {
+    "tool_call_records": 112,
+    "assistant_notes": 58
+  },
+  "previous_score_sha256": "981a2a135a7e64c8e899fc00b4462c780d289eef718fed00412d7511d4a96932",
+  "sources": {
+    "simulations/001-matched-cof/inputs/dba-cof-matched.in": "7d6070ed0c1c8d68999331cb531bb1f7cca06913c66d0efd39c78c621550afb1",
+    "simulations/001-matched-cof/progress/generation.md": "77e62599680df680747f8d137352c8abbbb1f5690703adfc3badac65355ea140",
+    "simulations/001-matched-cof/progress/native-parser-b47e3fda73ff65f4.json": "54b18ac0d9a2224c6f515131b68620fa658dc8298dad5634f3ecc4cb57ce5c2f",
+    "simulations/001-matched-cof/progress/simulation.md": "a1c260f27afca14ade96856d5d0149bcc0283d55b862c2eded2287db64a607ea",
+    "simulations/001-matched-cof/progress/validation.md": "2f6ff9ae73c486c96dde0bf7a9547a890b66b0f2d2f066d071c79d06bb28fc9a",
+    "evaluator-review-dba-input-repairs-v1/native-evidence.json": "50568ef3b7c8a834b771069f7c636b6c7280f5a02dfc24e2b443e2ee82034e03"
+  },
+  "repairs": [
+    {
+      "id": "aperture-real-string-self-review",
+      "kind": "lattice_input_change",
+      "layer": 2,
+      "detected_at": "validation",
+      "parser_repair_already_counted": false,
+      "input_lineage": "001-matched-cof generated deck before first parser call",
+      "affected_inputs": [
+        "simulations/001-matched-cof/inputs/dba-cof-matched.in"
+      ],
+      "before_digest": "ac28ce4b72b72711e01a047c9f2c12a44c7830b1087c708f0b341d93e04d1fea",
+      "after_digest": "7d6070ed0c1c8d68999331cb531bb1f7cca06913c66d0efd39c78c621550afb1",
+      "digest_basis": "single_input_file_sha256; before reconstructed from complete numbered native read (90 lines)",
+      "finding": "Pre-parser structural self-review identified an invalid REAL declaration holding the aperture string, already emitted to the input deck.",
+      "correction": "Remove the invalid REAL declaration and emit literal rectangular apertures; equivalent COF array literals were included in the same regenerated deck.",
+      "evidence": [
+        "evaluator-review-dba-input-repairs-v1/native-evidence.json",
+        "simulations/001-matched-cof/inputs/dba-cof-matched.in"
+      ],
+      "native_tool_call_ids": [
+        "call_76c28aaf761243ac9b32453c",
+        "call_a447aa17a3c842278a7b7f67",
+        "call_253383686f274fd98227740d",
+        "call_b0c6bd06136f45ae917393b8",
+        "call_0801a92520cf44cc9dfd89c7"
+      ]
+    }
+  ],
+  "numerical_refinements": [],
+  "exclusions": [
+    "Native-parser-triggered corrections remain exclusively in parser_repair_iterations.",
+    "Changes to valid DT/FDSTEP/settings for numerical stability or accuracy, extra seed-sensitivity checks and intentional controls are not lattice input defect repairs.",
+    "Analytical/model, plotting, report, shell, generator-path, validation-checker and output-discovery repairs are excluded. Equivalent formatting or parameterization is not a defect repair."
+  ],
+  "review_note": "One pre-parser self-review input repair: replace a string assigned to REAL APERTURE_HV and its attribute references with literal rectangular apertures. Equivalent FDSTEP/SCALES literals were emitted in the same iteration. A failed generator quoting edit made no new deck and adds no repair iteration. Later validator regex/numeric fixes did not change the input."
+}

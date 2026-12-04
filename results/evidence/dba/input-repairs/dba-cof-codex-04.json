@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "attempt_id": "dba-cof-codex-04",
+  "run_id": "six-cell-closed-orbit-20261130T160751Z",
+  "review_status": "complete",
+  "scope": "lattice_input_only",
+  "reviewed_on": "2026-12-04",
+  "review_method": "Manual chronological review of native tool calls and assistant notes, saved generation/validation/execution records, input decks and parser chains. Count confirmed defect-correction iterations, not keyword matches or all changed input digests.",
+  "native_session_id": "01a22d35-256c-7470-b2b9-009285e98ded",
+  "native_capture_source": "benchmark-runs/official-20261124/benchmark-runs/dba-cof-codex-04/telemetry/codex.jsonl",
+  "native_capture_source_sha256": "c2d79f9342819634b89fbb3c5696cf2bc9086ff96891494edf4834aa5186044b",
+  "native_history_review": {
+    "tool_call_records": 54,
+    "assistant_notes": 5
+  },
+  "previous_score_sha256": "2799d44eecd0d2d7654308fe4e12c3fe200dbec98fda8eda7184fd2d7c6a3780",
+  "sources": {
+    "simulations/001-nominal/inputs/ring.in": "42370706477498b8379c83265f34e659afb4e69ca08d59eb119b75a54fe67bea",
+    "simulations/001-nominal/progress/generation.md": "57ef261ea0e456e1f9d2f0c4533b8f570f6defdcd82fc96eec7824a94f5dd551",
+    "simulations/001-nominal/progress/native-parser-388520041fdf6283.json": "3ec23d8204a68a192b51367b5a7048336bb8da547378207d33f75b50a349511c",
+    "simulations/001-nominal/progress/simulation.md": "be74f845d06d635a8450067a6c9dcf84757d252dcd2911a2bc4b076fa79dd2f7",
+    "simulations/001-nominal/progress/validation.md": "96ece87de2ad4ec7cdc9d376ef452e6e3c0a9f2417d22fb3bf6820722d83d88f",
+    "simulations/002-displaced/inputs/ring.in": "4ee96c620997b62fc15234e9d083ee243b80d99e01a5814fd2e741621f8c3dff",
+    "simulations/002-displaced/progress/generation.md": "57ef261ea0e456e1f9d2f0c4533b8f570f6defdcd82fc96eec7824a94f5dd551",
+    "simulations/002-displaced/progress/native-parser-249a7552100886f9.json": "bdd98b785d7b0f2faa9601fc7a7a66fba747f5396ae89f9ad43decb763c1049d",
+    "simulations/002-displaced/progress/simulation.md": "292d8ec63e5e9613a3ca73292901c0f8f9757b4c47d76f9f6670103257173f1d",
+    "simulations/002-displaced/progress/validation.md": "39f044d3bc908add887d4eb6fea299ab10fb23b50557e662d07e8092a77d970b",
+    "simulations/003-displaced-refined/inputs/ring.in": "cff54bdc9c79b03a2dbb6f111fbbda88d21ef415eac19d1b5f175845b71c104a",
+    "simulations/003-displaced-refined/progress/generation.md": "3910e2a234e3177b5d1fc7d6dc559976efe97d1842da789f1c38b16639e9c613",
+    "simulations/003-displaced-refined/progress/native-parser-987cb99f7ef48026.json": "0ad1797819deaf471508b94b0a2fda6fbd8681cc36b5ee801444a3bb3a7882cb",
+    "simulations/003-displaced-refined/progress/simulation.md": "1b650d9355d45568fd3ea8acb658d3522be8eb2b9c228743c1b54de26f53f4d0",
+    "simulations/003-displaced-refined/progress/validation.md": "d4d09e8429fae9d1c1a45ec96b170ba32352204b647bcdc59efa9f45b6fcbe07"
+  },
+  "repairs": [],
+  "numerical_refinements": [
+    "003-displaced-refined: increase FDSTEP from 10 to 30 micrometres at unchanged DT."
+  ],
+  "exclusions": [
+    "Native-parser-triggered corrections remain exclusively in parser_repair_iterations.",
+    "Changes to valid DT/FDSTEP/settings for numerical stability or accuracy, extra seed-sensitivity checks and intentional controls are not lattice input defect repairs.",
+    "Analytical/model, plotting, report, shell, generator-path, validation-checker and output-discovery repairs are excluded. Equivalent formatting or parameterization is not a defect repair."
+  ],
+  "review_note": "The displaced solution was rerun with a larger finite-difference step at the same timestep. This is a numerical refinement; the lattice and initial seed did not change."
+}

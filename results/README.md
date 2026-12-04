@@ -78,7 +78,9 @@ print(runs.groupby(["benchmark", "runner"]).agg(
 - Total lattice-input repairs = parser repairs + other validation-layer repairs.
   Runtime-detected repairs are a subset, not an extra summand. All 20 FODO runs
   have reviewed counts: seven parser repairs and three additional layer-2 repairs,
-  affecting seven runs. DBA additional repair counts remain unavailable.
+  affecting seven runs. All 20 DBA runs are also reviewed: one parser repair and
+  three additional layer-2 repairs, affecting four runs. Numerical refinements
+  remain separate; see the [DBA repair audit](evidence/dba/input-repairs/README.md).
 - Physics and end-to-end success are separate. FODO uses physics revision 2;
   all 20 FODO runs pass both. DBA v2 has six primary categories per benchmark;
   dispersion is diagnostic only. All 20 DBA runs pass physics, while reporting

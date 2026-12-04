@@ -20,3 +20,5 @@
 - **Qualitative:** report correctly separates fixed-point convergence from stability.
 
 Score: `../../dba-cof-minimax-03.score.json`.
+
+- Input-repair audit: 1 parser + 0 additional = 1 lattice-input repair iterations. Numerical refinements are recorded separately and excluded.

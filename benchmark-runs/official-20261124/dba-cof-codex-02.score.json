@@ -27,7 +27,15 @@
       "mapped_simulations": 6,
       "parser_attempts": 6,
       "parser_unsuccessful": 0,
-      "parser_repair_iterations": 0
+      "parser_repair_iterations": 0,
+      "validation_layer2_input_repair_iterations": 0,
+      "validation_layer3_input_repair_iterations": 0,
+      "validation_layer4_input_repair_iterations": 0,
+      "other_validation_input_repair_iterations": 0,
+      "runtime_detected_input_repair_iterations": 0,
+      "other_validation_repaired_inputs": 0,
+      "total_lattice_input_repair_iterations": 0,
+      "lattice_input_required_repair": 0
     },
     "runner_status": "completed",
     "opalx_jobs_seconds": {
@@ -51,7 +59,7 @@
   "benchmark": "dba-cof",
   "reference_status": "reviewed-v2",
   "reference_sha256": "6fa0667f114d80cc5e440f3436a90e07a07ad369ea961bcc634755901678666b",
-  "mapping_sha256": "1e415cb91e64c48afb829482f937cb6125a424aa477d5d71dfbcf1063e17f4f2",
+  "mapping_sha256": "f91c3c4971d78bb6f5b1bcf4b9ee04e44dc49e3cde35b67de59323e4adff5306",
   "declared_run_provenance": {
     "session_id": "01a227a3-19a7-7d73-9391-02ef00f27270",
     "runner": "codex",
@@ -461,6 +469,130 @@
     "parser/5/0": {
       "path": "simulations/006-nominal-step-check/progress/native-parser-f3e96c94dcde6748.json",
       "sha256": "789eddb884e00d407c0f00eefe2e66b2a340a834efe8bf0b17be3a6adf6ab9d4"
+    },
+    "input_repair_review": {
+      "path": "evaluator-review-dba-input-repairs-v1/input-repair-review.json",
+      "sha256": "45ab7a4083bf2c44943f3d254c9b7b3f794b2779a3cf25e7edc6c2d638b1fd7e"
+    },
+    "input_repair_evidence/0": {
+      "path": "simulations/001-nominal/inputs/ring.in",
+      "sha256": "b86eecc27d733433ed671b1b77dbed6091d71399b9070281c5fef7e83f9e51b2"
+    },
+    "input_repair_evidence/1": {
+      "path": "simulations/001-nominal/progress/generation.md",
+      "sha256": "ab24aff4cd640dfd6a13f8f0d7faf7e508922235cb961b9392f71a977ce138b9"
+    },
+    "input_repair_evidence/2": {
+      "path": "simulations/001-nominal/progress/native-parser-d4eb82c9b6b46fad.json",
+      "sha256": "48be88da7b3cfe5d0bf5d9de75a44e970170e140e999f6536d1ec1e1ac3dbda9"
+    },
+    "input_repair_evidence/3": {
+      "path": "simulations/001-nominal/progress/simulation.md",
+      "sha256": "ff8647812d7969da7dd1ead2e2315fe6c67725aa3bb4506d0361f19cd4dbfe44"
+    },
+    "input_repair_evidence/4": {
+      "path": "simulations/001-nominal/progress/validation.md",
+      "sha256": "d880c5daed063e2723dfd8e92d469af4c061e370bfaac22f4ad6203868c3296b"
+    },
+    "input_repair_evidence/5": {
+      "path": "simulations/002-displaced/inputs/ring.in",
+      "sha256": "bc140e9b1a78b54d5236403322ff268d6dbaafe49180c76b477d42008df4ef7d"
+    },
+    "input_repair_evidence/6": {
+      "path": "simulations/002-displaced/progress/generation.md",
+      "sha256": "271ea4b295dfa19daf3825f3f8ca951266a2de70e1e44ace128aec7e58ada9d2"
+    },
+    "input_repair_evidence/7": {
+      "path": "simulations/002-displaced/progress/native-parser-00c171647ca3242d.json",
+      "sha256": "63f1f2920505fe4466c87eb596bd6c37132a396b85ba76d760b0629083f792a2"
+    },
+    "input_repair_evidence/8": {
+      "path": "simulations/002-displaced/progress/simulation.md",
+      "sha256": "8f42f067e3278e932b635f851061aceda3399a673dafea3318773a47876e00ac"
+    },
+    "input_repair_evidence/9": {
+      "path": "simulations/002-displaced/progress/validation.md",
+      "sha256": "3a344f25e554134e80b9d5dc0f739e8e21aa2fa03c772469671f2cae94c807e3"
+    },
+    "input_repair_evidence/10": {
+      "path": "simulations/003-nominal-refined/inputs/ring.in",
+      "sha256": "45418061fcea906da8e9aaffbefb29ac994ec3fd950a0f1af37a5386b07f6fec"
+    },
+    "input_repair_evidence/11": {
+      "path": "simulations/003-nominal-refined/progress/generation.md",
+      "sha256": "6340bce636a23e7d22a9bac652c0bfbacb6b8a74ce27b432c2ae511f3160bb6e"
+    },
+    "input_repair_evidence/12": {
+      "path": "simulations/003-nominal-refined/progress/native-parser-25e9658f5a326cfe.json",
+      "sha256": "a789d39c4dde7903871d9b47950f1e2a41de41dff1b1842642c2bf376d1f11e5"
+    },
+    "input_repair_evidence/13": {
+      "path": "simulations/003-nominal-refined/progress/simulation.md",
+      "sha256": "a06423400b1e15b1024df1586722f8bf935f3e5b8e773a5bde143876dff4273a"
+    },
+    "input_repair_evidence/14": {
+      "path": "simulations/003-nominal-refined/progress/validation.md",
+      "sha256": "70af20f094bc8f7f368bac919692288920fdaf2bc0a41c3ece562c1eadffaaac"
+    },
+    "input_repair_evidence/15": {
+      "path": "simulations/004-displaced-refined/inputs/ring.in",
+      "sha256": "80a036af267154cd2b25380adc6c34d287dd17cb742894865fd654158fbbce9c"
+    },
+    "input_repair_evidence/16": {
+      "path": "simulations/004-displaced-refined/progress/generation.md",
+      "sha256": "8d339b6ce36fa54776c1255120b9c29076c344dd07df041079596dd48c077512"
+    },
+    "input_repair_evidence/17": {
+      "path": "simulations/004-displaced-refined/progress/native-parser-9f330a908a42b4ca.json",
+      "sha256": "fe621838b289cee8578371777d325dbb5fb3ff289da6c66a23839707422c127b"
+    },
+    "input_repair_evidence/18": {
+      "path": "simulations/004-displaced-refined/progress/simulation.md",
+      "sha256": "6eee0d7c39b7e6a9ba0c3d205118d74eaffcf971dff11a847b3671573946ab8b"
+    },
+    "input_repair_evidence/19": {
+      "path": "simulations/004-displaced-refined/progress/validation.md",
+      "sha256": "f151ccaeeca975515426455e03bc9099448286cea60057d603da9528cfb75469"
+    },
+    "input_repair_evidence/20": {
+      "path": "simulations/005-nominal-step-check/inputs/ring.in",
+      "sha256": "bc9c5a92eff68ab53aeedeb9605d633f60755146b426b855f085c4ed1718baf4"
+    },
+    "input_repair_evidence/21": {
+      "path": "simulations/005-nominal-step-check/progress/generation.md",
+      "sha256": "538a694397ed3ce153f5df6f3c54f7badb5256c24b9351b7bcdf7228449be96c"
+    },
+    "input_repair_evidence/22": {
+      "path": "simulations/005-nominal-step-check/progress/native-parser-785ba10b0f3dfaca.json",
+      "sha256": "0ac1aea716ce63b51088391ff4003940862a0e9e191a5c3995e66e0bd6c25a48"
+    },
+    "input_repair_evidence/23": {
+      "path": "simulations/005-nominal-step-check/progress/simulation.md",
+      "sha256": "33957aaa7e330e711413490bc15a929d22d3c12861782fbc3b2cd2bd79dccca0"
+    },
+    "input_repair_evidence/24": {
+      "path": "simulations/005-nominal-step-check/progress/validation.md",
+      "sha256": "6ec3585f88e93940613abf0b3aec6f5084e5e5f1450240e052d840a6898a7576"
+    },
+    "input_repair_evidence/25": {
+      "path": "simulations/006-nominal-step-check/inputs/ring.in",
+      "sha256": "22e694a9668a05236eae9894a163230f4f54eddd9213c19868e5ec7f43213c51"
+    },
+    "input_repair_evidence/26": {
+      "path": "simulations/006-nominal-step-check/progress/generation.md",
+      "sha256": "f111d6ecc298474dcbdcde4cd74af8eabc89245a8fc012a057e4d567de83e9ac"
+    },
+    "input_repair_evidence/27": {
+      "path": "simulations/006-nominal-step-check/progress/native-parser-f3e96c94dcde6748.json",
+      "sha256": "789eddb884e00d407c0f00eefe2e66b2a340a834efe8bf0b17be3a6adf6ab9d4"
+    },
+    "input_repair_evidence/28": {
+      "path": "simulations/006-nominal-step-check/progress/simulation.md",
+      "sha256": "81baf011ea788705ca128f99ab6941610093d4466b27bba8e8cb32aa760e169b"
+    },
+    "input_repair_evidence/29": {
+      "path": "simulations/006-nominal-step-check/progress/validation.md",
+      "sha256": "8344776b8b27917af68457cb4870a17d809cb3e54eba14dd1f842699b6cd2d8e"
     }
   },
   "scoring_revision": "dba-cof-physics-v2",

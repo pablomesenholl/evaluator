@@ -15,3 +15,5 @@
   native/launcher times 2,216.689 / 2,161.083 s. No launcher retries.
 
 Score: `../../dba-cof-minimax-05.score.json`.
+
+- Input-repair audit: 0 parser + 0 additional = 0 lattice-input repair iterations. Numerical refinements are recorded separately and excluded.

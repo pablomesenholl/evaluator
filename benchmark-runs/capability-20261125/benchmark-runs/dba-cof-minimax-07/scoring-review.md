@@ -16,3 +16,5 @@
   oriented fractional tunes and discloses the lack of a numerical-parameter scan.
 
 Score: `../../dba-cof-minimax-07.score.json`.
+
+- Input-repair audit: 0 parser + 0 additional = 0 lattice-input repair iterations. No numerical refinement study observed. Two filename-only reruns are excluded from both categories.

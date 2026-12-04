@@ -13,7 +13,8 @@
   },
   "run_files": {
     "study_record": "progress/study.md",
-    "run_prompt": "evaluator-review/input-prompt.md"
+    "run_prompt": "evaluator-review/input-prompt.md",
+    "input_repair_review": "evaluator-review-dba-input-repairs-v1/input-repair-review.json"
   },
   "cof_simulation": "002-matched",
   "opalx_jobs": [

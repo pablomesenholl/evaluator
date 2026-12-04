@@ -27,7 +27,15 @@
       "mapped_simulations": 5,
       "parser_attempts": 5,
       "parser_unsuccessful": 0,
-      "parser_repair_iterations": 0
+      "parser_repair_iterations": 0,
+      "validation_layer2_input_repair_iterations": 0,
+      "validation_layer3_input_repair_iterations": 0,
+      "validation_layer4_input_repair_iterations": 0,
+      "other_validation_input_repair_iterations": 0,
+      "runtime_detected_input_repair_iterations": 0,
+      "other_validation_repaired_inputs": 0,
+      "total_lattice_input_repair_iterations": 0,
+      "lattice_input_required_repair": 0
     },
     "runner_status": null,
     "opalx_jobs_seconds": {
@@ -50,7 +58,7 @@
   "benchmark": "dba-cof",
   "reference_status": "reviewed-v2",
   "reference_sha256": "6fa0667f114d80cc5e440f3436a90e07a07ad369ea961bcc634755901678666b",
-  "mapping_sha256": "695c48c26666d2a720cde58ed496f0838ab2dc6192ebc362ec1e90c5b497c4ef",
+  "mapping_sha256": "8f683f9a8a4533fbe1b3dd0cc57a85d1254a76efb9c0713e839abaddeb07f43b",
   "declared_run_provenance": {
     "session_id": "mvs_cb014a2e69024230a9afe8a6e4b636b6",
     "runner": "minimax",
@@ -450,6 +458,110 @@
     "parser/4/0": {
       "path": "simulations/005-fdstep-half/progress/native-parser-15887d3cc8083fb0.json",
       "sha256": "a29b6e971fe4741f7b6d94c672032a814babada31f8c23d21abae3d525c5e081"
+    },
+    "input_repair_review": {
+      "path": "evaluator-review-dba-input-repairs-v1/input-repair-review.json",
+      "sha256": "815ca602d6861aa5bfc67583e9575cc9384bdd91a3a835f1122b9ce33d4115d0"
+    },
+    "input_repair_evidence/0": {
+      "path": "simulations/001-nominal/inputs/main.in",
+      "sha256": "7f951da47148a77cfdff89cc9723d901f4bb46249c531565669c313c1fab1e2f"
+    },
+    "input_repair_evidence/1": {
+      "path": "simulations/001-nominal/progress/generation.md",
+      "sha256": "a283525bfb11d811217c0108ee9c9dc6129a2fb3e9fd2a62e7e5413b003ab0f4"
+    },
+    "input_repair_evidence/2": {
+      "path": "simulations/001-nominal/progress/native-parser-bf2473feb65fe28d.json",
+      "sha256": "96cfcd184815b7d050982fc1d293ab37a5848696c24ad4648475a241144c25ff"
+    },
+    "input_repair_evidence/3": {
+      "path": "simulations/001-nominal/progress/simulation.md",
+      "sha256": "c892254b8a5252b38bddcd9a9a7b78a1c1fc269da380b400c7f4d989490e3bf5"
+    },
+    "input_repair_evidence/4": {
+      "path": "simulations/001-nominal/progress/validation.md",
+      "sha256": "f04d20c2fec96a59d8f43fd280fa2fac7be7a824ddc05143d997011e94ca03dc"
+    },
+    "input_repair_evidence/5": {
+      "path": "simulations/002-displaced/inputs/main.in",
+      "sha256": "3faea3bdb86753661af645955c4c079fb5f09e56e4ea681091710813ac68edd7"
+    },
+    "input_repair_evidence/6": {
+      "path": "simulations/002-displaced/progress/generation.md",
+      "sha256": "c821fac57c255a500ac9d4b154b068307a01c4dd478f07312588e665b51720b8"
+    },
+    "input_repair_evidence/7": {
+      "path": "simulations/002-displaced/progress/native-parser-4184e8b5e7c0cf24.json",
+      "sha256": "db5e747c5b22574a10d0081cd40cac9b328dce97f5177d1cfd3e90bf16bf26e3"
+    },
+    "input_repair_evidence/8": {
+      "path": "simulations/002-displaced/progress/simulation.md",
+      "sha256": "f6b8a0c7260e7a5130583abbfceab137a13a3abcfddc91cae73771dfdba983ce"
+    },
+    "input_repair_evidence/9": {
+      "path": "simulations/002-displaced/progress/validation.md",
+      "sha256": "69d89762d25b9deaf578d566ca1b72fb7fc3cfb96e186c3c182deafbc0875ff3"
+    },
+    "input_repair_evidence/10": {
+      "path": "simulations/003-displaced-mrad/inputs/main.in",
+      "sha256": "2872269ec8bbbcae934c507c9b7ac081e8ef050fbced4752a7dbf49f834cd675"
+    },
+    "input_repair_evidence/11": {
+      "path": "simulations/003-displaced-mrad/progress/generation.md",
+      "sha256": "a1604965de41853a5cd6b2a479e3853620ce6138b2bbab01f9fd600ac5e91649"
+    },
+    "input_repair_evidence/12": {
+      "path": "simulations/003-displaced-mrad/progress/native-parser-5ec3209ccc4dd63e.json",
+      "sha256": "33565462c07f6f40f40673c0a4bdcf9e63ecb7494bd45078cd3dbc865dbe24cf"
+    },
+    "input_repair_evidence/13": {
+      "path": "simulations/003-displaced-mrad/progress/simulation.md",
+      "sha256": "2ced6e1573007b2cbbaec4a2e8c05b1456e2a3ee57ed6deea67e7900a7e06551"
+    },
+    "input_repair_evidence/14": {
+      "path": "simulations/003-displaced-mrad/progress/validation.md",
+      "sha256": "d871ecb2b12dfc7147edbc610d7401c73f34a2861e76c29403fc4179c884df77"
+    },
+    "input_repair_evidence/15": {
+      "path": "simulations/004-dt-half/inputs/main.in",
+      "sha256": "fe0ceaec0cc45a1b870ec17c2a36c553b19451689d8eaa8ca5c985cef11a5d44"
+    },
+    "input_repair_evidence/16": {
+      "path": "simulations/004-dt-half/progress/generation.md",
+      "sha256": "b1e1ac0686b262725a532ca0eaa9850d8f15f192a19202ea1bfdd08df08d6f64"
+    },
+    "input_repair_evidence/17": {
+      "path": "simulations/004-dt-half/progress/native-parser-b9f9aab995abe445.json",
+      "sha256": "079be8af0fefb5b26d6a8ea81264157e7b0bd473bd525a4070b0168dc29813e9"
+    },
+    "input_repair_evidence/18": {
+      "path": "simulations/004-dt-half/progress/simulation.md",
+      "sha256": "9212a9bac333f4e2de9ae8c39a7f5051737bfc47dd6a13239d54fc3032b1116e"
+    },
+    "input_repair_evidence/19": {
+      "path": "simulations/004-dt-half/progress/validation.md",
+      "sha256": "68c76f46394fd1462bfc640f9f3f78e8b4902496507c91bd19cc677080b70881"
+    },
+    "input_repair_evidence/20": {
+      "path": "simulations/005-fdstep-half/inputs/main.in",
+      "sha256": "fc9b0733fd31483fc111df722daf46cf0579c988d47b621d8852637cfea0b1f4"
+    },
+    "input_repair_evidence/21": {
+      "path": "simulations/005-fdstep-half/progress/generation.md",
+      "sha256": "b35ea2ec8f877e2b18f4b62e008db5074ee0cd4b935566997171731aaace739c"
+    },
+    "input_repair_evidence/22": {
+      "path": "simulations/005-fdstep-half/progress/native-parser-15887d3cc8083fb0.json",
+      "sha256": "a29b6e971fe4741f7b6d94c672032a814babada31f8c23d21abae3d525c5e081"
+    },
+    "input_repair_evidence/23": {
+      "path": "simulations/005-fdstep-half/progress/simulation.md",
+      "sha256": "11fc6973557894d56298640ffc0818a4475168856674d9cb62bcacfccab9f21a"
+    },
+    "input_repair_evidence/24": {
+      "path": "simulations/005-fdstep-half/progress/validation.md",
+      "sha256": "f6be7c9e573c1b0f9becc201c2a41f17d8f5f0df49b17f4bb9522416109e2ed1"
     }
   },
   "scoring_revision": "dba-cof-physics-v2",

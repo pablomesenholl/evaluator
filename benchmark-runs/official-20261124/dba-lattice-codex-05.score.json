@@ -27,7 +27,15 @@
       "mapped_simulations": 1,
       "parser_attempts": 1,
       "parser_unsuccessful": 0,
-      "parser_repair_iterations": 0
+      "parser_repair_iterations": 0,
+      "validation_layer2_input_repair_iterations": 0,
+      "validation_layer3_input_repair_iterations": 0,
+      "validation_layer4_input_repair_iterations": 0,
+      "other_validation_input_repair_iterations": 0,
+      "runtime_detected_input_repair_iterations": 0,
+      "other_validation_repaired_inputs": 0,
+      "total_lattice_input_repair_iterations": 0,
+      "lattice_input_required_repair": 0
     },
     "runner_status": "completed",
     "opalx_jobs_seconds": {
@@ -46,7 +54,7 @@
   "benchmark": "dba-lattice",
   "reference_status": "reviewed-v2",
   "reference_sha256": "389ffe308188c2fd1acba90db71c5e5609384967c6556076cfc7e7beba48272f",
-  "mapping_sha256": "c3f98ba886bd56b84e4e01d9ca77e18116fd36b26d40561134fd9f2f8f20f9c7",
+  "mapping_sha256": "25734d91958c4b0714469f4f95276ed1cd31dba432884fabd6cf9924a2dfae55",
   "declared_run_provenance": {
     "session_id": "01a22ec9-8436-7c72-a993-fa1a7998c19e",
     "runner": "codex",
@@ -559,6 +567,30 @@
     "parser/0/0": {
       "path": "simulations/001-matched/progress/native-parser-b46b2ae5c03ec882.json",
       "sha256": "6c54d095a4f1ae4a2bf3dbfdf06509f0275e0eb3360d561bd332e5c49b08c8f7"
+    },
+    "input_repair_review": {
+      "path": "evaluator-review-dba-input-repairs-v1/input-repair-review.json",
+      "sha256": "6c391b2ef4f4cfabd65f48420d2fb6db007498a9e8fe7ff5cc07b175a83da70f"
+    },
+    "input_repair_evidence/0": {
+      "path": "simulations/001-matched/inputs/matched.in",
+      "sha256": "dad5990dcaf1a47e15211316bdb287ff4398491728eb04c3aa812f352c03647b"
+    },
+    "input_repair_evidence/1": {
+      "path": "simulations/001-matched/progress/generation.md",
+      "sha256": "5f1115a1ab4baa700baeb85ca9d3238b13d46812d821d8b0810da6471d886c78"
+    },
+    "input_repair_evidence/2": {
+      "path": "simulations/001-matched/progress/native-parser-b46b2ae5c03ec882.json",
+      "sha256": "6c54d095a4f1ae4a2bf3dbfdf06509f0275e0eb3360d561bd332e5c49b08c8f7"
+    },
+    "input_repair_evidence/3": {
+      "path": "simulations/001-matched/progress/simulation.md",
+      "sha256": "8c72965e988669fddf828f5cba69ed659b845e6ee3e8aae3966039e32022f940"
+    },
+    "input_repair_evidence/4": {
+      "path": "simulations/001-matched/progress/validation.md",
+      "sha256": "bc2a3485b02ac00f1827ecddc8d53573393272cfc5b34036cada96aa9d9d1f73"
     }
   },
   "scoring_revision": "dba-lattice-physics-v2",

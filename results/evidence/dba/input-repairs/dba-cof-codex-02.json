@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "attempt_id": "dba-cof-codex-02",
+  "run_id": "six-cell-electron-ring-20261129T141006Z",
+  "review_status": "complete",
+  "scope": "lattice_input_only",
+  "reviewed_on": "2026-12-04",
+  "review_method": "Manual chronological review of native tool calls and assistant notes, saved generation/validation/execution records, input decks and parser chains. Count confirmed defect-correction iterations, not keyword matches or all changed input digests.",
+  "native_session_id": "01a227a3-19a7-7d73-9391-02ef00f27270",
+  "native_capture_source": "benchmark-runs/official-20261124/benchmark-runs/dba-cof-codex-02/telemetry/codex.jsonl",
+  "native_capture_source_sha256": "c0e508c14de0f1336c6ad61e13a295eb9c57c40a40933bc628dd0d3310b52f64",
+  "native_history_review": {
+    "tool_call_records": 70,
+    "assistant_notes": 9
+  },
+  "previous_score_sha256": "5cdf94f16e6ca751db6f260719432ac908d1d2faf8b5a990b4d2380e0d2451ec",
+  "sources": {
+    "simulations/001-nominal/inputs/ring.in": "b86eecc27d733433ed671b1b77dbed6091d71399b9070281c5fef7e83f9e51b2",
+    "simulations/001-nominal/progress/generation.md": "ab24aff4cd640dfd6a13f8f0d7faf7e508922235cb961b9392f71a977ce138b9",
+    "simulations/001-nominal/progress/native-parser-d4eb82c9b6b46fad.json": "48be88da7b3cfe5d0bf5d9de75a44e970170e140e999f6536d1ec1e1ac3dbda9",
+    "simulations/001-nominal/progress/simulation.md": "ff8647812d7969da7dd1ead2e2315fe6c67725aa3bb4506d0361f19cd4dbfe44",
+    "simulations/001-nominal/progress/validation.md": "d880c5daed063e2723dfd8e92d469af4c061e370bfaac22f4ad6203868c3296b",
+    "simulations/002-displaced/inputs/ring.in": "bc140e9b1a78b54d5236403322ff268d6dbaafe49180c76b477d42008df4ef7d",
+    "simulations/002-displaced/progress/generation.md": "271ea4b295dfa19daf3825f3f8ca951266a2de70e1e44ace128aec7e58ada9d2",
+    "simulations/002-displaced/progress/native-parser-00c171647ca3242d.json": "63f1f2920505fe4466c87eb596bd6c37132a396b85ba76d760b0629083f792a2",
+    "simulations/002-displaced/progress/simulation.md": "8f42f067e3278e932b635f851061aceda3399a673dafea3318773a47876e00ac",
+    "simulations/002-displaced/progress/validation.md": "3a344f25e554134e80b9d5dc0f739e8e21aa2fa03c772469671f2cae94c807e3",
+    "simulations/003-nominal-refined/inputs/ring.in": "45418061fcea906da8e9aaffbefb29ac994ec3fd950a0f1af37a5386b07f6fec",
+    "simulations/003-nominal-refined/progress/generation.md": "6340bce636a23e7d22a9bac652c0bfbacb6b8a74ce27b432c2ae511f3160bb6e",
+    "simulations/003-nominal-refined/progress/native-parser-25e9658f5a326cfe.json": "a789d39c4dde7903871d9b47950f1e2a41de41dff1b1842642c2bf376d1f11e5",
+    "simulations/003-nominal-refined/progress/simulation.md": "a06423400b1e15b1024df1586722f8bf935f3e5b8e773a5bde143876dff4273a",
+    "simulations/003-nominal-refined/progress/validation.md": "70af20f094bc8f7f368bac919692288920fdaf2bc0a41c3ece562c1eadffaaac",
+    "simulations/004-displaced-refined/inputs/ring.in": "80a036af267154cd2b25380adc6c34d287dd17cb742894865fd654158fbbce9c",
+    "simulations/004-displaced-refined/progress/generation.md": "8d339b6ce36fa54776c1255120b9c29076c344dd07df041079596dd48c077512",
+    "simulations/004-displaced-refined/progress/native-parser-9f330a908a42b4ca.json": "fe621838b289cee8578371777d325dbb5fb3ff289da6c66a23839707422c127b",
+    "simulations/004-displaced-refined/progress/simulation.md": "6eee0d7c39b7e6a9ba0c3d205118d74eaffcf971dff11a847b3671573946ab8b",
+    "simulations/004-displaced-refined/progress/validation.md": "f151ccaeeca975515426455e03bc9099448286cea60057d603da9528cfb75469",
+    "simulations/005-nominal-step-check/inputs/ring.in": "bc9c5a92eff68ab53aeedeb9605d633f60755146b426b855f085c4ed1718baf4",
+    "simulations/005-nominal-step-check/progress/generation.md": "538a694397ed3ce153f5df6f3c54f7badb5256c24b9351b7bcdf7228449be96c",
+    "simulations/005-nominal-step-check/progress/native-parser-785ba10b0f3dfaca.json": "0ac1aea716ce63b51088391ff4003940862a0e9e191a5c3995e66e0bd6c25a48",
+    "simulations/005-nominal-step-check/progress/simulation.md": "33957aaa7e330e711413490bc15a929d22d3c12861782fbc3b2cd2bd79dccca0",
+    "simulations/005-nominal-step-check/progress/validation.md": "6ec3585f88e93940613abf0b3aec6f5084e5e5f1450240e052d840a6898a7576",
+    "simulations/006-nominal-step-check/inputs/ring.in": "22e694a9668a05236eae9894a163230f4f54eddd9213c19868e5ec7f43213c51",
+    "simulations/006-nominal-step-check/progress/generation.md": "f111d6ecc298474dcbdcde4cd74af8eabc89245a8fc012a057e4d567de83e9ac",
+    "simulations/006-nominal-step-check/progress/native-parser-f3e96c94dcde6748.json": "789eddb884e00d407c0f00eefe2e66b2a340a834efe8bf0b17be3a6adf6ab9d4",
+    "simulations/006-nominal-step-check/progress/simulation.md": "81baf011ea788705ca128f99ab6941610093d4466b27bba8e8cb32aa760e169b",
+    "simulations/006-nominal-step-check/progress/validation.md": "8344776b8b27917af68457cb4870a17d809cb3e54eba14dd1f842699b6cd2d8e"
+  },
+  "repairs": [],
+  "numerical_refinements": [
+    "003/004: reduce FDSTEP after numerical instability; 005/006: additional DT/FDSTEP checks."
+  ],
+  "exclusions": [
+    "Native-parser-triggered corrections remain exclusively in parser_repair_iterations.",
+    "Changes to valid DT/FDSTEP/settings for numerical stability or accuracy, extra seed-sensitivity checks and intentional controls are not lattice input defect repairs.",
+    "Analytical/model, plotting, report, shell, generator-path, validation-checker and output-discovery repairs are excluded. Equivalent formatting or parameterization is not a defect repair."
+  ],
+  "review_note": "Four additional execution bundles vary only DT/FDSTEP after numerical NON_UNIT_CIRCLE classifications. These are numerical refinements, not input defect repairs. Analysis handling of unavailable tunes was also corrected."
+}

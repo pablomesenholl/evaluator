@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "attempt_id": "dba-cof-codex-03",
+  "run_id": "six-cell-electron-ring-20261130T144315Z",
+  "review_status": "complete",
+  "scope": "lattice_input_only",
+  "reviewed_on": "2026-12-04",
+  "review_method": "Manual chronological review of native tool calls and assistant notes, saved generation/validation/execution records, input decks and parser chains. Count confirmed defect-correction iterations, not keyword matches or all changed input digests.",
+  "native_session_id": "01a22ce7-f331-7e51-bb7c-1db5821d9c49",
+  "native_capture_source": "benchmark-runs/official-20261124/benchmark-runs/dba-cof-codex-03/telemetry/codex.jsonl",
+  "native_capture_source_sha256": "a305d12eb311a4745dbd2ddae7144feb8f6e289e6c2d0badb7f4a87ef24d6c4f",
+  "native_history_review": {
+    "tool_call_records": 21,
+    "assistant_notes": 4
+  },
+  "previous_score_sha256": "aa0c0e46a06c45fba8821ee296a337ec66d4cda1af67e80861bdbe22955ed6de",
+  "sources": {
+    "simulations/001-nominal/inputs/main.in": "eafd0f8763416a1a6b172d0c10b52078fc1f39b86afc8bb72c2612d7ab2542b2",
+    "simulations/001-nominal/progress/generation.md": "30c8840af7418de716b0ca3a65e290a6ccddd4b8de95b2aa89a6c2d9cebd2587",
+    "simulations/001-nominal/progress/native-parser-20935a9388f92528.json": "877c699e50090db85f995cec051ac0b51c64f158bb35e230034941a5d0fcf691",
+    "simulations/001-nominal/progress/simulation.md": "80e8c9369eba9ef6fd6895725f6449bb185d18c3e25d922786ef8c5039082fc7",
+    "simulations/001-nominal/progress/validation.md": "17f9166944d924d8daec16441a1d7bffb86b81c5223e383071bd94ae53a4f1c0",
+    "simulations/002-displaced/inputs/main.in": "c02d5c5993f3ded11860392af075dd6514e2600441e89299fcf2bd9eb9f228a1",
+    "simulations/002-displaced/progress/generation.md": "a7bf6a43843908251e1331998b153421c0e6f1255e4d6a28dbb9b99183808390",
+    "simulations/002-displaced/progress/native-parser-c4790934d034fd04.json": "8e1d2de27d9bb5e104ff122b4be555cca907ddd77f3996d1ccdb1fb66d01145c",
+    "simulations/002-displaced/progress/simulation.md": "d30a9823a6d00c745e63b5641dc9df369bb469043dcb3db8c2aaa5b6a67732ad",
+    "simulations/002-displaced/progress/validation.md": "7e8f9b4615f4f49a29383c4fc535fe03fd8978b8dfb2b0a18633bd968d2a58ce"
+  },
+  "repairs": [],
+  "numerical_refinements": [],
+  "exclusions": [
+    "Native-parser-triggered corrections remain exclusively in parser_repair_iterations.",
+    "Changes to valid DT/FDSTEP/settings for numerical stability or accuracy, extra seed-sensitivity checks and intentional controls are not lattice input defect repairs.",
+    "Analytical/model, plotting, report, shell, generator-path, validation-checker and output-discovery repairs are excluded. Equivalent formatting or parameterization is not a defect repair."
+  ],
+  "review_note": "Both requested seed inputs passed first native validation. The later change in evaluator closure convention is not an agent input repair."
+}

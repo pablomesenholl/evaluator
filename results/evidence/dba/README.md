@@ -26,8 +26,8 @@ are dominated by positions near 8.07 nm, safely below the prescribed limit.
 
 These benchmark runs did not determine the threshold. The
 [independent validation](../../../baselines/dba-physics-v2/README.md) uses six
-electron and two proton calibration cases. Workflow, completion policy, delivery,
-resource metrics, reviewed mappings and raw results are unchanged. End-to-end
+electron and two proton calibration cases. Completion policy, delivery,
+resource metrics and raw results are unchanged. End-to-end
 outcomes only change where the revised physics verdict removes a failure.
 All ten lattice runs still have unknown end-to-end outcomes; passing physics does
 not resolve their reporting or workflow evidence gaps.
@@ -43,9 +43,13 @@ python3 results/collect.py --excel
 
 The rescorer needs a Git checkout containing commit
 `2c0e52e272596a25b730ce7f635bf56563c73792`. `sources.json` pins the original
-reports at that commit and the unchanged reviewed mappings. Every historical
+reports and mappings at that commit, plus the current reviewed mappings. These
+extend the original mappings only with a source-hashed input-repair review;
+all scientific evidence roles are preserved. Every historical
 physics/telemetry/delivery/outcome is replayed before writing current scores;
-resource metrics and delivery must remain identical. FODO reports are checked
+resource metrics and delivery must remain identical. The only added workflow
+metrics are the eight existing reviewed input-repair counts; see the
+[20-run audit](input-repairs/README.md). FODO reports are checked
 for byte-for-byte preservation. No model calls or simulations are made.
 
 `comparison.json` records all 20 comparisons and original failed checks.

@@ -32,6 +32,68 @@ class Evidence:
 
 
 class ReferenceBaselineTests(unittest.TestCase):
+    def test_all_twenty_dba_runs_have_reviewed_input_repairs_separate_from_refinements(self):
+        from evaluator.metrics import INPUT_REPAIR_FIELDS
+        directory = ROOT / 'results/evidence/dba'
+        manifest = load(directory / 'sources.json')
+        self.assertEqual(manifest['input_repair_review_revision'], 'dba-input-repairs-v1')
+        expected = {'dba-cof-minimax-03': (1, 0), 'dba-lattice-codex-03': (0, 1),
+                    'dba-lattice-minimax-05': (0, 1), 'dba-lattice-minimax-06': (0, 1)}
+        self.assertEqual(len(manifest['attempts']), 20)
+        for item in manifest['attempts']:
+            ident = item['id']
+            review_path = directory / 'input-repairs' / (ident + '.json')
+            review = load(review_path)
+            report = load(ROOT / item['score'])
+            values = report['metrics']['values']
+            parser, extra = expected.get(ident, (0, 0))
+            self.assertEqual(review['attempt_id'], ident)
+            self.assertEqual(review['review_status'], 'complete')
+            self.assertEqual(review['scope'], 'lattice_input_only')
+            self.assertTrue(review['sources'])
+            self.assertTrue(review['native_session_id'])
+            self.assertRegex(review['native_capture_source_sha256'], r'^[a-f0-9]{64}$')
+            self.assertGreater(review['native_history_review']['tool_call_records'], 0)
+            self.assertEqual(len(review['repairs']), extra)
+            self.assertEqual(values['parser_repair_iterations'], parser)
+            self.assertEqual(values['total_lattice_input_repair_iterations'], parser + extra)
+            self.assertEqual(values['lattice_input_required_repair'], int(parser + extra > 0))
+            self.assertEqual(values['validation_layer2_input_repair_iterations'], extra)
+            for layer in (3, 4):
+                self.assertEqual(values[f'validation_layer{layer}_input_repair_iterations'], 0)
+            self.assertEqual(values['runtime_detected_input_repair_iterations'],
+                             int(ident == 'dba-lattice-minimax-06'))
+            self.assertTrue(all(type(values.get(k)) is int for k in INPUT_REPAIR_FIELDS))
+            self.assertEqual(report['sources']['input_repair_review']['sha256'],
+                             hashlib.sha256(review_path.read_bytes()).hexdigest())
+            # A numerical study is explicitly reviewed even when no input repair occurred.
+            if ident in ('dba-cof-codex-02', 'dba-cof-minimax-06', 'dba-cof-minimax-08'):
+                self.assertTrue(review['numerical_refinements'])
+                self.assertEqual(parser + extra, 0)
+            for event in review['repairs']:
+                self.assertEqual(event['kind'], 'lattice_input_change')
+                self.assertFalse(event['parser_repair_already_counted'])
+                self.assertNotEqual(event['before_digest'], event['after_digest'])
+                self.assertTrue(set(event['evidence']) <= review['sources'].keys())
+                self.assertTrue(set(event['affected_inputs']) <= review['sources'].keys())
+
+    def test_dba_pre_parser_repair_preserves_overwritten_input_evidence(self):
+        import re
+        directory = ROOT / 'results/evidence/dba/input-repairs'
+        ident = 'dba-lattice-minimax-05'
+        review = load(directory / (ident + '.json'))
+        excerpt_path = directory / 'excerpts' / (ident + '.json')
+        excerpt = load(excerpt_path)
+        self.assertEqual(review['sources']['evaluator-review-dba-input-repairs-v1/native-evidence.json'],
+                         hashlib.sha256(excerpt_path.read_bytes()).hexdigest())
+        original = excerpt['records'][1]['result']
+        lines = re.findall(r'^\s*(\d+)→(.*)$', original, re.M)
+        self.assertEqual([int(i) for i, line in lines], list(range(1, 91)))
+        deck = '\n'.join(line for i, line in lines) + '\n'
+        self.assertIn('REAL APERTURE_HV = "RECTANGLE(1.0,0.2)";', deck)
+        self.assertEqual(review['repairs'][0]['before_digest'], hashlib.sha256(deck.encode()).hexdigest())
+        self.assertEqual(review['repairs'][0]['detected_at'], 'validation')
+
     def test_all_twenty_fodo_runs_have_reviewed_other_layer_input_repair_metrics(self):
         from evaluator.metrics import INPUT_REPAIR_FIELDS
         directory = ROOT / 'results/evidence/fodo/input-repairs'

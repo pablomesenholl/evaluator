@@ -277,9 +277,17 @@ add that subset again. Two findings fixed together are one repair iteration.
 All 20 FODO runs have explicit reviewed metrics, with three additional layer-2
 iterations (precise MiniMax-04: one; vague MiniMax-04: two). Layers 3 and 4 have
 reviewed zeros. Existing seven parser repairs plus these three total ten input
-repairs across seven FODO runs. Missing, incomplete or invalid reviews remain
-unavailable rather than being replaced by zero. DBA has not been audited for these
-additional metrics, so its cells remain blank.
+repairs across seven FODO runs. All 20 DBA runs have also been reviewed against
+native histories and saved generation/validation/execution records. They contain
+one parser repair (COF MiniMax-03) and three additional layer-2 corrections:
+lattice Codex-03's bend placement, lattice MiniMax-05's invalid aperture REAL
+declaration caught in pre-parser self-review, and lattice MiniMax-06's quoted
+aperture variables rejected at runtime. Each correction is one iteration; the
+runtime event is a subset. Layers 3 and 4 have reviewed zeros. The
+[DBA audit](../results/evidence/dba/input-repairs/README.md) records exclusions,
+including numerical studies, equivalent formatting and output-discovery reruns.
+Missing, incomplete or invalid reviews remain unavailable rather than being
+replaced by zero.
 
 ## End-to-end outcome
 

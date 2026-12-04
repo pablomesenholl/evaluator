@@ -10,7 +10,8 @@
     "comparison": "evaluator-review/comparison.json",
     "nominal_orbit": "evaluator-review/nominal_orbit.json",
     "displaced_orbit": "evaluator-review/displaced_orbit.json",
-    "run_prompt": "evaluator-review/input-prompt.md"
+    "run_prompt": "evaluator-review/input-prompt.md",
+    "input_repair_review": "evaluator-review-dba-input-repairs-v1/input-repair-review.json"
   },
   "mapping_origin": "Manual draft after automatic mapping rejected export schema; see mapping-error.txt.",
   "dba_cases": {

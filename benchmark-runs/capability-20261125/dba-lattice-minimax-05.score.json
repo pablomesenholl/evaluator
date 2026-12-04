@@ -27,7 +27,15 @@
       "mapped_simulations": 1,
       "parser_attempts": 1,
       "parser_unsuccessful": 0,
-      "parser_repair_iterations": 0
+      "parser_repair_iterations": 0,
+      "validation_layer2_input_repair_iterations": 1,
+      "validation_layer3_input_repair_iterations": 0,
+      "validation_layer4_input_repair_iterations": 0,
+      "other_validation_input_repair_iterations": 1,
+      "runtime_detected_input_repair_iterations": 0,
+      "other_validation_repaired_inputs": 1,
+      "total_lattice_input_repair_iterations": 1,
+      "lattice_input_required_repair": 1
     },
     "runner_status": null,
     "opalx_jobs_seconds": {
@@ -46,7 +54,7 @@
   "benchmark": "dba-lattice",
   "reference_status": "reviewed-v2",
   "reference_sha256": "389ffe308188c2fd1acba90db71c5e5609384967c6556076cfc7e7beba48272f",
-  "mapping_sha256": "28e59b623071e133c8b9cb8e1710dae3963e6c29340eb94710dd511856a6fce2",
+  "mapping_sha256": "5b112a1a6b55b68fbf5612aa158a390a87038f2364cddd7746bf1b7b7bdaf86d",
   "declared_run_provenance": {
     "session_id": "mvs_9f1d31db7afc40b1936d29f5b65fceee",
     "runner": "minimax",
@@ -563,6 +571,34 @@
     "parser/0/0": {
       "path": "simulations/001-matched-cof/progress/native-parser-b47e3fda73ff65f4.json",
       "sha256": "54b18ac0d9a2224c6f515131b68620fa658dc8298dad5634f3ecc4cb57ce5c2f"
+    },
+    "input_repair_review": {
+      "path": "evaluator-review-dba-input-repairs-v1/input-repair-review.json",
+      "sha256": "d8512c4f22645f600a067da62f1db163a047978d4ecca25ada817bf645a205fc"
+    },
+    "input_repair_evidence/0": {
+      "path": "simulations/001-matched-cof/inputs/dba-cof-matched.in",
+      "sha256": "7d6070ed0c1c8d68999331cb531bb1f7cca06913c66d0efd39c78c621550afb1"
+    },
+    "input_repair_evidence/1": {
+      "path": "simulations/001-matched-cof/progress/generation.md",
+      "sha256": "77e62599680df680747f8d137352c8abbbb1f5690703adfc3badac65355ea140"
+    },
+    "input_repair_evidence/2": {
+      "path": "simulations/001-matched-cof/progress/native-parser-b47e3fda73ff65f4.json",
+      "sha256": "54b18ac0d9a2224c6f515131b68620fa658dc8298dad5634f3ecc4cb57ce5c2f"
+    },
+    "input_repair_evidence/3": {
+      "path": "simulations/001-matched-cof/progress/simulation.md",
+      "sha256": "a1c260f27afca14ade96856d5d0149bcc0283d55b862c2eded2287db64a607ea"
+    },
+    "input_repair_evidence/4": {
+      "path": "simulations/001-matched-cof/progress/validation.md",
+      "sha256": "2f6ff9ae73c486c96dde0bf7a9547a890b66b0f2d2f066d071c79d06bb28fc9a"
+    },
+    "input_repair_evidence/5": {
+      "path": "evaluator-review-dba-input-repairs-v1/native-evidence.json",
+      "sha256": "50568ef3b7c8a834b771069f7c636b6c7280f5a02dfc24e2b443e2ee82034e03"
     }
   },
   "scoring_revision": "dba-lattice-physics-v2",

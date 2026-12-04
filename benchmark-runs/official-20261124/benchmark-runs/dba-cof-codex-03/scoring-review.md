@@ -8,3 +8,5 @@
 - **Telemetry:** existing native capture; counters match final runner output. Native/launcher wall 220.954/227.582 s retained separately. Input includes cached input; missing counters remain null. Evidence: `scoring-audit.json`, `raw-verification.json`.
 
 Score: `../../dba-cof-codex-03.score.json`.
+
+- Input-repair audit: 0 parser + 0 additional = 0 lattice-input repair iterations. No numerical refinement study observed.

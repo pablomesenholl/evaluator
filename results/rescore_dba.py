@@ -11,12 +11,14 @@ import json
 from pathlib import Path
 import subprocess
 import sys
+import tempfile
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from evaluator import cohort as outcomes
 from evaluator.artifacts import inside
 from evaluator.cli import score
+from evaluator.metrics import INPUT_REPAIR_FIELDS
 
 DIRECTORY = ROOT / "results/evidence/dba"
 
@@ -34,6 +36,33 @@ def original_report(manifest, item):
     if hashlib.sha256(raw).hexdigest() != item["original_score_sha256"]:
         raise ValueError(f"Historical report differs: {item['id']}")
     return json.loads(raw)
+
+
+def original_mapping(manifest, item):
+    raw = subprocess.check_output(["git", "show", manifest["original_commit"] + ":" + item["mapping"]], cwd=ROOT)
+    if hashlib.sha256(raw).hexdigest() != item["original_mapping_sha256"]:
+        raise ValueError(f"Historical mapping differs: {item['id']}")
+    return raw
+
+
+def materialize_review(item, run, mapping):
+    """Restore evaluator-owned review evidence; never rewrite agent artifacts."""
+    directory = DIRECTORY / "input-repairs"
+    review = load(directory / (item["id"] + ".json"))
+    if review["attempt_id"] != item["id"] or review["run_id"] != run.name:
+        raise ValueError(f"Input repair review belongs to another attempt: {item['id']}")
+    prefix = "evaluator-review-dba-input-repairs-v1/"
+    target = mapping["run_files"]["input_repair_review"]
+    if target != prefix + "input-repair-review.json":
+        raise ValueError("Unexpected input repair review destination")
+    sources = [(directory / (item["id"] + ".json"), target)]
+    excerpt = directory / "excerpts" / (item["id"] + ".json")
+    if excerpt.exists():
+        sources.append((excerpt, prefix + "native-evidence.json"))
+    for source, relative in sources:
+        destination = inside(run, relative)
+        destination.parent.mkdir(parents=True, exist_ok=True)
+        destination.write_bytes(source.read_bytes())
 
 
 def rescore():
@@ -58,22 +87,40 @@ def rescore():
         if sha(mapping) != item["mapping_sha256"]:
             raise ValueError(f"Reviewed mapping changed: {item['id']}")
         old = original_report(manifest, item)
+        original_bytes = original_mapping(manifest, item)
+        mapping_data = load(mapping)
+        extended = json.loads(original_bytes)
+        extended.setdefault("run_files", {})["input_repair_review"] = mapping_data["run_files"]["input_repair_review"]
+        if extended != mapping_data:
+            raise ValueError(f"Existing mapping roles changed: {item['id']}")
         run = inside(ROOT, item["run"])
         if not run.is_dir():
             raise ValueError(f"Restore raw archives first: python3 results/archive_benchmarks.py restore --id {item['id']}")
         telemetry = mapping.parent / "usage.json"
         historical_reference = ROOT / "evaluator/references/historical" / (entry["benchmark"] + "-v1.json")
         policy = old.get("completion_policy", outcomes.LEGACY_COMPLETION_POLICY)
-        historical = score(run, mapping, reference_path=historical_reference, telemetry=telemetry,
-                           registration=entry, completion_policy=policy)
+        with tempfile.TemporaryDirectory(prefix="dba-historical-mapping-") as scratch:
+            historical_mapping = Path(scratch) / "artifacts.reviewed.json"
+            historical_mapping.write_bytes(original_bytes)
+            historical = score(run, historical_mapping, reference_path=historical_reference, telemetry=telemetry,
+                               registration=entry, completion_policy=policy)
         for field in ("checks", "physics_diagnostics", "supplemental_checks", "physics_verdict", "metrics", "delivery", "end_to_end",
                       "sources", "mapping_sha256", "reference_sha256", "declared_run_provenance"):
             if historical[field] != old[field]:
                 raise ValueError(f"Historical replay differs: {item['id']}/{field}")
+        materialize_review(item, run, mapping_data)
         new = score(run, mapping, telemetry=telemetry, registration=entry, completion_policy=policy)
-        for field in ("metrics", "delivery", "declared_run_provenance"):
+        for field in ("delivery", "declared_run_provenance"):
             if new[field] != old[field]:
                 raise ValueError(f"Resource, workflow or delivery changed: {item['id']}/{field}")
+        # Only the eight already-defined reviewed input repair counts may be added.
+        previous_metrics = old["metrics"]
+        current_metrics = {**new["metrics"], "values": {k: v for k, v in new["metrics"]["values"].items()
+                                                       if k not in INPUT_REPAIR_FIELDS}}
+        if current_metrics != previous_metrics:
+            raise ValueError(f"Existing resource/workflow metrics changed: {item['id']}")
+        if any(type(new["metrics"]["values"].get(k)) is not int for k in INPUT_REPAIR_FIELDS):
+            raise ValueError(f"Incomplete or invalid input repair audit: {item['id']}")
         new["previous_score"] = dict(path=item["score"], git_commit=manifest["original_commit"], sha256=item["original_score_sha256"])
         pending.append((destination, new))
         checks = {c["check"]: c for c in new["checks"]}
@@ -99,7 +146,8 @@ def rescore():
     comparison = dict(original_commit=manifest["original_commit"], runs=rows, groups=groups,
                       changed_verdicts=[r["attempt_id"] for r in rows if r["original_physics"] != r["revised_physics"]],
                       historical_replay_passed=True, resource_metrics_unchanged=True, delivery_unchanged=True,
-                      reviewed_mappings_unchanged=True, fodo_reports_unchanged=True)
+                      original_mapping_roles_unchanged=True, reviewed_mappings_extended_with_input_reviews=True,
+                      input_repair_review_revision=manifest["input_repair_review_revision"], fodo_reports_unchanged=True)
     for path, report in pending:
         path.write_text(json.dumps(report, indent=2, allow_nan=False) + "\n")
     (DIRECTORY / "comparison.json").write_text(json.dumps(comparison, indent=2, allow_nan=False) + "\n")

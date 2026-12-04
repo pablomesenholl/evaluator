@@ -27,7 +27,15 @@
       "mapped_simulations": 1,
       "parser_attempts": 2,
       "parser_unsuccessful": 0,
-      "parser_repair_iterations": 0
+      "parser_repair_iterations": 0,
+      "validation_layer2_input_repair_iterations": 1,
+      "validation_layer3_input_repair_iterations": 0,
+      "validation_layer4_input_repair_iterations": 0,
+      "other_validation_input_repair_iterations": 1,
+      "runtime_detected_input_repair_iterations": 1,
+      "other_validation_repaired_inputs": 1,
+      "total_lattice_input_repair_iterations": 1,
+      "lattice_input_required_repair": 1
     },
     "runner_status": null,
     "opalx_jobs_seconds": {
@@ -48,7 +56,7 @@
   "benchmark": "dba-lattice",
   "reference_status": "reviewed-v2",
   "reference_sha256": "389ffe308188c2fd1acba90db71c5e5609384967c6556076cfc7e7beba48272f",
-  "mapping_sha256": "1c9193598fe1437c79abda7d118159cb8bb4b68e764a97cabdb441dd8e05dbe6",
+  "mapping_sha256": "baa47cabd22b233d5e12d94cb3c30322fb4b6805c39004288fac21071a6164ea",
   "declared_run_provenance": {
     "session_id": "mvs_a74f9e9721f34134b8fc99e6766cc01d",
     "runner": "minimax",
@@ -569,6 +577,58 @@
     "parser/1/0": {
       "path": "simulations/002-matched-cof/progress/native-parser-3b159a42aa6f8fbf.json",
       "sha256": "b891da1266bd3c3d16af83cc12143fa82964e530440c881f9a859c292e75f02c"
+    },
+    "input_repair_review": {
+      "path": "evaluator-review-dba-input-repairs-v1/input-repair-review.json",
+      "sha256": "8a505afe1af8de7b8e0abf60aa4fac27f8ad0909d7c8fffc5e4770a346aab707"
+    },
+    "input_repair_evidence/0": {
+      "path": "simulations/001-matched-cof/inputs/dba-cof.in",
+      "sha256": "34d81b0c006aa4437a5fe9c8eabc5db800ae2f290c1b472d6deb5e15d97296cd"
+    },
+    "input_repair_evidence/1": {
+      "path": "simulations/001-matched-cof/progress/generation.md",
+      "sha256": "eea7bdfb09022447fd4d3888c4397a529062a5b3338ec6ee5b78e0049aefa4c2"
+    },
+    "input_repair_evidence/2": {
+      "path": "simulations/001-matched-cof/progress/native-parser-e3eb1ffeeb1b9b15.json",
+      "sha256": "db4dff8006a09fe8d4b5620d026f8837fa595cb65b59395ae794f05288658f4c"
+    },
+    "input_repair_evidence/3": {
+      "path": "simulations/001-matched-cof/progress/native-parser-e3eb1ffeeb1b9b15.log",
+      "sha256": "d4e9c27134ce900e98ed72d66be4a68814eb1458f7ef41d801aab1ad8e6fce38"
+    },
+    "input_repair_evidence/4": {
+      "path": "simulations/001-matched-cof/progress/simulation-run-492fe05fd2807a9e.log",
+      "sha256": "cd8b2fb9ebd6fb7b227d3ad3454e5ba28deb4a264d6a5883694f6a3bdb670230"
+    },
+    "input_repair_evidence/5": {
+      "path": "simulations/001-matched-cof/progress/simulation.md",
+      "sha256": "dea39ce9e77fdcd415398626f64fd83a120e5352d66f3f61fc5169e053983d3d"
+    },
+    "input_repair_evidence/6": {
+      "path": "simulations/001-matched-cof/progress/validation.md",
+      "sha256": "ee8a303b8f89ca34f363017d19aa66ac789d70a9c9aaf9ad81fe729db6a965a1"
+    },
+    "input_repair_evidence/7": {
+      "path": "simulations/002-matched-cof/inputs/dba-cof.in",
+      "sha256": "cb646f47278179ff2b2b36b7aea2ab056446b06ebb544b85171cb260b3907862"
+    },
+    "input_repair_evidence/8": {
+      "path": "simulations/002-matched-cof/progress/generation.md",
+      "sha256": "3113d7c44b5718a0fb02ec6f7a2d1c0ac7e9d5cceca98f8ec08d9337e6703c81"
+    },
+    "input_repair_evidence/9": {
+      "path": "simulations/002-matched-cof/progress/native-parser-3b159a42aa6f8fbf.json",
+      "sha256": "b891da1266bd3c3d16af83cc12143fa82964e530440c881f9a859c292e75f02c"
+    },
+    "input_repair_evidence/10": {
+      "path": "simulations/002-matched-cof/progress/simulation.md",
+      "sha256": "3fcdc33628aed0efdd3c2e0e6a6d30bbe6c82074e28b0a5b3fdea3cc1f7d12d5"
+    },
+    "input_repair_evidence/11": {
+      "path": "simulations/002-matched-cof/progress/validation.md",
+      "sha256": "c7c5ce1147a17f34a433a55597c42709c85ef9bc3265e337596cfc52920940f4"
     }
   },
   "scoring_revision": "dba-lattice-physics-v2",

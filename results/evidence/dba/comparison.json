@@ -354,6 +354,8 @@
   "historical_replay_passed": true,
   "resource_metrics_unchanged": true,
   "delivery_unchanged": true,
-  "reviewed_mappings_unchanged": true,
+  "original_mapping_roles_unchanged": true,
+  "reviewed_mappings_extended_with_input_reviews": true,
+  "input_repair_review_revision": "dba-input-repairs-v1",
   "fodo_reports_unchanged": true
 }

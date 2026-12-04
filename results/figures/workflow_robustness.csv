@@ -1,0 +1,9 @@
+benchmark,model,total_native_parser_failures,runs_requiring_lattice_input_repair,retained_runs,total_lattice_input_repair_iterations,mean_simulation_executions
+fodo-no-spacecharge-precise,Codex,0,0,5,0,1.4
+fodo-no-spacecharge-precise,MiniMax,1,2,5,2,1.0
+fodo-no-spacecharge-vague,Codex,2,2,5,2,1.2
+fodo-no-spacecharge-vague,MiniMax,4,3,5,6,1.8
+dba-cof,Codex,0,0,5,0,3.0
+dba-cof,MiniMax,1,1,5,1,5.6
+dba-lattice,Codex,0,1,5,1,1.0
+dba-lattice,MiniMax,0,2,5,2,2.2

@@ -19,3 +19,5 @@
   control, not a change to the final requested lattice. Stability scans are fully retained.
 
 Score: `../../dba-cof-minimax-08.score.json`.
+
+- Input-repair audit: 0 parser + 0 additional = 0 lattice-input repair iterations. Numerical refinements are recorded separately and excluded.

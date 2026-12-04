@@ -8,7 +8,8 @@
     "comparison": "evaluator-review/comparison.json",
     "nominal_orbit": "evaluator-review/nominal_orbit.json",
     "displaced_orbit": "evaluator-review/displaced_orbit.json",
-    "run_prompt": "prompt/request.md"
+    "run_prompt": "prompt/request.md",
+    "input_repair_review": "evaluator-review-dba-input-repairs-v1/input-repair-review.json"
   },
   "mapping_origin": "Manual draft after automatic map rejected missing manifest/canonical comparison schema; see mapping-error.txt.",
   "dba_cases": {

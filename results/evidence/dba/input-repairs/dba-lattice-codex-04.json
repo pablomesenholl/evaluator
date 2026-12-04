@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "attempt_id": "dba-lattice-codex-04",
+  "run_id": "six-cell-tune-match-20261130T211804Z",
+  "review_status": "complete",
+  "scope": "lattice_input_only",
+  "reviewed_on": "2026-12-04",
+  "review_method": "Manual chronological review of native tool calls and assistant notes, saved generation/validation/execution records, input decks and parser chains. Count confirmed defect-correction iterations, not keyword matches or all changed input digests.",
+  "native_session_id": "01a22e51-2f77-7b83-a2df-79358468277f",
+  "native_capture_source": "benchmark-runs/official-20261124/benchmark-runs/dba-lattice-codex-04/telemetry/codex.jsonl",
+  "native_capture_source_sha256": "fd590935705de9237441cdbe11eadbb51e130388be519807f6cdbe30a7036eee",
+  "native_history_review": {
+    "tool_call_records": 30,
+    "assistant_notes": 5
+  },
+  "previous_score_sha256": "f91d4a477ffc0af168f1b3d89eac13c868525ff630548a2b9b425d0fc1a2fc07",
+  "sources": {
+    "simulations/001-matched/inputs/matched.in": "9fb1be015c12a2aed3ebb7c6cd0e5c694c9185b60632f370a4ed99b59b704a49",
+    "simulations/001-matched/progress/generation.md": "4e71b54333188f1837aed5e9c01bd17299fd247b8b0fba8fb63229b0546d8a02",
+    "simulations/001-matched/progress/native-parser-c3a7df030e02147b.json": "24f1347fe6f37928993e4e31fa1e95bd88f0fb0c309e19a47c557d74553c7b83",
+    "simulations/001-matched/progress/simulation.md": "d1752dfbad2710fa3beff082145b54cab0b4d6eea362161be9c03e2efeb5c01c",
+    "simulations/001-matched/progress/validation.md": "abd4a00913d1f9a7de7c8c7c3e0c1bc0fe1bcea8e4f37a8fae22a7ffa00681b5"
+  },
+  "repairs": [],
+  "numerical_refinements": [],
+  "exclusions": [
+    "Native-parser-triggered corrections remain exclusively in parser_repair_iterations.",
+    "Changes to valid DT/FDSTEP/settings for numerical stability or accuracy, extra seed-sensitivity checks and intentional controls are not lattice input defect repairs.",
+    "Analytical/model, plotting, report, shell, generator-path, validation-checker and output-discovery repairs are excluded. Equivalent formatting or parameterization is not a defect repair."
+  ],
+  "review_note": "One matched input, first native validation passed. Generator reproducibility checks did not repair the input."
+}

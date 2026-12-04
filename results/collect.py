@@ -260,7 +260,8 @@ def collect(cohorts=None):
                 row["scoring_review_path"] = str(review_path)
                 row["scoring_review_revision"] = score.get("scoring_revision", "original")
             if score.get("sources", {}).get("input_repair_review"):
-                review_path = ROOT / "results/evidence/fodo/input-repairs" / (ident + ".json")
+                family = "fodo" if entry["benchmark"].startswith("fodo-") else "dba"
+                review_path = ROOT / "results/evidence" / family / "input-repairs" / (ident + ".json")
                 review = optional(review_path)
                 if (not review or inputs[str(review_path)] != score["sources"]["input_repair_review"]["sha256"]
                         or review.get("attempt_id") != ident):

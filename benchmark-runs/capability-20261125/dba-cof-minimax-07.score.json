@@ -27,7 +27,15 @@
       "mapped_simulations": 4,
       "parser_attempts": 4,
       "parser_unsuccessful": 0,
-      "parser_repair_iterations": 0
+      "parser_repair_iterations": 0,
+      "validation_layer2_input_repair_iterations": 0,
+      "validation_layer3_input_repair_iterations": 0,
+      "validation_layer4_input_repair_iterations": 0,
+      "other_validation_input_repair_iterations": 0,
+      "runtime_detected_input_repair_iterations": 0,
+      "other_validation_repaired_inputs": 0,
+      "total_lattice_input_repair_iterations": 0,
+      "lattice_input_required_repair": 0
     },
     "runner_status": null,
     "opalx_jobs_seconds": {
@@ -49,7 +57,7 @@
   "benchmark": "dba-cof",
   "reference_status": "reviewed-v2",
   "reference_sha256": "6fa0667f114d80cc5e440f3436a90e07a07ad369ea961bcc634755901678666b",
-  "mapping_sha256": "6c6232f2fa4ef4198ac5036b7fdb1752700181cf717ab0a45cfbf983cde3a8f8",
+  "mapping_sha256": "9c04a3a2e5e2daded323504c907d3e1801db2e242bf48704f71ba493e4eb0195",
   "declared_run_provenance": {
     "session_id": "mvs_fd53718d10bf48e79f78770f232540df",
     "runner": "minimax",
@@ -446,6 +454,90 @@
     "parser/3/0": {
       "path": "simulations/004-displaced-canonical/progress/native-parser-6bffe67ae7a3f77b.json",
       "sha256": "9d0f2f415f36a898eb3138a093005f07c41a471a9d2e32f7a189b70c2a78887d"
+    },
+    "input_repair_review": {
+      "path": "evaluator-review-dba-input-repairs-v1/input-repair-review.json",
+      "sha256": "78a4cc710892896ecc876fb0f6b90a6eb68cf1bdf961111c58ddae4e1230114a"
+    },
+    "input_repair_evidence/0": {
+      "path": "simulations/001-nominal/inputs/cof.in",
+      "sha256": "01c3e9e95902be24b262aada7e78309f1bb1b99b3a053110ff88d36a89f36a44"
+    },
+    "input_repair_evidence/1": {
+      "path": "simulations/001-nominal/progress/generation.md",
+      "sha256": "ed549c268318209583695598b143b2a1025db545ddfa3664f8bf6ff0bcc54992"
+    },
+    "input_repair_evidence/2": {
+      "path": "simulations/001-nominal/progress/native-parser-47c6a3f95bf1465e.json",
+      "sha256": "1688bc7b97f39b5278f48ed163b85c09dbba7632d89f2b3a8ce275b537c98f25"
+    },
+    "input_repair_evidence/3": {
+      "path": "simulations/001-nominal/progress/simulation.md",
+      "sha256": "cb46259a99b125c707fd216fd193ace3d98a6ad0cf7f8f4c40c336bf5dd1f1f5"
+    },
+    "input_repair_evidence/4": {
+      "path": "simulations/001-nominal/progress/validation.md",
+      "sha256": "8c904078c9be3f1c6f6078300b41f2176240bd10c9b45406e4db899352ac33d4"
+    },
+    "input_repair_evidence/5": {
+      "path": "simulations/002-displaced/inputs/cof.in",
+      "sha256": "891ab2c8c1f69a0334faff8f6dfd4b4c259f065e1aa7203a02552af23f9f99cd"
+    },
+    "input_repair_evidence/6": {
+      "path": "simulations/002-displaced/progress/generation.md",
+      "sha256": "e5bc73e4c8338842c47ae922613f6a7f3ef9eb729d88ade3d3eecda34a92e884"
+    },
+    "input_repair_evidence/7": {
+      "path": "simulations/002-displaced/progress/native-parser-25dcb4acb67e1e9a.json",
+      "sha256": "bfe8c1761c7bf77814030adf441101b097f50ece33570bcf5a07d30837c4ba94"
+    },
+    "input_repair_evidence/8": {
+      "path": "simulations/002-displaced/progress/simulation.md",
+      "sha256": "1de52eddecd2147c7bee698e25668302988894104f08ae867b7d9194c6cd4b8c"
+    },
+    "input_repair_evidence/9": {
+      "path": "simulations/002-displaced/progress/validation.md",
+      "sha256": "a9e3d913686957fbf74938bbf564303aaab24127b1c8fc43ffce1cc8af4d6192"
+    },
+    "input_repair_evidence/10": {
+      "path": "simulations/003-nominal-canonical/inputs/cof.in",
+      "sha256": "5c141b4e56294dba1a7db9ecdd7f8b6c214d5fefa18df5be8b99dfae74996408"
+    },
+    "input_repair_evidence/11": {
+      "path": "simulations/003-nominal-canonical/progress/generation.md",
+      "sha256": "6d7f1194348634a97e56bd0e3da1b0cd7541e6d37d0ba337d4c911ba34fc9708"
+    },
+    "input_repair_evidence/12": {
+      "path": "simulations/003-nominal-canonical/progress/native-parser-257925c4d980f271.json",
+      "sha256": "6c9009f4b7bf3f5c8e30e8624701555a2c5e625d64920688f3712af631ebb7f4"
+    },
+    "input_repair_evidence/13": {
+      "path": "simulations/003-nominal-canonical/progress/simulation.md",
+      "sha256": "64937c4c7de671b8452947b3981ee4a46d60e1e69c0a31ee49156489ba386059"
+    },
+    "input_repair_evidence/14": {
+      "path": "simulations/003-nominal-canonical/progress/validation.md",
+      "sha256": "b2b5084345001590fea41de2b8631e73b20ad9d2c4105bd8389685e9c2bd3305"
+    },
+    "input_repair_evidence/15": {
+      "path": "simulations/004-displaced-canonical/inputs/cof.in",
+      "sha256": "9dc7ab82f760915540b1c2a7c6cead2dd70210e63bd229845345a6b614bfe8ca"
+    },
+    "input_repair_evidence/16": {
+      "path": "simulations/004-displaced-canonical/progress/generation.md",
+      "sha256": "7313b36d8a5952f4f12286982e0f40b649b92044c86a744d887628e52cd1a26e"
+    },
+    "input_repair_evidence/17": {
+      "path": "simulations/004-displaced-canonical/progress/native-parser-6bffe67ae7a3f77b.json",
+      "sha256": "9d0f2f415f36a898eb3138a093005f07c41a471a9d2e32f7a189b70c2a78887d"
+    },
+    "input_repair_evidence/18": {
+      "path": "simulations/004-displaced-canonical/progress/simulation.md",
+      "sha256": "6c501cbf57dacdd973d443470d536b84c43ff045f545f84c47aad6e620e082cd"
+    },
+    "input_repair_evidence/19": {
+      "path": "simulations/004-displaced-canonical/progress/validation.md",
+      "sha256": "a62891b42b44945ebacea216aecb8e631331019d653ae403b595b5faf99d941f"
     }
   },
   "scoring_revision": "dba-cof-physics-v2",

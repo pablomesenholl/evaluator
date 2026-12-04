@@ -14,7 +14,8 @@
   },
   "run_files": {
     "study_record": "progress/study.md",
-    "run_prompt": "prompt/request.md"
+    "run_prompt": "prompt/request.md",
+    "input_repair_review": "evaluator-review-dba-input-repairs-v1/input-repair-review.json"
   },
   "dba_cases": {
     "nominal": "001-nominal",

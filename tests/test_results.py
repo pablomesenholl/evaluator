@@ -6,6 +6,7 @@ import json
 from pathlib import Path
 import tempfile
 import unittest
+from unittest.mock import patch
 
 HAS_PANDAS = importlib.util.find_spec("pandas") is not None
 if HAS_PANDAS:
@@ -116,6 +117,28 @@ class ResultsTests(unittest.TestCase):
         self.assertEqual(loaded.iloc[0].parser_attempts, 0)
         self.assertEqual(cohort.read_bytes(), before)
         self.assertEqual(json.loads((output / "manifest.json").read_text())["tables"]["runs"]["rows"], 1)
+
+    def test_reviewed_repairs_are_loaded_for_both_fodo_and_dba_with_hash_verification(self):
+        for family, benchmark in (("fodo", "fodo-no-spacecharge-vague"), ("dba", "dba-cof")):
+            with self.subTest(family=family), patch("results.collect.ROOT", self.root):
+                cohort = self.cohort(family)
+                roster = json.loads(cohort.read_text())
+                roster["attempts"][0]["benchmark"] = benchmark
+                self.write(cohort, roster)
+                review = self.write(self.root / "results/evidence" / family / "input-repairs/attempt-01.json",
+                                    dict(attempt_id="attempt-01", review_status="complete",
+                                         repairs=[dict(id="geometry", layer=2)], review_note="Numerical studies excluded."))
+                report_path = cohort.parent / "attempt.score.json"
+                report = json.loads(report_path.read_text())
+                report["benchmark"] = benchmark
+                report["sources"]["input_repair_review"] = dict(sha256=hashlib.sha256(review.read_bytes()).hexdigest())
+                self.write(report_path, report)
+                tables, _ = self.collect([cohort])
+                self.assertEqual(tables["runs"].iloc[0].input_repair_review_status, "complete")
+                self.assertEqual(tables["input_repairs"].iloc[0].id, "geometry")
+                review.write_text("{}")
+                with self.assertRaisesRegex(ValueError, "changed reviewed input-repair evidence"):
+                    self.collect([cohort])
 
     def test_exclusions_and_unscored_are_not_collected(self):
         cohort = self.cohort("official")

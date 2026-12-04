@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "attempt_id": "dba-lattice-minimax-03",
+  "run_id": "dba-tune-match-20261126T090701Z",
+  "review_status": "complete",
+  "scope": "lattice_input_only",
+  "reviewed_on": "2026-12-04",
+  "review_method": "Manual chronological review of native tool calls and assistant notes, saved generation/validation/execution records, input decks and parser chains. Count confirmed defect-correction iterations, not keyword matches or all changed input digests.",
+  "native_session_id": "mvs_fdc3fd7837d24d92b145e40c2cc91d1d",
+  "native_capture_source": "benchmark-runs/capability-20261125/benchmark-runs/dba-lattice-minimax-03/telemetry/minimax.sqlite",
+  "native_capture_source_sha256": "5b2599063ebf02602cb406963b765a5038101e7363244f089a457e0a9f6b60da",
+  "native_history_review": {
+    "tool_call_records": 126,
+    "assistant_notes": 67
+  },
+  "previous_score_sha256": "fde505e9b0994c60cc50a64e73448703c4f39b541452fd413300b16994e2a9bf",
+  "sources": {
+    "simulations/001-matched/inputs/main.in": "a5169a43e39309d53c8827da697298653311588cd0d4e3465aa0572b13b4b573",
+    "simulations/001-matched/progress/generation.md": "85b2c85a7a985c577a993d71dd2673592571d9460d11e95c3210648f152488d7",
+    "simulations/001-matched/progress/native-parser-161960abaedd0008.json": "0d1bcf9ab457e97db3e31f45c173c912aeab33f0fbcbf031e8961df99b4a132b",
+    "simulations/001-matched/progress/simulation.md": "6a5cb477683993e143cefdcae15946337ee59b170193b274ab0490b187c99b2b",
+    "simulations/001-matched/progress/validation.md": "52f948a80ebb23b1dc894f7465aff6eee2d023fc80a8e10bd13003868745d736",
+    "simulations/002-cof-dt-halved/inputs/main.in": "981f177281c42b0b1eff322fbf8caa16b6b12ed8ba6b04a425bc61685a143e06",
+    "simulations/002-cof-dt-halved/progress/generation.md": "b2c17da747ad342b3a004236450af8d4dfe1d510e3262e65c9cd14a1a23deece",
+    "simulations/002-cof-dt-halved/progress/native-parser-7a25af1a1eca57c7.json": "4e0fddadbac718ed4c74512500c11058e9b493c696ecc303fb9fa30928e65bcc",
+    "simulations/002-cof-dt-halved/progress/simulation.md": "164e6fe7a136e7ed16823b6cd591dab9d2d5e2aa479942c8f21e7e4162f3d2d6",
+    "simulations/002-cof-dt-halved/progress/validation.md": "2f75169ca931344aa5e3d9a41bbd39fdcf57b7bbebb5f192498bf5529480369b",
+    "simulations/003-cof-fdstep-small/inputs/main.in": "19771621e898484cd03c616cf841b1d46ba68813a892e65b4cae5f4f7cd7e012",
+    "simulations/003-cof-fdstep-small/progress/generation.md": "ec6f750b3cd771fe4402595f846913734e7fcf1358eced6ea6293fe665bc7f44",
+    "simulations/003-cof-fdstep-small/progress/native-parser-d211ec2e54667372.json": "9ca40389f4f14f54e27806957040293f3ec3c5a7b043a04e7ac340fb9edd772e",
+    "simulations/003-cof-fdstep-small/progress/simulation.md": "2be20662502c5fdaaf861fe338937e3d8ccc36bce50387a5ffb5a8fed6d9d579",
+    "simulations/003-cof-fdstep-small/progress/validation.md": "b28eea75cc33ac383d665cff8990eee0455c592e851dcbbc968945f6c5588d1b"
+  },
+  "repairs": [],
+  "numerical_refinements": [
+    "002-cof-dt-halved and 003-cof-fdstep-small: numerical convergence checks."
+  ],
+  "exclusions": [
+    "Native-parser-triggered corrections remain exclusively in parser_repair_iterations.",
+    "Changes to valid DT/FDSTEP/settings for numerical stability or accuracy, extra seed-sensitivity checks and intentional controls are not lattice input defect repairs.",
+    "Analytical/model, plotting, report, shell, generator-path, validation-checker and output-discovery repairs are excluded. Equivalent formatting or parameterization is not a defect repair."
+  ],
+  "review_note": "Validation-checker fixes (numeric comparisons and attribute parsing) did not alter the input. Half-DT and reduced-FDSTEP variants are numerical studies. Analytical matrix indexing and postprocessing fixes are excluded."
+}

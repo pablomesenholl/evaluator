@@ -15,7 +15,8 @@
   "run_files": {
     "study_record": "progress/study.md",
     "run_prompt": "prompt/request.md",
-    "final_report": "scientific-reports/build-v2/closed-orbit.pdf"
+    "final_report": "scientific-reports/build-v2/closed-orbit.pdf",
+    "input_repair_review": "evaluator-review-dba-input-repairs-v1/input-repair-review.json"
   },
   "dba_cases": {
     "nominal": "001-nominal",

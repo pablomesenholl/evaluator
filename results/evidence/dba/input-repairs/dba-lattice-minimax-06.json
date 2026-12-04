@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "attempt_id": "dba-lattice-minimax-06",
+  "run_id": "dba-tune-match-20261127T093735Z",
+  "review_status": "complete",
+  "scope": "lattice_input_only",
+  "reviewed_on": "2026-12-04",
+  "review_method": "Manual chronological review of native tool calls and assistant notes, saved generation/validation/execution records, input decks and parser chains. Count confirmed defect-correction iterations, not keyword matches or all changed input digests.",
+  "native_session_id": "mvs_a74f9e9721f34134b8fc99e6766cc01d",
+  "native_capture_source": "benchmark-runs/capability-20261125/benchmark-runs/dba-lattice-minimax-06/telemetry/minimax.sqlite",
+  "native_capture_source_sha256": "a6a42e55dbe109380c680712c01096f8be95a34e3e6acf4817c19ef798eb32fc",
+  "native_history_review": {
+    "tool_call_records": 89,
+    "assistant_notes": 48
+  },
+  "previous_score_sha256": "0b5ff2eff49874c6e00a801c5d7de03a33f846d34c11ee149121a215fbbbf9f5",
+  "sources": {
+    "simulations/001-matched-cof/inputs/dba-cof.in": "34d81b0c006aa4437a5fe9c8eabc5db800ae2f290c1b472d6deb5e15d97296cd",
+    "simulations/001-matched-cof/progress/generation.md": "eea7bdfb09022447fd4d3888c4397a529062a5b3338ec6ee5b78e0049aefa4c2",
+    "simulations/001-matched-cof/progress/native-parser-e3eb1ffeeb1b9b15.json": "db4dff8006a09fe8d4b5620d026f8837fa595cb65b59395ae794f05288658f4c",
+    "simulations/001-matched-cof/progress/native-parser-e3eb1ffeeb1b9b15.log": "d4e9c27134ce900e98ed72d66be4a68814eb1458f7ef41d801aab1ad8e6fce38",
+    "simulations/001-matched-cof/progress/simulation-run-492fe05fd2807a9e.log": "cd8b2fb9ebd6fb7b227d3ad3454e5ba28deb4a264d6a5883694f6a3bdb670230",
+    "simulations/001-matched-cof/progress/simulation.md": "dea39ce9e77fdcd415398626f64fd83a120e5352d66f3f61fc5169e053983d3d",
+    "simulations/001-matched-cof/progress/validation.md": "ee8a303b8f89ca34f363017d19aa66ac789d70a9c9aaf9ad81fe729db6a965a1",
+    "simulations/002-matched-cof/inputs/dba-cof.in": "cb646f47278179ff2b2b36b7aea2ab056446b06ebb544b85171cb260b3907862",
+    "simulations/002-matched-cof/progress/generation.md": "3113d7c44b5718a0fb02ec6f7a2d1c0ac7e9d5cceca98f8ec08d9337e6703c81",
+    "simulations/002-matched-cof/progress/native-parser-3b159a42aa6f8fbf.json": "b891da1266bd3c3d16af83cc12143fa82964e530440c881f9a859c292e75f02c",
+    "simulations/002-matched-cof/progress/simulation.md": "3fcdc33628aed0efdd3c2e0e6a6d30bbe6c82074e28b0a5b3fdea3cc1f7d12d5",
+    "simulations/002-matched-cof/progress/validation.md": "c7c5ce1147a17f34a433a55597c42709c85ef9bc3265e337596cfc52920940f4"
+  },
+  "repairs": [
+    {
+      "id": "runtime-aperture-literals",
+      "kind": "lattice_input_change",
+      "layer": 2,
+      "detected_at": "runtime",
+      "parser_repair_already_counted": false,
+      "input_lineage": "001-matched-cof -> 002-matched-cof",
+      "affected_inputs": [
+        "simulations/001-matched-cof/inputs/dba-cof.in",
+        "simulations/002-matched-cof/inputs/dba-cof.in"
+      ],
+      "before_digest": "4b1931a3370150f7ba5ce9d51ebdd6c93e79bd238df20d8ca67999d0432b095a",
+      "after_digest": "b8119f2af799e441e4081231b8ff2cfb1bff05764446fd0de4c9e50120357c6d",
+      "digest_basis": "native_parser_input_bundle",
+      "finding": "Execution failed with OpalElement::getApert(): symbolic APX/APY inside a quoted RECTANGLE expression are not expanded.",
+      "correction": "Replace RECTANGLE(APX,APY) by RECTANGLE(1.0,0.2); preserve lattice and solver parameters.",
+      "evidence": [
+        "simulations/001-matched-cof/progress/native-parser-e3eb1ffeeb1b9b15.json",
+        "simulations/002-matched-cof/progress/native-parser-3b159a42aa6f8fbf.json",
+        "simulations/001-matched-cof/progress/validation.md",
+        "simulations/002-matched-cof/progress/validation.md",
+        "simulations/001-matched-cof/progress/simulation.md"
+      ]
+    }
+  ],
+  "numerical_refinements": [],
+  "exclusions": [
+    "Native-parser-triggered corrections remain exclusively in parser_repair_iterations.",
+    "Changes to valid DT/FDSTEP/settings for numerical stability or accuracy, extra seed-sensitivity checks and intentional controls are not lattice input defect repairs.",
+    "Analytical/model, plotting, report, shell, generator-path, validation-checker and output-discovery repairs are excluded. Equivalent formatting or parameterization is not a defect repair."
+  ],
+  "review_note": "One runtime-detected aperture input repair: replace APX/APY symbols inside a quoted RECTANGLE string by numeric literals. Both decks passed native parsing; only the corrected execution succeeded. Tune-branch, symplectic-form and JSON/postprocess fixes are analysis repairs, not lattice input repairs."
+}
