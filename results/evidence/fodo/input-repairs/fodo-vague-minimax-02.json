@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "attempt_id": "fodo-vague-minimax-02",
+  "run_id": "fodo-matched-gaussian-20261125T211612Z",
+  "review_status": "complete",
+  "scope": "lattice_input_only",
+  "reviewed_on": "2026-12-04",
+  "review_method": "Reviewed all saved generation/validation records, native validation/execution calls and recorded input corrections. Count confirmed input-change iterations only; no inference from keyword frequencies.",
+  "native_session_id": "mvs_cef45aac66d54bb5869f93f1be29bda9",
+  "native_capture_source_sha256": null,
+  "previous_score_sha256": "a729d73968a19f36d3c1992a985a465c6c5ff9a9f60603b34ecb7a605adea758",
+  "sources": {
+    "simulations/001-fodo-matched/inputs/fodo.in": "415f6ee850f74a562795a2b86549b48d4abfd2f734da9743533c214a43beed02",
+    "simulations/001-fodo-matched/progress/generation.md": "e8aa4871da70764e78a1389f9782b9bd2ea7bfe11541f973a3685c6598933d28",
+    "simulations/001-fodo-matched/progress/native-parser-741ffc4896ceea00.json": "040ec6cc6423f6d2cc8dafb5cbfa6f6b3993f877dce5ae6e11474310645503ce",
+    "simulations/001-fodo-matched/progress/validation.md": "35dc5f18c9878e775c65d0c6c69c750779eb387a9447f307314efa54039cb010"
+  },
+  "repairs": [],
+  "exclusions": [
+    "Native-parser-triggered repairs remain exclusively in parser_repair_iterations.",
+    "Analysis, plotting, report, shell setup and validation-checker repairs are excluded.",
+    "Diagnostic-only input additions, endpoint-crossing reruns and timestep-convergence studies are refinements, not additional validation repairs."
+  ],
+  "review_note": "No additional confirmed lattice-input repair was found in the reviewed non-parser validation evidence."
+}

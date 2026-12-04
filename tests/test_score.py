@@ -6,7 +6,7 @@ from pathlib import Path
 import tempfile
 import unittest
 
-from evaluator.cli import DEFAULT_REFERENCE, main
+from evaluator.cli import DEFAULT_REFERENCE, HISTORICAL_REFERENCE, main
 
 
 class ScoreTests(unittest.TestCase):
@@ -47,7 +47,7 @@ class ScoreTests(unittest.TestCase):
         buf = io.StringIO()
         with contextlib.redirect_stdout(buf):
             code = main(["score", "--run", str(self.data.parent),
-                         "--artifacts", str(self.mapping), "--json"])
+                         "--artifacts", str(self.mapping), "--reference", str(HISTORICAL_REFERENCE), "--json"])
         report = json.loads(buf.getvalue())
         self.assertEqual(code, expected, report)
         return report, buf.getvalue()

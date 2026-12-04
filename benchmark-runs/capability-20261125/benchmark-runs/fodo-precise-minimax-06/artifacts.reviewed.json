@@ -19,7 +19,8 @@
   "run_files": {
     "final_report": "scientific-reports/build-final/fodo-cell-report.pdf",
     "study_record": "progress/study.md",
-    "run_prompt": "prompt/prompt.md"
+    "run_prompt": "prompt/prompt.md",
+    "input_repair_review": "evaluator-review-fodo-input-repairs-v1/input-repair-review.json"
   },
   "run_id": "fodo-cell-20261127T224740Z",
   "attempt_id": "fodo-precise-minimax-06",

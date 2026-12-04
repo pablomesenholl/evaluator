@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "attempt_id": "fodo-precise-minimax-04",
+  "run_id": "fodo-proton-cell-20261126T212055Z",
+  "review_status": "complete",
+  "scope": "lattice_input_only",
+  "reviewed_on": "2026-12-04",
+  "review_method": "Reviewed all saved generation/validation records, native validation/execution calls and recorded input corrections. Count confirmed input-change iterations only; no inference from keyword frequencies.",
+  "native_session_id": "mvs_00b930f5fec74cb1be515d933be7e200",
+  "native_capture_source_sha256": null,
+  "previous_score_sha256": "66e0c13cc4a2e6538979e261956cd1e6c651f0c7ad5337f468125833fb5be543",
+  "sources": {
+    "simulations/001-main/inputs/fodo_cell.in": "9c02af49364e1368fff90ecbf4e4aa8aaa30c19d7241851f5027c8ea61730006",
+    "simulations/001-main/progress/generation.md": "c40accdd648c433ae607cc9a81cf3bd9e2af440b6ba25da83741b9811b970a32",
+    "simulations/001-main/progress/native-parser-29778fccde1beccf.json": "2178c77907c452a24f4339512115e7c96979a82907849f37dec49c56a56bb20a",
+    "simulations/001-main/progress/native-parser-a41049412ed3888f.json": "f55fa218b5bc4d695437e8e3fdb50106edb66cb49bf4175a73dc77ce5d4c4bf9",
+    "simulations/001-main/progress/native-parser-d3ea138136889880.json": "6d9df0a8713a8e8a74583917f15eb99896add1995c33264996d9946e408bba0e",
+    "simulations/001-main/progress/validation.md": "54f37445921d87f0079922064cf5c93b4d3858053c8500aa15405db3748bcd6a"
+  },
+  "repairs": [
+    {
+      "id": "corr-array-layer2",
+      "kind": "lattice_input_change",
+      "layer": 2,
+      "detected_at": "validation",
+      "parser_repair_already_counted": false,
+      "input_lineage": "001-main nominal input",
+      "affected_inputs": [
+        "simulations/001-main/inputs/fodo_cell.in"
+      ],
+      "before_digest": "659fad22eaaeb45c9298b11265512a54e413668f4b0cbd832194935e17780832",
+      "after_digest": "7467b95f437ef5a6b302248d20614b4e1aa9b0abbaef26fedeb897bf557ae5f7",
+      "finding": "The native parser accepted a 16-entry CORR array with CORRYP at entry 11, not 10. The structural/semantic check identified the malformed input.",
+      "correction": "Rewrite CORR as 15 upper-triangle entries with the required correlation at entry 10.",
+      "evidence": [
+        "simulations/001-main/progress/validation.md",
+        "simulations/001-main/progress/native-parser-29778fccde1beccf.json",
+        "simulations/001-main/progress/native-parser-d3ea138136889880.json"
+      ],
+      "native_tool_call_ids": [
+        "call_01a219bd3084740f8aeda099",
+        "call_01a219bd6877749298839300",
+        "call_01a219bd8fb973d4844da227"
+      ]
+    }
+  ],
+  "exclusions": [
+    "Native-parser-triggered repairs remain exclusively in parser_repair_iterations.",
+    "Analysis, plotting, report, shell setup and validation-checker repairs are excluded.",
+    "Diagnostic-only input additions, endpoint-crossing reruns and timestep-convergence studies are refinements, not additional validation repairs."
+  ],
+  "review_note": "One layer-2 input repair. Repeated failures of the same checker/input do not add repair iterations. Fixing its regular expression or mass-precision test is a checker repair; adding VALUE diagnostics is a non-defect refinement."
+}

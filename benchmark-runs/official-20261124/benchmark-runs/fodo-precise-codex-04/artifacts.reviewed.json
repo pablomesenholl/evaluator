@@ -7,7 +7,8 @@
     "snapshots": "data/dump_observables.csv",
     "envelope_figure": "figures/envelope.png",
     "emittance_figure": "figures/emittance.png",
-    "distribution_figure": "figures/phase_space.png"
+    "distribution_figure": "figures/phase_space.png",
+    "statistics_definition": "data/units.json"
   },
   "opalx_jobs": [
     "7956511d72b91318"
@@ -23,7 +24,8 @@
   "run_files": {
     "final_report": "scientific-reports/build-v1/report.pdf",
     "study_record": "progress/study.md",
-    "run_prompt": "prompt/request.md"
+    "run_prompt": "prompt/request.md",
+    "input_repair_review": "evaluator-review-fodo-input-repairs-v1/input-repair-review.json"
   },
   "run_id": "proton-fodo-20261130T150031Z",
   "attempt_id": "fodo-precise-codex-04",

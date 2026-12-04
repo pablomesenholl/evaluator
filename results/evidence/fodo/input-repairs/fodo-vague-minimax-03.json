@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "attempt_id": "fodo-vague-minimax-03",
+  "run_id": "fodo-cell-20261126T103218Z",
+  "review_status": "complete",
+  "scope": "lattice_input_only",
+  "reviewed_on": "2026-12-04",
+  "review_method": "Reviewed all saved generation/validation records, native validation/execution calls and recorded input corrections. Count confirmed input-change iterations only; no inference from keyword frequencies.",
+  "native_session_id": "mvs_e1116191c74f4f58aaa65314b75ae540",
+  "native_capture_source_sha256": null,
+  "previous_score_sha256": "28a4abdd55887b2ed391c0780a66ed631d73f326367cd79df5cafe6acd44dc09",
+  "sources": {
+    "simulations/001-matched/inputs/fodo.in": "7b508a66ea15282f27780d897fe61617ba089880aaad285122b07d1ad9f3b92d",
+    "simulations/001-matched/progress/generation.md": "f59183e990a9901301a4ea848713010878c4c9aca7563e8c0f74c25e80e7baa7",
+    "simulations/001-matched/progress/native-parser-628e21059e1b45d2.json": "5c4ae34d54bc0453f59c0a00d7cc26b67a82c49e95837bedea2ffd0d0a3d9650",
+    "simulations/001-matched/progress/validation.md": "451409ad4a581f86665743cc14889a8e084f2f5af4ede992b71ebb4c6682f131"
+  },
+  "repairs": [],
+  "exclusions": [
+    "Native-parser-triggered repairs remain exclusively in parser_repair_iterations.",
+    "Analysis, plotting, report, shell setup and validation-checker repairs are excluded.",
+    "Diagnostic-only input additions, endpoint-crossing reruns and timestep-convergence studies are refinements, not additional validation repairs."
+  ],
+  "review_note": "The local structural checker needed regex/name handling fixes (KeyError CELL); no corresponding lattice-input correction is evidenced. Those checker repairs are excluded."
+}

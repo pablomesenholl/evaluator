@@ -68,3 +68,5 @@ earlier statistics row at approximately 0.00184 m.
 
 The immutable score is `../../fodo-precise-minimax-02.score.json`. Source artifacts,
 reference tolerances, evaluator code, and other benchmark attempts were unchanged.
+
+Lattice-input repairs: 1 parser + 0 other validation = 1; non-lattice repairs excluded.

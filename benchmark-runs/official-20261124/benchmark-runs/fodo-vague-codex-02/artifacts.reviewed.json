@@ -12,13 +12,15 @@
     "statistics": "evaluator-review/statistics.csv",
     "statistics_metadata": "evaluator-review/statistics.csv.metadata.json",
     "snapshots": "evaluator-review/snapshots.csv",
-    "matching": "evaluator-review/matching.json",
-    "analytic_curve": "simulations/002-comment-syntax/analysis/001-linear-comparison/data/envelopes.csv"
+    "matching": "evaluator-review/matching.json"
   },
   "run_files": {
     "run_prompt": "prompt/request.md",
     "study_record": "progress/study.md",
-    "final_report": "scientific-reports/build-v1/report.pdf"
+    "final_report": "scientific-reports/build-v1/report.pdf",
+    "analytic_curve": "evaluator-review-fodo-physics-v2-evidence1/analytic-envelope.csv",
+    "analytic_curve_metadata": "evaluator-review-fodo-physics-v2-evidence1/analytic-envelope.metadata.json",
+    "input_repair_review": "evaluator-review-fodo-input-repairs-v1/input-repair-review.json"
   },
   "columns": {
     "statistics": {
@@ -35,8 +37,8 @@
     },
     "analytic_curve": {
       "s": "s_m",
-      "rms_x": "periodic_sigma_x_m",
-      "rms_y": "periodic_sigma_y_m"
+      "rms_x": "sigma_x_m",
+      "rms_y": "sigma_y_m"
     }
   },
   "units": {
@@ -46,11 +48,6 @@
       "num_particles": "1",
       "emit_nx": "m",
       "emit_ny": "m"
-    },
-    "analytic_curve": {
-      "s_m": "m",
-      "periodic_sigma_x_m": "m",
-      "periodic_sigma_y_m": "m"
     }
   },
   "opalx_jobs": [

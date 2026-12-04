@@ -1,0 +1,52 @@
+{
+  "analysis_root": "simulations/001-fodo-cell/analysis/001-beam-observables",
+  "attempt_id": "fodo-precise-minimax-01",
+  "runner": "minimax",
+  "session_id": "mvs_326e97b6b2e540279b6155bfee981b5c",
+  "benchmark": "fodo-no-spacecharge-precise",
+  "columns": {
+    "statistics": {
+      "emit_nx": "emit_x",
+      "emit_ny": "emit_y",
+      "mean_x": "mean_x",
+      "mean_y": "mean_y",
+      "numParticles": "numParticles",
+      "rms_x": "rms_x",
+      "rms_y": "rms_y",
+      "s": "s",
+      "xpx": "xpx",
+      "ypy": "ypy"
+    }
+  },
+  "emittance_source": "statistics",
+  "files": {
+    "manifest": "manifest.json",
+    "snapshots": "data/snapshot_observables.csv",
+    "snapshots_metadata": "data/snapshot_observables.metadata.json",
+    "statistics": "data/statistics.csv",
+    "statistics_metadata": "data/statistics.csv.metadata.json",
+    "envelope_figure": "figures/rms_envelope_evolution.png",
+    "emittance_figure": "figures/normalized_emittance_evolution.png",
+    "distribution_figure": "figures/transverse_phase_space.png"
+  },
+  "opalx_jobs": [
+    "6b2d2d1ea75773a3"
+  ],
+  "opalx_timings": {
+    "6b2d2d1ea75773a3": "simulations/001-fodo-cell/results/timing.dat"
+  },
+  "opalx_inventory_incomplete": false,
+  "parser_chains": [
+    [
+      "simulations/001-fodo-cell/progress/native-parser-a75702fde9097109.json"
+    ]
+  ],
+  "run_files": {
+    "final_report": "scientific-reports/build-v4/report.pdf",
+    "study_record": "progress/study.md",
+    "run_prompt": "prompt/request.md",
+    "input_repair_review": "evaluator-review-fodo-input-repairs-v1/input-repair-review.json"
+  },
+  "run_id": "fodo-cell-250mev-proton-20261124T203436Z",
+  "workflow_status": "completed"
+}

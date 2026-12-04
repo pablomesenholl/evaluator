@@ -2,8 +2,7 @@
   "analysis_root": "simulations/002-main/analysis/001-fodo-optics-comparison",
   "benchmark": "fodo-no-spacecharge-vague",
   "files": {
-    "manifest": "manifest.json",
-    "analytic_curve": "data/comparison_table.csv"
+    "manifest": "manifest.json"
   },
   "opalx_inventory_incomplete": false,
   "opalx_jobs": [
@@ -21,7 +20,10 @@
     "run_prompt": "evaluator-review/input-prompt.md",
     "statistics": "evaluator-review/statistics.csv",
     "statistics_metadata": "evaluator-review/statistics.csv.metadata.json",
-    "snapshots": "evaluator-review/snapshots.csv"
+    "snapshots": "evaluator-review/snapshots.csv",
+    "analytic_curve": "evaluator-review-fodo-physics-v2-evidence1/analytic-envelope.csv",
+    "analytic_curve_metadata": "evaluator-review-fodo-physics-v2-evidence1/analytic-envelope.metadata.json",
+    "input_repair_review": "evaluator-review-fodo-input-repairs-v1/input-repair-review.json"
   },
   "run_id": "fodo-cell-proton-20261126T190737Z",
   "columns": {
@@ -39,16 +41,11 @@
     },
     "analytic_curve": {
       "s": "s_m",
-      "rms_x": "sigma_x_analytic_m",
-      "rms_y": "sigma_y_analytic_m"
+      "rms_x": "sigma_x_m",
+      "rms_y": "sigma_y_m"
     }
   },
   "units": {
-    "analytic_curve": {
-      "s_m": "m",
-      "sigma_x_analytic_m": "m",
-      "sigma_y_analytic_m": "m"
-    },
     "snapshots": {
       "s": "m",
       "emit_nx": "m",

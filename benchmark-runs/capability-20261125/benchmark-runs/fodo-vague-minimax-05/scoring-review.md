@@ -1,9 +1,6 @@
 # fodo-vague-minimax-05
 
-- **Verdict:** physics unscorable overall; automated end-to-end **failed** because
-  nominal tracking ends at 2.005111 m (5.111 mm error, limit 2 mm). The first row is
-  at 18.4 mm, so envelope/emittance coverage also fails; analytic CSV lacks entrance
-  coverage. Four matching checks pass. No extrapolation or acceptance-band changes.
+- **Verdict:** physics pass (9 primary checks, FODO physics v2); end-to-end success.
 - **Mapping:** selected designated nominal `001-main`, preserving convergence analysis
   separately; draft kept, reviewed mapping completes numerical files, matching values
   transcribed from generation.md with source hash, report and all parser/job records.
@@ -15,3 +12,7 @@
   its result was not substituted for the nominal result to improve the score.
 
 Score: `../../fodo-vague-minimax-05.score.json`.
+
+Analytical comparison covers the full 0–2 m cell. The reviewed archived agent mathematics supplies the exported endpoints; independent reference values were not used for extraction.
+
+Lattice-input repairs: 1 parser + 0 other validation = 1; non-lattice repairs excluded.

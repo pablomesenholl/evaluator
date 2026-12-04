@@ -1,0 +1,69 @@
+{
+  "benchmark": "fodo-no-spacecharge-vague",
+  "run_id": "fodo-cell-matched-20261126T233601Z",
+  "analysis_root": "analysis/fodo-comparison",
+  "files": {
+    "manifest": "manifest.json",
+    "analytic_curve": "data/envelope_comparison_001-main.csv",
+    "snapshots": "data/snapshot_observables_001-main.csv",
+    "snapshots_metadata": "data/snapshot_observables_001-main.metadata.json"
+  },
+  "run_files": {
+    "study_record": "progress/study.md",
+    "final_report": "scientific-reports/build-v1/fodo-cell-opalx-vs-analytic-optics.pdf",
+    "matching": "evaluator-review/matching.json",
+    "statistics": "evaluator-review/statistics.csv",
+    "statistics_metadata": "evaluator-review/statistics.csv.metadata.json",
+    "run_prompt": "prompt/input-prompt.md"
+  },
+  "mapping_origin": "Manual draft after evaluator map rejected shared analysis layout; see mapping-error.txt.",
+  "columns": {
+    "statistics": {
+      "s": "s",
+      "numParticles": "numParticles",
+      "rms_x": "rms_x",
+      "rms_y": "rms_y",
+      "mean_x": "mean_x",
+      "mean_y": "mean_y",
+      "xpx": "xpx",
+      "ypy": "ypy",
+      "emit_nx": "emit_x",
+      "emit_ny": "emit_y"
+    },
+    "analytic_curve": {
+      "s": "s_m",
+      "rms_x": "analytic_sigma_x_nominal_m",
+      "rms_y": "analytic_sigma_y_nominal_m"
+    }
+  },
+  "units": {
+    "analytic_curve": {
+      "s_m": "m",
+      "analytic_sigma_x_nominal_m": "m",
+      "analytic_sigma_y_nominal_m": "m"
+    }
+  },
+  "emittance_source": "statistics",
+  "parser_chains": [
+    [
+      "evaluator-review/native-parser-5a945ce9aac21950.json",
+      "simulations/001-main/progress/native-parser-0263f86c295c1dc9.json"
+    ],
+    [
+      "simulations/002-finer-timestep/progress/native-parser-f36712509db7fe92.json"
+    ]
+  ],
+  "opalx_jobs": [
+    "a2f4782c02bae0c7",
+    "a7e706efd1d5b5d5"
+  ],
+  "opalx_timings": {
+    "a2f4782c02bae0c7": "simulations/001-main/progress/simulation-a2f4782c02bae0c7.log",
+    "a7e706efd1d5b5d5": "simulations/002-finer-timestep/progress/simulation-a7e706efd1d5b5d5.log"
+  },
+  "opalx_inventory_incomplete": false,
+  "attempt_id": "fodo-vague-minimax-06",
+  "runner": "minimax",
+  "session_id": "mvs_0e60065ae420453a868686501bc18104",
+  "workflow_status": "completed"
+}

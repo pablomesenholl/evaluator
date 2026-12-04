@@ -1,0 +1,10 @@
+{
+  "attempt_id": "fodo-vague-minimax-03",
+  "reviewer": "user",
+  "reviewed_on": "2026-12-04",
+  "decision": "success",
+  "justification": "User confirmed that the run was overall successful and the remaining unknown was a manifest interpretation issue.",
+  "original_manifest_sha256": "9eb04cbefad90d0d3c2f6e82c266e265a81a410a8be381ae9d3e7b2ed0ee7fdb",
+  "original_reported_analysis_status": "success",
+  "previous_score_sha256": "da908f7a498a0d2b6f8c9ef085dac68821d164eeae842cdab696c9a8972ffb2e"
+}

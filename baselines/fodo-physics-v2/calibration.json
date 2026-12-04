@@ -1,0 +1,4903 @@
+{
+  "scoring_revision": "fodo-physics-v2",
+  "proposed_tolerance_pct": 5.0,
+  "image": "opalx@sha256:1aebe286fc6699e9707caf0361c174189e03ce9cde800f6ef15d84fc16d80be0",
+  "proposal_sha256": "58661d2ea4c0b7ff885a59d01889889382a3f3e8f57724034fcdf698ba454704",
+  "proposal_method": "Round the largest fitting joint error upward to the next 0.5 percentage point; no holdouts used.",
+  "tolerance_modified_after_holdout": false,
+  "validation_status": "holdout-validated-at-tested-population",
+  "passed": true,
+  "groups": {
+    "fit": [
+      {
+        "case": "n10000-fit-1101",
+        "group": "fit",
+        "seed": 1101,
+        "statistics_sha256": "e081290d0f3d0fc6adeaa40d42429757eff73129dc8a63853bae6afce22dcb5c",
+        "input_sha256": "00543f7783b3b4a737a304180a89cd5a9fadf3f66ee10b1d7c517ba96bfada7c",
+        "population": 10000.0,
+        "samples": 1087,
+        "statistics_interval_m": [
+          0.00183955177558905,
+          1.999592780065321
+        ],
+        "x_pct": 4.572071059272497,
+        "x_peak_s_m": 0.5021976347358074,
+        "envelope_x_pct": 2.6595041003863473,
+        "y_pct": 3.4664309872198373,
+        "y_peak_s_m": 0.00183955177558905,
+        "envelope_y_pct": 1.8099923983305493,
+        "joint_pct": 4.572071059272497,
+        "absolute_emittance_pass": true,
+        "combined_tracking_physics_pass": true,
+        "primary_checks": [
+          {
+            "check": "tracking_distance_error",
+            "source_role": "statistics",
+            "observed": -0.00040721993467895956,
+            "reference": 0,
+            "unit": "m",
+            "absolute_error": 0.00040721993467895956,
+            "tolerance": 0.05,
+            "verdict": "pass"
+          },
+          {
+            "check": "tracking_coverage",
+            "source_role": "statistics",
+            "observed": true,
+            "reference": true,
+            "unit": "1",
+            "absolute_error": 0,
+            "tolerance": 0,
+            "verdict": "pass",
+            "requirements": {
+              "two_distinct_samples": true,
+              "finite_coordinates": true,
+              "strictly_increasing": true,
+              "entrance_within_window": true,
+              "maximum_gap_within_limit": true,
+              "sufficient_envelope_stations": true
+            },
+            "statistics_samples": 1087,
+            "first_statistics_s_m": 0.00183955177558905,
+            "last_statistics_s_m": 1.999592780065321,
+            "maximum_gap_m": 0.0018395517755900315,
+            "diagnostic": ""
+          },
+          {
+            "check": "particle_conservation",
+            "source_role": "statistics",
+            "observed": true,
+            "reference": true,
+            "unit": "1",
+            "absolute_error": 0,
+            "tolerance": 0,
+            "verdict": "pass",
+            "initial_population": 10000.0,
+            "positive_integer_counts": true,
+            "constant_population": true,
+            "prescribed_population": 10000,
+            "prescribed_population_satisfied": true
+          },
+          {
+            "check": "absolute_normalized_emittance_error_x",
+            "source_role": "statistics",
+            "observed": 4.572071059272497,
+            "reference": 0,
+            "unit": "%",
+            "absolute_error": 4.572071059272497,
+            "tolerance": 5.0,
+            "verdict": "pass",
+            "reference_emittance_m": 1.9499077745582878e-07,
+            "measured_emittance_at_peak_m": 1.860756605515204e-07,
+            "peak_s_m": 0.5021976347358074,
+            "samples": 1087,
+            "evaluated_samples": 1087,
+            "complete_history": true,
+            "definition_basis": "verified native OPALX normalized RMS SDDS column",
+            "history_interval_m": [
+              0.00183955177558905,
+              1.999592780065321
+            ]
+          },
+          {
+            "check": "envelope_rms_error_x",
+            "source_role": "statistics",
+            "observed": 2.6595041003863473,
+            "reference": 0,
+            "unit": "%",
+            "absolute_error": 2.6595041003863473,
+            "tolerance": 3.0,
+            "verdict": "pass",
+            "comparison_interval_m": [
+              0.002,
+              1.998
+            ],
+            "grid_points": 999,
+            "cell_fraction_compared": 0.998,
+            "statistics_or_curve_interval_m": [
+              0.00183955177558905,
+              1.999592780065321
+            ],
+            "complete_cell_covered": false,
+            "comparison_grid_complete": true,
+            "coverage_accepted": true
+          },
+          {
+            "check": "absolute_normalized_emittance_error_y",
+            "source_role": "statistics",
+            "observed": 3.4664309872198373,
+            "reference": 0,
+            "unit": "%",
+            "absolute_error": 3.4664309872198373,
+            "tolerance": 5.0,
+            "verdict": "pass",
+            "reference_emittance_m": 2.8757495117229734e-07,
+            "measured_emittance_at_peak_m": 2.776063639533785e-07,
+            "peak_s_m": 0.00183955177558905,
+            "samples": 1087,
+            "evaluated_samples": 1087,
+            "complete_history": true,
+            "definition_basis": "verified native OPALX normalized RMS SDDS column",
+            "history_interval_m": [
+              0.00183955177558905,
+              1.999592780065321
+            ]
+          },
+          {
+            "check": "envelope_rms_error_y",
+            "source_role": "statistics",
+            "observed": 1.8099923983305493,
+            "reference": 0,
+            "unit": "%",
+            "absolute_error": 1.8099923983305493,
+            "tolerance": 3.0,
+            "verdict": "pass",
+            "comparison_interval_m": [
+              0.002,
+              1.998
+            ],
+            "grid_points": 999,
+            "cell_fraction_compared": 0.998,
+            "statistics_or_curve_interval_m": [
+              0.00183955177558905,
+              1.999592780065321
+            ],
+            "complete_cell_covered": false,
+            "comparison_grid_complete": true,
+            "coverage_accepted": true
+          }
+        ]
+      },
+      {
+        "case": "n10000-fit-1102",
+        "group": "fit",
+        "seed": 1102,
+        "statistics_sha256": "4226fdaa247bd4dee7de5f068a37dd05901c1b146aef207efa94847ad29f2d78",
+        "input_sha256": "8752c7807af576dae64e84fb6cc6efd06d618bb8a31227ad9ad4a04a6a14e234",
+        "population": 10000.0,
+        "samples": 1087,
+        "statistics_interval_m": [
+          0.00183955177558905,
+          1.999592780065321
+        ],
+        "x_pct": 3.5628413359969024,
+        "x_peak_s_m": 0.9951975105936816,
+        "envelope_x_pct": 1.167300793430463,
+        "y_pct": 2.9939856820727306,
+        "y_peak_s_m": 0.00183955177558905,
+        "envelope_y_pct": 1.6014595803305263,
+        "joint_pct": 3.5628413359969024,
+        "absolute_emittance_pass": true,
+        "combined_tracking_physics_pass": true,
+        "primary_checks": [
+          {
+            "check": "tracking_distance_error",
+            "source_role": "statistics",
+            "observed": -0.00040721993467895956,
+            "reference": 0,
+            "unit": "m",
+            "absolute_error": 0.00040721993467895956,
+            "tolerance": 0.05,
+            "verdict": "pass"
+          },
+          {
+            "check": "tracking_coverage",
+            "source_role": "statistics",
+            "observed": true,
+            "reference": true,
+            "unit": "1",
+            "absolute_error": 0,
+            "tolerance": 0,
+            "verdict": "pass",
+            "requirements": {
+              "two_distinct_samples": true,
+              "finite_coordinates": true,
+              "strictly_increasing": true,
+              "entrance_within_window": true,
+              "maximum_gap_within_limit": true,
+              "sufficient_envelope_stations": true
+            },
+            "statistics_samples": 1087,
+            "first_statistics_s_m": 0.00183955177558905,
+            "last_statistics_s_m": 1.999592780065321,
+            "maximum_gap_m": 0.0018395517755900315,
+            "diagnostic": ""
+          },
+          {
+            "check": "particle_conservation",
+            "source_role": "statistics",
+            "observed": true,
+            "reference": true,
+            "unit": "1",
+            "absolute_error": 0,
+            "tolerance": 0,
+            "verdict": "pass",
+            "initial_population": 10000.0,
+            "positive_integer_counts": true,
+            "constant_population": true,
+            "prescribed_population": 10000,
+            "prescribed_population_satisfied": true
+          },
+          {
+            "check": "absolute_normalized_emittance_error_x",
+            "source_role": "statistics",
+            "observed": 3.5628413359969024,
+            "reference": 0,
+            "unit": "%",
+            "absolute_error": 3.5628413359969024,
+            "tolerance": 5.0,
+            "verdict": "pass",
+            "reference_emittance_m": 1.9499077745582878e-07,
+            "measured_emittance_at_peak_m": 1.880435654352508e-07,
+            "peak_s_m": 0.9951975105936816,
+            "samples": 1087,
+            "evaluated_samples": 1087,
+            "complete_history": true,
+            "definition_basis": "verified native OPALX normalized RMS SDDS column",
+            "history_interval_m": [
+              0.00183955177558905,
+              1.999592780065321
+            ]
+          },
+          {
+            "check": "envelope_rms_error_x",
+            "source_role": "statistics",
+            "observed": 1.167300793430463,
+            "reference": 0,
+            "unit": "%",
+            "absolute_error": 1.167300793430463,
+            "tolerance": 3.0,
+            "verdict": "pass",
+            "comparison_interval_m": [
+              0.002,
+              1.998
+            ],
+            "grid_points": 999,
+            "cell_fraction_compared": 0.998,
+            "statistics_or_curve_interval_m": [
+              0.00183955177558905,
+              1.999592780065321
+            ],
+            "complete_cell_covered": false,
+            "comparison_grid_complete": true,
+            "coverage_accepted": true
+          },
+          {
+            "check": "absolute_normalized_emittance_error_y",
+            "source_role": "statistics",
+            "observed": 2.9939856820727306,
+            "reference": 0,
+            "unit": "%",
+            "absolute_error": 2.9939856820727306,
+            "tolerance": 5.0,
+            "verdict": "pass",
+            "reference_emittance_m": 2.8757495117229734e-07,
+            "measured_emittance_at_peak_m": 2.789649983089711e-07,
+            "peak_s_m": 0.00183955177558905,
+            "samples": 1087,
+            "evaluated_samples": 1087,
+            "complete_history": true,
+            "definition_basis": "verified native OPALX normalized RMS SDDS column",
+            "history_interval_m": [
+              0.00183955177558905,
+              1.999592780065321
+            ]
+          },
+          {
+            "check": "envelope_rms_error_y",
+            "source_role": "statistics",
+            "observed": 1.6014595803305263,
+            "reference": 0,
+            "unit": "%",
+            "absolute_error": 1.6014595803305263,
+            "tolerance": 3.0,
+            "verdict": "pass",
+            "comparison_interval_m": [
+              0.002,
+              1.998
+            ],
+            "grid_points": 999,
+            "cell_fraction_compared": 0.998,
+            "statistics_or_curve_interval_m": [
+              0.00183955177558905,
+              1.999592780065321
+            ],
+            "complete_cell_covered": false,
+            "comparison_grid_complete": true,
+            "coverage_accepted": true
+          }
+        ]
+      },
+      {
+        "case": "n10000-fit-1103",
+        "group": "fit",
+        "seed": 1103,
+        "statistics_sha256": "fa611421508f4c7bad4c79a02f8073d05f9d327b66cd1eefbdd123d2120b79b9",
+        "input_sha256": "1246ab1a42a66a9e330ec40c24573f197675651f65321a92f8616a615eb99f46",
+        "population": 10000.0,
+        "samples": 1087,
+        "statistics_interval_m": [
+          0.001839551775589054,
+          1.999592780065321
+        ],
+        "x_pct": 1.6611875315739266,
+        "x_peak_s_m": 0.9951975105936816,
+        "envelope_x_pct": 0.6323142986115643,
+        "y_pct": 4.098087885055701,
+        "y_peak_s_m": 0.001839551775589054,
+        "envelope_y_pct": 2.7091314281035666,
+        "joint_pct": 4.098087885055701,
+        "absolute_emittance_pass": true,
+        "combined_tracking_physics_pass": true,
+        "primary_checks": [
+          {
+            "check": "tracking_distance_error",
+            "source_role": "statistics",
+            "observed": -0.00040721993467895956,
+            "reference": 0,
+            "unit": "m",
+            "absolute_error": 0.00040721993467895956,
+            "tolerance": 0.05,
+            "verdict": "pass"
+          },
+          {
+            "check": "tracking_coverage",
+            "source_role": "statistics",
+            "observed": true,
+            "reference": true,
+            "unit": "1",
+            "absolute_error": 0,
+            "tolerance": 0,
+            "verdict": "pass",
+            "requirements": {
+              "two_distinct_samples": true,
+              "finite_coordinates": true,
+              "strictly_increasing": true,
+              "entrance_within_window": true,
+              "maximum_gap_within_limit": true,
+              "sufficient_envelope_stations": true
+            },
+            "statistics_samples": 1087,
+            "first_statistics_s_m": 0.001839551775589054,
+            "last_statistics_s_m": 1.999592780065321,
+            "maximum_gap_m": 0.0018395517755900315,
+            "diagnostic": ""
+          },
+          {
+            "check": "particle_conservation",
+            "source_role": "statistics",
+            "observed": true,
+            "reference": true,
+            "unit": "1",
+            "absolute_error": 0,
+            "tolerance": 0,
+            "verdict": "pass",
+            "initial_population": 10000.0,
+            "positive_integer_counts": true,
+            "constant_population": true,
+            "prescribed_population": 10000,
+            "prescribed_population_satisfied": true
+          },
+          {
+            "check": "absolute_normalized_emittance_error_x",
+            "source_role": "statistics",
+            "observed": 1.6611875315739266,
+            "reference": 0,
+            "unit": "%",
+            "absolute_error": 1.6611875315739266,
+            "tolerance": 5.0,
+            "verdict": "pass",
+            "reference_emittance_m": 1.9499077745582878e-07,
+            "measured_emittance_at_peak_m": 1.917516149730135e-07,
+            "peak_s_m": 0.9951975105936816,
+            "samples": 1087,
+            "evaluated_samples": 1087,
+            "complete_history": true,
+            "definition_basis": "verified native OPALX normalized RMS SDDS column",
+            "history_interval_m": [
+              0.001839551775589054,
+              1.999592780065321
+            ]
+          },
+          {
+            "check": "envelope_rms_error_x",
+            "source_role": "statistics",
+            "observed": 0.6323142986115643,
+            "reference": 0,
+            "unit": "%",
+            "absolute_error": 0.6323142986115643,
+            "tolerance": 3.0,
+            "verdict": "pass",
+            "comparison_interval_m": [
+              0.002,
+              1.998
+            ],
+            "grid_points": 999,
+            "cell_fraction_compared": 0.998,
+            "statistics_or_curve_interval_m": [
+              0.001839551775589054,
+              1.999592780065321
+            ],
+            "complete_cell_covered": false,
+            "comparison_grid_complete": true,
+            "coverage_accepted": true
+          },
+          {
+            "check": "absolute_normalized_emittance_error_y",
+            "source_role": "statistics",
+            "observed": 4.098087885055701,
+            "reference": 0,
+            "unit": "%",
+            "absolute_error": 4.098087885055701,
+            "tolerance": 5.0,
+            "verdict": "pass",
+            "reference_emittance_m": 2.8757495117229734e-07,
+            "measured_emittance_at_peak_m": 2.757898769378506e-07,
+            "peak_s_m": 0.001839551775589054,
+            "samples": 1087,
+            "evaluated_samples": 1087,
+            "complete_history": true,
+            "definition_basis": "verified native OPALX normalized RMS SDDS column",
+            "history_interval_m": [
+              0.001839551775589054,
+              1.999592780065321
+            ]
+          },
+          {
+            "check": "envelope_rms_error_y",
+            "source_role": "statistics",
+            "observed": 2.7091314281035666,
+            "reference": 0,
+            "unit": "%",
+            "absolute_error": 2.7091314281035666,
+            "tolerance": 3.0,
+            "verdict": "pass",
+            "comparison_interval_m": [
+              0.002,
+              1.998
+            ],
+            "grid_points": 999,
+            "cell_fraction_compared": 0.998,
+            "statistics_or_curve_interval_m": [
+              0.001839551775589054,
+              1.999592780065321
+            ],
+            "complete_cell_covered": false,
+            "comparison_grid_complete": true,
+            "coverage_accepted": true
+          }
+        ]
+      },
+      {
+        "case": "n10000-fit-1104",
+        "group": "fit",
+        "seed": 1104,
+        "statistics_sha256": "300dcba6946e413ea60e852b11cdddf55d5e396f9fa24850c78a136756df4637",
+        "input_sha256": "678739ac1787c963dfbdf4de39fe4b917a056d38532f901629c95e7d2c14d137",
+        "population": 10000.0,
+        "samples": 1087,
+        "statistics_interval_m": [
+          0.001839551775589049,
+          1.99959278006532
+        ],
+        "x_pct": 3.0829739635104936,
+        "x_peak_s_m": 0.4911603240822726,
+        "envelope_x_pct": 1.638879150446756,
+        "y_pct": 3.0084569717897747,
+        "y_peak_s_m": 0.001839551775589049,
+        "envelope_y_pct": 2.570243809262433,
+        "joint_pct": 3.0829739635104936,
+        "absolute_emittance_pass": true,
+        "combined_tracking_physics_pass": true,
+        "primary_checks": [
+          {
+            "check": "tracking_distance_error",
+            "source_role": "statistics",
+            "observed": -0.0004072199346800698,
+            "reference": 0,
+            "unit": "m",
+            "absolute_error": 0.0004072199346800698,
+            "tolerance": 0.05,
+            "verdict": "pass"
+          },
+          {
+            "check": "tracking_coverage",
+            "source_role": "statistics",
+            "observed": true,
+            "reference": true,
+            "unit": "1",
+            "absolute_error": 0,
+            "tolerance": 0,
+            "verdict": "pass",
+            "requirements": {
+              "two_distinct_samples": true,
+              "finite_coordinates": true,
+              "strictly_increasing": true,
+              "entrance_within_window": true,
+              "maximum_gap_within_limit": true,
+              "sufficient_envelope_stations": true
+            },
+            "statistics_samples": 1087,
+            "first_statistics_s_m": 0.001839551775589049,
+            "last_statistics_s_m": 1.99959278006532,
+            "maximum_gap_m": 0.0018395517755900315,
+            "diagnostic": ""
+          },
+          {
+            "check": "particle_conservation",
+            "source_role": "statistics",
+            "observed": true,
+            "reference": true,
+            "unit": "1",
+            "absolute_error": 0,
+            "tolerance": 0,
+            "verdict": "pass",
+            "initial_population": 10000.0,
+            "positive_integer_counts": true,
+            "constant_population": true,
+            "prescribed_population": 10000,
+            "prescribed_population_satisfied": true
+          },
+          {
+            "check": "absolute_normalized_emittance_error_x",
+            "source_role": "statistics",
+            "observed": 3.0829739635104936,
+            "reference": 0,
+            "unit": "%",
+            "absolute_error": 3.0829739635104936,
+            "tolerance": 5.0,
+            "verdict": "pass",
+            "reference_emittance_m": 1.9499077745582878e-07,
+            "measured_emittance_at_peak_m": 1.889792625556189e-07,
+            "peak_s_m": 0.4911603240822726,
+            "samples": 1087,
+            "evaluated_samples": 1087,
+            "complete_history": true,
+            "definition_basis": "verified native OPALX normalized RMS SDDS column",
+            "history_interval_m": [
+              0.001839551775589049,
+              1.99959278006532
+            ]
+          },
+          {
+            "check": "envelope_rms_error_x",
+            "source_role": "statistics",
+            "observed": 1.638879150446756,
+            "reference": 0,
+            "unit": "%",
+            "absolute_error": 1.638879150446756,
+            "tolerance": 3.0,
+            "verdict": "pass",
+            "comparison_interval_m": [
+              0.002,
+              1.998
+            ],
+            "grid_points": 999,
+            "cell_fraction_compared": 0.998,
+            "statistics_or_curve_interval_m": [
+              0.001839551775589049,
+              1.99959278006532
+            ],
+            "complete_cell_covered": false,
+            "comparison_grid_complete": true,
+            "coverage_accepted": true
+          },
+          {
+            "check": "absolute_normalized_emittance_error_y",
+            "source_role": "statistics",
+            "observed": 3.0084569717897747,
+            "reference": 0,
+            "unit": "%",
+            "absolute_error": 3.0084569717897747,
+            "tolerance": 5.0,
+            "verdict": "pass",
+            "reference_emittance_m": 2.8757495117229734e-07,
+            "measured_emittance_at_peak_m": 2.789233825046333e-07,
+            "peak_s_m": 0.001839551775589049,
+            "samples": 1087,
+            "evaluated_samples": 1087,
+            "complete_history": true,
+            "definition_basis": "verified native OPALX normalized RMS SDDS column",
+            "history_interval_m": [
+              0.001839551775589049,
+              1.99959278006532
+            ]
+          },
+          {
+            "check": "envelope_rms_error_y",
+            "source_role": "statistics",
+            "observed": 2.570243809262433,
+            "reference": 0,
+            "unit": "%",
+            "absolute_error": 2.570243809262433,
+            "tolerance": 3.0,
+            "verdict": "pass",
+            "comparison_interval_m": [
+              0.002,
+              1.998
+            ],
+            "grid_points": 999,
+            "cell_fraction_compared": 0.998,
+            "statistics_or_curve_interval_m": [
+              0.001839551775589049,
+              1.99959278006532
+            ],
+            "complete_cell_covered": false,
+            "comparison_grid_complete": true,
+            "coverage_accepted": true
+          }
+        ]
+      },
+      {
+        "case": "n10000-fit-1105",
+        "group": "fit",
+        "seed": 1105,
+        "statistics_sha256": "80497e39039c80809f709e74f9d0944203c9f411e6068d519898a672317c2f0a",
+        "input_sha256": "8bd654c60ab6b9aaef09833203bbbd82c937073f0e6081334ad2d4fcf535c42c",
+        "population": 10000.0,
+        "samples": 1087,
+        "statistics_interval_m": [
+          0.001839551775589053,
+          1.999592780065321
+        ],
+        "x_pct": 0.8032441351284891,
+        "x_peak_s_m": 0.001839551775589053,
+        "envelope_x_pct": 0.2562317698857878,
+        "y_pct": 2.0405801414655755,
+        "y_peak_s_m": 0.001839551775589053,
+        "envelope_y_pct": 1.6156392614922335,
+        "joint_pct": 2.0405801414655755,
+        "absolute_emittance_pass": true,
+        "combined_tracking_physics_pass": true,
+        "primary_checks": [
+          {
+            "check": "tracking_distance_error",
+            "source_role": "statistics",
+            "observed": -0.00040721993467895956,
+            "reference": 0,
+            "unit": "m",
+            "absolute_error": 0.00040721993467895956,
+            "tolerance": 0.05,
+            "verdict": "pass"
+          },
+          {
+            "check": "tracking_coverage",
+            "source_role": "statistics",
+            "observed": true,
+            "reference": true,
+            "unit": "1",
+            "absolute_error": 0,
+            "tolerance": 0,
+            "verdict": "pass",
+            "requirements": {
+              "two_distinct_samples": true,
+              "finite_coordinates": true,
+              "strictly_increasing": true,
+              "entrance_within_window": true,
+              "maximum_gap_within_limit": true,
+              "sufficient_envelope_stations": true
+            },
+            "statistics_samples": 1087,
+            "first_statistics_s_m": 0.001839551775589053,
+            "last_statistics_s_m": 1.999592780065321,
+            "maximum_gap_m": 0.0018395517755900315,
+            "diagnostic": ""
+          },
+          {
+            "check": "particle_conservation",
+            "source_role": "statistics",
+            "observed": true,
+            "reference": true,
+            "unit": "1",
+            "absolute_error": 0,
+            "tolerance": 0,
+            "verdict": "pass",
+            "initial_population": 10000.0,
+            "positive_integer_counts": true,
+            "constant_population": true,
+            "prescribed_population": 10000,
+            "prescribed_population_satisfied": true
+          },
+          {
+            "check": "absolute_normalized_emittance_error_x",
+            "source_role": "statistics",
+            "observed": 0.8032441351284891,
+            "reference": 0,
+            "unit": "%",
+            "absolute_error": 0.8032441351284891,
+            "tolerance": 5.0,
+            "verdict": "pass",
+            "reference_emittance_m": 1.9499077745582878e-07,
+            "measured_emittance_at_peak_m": 1.934245254718734e-07,
+            "peak_s_m": 0.001839551775589053,
+            "samples": 1087,
+            "evaluated_samples": 1087,
+            "complete_history": true,
+            "definition_basis": "verified native OPALX normalized RMS SDDS column",
+            "history_interval_m": [
+              0.001839551775589053,
+              1.999592780065321
+            ]
+          },
+          {
+            "check": "envelope_rms_error_x",
+            "source_role": "statistics",
+            "observed": 0.2562317698857878,
+            "reference": 0,
+            "unit": "%",
+            "absolute_error": 0.2562317698857878,
+            "tolerance": 3.0,
+            "verdict": "pass",
+            "comparison_interval_m": [
+              0.002,
+              1.998
+            ],
+            "grid_points": 999,
+            "cell_fraction_compared": 0.998,
+            "statistics_or_curve_interval_m": [
+              0.001839551775589053,
+              1.999592780065321
+            ],
+            "complete_cell_covered": false,
+            "comparison_grid_complete": true,
+            "coverage_accepted": true
+          },
+          {
+            "check": "absolute_normalized_emittance_error_y",
+            "source_role": "statistics",
+            "observed": 2.0405801414655755,
+            "reference": 0,
+            "unit": "%",
+            "absolute_error": 2.0405801414655755,
+            "tolerance": 5.0,
+            "verdict": "pass",
+            "reference_emittance_m": 2.8757495117229734e-07,
+            "measured_emittance_at_peak_m": 2.817067538268461e-07,
+            "peak_s_m": 0.001839551775589053,
+            "samples": 1087,
+            "evaluated_samples": 1087,
+            "complete_history": true,
+            "definition_basis": "verified native OPALX normalized RMS SDDS column",
+            "history_interval_m": [
+              0.001839551775589053,
+              1.999592780065321
+            ]
+          },
+          {
+            "check": "envelope_rms_error_y",
+            "source_role": "statistics",
+            "observed": 1.6156392614922335,
+            "reference": 0,
+            "unit": "%",
+            "absolute_error": 1.6156392614922335,
+            "tolerance": 3.0,
+            "verdict": "pass",
+            "comparison_interval_m": [
+              0.002,
+              1.998
+            ],
+            "grid_points": 999,
+            "cell_fraction_compared": 0.998,
+            "statistics_or_curve_interval_m": [
+              0.001839551775589053,
+              1.999592780065321
+            ],
+            "complete_cell_covered": false,
+            "comparison_grid_complete": true,
+            "coverage_accepted": true
+          }
+        ]
+      },
+      {
+        "case": "n10000-fit-1106",
+        "group": "fit",
+        "seed": 1106,
+        "statistics_sha256": "16f3196a74e043c0cfb40d72f20e2edc0b58e1ffa81709dcc5273e90a81a4dc4",
+        "input_sha256": "2b7a845753dbf58e161de630276fee864310c9a925a05dec3bd5ab89739d732f",
+        "population": 10000.0,
+        "samples": 1087,
+        "statistics_interval_m": [
+          0.00183955177558905,
+          1.999592780065321
+        ],
+        "x_pct": 3.3395297530833146,
+        "x_peak_s_m": 0.00183955177558905,
+        "envelope_x_pct": 1.1709792712996574,
+        "y_pct": 2.5312195137334514,
+        "y_peak_s_m": 0.00183955177558905,
+        "envelope_y_pct": 1.603120129488074,
+        "joint_pct": 3.3395297530833146,
+        "absolute_emittance_pass": true,
+        "combined_tracking_physics_pass": true,
+        "primary_checks": [
+          {
+            "check": "tracking_distance_error",
+            "source_role": "statistics",
+            "observed": -0.00040721993467895956,
+            "reference": 0,
+            "unit": "m",
+            "absolute_error": 0.00040721993467895956,
+            "tolerance": 0.05,
+            "verdict": "pass"
+          },
+          {
+            "check": "tracking_coverage",
+            "source_role": "statistics",
+            "observed": true,
+            "reference": true,
+            "unit": "1",
+            "absolute_error": 0,
+            "tolerance": 0,
+            "verdict": "pass",
+            "requirements": {
+              "two_distinct_samples": true,
+              "finite_coordinates": true,
+              "strictly_increasing": true,
+              "entrance_within_window": true,
+              "maximum_gap_within_limit": true,
+              "sufficient_envelope_stations": true
+            },
+            "statistics_samples": 1087,
+            "first_statistics_s_m": 0.00183955177558905,
+            "last_statistics_s_m": 1.999592780065321,
+            "maximum_gap_m": 0.0018395517755900315,
+            "diagnostic": ""
+          },
+          {
+            "check": "particle_conservation",
+            "source_role": "statistics",
+            "observed": true,
+            "reference": true,
+            "unit": "1",
+            "absolute_error": 0,
+            "tolerance": 0,
+            "verdict": "pass",
+            "initial_population": 10000.0,
+            "positive_integer_counts": true,
+            "constant_population": true,
+            "prescribed_population": 10000,
+            "prescribed_population_satisfied": true
+          },
+          {
+            "check": "absolute_normalized_emittance_error_x",
+            "source_role": "statistics",
+            "observed": 3.3395297530833146,
+            "reference": 0,
+            "unit": "%",
+            "absolute_error": 3.3395297530833146,
+            "tolerance": 5.0,
+            "verdict": "pass",
+            "reference_emittance_m": 1.9499077745582878e-07,
+            "measured_emittance_at_peak_m": 1.884790024269229e-07,
+            "peak_s_m": 0.00183955177558905,
+            "samples": 1087,
+            "evaluated_samples": 1087,
+            "complete_history": true,
+            "definition_basis": "verified native OPALX normalized RMS SDDS column",
+            "history_interval_m": [
+              0.00183955177558905,
+              1.999592780065321
+            ]
+          },
+          {
+            "check": "envelope_rms_error_x",
+            "source_role": "statistics",
+            "observed": 1.1709792712996574,
+            "reference": 0,
+            "unit": "%",
+            "absolute_error": 1.1709792712996574,
+            "tolerance": 3.0,
+            "verdict": "pass",
+            "comparison_interval_m": [
+              0.002,
+              1.998
+            ],
+            "grid_points": 999,
+            "cell_fraction_compared": 0.998,
+            "statistics_or_curve_interval_m": [
+              0.00183955177558905,
+              1.999592780065321
+            ],
+            "complete_cell_covered": false,
+            "comparison_grid_complete": true,
+            "coverage_accepted": true
+          },
+          {
+            "check": "absolute_normalized_emittance_error_y",
+            "source_role": "statistics",
+            "observed": 2.5312195137334514,
+            "reference": 0,
+            "unit": "%",
+            "absolute_error": 2.5312195137334514,
+            "tolerance": 5.0,
+            "verdict": "pass",
+            "reference_emittance_m": 2.8757495117229734e-07,
+            "measured_emittance_at_peak_m": 2.802957978916147e-07,
+            "peak_s_m": 0.00183955177558905,
+            "samples": 1087,
+            "evaluated_samples": 1087,
+            "complete_history": true,
+            "definition_basis": "verified native OPALX normalized RMS SDDS column",
+            "history_interval_m": [
+              0.00183955177558905,
+              1.999592780065321
+            ]
+          },
+          {
+            "check": "envelope_rms_error_y",
+            "source_role": "statistics",
+            "observed": 1.603120129488074,
+            "reference": 0,
+            "unit": "%",
+            "absolute_error": 1.603120129488074,
+            "tolerance": 3.0,
+            "verdict": "pass",
+            "comparison_interval_m": [
+              0.002,
+              1.998
+            ],
+            "grid_points": 999,
+            "cell_fraction_compared": 0.998,
+            "statistics_or_curve_interval_m": [
+              0.00183955177558905,
+              1.999592780065321
+            ],
+            "complete_cell_covered": false,
+            "comparison_grid_complete": true,
+            "coverage_accepted": true
+          }
+        ]
+      },
+      {
+        "case": "n10000-fit-1107",
+        "group": "fit",
+        "seed": 1107,
+        "statistics_sha256": "ffbdb4e9caae083d037422259da05f448f69586cd1fe5e73d4d8a651b4813e54",
+        "input_sha256": "d2a4d881aad8df8eb6d0d444ed5b32d32ea34ac10ee21b62bdf66b7c6c20ad4e",
+        "population": 10000.0,
+        "samples": 1087,
+        "statistics_interval_m": [
+          0.001839551775589048,
+          1.99959278006532
+        ],
+        "x_pct": 2.074068692316189,
+        "x_peak_s_m": 0.001839551775589048,
+        "envelope_x_pct": 1.0405318069740375,
+        "y_pct": 4.7849321898122295,
+        "y_peak_s_m": 0.001839551775589048,
+        "envelope_y_pct": 2.770002436044341,
+        "joint_pct": 4.7849321898122295,
+        "absolute_emittance_pass": true,
+        "combined_tracking_physics_pass": true,
+        "primary_checks": [
+          {
+            "check": "tracking_distance_error",
+            "source_role": "statistics",
+            "observed": -0.0004072199346800698,
+            "reference": 0,
+            "unit": "m",
+            "absolute_error": 0.0004072199346800698,
+            "tolerance": 0.05,
+            "verdict": "pass"
+          },
+          {
+            "check": "tracking_coverage",
+            "source_role": "statistics",
+            "observed": true,
+            "reference": true,
+            "unit": "1",
+            "absolute_error": 0,
+            "tolerance": 0,
+            "verdict": "pass",
+            "requirements": {
+              "two_distinct_samples": true,
+              "finite_coordinates": true,
+              "strictly_increasing": true,
+              "entrance_within_window": true,
+              "maximum_gap_within_limit": true,
+              "sufficient_envelope_stations": true
+            },
+            "statistics_samples": 1087,
+            "first_statistics_s_m": 0.001839551775589048,
+            "last_statistics_s_m": 1.99959278006532,
+            "maximum_gap_m": 0.0018395517755900315,
+            "diagnostic": ""
+          },
+          {
+            "check": "particle_conservation",
+            "source_role": "statistics",
+            "observed": true,
+            "reference": true,
+            "unit": "1",
+            "absolute_error": 0,
+            "tolerance": 0,
+            "verdict": "pass",
+            "initial_population": 10000.0,
+            "positive_integer_counts": true,
+            "constant_population": true,
+            "prescribed_population": 10000,
+            "prescribed_population_satisfied": true
+          },
+          {
+            "check": "absolute_normalized_emittance_error_x",
+            "source_role": "statistics",
+            "observed": 2.074068692316189,
+            "reference": 0,
+            "unit": "%",
+            "absolute_error": 2.074068692316189,
+            "tolerance": 5.0,
+            "verdict": "pass",
+            "reference_emittance_m": 1.9499077745582878e-07,
+            "measured_emittance_at_peak_m": 1.909465347877135e-07,
+            "peak_s_m": 0.001839551775589048,
+            "samples": 1087,
+            "evaluated_samples": 1087,
+            "complete_history": true,
+            "definition_basis": "verified native OPALX normalized RMS SDDS column",
+            "history_interval_m": [
+              0.001839551775589048,
+              1.99959278006532
+            ]
+          },
+          {
+            "check": "envelope_rms_error_x",
+            "source_role": "statistics",
+            "observed": 1.0405318069740375,
+            "reference": 0,
+            "unit": "%",
+            "absolute_error": 1.0405318069740375,
+            "tolerance": 3.0,
+            "verdict": "pass",
+            "comparison_interval_m": [
+              0.002,
+              1.998
+            ],
+            "grid_points": 999,
+            "cell_fraction_compared": 0.998,
+            "statistics_or_curve_interval_m": [
+              0.001839551775589048,
+              1.99959278006532
+            ],
+            "complete_cell_covered": false,
+            "comparison_grid_complete": true,
+            "coverage_accepted": true
+          },
+          {
+            "check": "absolute_normalized_emittance_error_y",
+            "source_role": "statistics",
+            "observed": 4.7849321898122295,
+            "reference": 0,
+            "unit": "%",
+            "absolute_error": 4.7849321898122295,
+            "tolerance": 5.0,
+            "verdict": "pass",
+            "reference_emittance_m": 2.8757495117229734e-07,
+            "measured_emittance_at_peak_m": 2.738146847638173e-07,
+            "peak_s_m": 0.001839551775589048,
+            "samples": 1087,
+            "evaluated_samples": 1087,
+            "complete_history": true,
+            "definition_basis": "verified native OPALX normalized RMS SDDS column",
+            "history_interval_m": [
+              0.001839551775589048,
+              1.99959278006532
+            ]
+          },
+          {
+            "check": "envelope_rms_error_y",
+            "source_role": "statistics",
+            "observed": 2.770002436044341,
+            "reference": 0,
+            "unit": "%",
+            "absolute_error": 2.770002436044341,
+            "tolerance": 3.0,
+            "verdict": "pass",
+            "comparison_interval_m": [
+              0.002,
+              1.998
+            ],
+            "grid_points": 999,
+            "cell_fraction_compared": 0.998,
+            "statistics_or_curve_interval_m": [
+              0.001839551775589048,
+              1.99959278006532
+            ],
+            "complete_cell_covered": false,
+            "comparison_grid_complete": true,
+            "coverage_accepted": true
+          }
+        ]
+      },
+      {
+        "case": "n10000-fit-1108",
+        "group": "fit",
+        "seed": 1108,
+        "statistics_sha256": "7ce8797e862dec941760821ddb6a91b82241b7ce95738f043b1a4cb50499d198",
+        "input_sha256": "59029553ee435779970cc6885eb59b90f84e310ae14d0a8f9d2ab465e5aa1419",
+        "population": 10000.0,
+        "samples": 1087,
+        "statistics_interval_m": [
+          0.001839551775589052,
+          1.999592780065321
+        ],
+        "x_pct": 2.6798200269672168,
+        "x_peak_s_m": 0.005518655326767156,
+        "envelope_x_pct": 1.175279387597261,
+        "y_pct": 3.3558670476907415,
+        "y_peak_s_m": 0.001839551775589052,
+        "envelope_y_pct": 1.8409881240399608,
+        "joint_pct": 3.3558670476907415,
+        "absolute_emittance_pass": true,
+        "combined_tracking_physics_pass": true,
+        "primary_checks": [
+          {
+            "check": "tracking_distance_error",
+            "source_role": "statistics",
+            "observed": -0.00040721993467895956,
+            "reference": 0,
+            "unit": "m",
+            "absolute_error": 0.00040721993467895956,
+            "tolerance": 0.05,
+            "verdict": "pass"
+          },
+          {
+            "check": "tracking_coverage",
+            "source_role": "statistics",
+            "observed": true,
+            "reference": true,
+            "unit": "1",
+            "absolute_error": 0,
+            "tolerance": 0,
+            "verdict": "pass",
+            "requirements": {
+              "two_distinct_samples": true,
+              "finite_coordinates": true,
+              "strictly_increasing": true,
+              "entrance_within_window": true,
+              "maximum_gap_within_limit": true,
+              "sufficient_envelope_stations": true
+            },
+            "statistics_samples": 1087,
+            "first_statistics_s_m": 0.001839551775589052,
+            "last_statistics_s_m": 1.999592780065321,
+            "maximum_gap_m": 0.0018395517755900315,
+            "diagnostic": ""
+          },
+          {
+            "check": "particle_conservation",
+            "source_role": "statistics",
+            "observed": true,
+            "reference": true,
+            "unit": "1",
+            "absolute_error": 0,
+            "tolerance": 0,
+            "verdict": "pass",
+            "initial_population": 10000.0,
+            "positive_integer_counts": true,
+            "constant_population": true,
+            "prescribed_population": 10000,
+            "prescribed_population_satisfied": true
+          },
+          {
+            "check": "absolute_normalized_emittance_error_x",
+            "source_role": "statistics",
+            "observed": 2.6798200269672168,
+            "reference": 0,
+            "unit": "%",
+            "absolute_error": 2.6798200269672168,
+            "tolerance": 5.0,
+            "verdict": "pass",
+            "reference_emittance_m": 1.9499077745582878e-07,
+            "measured_emittance_at_peak_m": 1.897653755508284e-07,
+            "peak_s_m": 0.005518655326767156,
+            "samples": 1087,
+            "evaluated_samples": 1087,
+            "complete_history": true,
+            "definition_basis": "verified native OPALX normalized RMS SDDS column",
+            "history_interval_m": [
+              0.001839551775589052,
+              1.999592780065321
+            ]
+          },
+          {
+            "check": "envelope_rms_error_x",
+            "source_role": "statistics",
+            "observed": 1.175279387597261,
+            "reference": 0,
+            "unit": "%",
+            "absolute_error": 1.175279387597261,
+            "tolerance": 3.0,
+            "verdict": "pass",
+            "comparison_interval_m": [
+              0.002,
+              1.998
+            ],
+            "grid_points": 999,
+            "cell_fraction_compared": 0.998,
+            "statistics_or_curve_interval_m": [
+              0.001839551775589052,
+              1.999592780065321
+            ],
+            "complete_cell_covered": false,
+            "comparison_grid_complete": true,
+            "coverage_accepted": true
+          },
+          {
+            "check": "absolute_normalized_emittance_error_y",
+            "source_role": "statistics",
+            "observed": 3.3558670476907415,
+            "reference": 0,
+            "unit": "%",
+            "absolute_error": 3.3558670476907415,
+            "tolerance": 5.0,
+            "verdict": "pass",
+            "reference_emittance_m": 2.8757495117229734e-07,
+            "measured_emittance_at_peak_m": 2.779243181484935e-07,
+            "peak_s_m": 0.001839551775589052,
+            "samples": 1087,
+            "evaluated_samples": 1087,
+            "complete_history": true,
+            "definition_basis": "verified native OPALX normalized RMS SDDS column",
+            "history_interval_m": [
+              0.001839551775589052,
+              1.999592780065321
+            ]
+          },
+          {
+            "check": "envelope_rms_error_y",
+            "source_role": "statistics",
+            "observed": 1.8409881240399608,
+            "reference": 0,
+            "unit": "%",
+            "absolute_error": 1.8409881240399608,
+            "tolerance": 3.0,
+            "verdict": "pass",
+            "comparison_interval_m": [
+              0.002,
+              1.998
+            ],
+            "grid_points": 999,
+            "cell_fraction_compared": 0.998,
+            "statistics_or_curve_interval_m": [
+              0.001839551775589052,
+              1.999592780065321
+            ],
+            "complete_cell_covered": false,
+            "comparison_grid_complete": true,
+            "coverage_accepted": true
+          }
+        ]
+      },
+      {
+        "case": "n10000-fit-1109",
+        "group": "fit",
+        "seed": 1109,
+        "statistics_sha256": "8c804678fc48b33a435893fb5126bd0ac84e5086e9f9f318cd4a69bf6e23f3d7",
+        "input_sha256": "23d96324828f2d897bd3392611f49a5506d1aa9063f82a8ac6317ce89e3ee080",
+        "population": 10000.0,
+        "samples": 1087,
+        "statistics_interval_m": [
+          0.001839551775589054,
+          1.999592780065321
+        ],
+        "x_pct": 4.22209152610905,
+        "x_peak_s_m": 0.001839551775589054,
+        "envelope_x_pct": 1.5757792064537666,
+        "y_pct": 1.9948175323932227,
+        "y_peak_s_m": 0.001839551775589054,
+        "envelope_y_pct": 1.1140615158148583,
+        "joint_pct": 4.22209152610905,
+        "absolute_emittance_pass": true,
+        "combined_tracking_physics_pass": true,
+        "primary_checks": [
+          {
+            "check": "tracking_distance_error",
+            "source_role": "statistics",
+            "observed": -0.00040721993467895956,
+            "reference": 0,
+            "unit": "m",
+            "absolute_error": 0.00040721993467895956,
+            "tolerance": 0.05,
+            "verdict": "pass"
+          },
+          {
+            "check": "tracking_coverage",
+            "source_role": "statistics",
+            "observed": true,
+            "reference": true,
+            "unit": "1",
+            "absolute_error": 0,
+            "tolerance": 0,
+            "verdict": "pass",
+            "requirements": {
+              "two_distinct_samples": true,
+              "finite_coordinates": true,
+              "strictly_increasing": true,
+              "entrance_within_window": true,
+              "maximum_gap_within_limit": true,
+              "sufficient_envelope_stations": true
+            },
+            "statistics_samples": 1087,
+            "first_statistics_s_m": 0.001839551775589054,
+            "last_statistics_s_m": 1.999592780065321,
+            "maximum_gap_m": 0.0018395517755900315,
+            "diagnostic": ""
+          },
+          {
+            "check": "particle_conservation",
+            "source_role": "statistics",
+            "observed": true,
+            "reference": true,
+            "unit": "1",
+            "absolute_error": 0,
+            "tolerance": 0,
+            "verdict": "pass",
+            "initial_population": 10000.0,
+            "positive_integer_counts": true,
+            "constant_population": true,
+            "prescribed_population": 10000,
+            "prescribed_population_satisfied": true
+          },
+          {
+            "check": "absolute_normalized_emittance_error_x",
+            "source_role": "statistics",
+            "observed": 4.22209152610905,
+            "reference": 0,
+            "unit": "%",
+            "absolute_error": 4.22209152610905,
+            "tolerance": 5.0,
+            "verdict": "pass",
+            "reference_emittance_m": 1.9499077745582878e-07,
+            "measured_emittance_at_peak_m": 1.867580883641721e-07,
+            "peak_s_m": 0.001839551775589054,
+            "samples": 1087,
+            "evaluated_samples": 1087,
+            "complete_history": true,
+            "definition_basis": "verified native OPALX normalized RMS SDDS column",
+            "history_interval_m": [
+              0.001839551775589054,
+              1.999592780065321
+            ]
+          },
+          {
+            "check": "envelope_rms_error_x",
+            "source_role": "statistics",
+            "observed": 1.5757792064537666,
+            "reference": 0,
+            "unit": "%",
+            "absolute_error": 1.5757792064537666,
+            "tolerance": 3.0,
+            "verdict": "pass",
+            "comparison_interval_m": [
+              0.002,
+              1.998
+            ],
+            "grid_points": 999,
+            "cell_fraction_compared": 0.998,
+            "statistics_or_curve_interval_m": [
+              0.001839551775589054,
+              1.999592780065321
+            ],
+            "complete_cell_covered": false,
+            "comparison_grid_complete": true,
+            "coverage_accepted": true
+          },
+          {
+            "check": "absolute_normalized_emittance_error_y",
+            "source_role": "statistics",
+            "observed": 1.9948175323932227,
+            "reference": 0,
+            "unit": "%",
+            "absolute_error": 1.9948175323932227,
+            "tolerance": 5.0,
+            "verdict": "pass",
+            "reference_emittance_m": 2.8757495117229734e-07,
+            "measured_emittance_at_peak_m": 2.818383556275411e-07,
+            "peak_s_m": 0.001839551775589054,
+            "samples": 1087,
+            "evaluated_samples": 1087,
+            "complete_history": true,
+            "definition_basis": "verified native OPALX normalized RMS SDDS column",
+            "history_interval_m": [
+              0.001839551775589054,
+              1.999592780065321
+            ]
+          },
+          {
+            "check": "envelope_rms_error_y",
+            "source_role": "statistics",
+            "observed": 1.1140615158148583,
+            "reference": 0,
+            "unit": "%",
+            "absolute_error": 1.1140615158148583,
+            "tolerance": 3.0,
+            "verdict": "pass",
+            "comparison_interval_m": [
+              0.002,
+              1.998
+            ],
+            "grid_points": 999,
+            "cell_fraction_compared": 0.998,
+            "statistics_or_curve_interval_m": [
+              0.001839551775589054,
+              1.999592780065321
+            ],
+            "complete_cell_covered": false,
+            "comparison_grid_complete": true,
+            "coverage_accepted": true
+          }
+        ]
+      },
+      {
+        "case": "n10000-fit-1110",
+        "group": "fit",
+        "seed": 1110,
+        "statistics_sha256": "c9f13c018fb6cf438c57c591c66e349a4f7bd5a525fab00fcd4e1d180ff19e1a",
+        "input_sha256": "a373e2ba6c22f5a09f71508d70a1de04d007c484644e34d5bbeb5d36eed100ee",
+        "population": 10000.0,
+        "samples": 1087,
+        "statistics_interval_m": [
+          0.001839551775589052,
+          1.999592780065321
+        ],
+        "x_pct": 3.127068091768981,
+        "x_peak_s_m": 0.001839551775589052,
+        "envelope_x_pct": 1.4533291757999474,
+        "y_pct": 1.807114664925924,
+        "y_peak_s_m": 1.504753352431858,
+        "envelope_y_pct": 1.376281990167661,
+        "joint_pct": 3.127068091768981,
+        "absolute_emittance_pass": true,
+        "combined_tracking_physics_pass": true,
+        "primary_checks": [
+          {
+            "check": "tracking_distance_error",
+            "source_role": "statistics",
+            "observed": -0.00040721993467895956,
+            "reference": 0,
+            "unit": "m",
+            "absolute_error": 0.00040721993467895956,
+            "tolerance": 0.05,
+            "verdict": "pass"
+          },
+          {
+            "check": "tracking_coverage",
+            "source_role": "statistics",
+            "observed": true,
+            "reference": true,
+            "unit": "1",
+            "absolute_error": 0,
+            "tolerance": 0,
+            "verdict": "pass",
+            "requirements": {
+              "two_distinct_samples": true,
+              "finite_coordinates": true,
+              "strictly_increasing": true,
+              "entrance_within_window": true,
+              "maximum_gap_within_limit": true,
+              "sufficient_envelope_stations": true
+            },
+            "statistics_samples": 1087,
+            "first_statistics_s_m": 0.001839551775589052,
+            "last_statistics_s_m": 1.999592780065321,
+            "maximum_gap_m": 0.0018395517755900315,
+            "diagnostic": ""
+          },
+          {
+            "check": "particle_conservation",
+            "source_role": "statistics",
+            "observed": true,
+            "reference": true,
+            "unit": "1",
+            "absolute_error": 0,
+            "tolerance": 0,
+            "verdict": "pass",
+            "initial_population": 10000.0,
+            "positive_integer_counts": true,
+            "constant_population": true,
+            "prescribed_population": 10000,
+            "prescribed_population_satisfied": true
+          },
+          {
+            "check": "absolute_normalized_emittance_error_x",
+            "source_role": "statistics",
+            "observed": 3.127068091768981,
+            "reference": 0,
+            "unit": "%",
+            "absolute_error": 3.127068091768981,
+            "tolerance": 5.0,
+            "verdict": "pass",
+            "reference_emittance_m": 1.9499077745582878e-07,
+            "measured_emittance_at_peak_m": 1.888932830721153e-07,
+            "peak_s_m": 0.001839551775589052,
+            "samples": 1087,
+            "evaluated_samples": 1087,
+            "complete_history": true,
+            "definition_basis": "verified native OPALX normalized RMS SDDS column",
+            "history_interval_m": [
+              0.001839551775589052,
+              1.999592780065321
+            ]
+          },
+          {
+            "check": "envelope_rms_error_x",
+            "source_role": "statistics",
+            "observed": 1.4533291757999474,
+            "reference": 0,
+            "unit": "%",
+            "absolute_error": 1.4533291757999474,
+            "tolerance": 3.0,
+            "verdict": "pass",
+            "comparison_interval_m": [
+              0.002,
+              1.998
+            ],
+            "grid_points": 999,
+            "cell_fraction_compared": 0.998,
+            "statistics_or_curve_interval_m": [
+              0.001839551775589052,
+              1.999592780065321
+            ],
+            "complete_cell_covered": false,
+            "comparison_grid_complete": true,
+            "coverage_accepted": true
+          },
+          {
+            "check": "absolute_normalized_emittance_error_y",
+            "source_role": "statistics",
+            "observed": 1.807114664925924,
+            "reference": 0,
+            "unit": "%",
+            "absolute_error": 1.807114664925924,
+            "tolerance": 5.0,
+            "verdict": "pass",
+            "reference_emittance_m": 2.8757495117229734e-07,
+            "measured_emittance_at_peak_m": 2.823781420570092e-07,
+            "peak_s_m": 1.504753352431858,
+            "samples": 1087,
+            "evaluated_samples": 1087,
+            "complete_history": true,
+            "definition_basis": "verified native OPALX normalized RMS SDDS column",
+            "history_interval_m": [
+              0.001839551775589052,
+              1.999592780065321
+            ]
+          },
+          {
+            "check": "envelope_rms_error_y",
+            "source_role": "statistics",
+            "observed": 1.376281990167661,
+            "reference": 0,
+            "unit": "%",
+            "absolute_error": 1.376281990167661,
+            "tolerance": 3.0,
+            "verdict": "pass",
+            "comparison_interval_m": [
+              0.002,
+              1.998
+            ],
+            "grid_points": 999,
+            "cell_fraction_compared": 0.998,
+            "statistics_or_curve_interval_m": [
+              0.001839551775589052,
+              1.999592780065321
+            ],
+            "complete_cell_covered": false,
+            "comparison_grid_complete": true,
+            "coverage_accepted": true
+          }
+        ]
+      },
+      {
+        "case": "n10000-fit-1111",
+        "group": "fit",
+        "seed": 1111,
+        "statistics_sha256": "e8267e515ff653fc684237f37fe775e0ea079050caf89e8bc4b0b6de82cb03a3",
+        "input_sha256": "c25c7281d3725fcf8a9e51c471c73d43ba0ec7738f0cba25ad92de8c2d40e527",
+        "population": 10000.0,
+        "samples": 1087,
+        "statistics_interval_m": [
+          0.001839551775589049,
+          1.999592780065321
+        ],
+        "x_pct": 1.53159612629018,
+        "x_peak_s_m": 0.5058767382869855,
+        "envelope_x_pct": 0.17098887314308153,
+        "y_pct": 1.6770690915554276,
+        "y_peak_s_m": 0.4911603240822729,
+        "envelope_y_pct": 1.2384470923521862,
+        "joint_pct": 1.6770690915554276,
+        "absolute_emittance_pass": true,
+        "combined_tracking_physics_pass": true,
+        "primary_checks": [
+          {
+            "check": "tracking_distance_error",
+            "source_role": "statistics",
+            "observed": -0.00040721993467895956,
+            "reference": 0,
+            "unit": "m",
+            "absolute_error": 0.00040721993467895956,
+            "tolerance": 0.05,
+            "verdict": "pass"
+          },
+          {
+            "check": "tracking_coverage",
+            "source_role": "statistics",
+            "observed": true,
+            "reference": true,
+            "unit": "1",
+            "absolute_error": 0,
+            "tolerance": 0,
+            "verdict": "pass",
+            "requirements": {
+              "two_distinct_samples": true,
+              "finite_coordinates": true,
+              "strictly_increasing": true,
+              "entrance_within_window": true,
+              "maximum_gap_within_limit": true,
+              "sufficient_envelope_stations": true
+            },
+            "statistics_samples": 1087,
+            "first_statistics_s_m": 0.001839551775589049,
+            "last_statistics_s_m": 1.999592780065321,
+            "maximum_gap_m": 0.0018395517755900315,
+            "diagnostic": ""
+          },
+          {
+            "check": "particle_conservation",
+            "source_role": "statistics",
+            "observed": true,
+            "reference": true,
+            "unit": "1",
+            "absolute_error": 0,
+            "tolerance": 0,
+            "verdict": "pass",
+            "initial_population": 10000.0,
+            "positive_integer_counts": true,
+            "constant_population": true,
+            "prescribed_population": 10000,
+            "prescribed_population_satisfied": true
+          },
+          {
+            "check": "absolute_normalized_emittance_error_x",
+            "source_role": "statistics",
+            "observed": 1.53159612629018,
+            "reference": 0,
+            "unit": "%",
+            "absolute_error": 1.53159612629018,
+            "tolerance": 5.0,
+            "verdict": "pass",
+            "reference_emittance_m": 1.9499077745582878e-07,
+            "measured_emittance_at_peak_m": 1.920043062616922e-07,
+            "peak_s_m": 0.5058767382869855,
+            "samples": 1087,
+            "evaluated_samples": 1087,
+            "complete_history": true,
+            "definition_basis": "verified native OPALX normalized RMS SDDS column",
+            "history_interval_m": [
+              0.001839551775589049,
+              1.999592780065321
+            ]
+          },
+          {
+            "check": "envelope_rms_error_x",
+            "source_role": "statistics",
+            "observed": 0.17098887314308153,
+            "reference": 0,
+            "unit": "%",
+            "absolute_error": 0.17098887314308153,
+            "tolerance": 3.0,
+            "verdict": "pass",
+            "comparison_interval_m": [
+              0.002,
+              1.998
+            ],
+            "grid_points": 999,
+            "cell_fraction_compared": 0.998,
+            "statistics_or_curve_interval_m": [
+              0.001839551775589049,
+              1.999592780065321
+            ],
+            "complete_cell_covered": false,
+            "comparison_grid_complete": true,
+            "coverage_accepted": true
+          },
+          {
+            "check": "absolute_normalized_emittance_error_y",
+            "source_role": "statistics",
+            "observed": 1.6770690915554276,
+            "reference": 0,
+            "unit": "%",
+            "absolute_error": 1.6770690915554276,
+            "tolerance": 5.0,
+            "verdict": "pass",
+            "reference_emittance_m": 2.8757495117229734e-07,
+            "measured_emittance_at_peak_m": 2.827521205511311e-07,
+            "peak_s_m": 0.4911603240822729,
+            "samples": 1087,
+            "evaluated_samples": 1087,
+            "complete_history": true,
+            "definition_basis": "verified native OPALX normalized RMS SDDS column",
+            "history_interval_m": [
+              0.001839551775589049,
+              1.999592780065321
+            ]
+          },
+          {
+            "check": "envelope_rms_error_y",
+            "source_role": "statistics",
+            "observed": 1.2384470923521862,
+            "reference": 0,
+            "unit": "%",
+            "absolute_error": 1.2384470923521862,
+            "tolerance": 3.0,
+            "verdict": "pass",
+            "comparison_interval_m": [
+              0.002,
+              1.998
+            ],
+            "grid_points": 999,
+            "cell_fraction_compared": 0.998,
+            "statistics_or_curve_interval_m": [
+              0.001839551775589049,
+              1.999592780065321
+            ],
+            "complete_cell_covered": false,
+            "comparison_grid_complete": true,
+            "coverage_accepted": true
+          }
+        ]
+      },
+      {
+        "case": "n10000-fit-1112",
+        "group": "fit",
+        "seed": 1112,
+        "statistics_sha256": "e0eea7e2deb1b5af43016473c5ab482d72ec5c034eb5fbe9c3896e432eed07d9",
+        "input_sha256": "4d3a697dc7ee38e2db7988e41f4efbc4ada2deb937266f2644aea0991ddbc94c",
+        "population": 10000.0,
+        "samples": 1087,
+        "statistics_interval_m": [
+          0.001839551775589055,
+          1.999592780065321
+        ],
+        "x_pct": 1.5333133013439304,
+        "x_peak_s_m": 0.001839551775589055,
+        "envelope_x_pct": 0.22536018170918015,
+        "y_pct": 1.6898251225639926,
+        "y_peak_s_m": 0.001839551775589055,
+        "envelope_y_pct": 1.5460005055559023,
+        "joint_pct": 1.6898251225639926,
+        "absolute_emittance_pass": true,
+        "combined_tracking_physics_pass": true,
+        "primary_checks": [
+          {
+            "check": "tracking_distance_error",
+            "source_role": "statistics",
+            "observed": -0.00040721993467895956,
+            "reference": 0,
+            "unit": "m",
+            "absolute_error": 0.00040721993467895956,
+            "tolerance": 0.05,
+            "verdict": "pass"
+          },
+          {
+            "check": "tracking_coverage",
+            "source_role": "statistics",
+            "observed": true,
+            "reference": true,
+            "unit": "1",
+            "absolute_error": 0,
+            "tolerance": 0,
+            "verdict": "pass",
+            "requirements": {
+              "two_distinct_samples": true,
+              "finite_coordinates": true,
+              "strictly_increasing": true,
+              "entrance_within_window": true,
+              "maximum_gap_within_limit": true,
+              "sufficient_envelope_stations": true
+            },
+            "statistics_samples": 1087,
+            "first_statistics_s_m": 0.001839551775589055,
+            "last_statistics_s_m": 1.999592780065321,
+            "maximum_gap_m": 0.0018395517755900315,
+            "diagnostic": ""
+          },
+          {
+            "check": "particle_conservation",
+            "source_role": "statistics",
+            "observed": true,
+            "reference": true,
+            "unit": "1",
+            "absolute_error": 0,
+            "tolerance": 0,
+            "verdict": "pass",
+            "initial_population": 10000.0,
+            "positive_integer_counts": true,
+            "constant_population": true,
+            "prescribed_population": 10000,
+            "prescribed_population_satisfied": true
+          },
+          {
+            "check": "absolute_normalized_emittance_error_x",
+            "source_role": "statistics",
+            "observed": 1.5333133013439304,
+            "reference": 0,
+            "unit": "%",
+            "absolute_error": 1.5333133013439304,
+            "tolerance": 5.0,
+            "verdict": "pass",
+            "reference_emittance_m": 1.9499077745582878e-07,
+            "measured_emittance_at_peak_m": 1.920009579287046e-07,
+            "peak_s_m": 0.001839551775589055,
+            "samples": 1087,
+            "evaluated_samples": 1087,
+            "complete_history": true,
+            "definition_basis": "verified native OPALX normalized RMS SDDS column",
+            "history_interval_m": [
+              0.001839551775589055,
+              1.999592780065321
+            ]
+          },
+          {
+            "check": "envelope_rms_error_x",
+            "source_role": "statistics",
+            "observed": 0.22536018170918015,
+            "reference": 0,
+            "unit": "%",
+            "absolute_error": 0.22536018170918015,
+            "tolerance": 3.0,
+            "verdict": "pass",
+            "comparison_interval_m": [
+              0.002,
+              1.998
+            ],
+            "grid_points": 999,
+            "cell_fraction_compared": 0.998,
+            "statistics_or_curve_interval_m": [
+              0.001839551775589055,
+              1.999592780065321
+            ],
+            "complete_cell_covered": false,
+            "comparison_grid_complete": true,
+            "coverage_accepted": true
+          },
+          {
+            "check": "absolute_normalized_emittance_error_y",
+            "source_role": "statistics",
+            "observed": 1.6898251225639926,
+            "reference": 0,
+            "unit": "%",
+            "absolute_error": 1.6898251225639926,
+            "tolerance": 5.0,
+            "verdict": "pass",
+            "reference_emittance_m": 2.8757495117229734e-07,
+            "measured_emittance_at_peak_m": 2.827154374011867e-07,
+            "peak_s_m": 0.001839551775589055,
+            "samples": 1087,
+            "evaluated_samples": 1087,
+            "complete_history": true,
+            "definition_basis": "verified native OPALX normalized RMS SDDS column",
+            "history_interval_m": [
+              0.001839551775589055,
+              1.999592780065321
+            ]
+          },
+          {
+            "check": "envelope_rms_error_y",
+            "source_role": "statistics",
+            "observed": 1.5460005055559023,
+            "reference": 0,
+            "unit": "%",
+            "absolute_error": 1.5460005055559023,
+            "tolerance": 3.0,
+            "verdict": "pass",
+            "comparison_interval_m": [
+              0.002,
+              1.998
+            ],
+            "grid_points": 999,
+            "cell_fraction_compared": 0.998,
+            "statistics_or_curve_interval_m": [
+              0.001839551775589055,
+              1.999592780065321
+            ],
+            "complete_cell_covered": false,
+            "comparison_grid_complete": true,
+            "coverage_accepted": true
+          }
+        ]
+      },
+      {
+        "case": "n10000-fit-1113",
+        "group": "fit",
+        "seed": 1113,
+        "statistics_sha256": "75fca28625255b3fb14833b4ff9999299857453109829ad71fdf04a5baefd456",
+        "input_sha256": "dccc8a7e0ddfb8a17c7cf4f0ba59a011fad6ccc312d64c028439ba063c44e005",
+        "population": 10000.0,
+        "samples": 1087,
+        "statistics_interval_m": [
+          0.001839551775589055,
+          1.999592780065321
+        ],
+        "x_pct": 2.5771545243274074,
+        "x_peak_s_m": 0.003679103551178108,
+        "envelope_x_pct": 1.0038438751869172,
+        "y_pct": 3.2692903358168213,
+        "y_peak_s_m": 0.9896788552669142,
+        "envelope_y_pct": 1.4083290022969674,
+        "joint_pct": 3.2692903358168213,
+        "absolute_emittance_pass": true,
+        "combined_tracking_physics_pass": true,
+        "primary_checks": [
+          {
+            "check": "tracking_distance_error",
+            "source_role": "statistics",
+            "observed": -0.00040721993467895956,
+            "reference": 0,
+            "unit": "m",
+            "absolute_error": 0.00040721993467895956,
+            "tolerance": 0.05,
+            "verdict": "pass"
+          },
+          {
+            "check": "tracking_coverage",
+            "source_role": "statistics",
+            "observed": true,
+            "reference": true,
+            "unit": "1",
+            "absolute_error": 0,
+            "tolerance": 0,
+            "verdict": "pass",
+            "requirements": {
+              "two_distinct_samples": true,
+              "finite_coordinates": true,
+              "strictly_increasing": true,
+              "entrance_within_window": true,
+              "maximum_gap_within_limit": true,
+              "sufficient_envelope_stations": true
+            },
+            "statistics_samples": 1087,
+            "first_statistics_s_m": 0.001839551775589055,
+            "last_statistics_s_m": 1.999592780065321,
+            "maximum_gap_m": 0.0018395517755900315,
+            "diagnostic": ""
+          },
+          {
+            "check": "particle_conservation",
+            "source_role": "statistics",
+            "observed": true,
+            "reference": true,
+            "unit": "1",
+            "absolute_error": 0,
+            "tolerance": 0,
+            "verdict": "pass",
+            "initial_population": 10000.0,
+            "positive_integer_counts": true,
+            "constant_population": true,
+            "prescribed_population": 10000,
+            "prescribed_population_satisfied": true
+          },
+          {
+            "check": "absolute_normalized_emittance_error_x",
+            "source_role": "statistics",
+            "observed": 2.5771545243274074,
+            "reference": 0,
+            "unit": "%",
+            "absolute_error": 2.5771545243274074,
+            "tolerance": 5.0,
+            "verdict": "pass",
+            "reference_emittance_m": 1.9499077745582878e-07,
+            "measured_emittance_at_peak_m": 1.899655638126047e-07,
+            "peak_s_m": 0.003679103551178108,
+            "samples": 1087,
+            "evaluated_samples": 1087,
+            "complete_history": true,
+            "definition_basis": "verified native OPALX normalized RMS SDDS column",
+            "history_interval_m": [
+              0.001839551775589055,
+              1.999592780065321
+            ]
+          },
+          {
+            "check": "envelope_rms_error_x",
+            "source_role": "statistics",
+            "observed": 1.0038438751869172,
+            "reference": 0,
+            "unit": "%",
+            "absolute_error": 1.0038438751869172,
+            "tolerance": 3.0,
+            "verdict": "pass",
+            "comparison_interval_m": [
+              0.002,
+              1.998
+            ],
+            "grid_points": 999,
+            "cell_fraction_compared": 0.998,
+            "statistics_or_curve_interval_m": [
+              0.001839551775589055,
+              1.999592780065321
+            ],
+            "complete_cell_covered": false,
+            "comparison_grid_complete": true,
+            "coverage_accepted": true
+          },
+          {
+            "check": "absolute_normalized_emittance_error_y",
+            "source_role": "statistics",
+            "observed": 3.2692903358168213,
+            "reference": 0,
+            "unit": "%",
+            "absolute_error": 3.2692903358168213,
+            "tolerance": 5.0,
+            "verdict": "pass",
+            "reference_emittance_m": 2.8757495117229734e-07,
+            "measured_emittance_at_peak_m": 2.781732910853915e-07,
+            "peak_s_m": 0.9896788552669142,
+            "samples": 1087,
+            "evaluated_samples": 1087,
+            "complete_history": true,
+            "definition_basis": "verified native OPALX normalized RMS SDDS column",
+            "history_interval_m": [
+              0.001839551775589055,
+              1.999592780065321
+            ]
+          },
+          {
+            "check": "envelope_rms_error_y",
+            "source_role": "statistics",
+            "observed": 1.4083290022969674,
+            "reference": 0,
+            "unit": "%",
+            "absolute_error": 1.4083290022969674,
+            "tolerance": 3.0,
+            "verdict": "pass",
+            "comparison_interval_m": [
+              0.002,
+              1.998
+            ],
+            "grid_points": 999,
+            "cell_fraction_compared": 0.998,
+            "statistics_or_curve_interval_m": [
+              0.001839551775589055,
+              1.999592780065321
+            ],
+            "complete_cell_covered": false,
+            "comparison_grid_complete": true,
+            "coverage_accepted": true
+          }
+        ]
+      },
+      {
+        "case": "n10000-fit-1114",
+        "group": "fit",
+        "seed": 1114,
+        "statistics_sha256": "0969b05ccdf1a06efcc1d9e8e04b48cf3a5089f50e5dec97bd2204da6a138d64",
+        "input_sha256": "aeb4dce4eaf50286de5bc08458bc351774e6c8e835ca0b057d52798e78e8226d",
+        "population": 10000.0,
+        "samples": 1087,
+        "statistics_interval_m": [
+          0.001839551775589057,
+          1.999592780065321
+        ],
+        "x_pct": 3.6764136449821128,
+        "x_peak_s_m": 0.5132349453893426,
+        "envelope_x_pct": 2.248359320662903,
+        "y_pct": 1.0388843645706691,
+        "y_peak_s_m": 1.502913800656269,
+        "envelope_y_pct": 0.40419774207743175,
+        "joint_pct": 3.6764136449821128,
+        "absolute_emittance_pass": true,
+        "combined_tracking_physics_pass": true,
+        "primary_checks": [
+          {
+            "check": "tracking_distance_error",
+            "source_role": "statistics",
+            "observed": -0.00040721993467895956,
+            "reference": 0,
+            "unit": "m",
+            "absolute_error": 0.00040721993467895956,
+            "tolerance": 0.05,
+            "verdict": "pass"
+          },
+          {
+            "check": "tracking_coverage",
+            "source_role": "statistics",
+            "observed": true,
+            "reference": true,
+            "unit": "1",
+            "absolute_error": 0,
+            "tolerance": 0,
+            "verdict": "pass",
+            "requirements": {
+              "two_distinct_samples": true,
+              "finite_coordinates": true,
+              "strictly_increasing": true,
+              "entrance_within_window": true,
+              "maximum_gap_within_limit": true,
+              "sufficient_envelope_stations": true
+            },
+            "statistics_samples": 1087,
+            "first_statistics_s_m": 0.001839551775589057,
+            "last_statistics_s_m": 1.999592780065321,
+            "maximum_gap_m": 0.0018395517755900315,
+            "diagnostic": ""
+          },
+          {
+            "check": "particle_conservation",
+            "source_role": "statistics",
+            "observed": true,
+            "reference": true,
+            "unit": "1",
+            "absolute_error": 0,
+            "tolerance": 0,
+            "verdict": "pass",
+            "initial_population": 10000.0,
+            "positive_integer_counts": true,
+            "constant_population": true,
+            "prescribed_population": 10000,
+            "prescribed_population_satisfied": true
+          },
+          {
+            "check": "absolute_normalized_emittance_error_x",
+            "source_role": "statistics",
+            "observed": 3.6764136449821128,
+            "reference": 0,
+            "unit": "%",
+            "absolute_error": 3.6764136449821128,
+            "tolerance": 5.0,
+            "verdict": "pass",
+            "reference_emittance_m": 1.9499077745582878e-07,
+            "measured_emittance_at_peak_m": 1.87822109906986e-07,
+            "peak_s_m": 0.5132349453893426,
+            "samples": 1087,
+            "evaluated_samples": 1087,
+            "complete_history": true,
+            "definition_basis": "verified native OPALX normalized RMS SDDS column",
+            "history_interval_m": [
+              0.001839551775589057,
+              1.999592780065321
+            ]
+          },
+          {
+            "check": "envelope_rms_error_x",
+            "source_role": "statistics",
+            "observed": 2.248359320662903,
+            "reference": 0,
+            "unit": "%",
+            "absolute_error": 2.248359320662903,
+            "tolerance": 3.0,
+            "verdict": "pass",
+            "comparison_interval_m": [
+              0.002,
+              1.998
+            ],
+            "grid_points": 999,
+            "cell_fraction_compared": 0.998,
+            "statistics_or_curve_interval_m": [
+              0.001839551775589057,
+              1.999592780065321
+            ],
+            "complete_cell_covered": false,
+            "comparison_grid_complete": true,
+            "coverage_accepted": true
+          },
+          {
+            "check": "absolute_normalized_emittance_error_y",
+            "source_role": "statistics",
+            "observed": 1.0388843645706691,
+            "reference": 0,
+            "unit": "%",
+            "absolute_error": 1.0388843645706691,
+            "tolerance": 5.0,
+            "verdict": "pass",
+            "reference_emittance_m": 2.8757495117229734e-07,
+            "measured_emittance_at_peak_m": 2.845873799681466e-07,
+            "peak_s_m": 1.502913800656269,
+            "samples": 1087,
+            "evaluated_samples": 1087,
+            "complete_history": true,
+            "definition_basis": "verified native OPALX normalized RMS SDDS column",
+            "history_interval_m": [
+              0.001839551775589057,
+              1.999592780065321
+            ]
+          },
+          {
+            "check": "envelope_rms_error_y",
+            "source_role": "statistics",
+            "observed": 0.40419774207743175,
+            "reference": 0,
+            "unit": "%",
+            "absolute_error": 0.40419774207743175,
+            "tolerance": 3.0,
+            "verdict": "pass",
+            "comparison_interval_m": [
+              0.002,
+              1.998
+            ],
+            "grid_points": 999,
+            "cell_fraction_compared": 0.998,
+            "statistics_or_curve_interval_m": [
+              0.001839551775589057,
+              1.999592780065321
+            ],
+            "complete_cell_covered": false,
+            "comparison_grid_complete": true,
+            "coverage_accepted": true
+          }
+        ]
+      },
+      {
+        "case": "n10000-fit-1115",
+        "group": "fit",
+        "seed": 1115,
+        "statistics_sha256": "c49251207c477194dff0b2bb8b64364c9ae8fbd744ac0f62cf86ed6046d472c2",
+        "input_sha256": "98d8d01351bd4ea793d21b7af54e969689cbdd7cb7ffcd8c70979a142b4b100a",
+        "population": 10000.0,
+        "samples": 1087,
+        "statistics_interval_m": [
+          0.001839551775589052,
+          1.999592780065321
+        ],
+        "x_pct": 2.534009534613435,
+        "x_peak_s_m": 0.001839551775589052,
+        "envelope_x_pct": 1.3534007207190155,
+        "y_pct": 2.892407283158227,
+        "y_peak_s_m": 1.999592780065321,
+        "envelope_y_pct": 1.3193861369044118,
+        "joint_pct": 2.892407283158227,
+        "absolute_emittance_pass": true,
+        "combined_tracking_physics_pass": true,
+        "primary_checks": [
+          {
+            "check": "tracking_distance_error",
+            "source_role": "statistics",
+            "observed": -0.00040721993467895956,
+            "reference": 0,
+            "unit": "m",
+            "absolute_error": 0.00040721993467895956,
+            "tolerance": 0.05,
+            "verdict": "pass"
+          },
+          {
+            "check": "tracking_coverage",
+            "source_role": "statistics",
+            "observed": true,
+            "reference": true,
+            "unit": "1",
+            "absolute_error": 0,
+            "tolerance": 0,
+            "verdict": "pass",
+            "requirements": {
+              "two_distinct_samples": true,
+              "finite_coordinates": true,
+              "strictly_increasing": true,
+              "entrance_within_window": true,
+              "maximum_gap_within_limit": true,
+              "sufficient_envelope_stations": true
+            },
+            "statistics_samples": 1087,
+            "first_statistics_s_m": 0.001839551775589052,
+            "last_statistics_s_m": 1.999592780065321,
+            "maximum_gap_m": 0.0018395517755900315,
+            "diagnostic": ""
+          },
+          {
+            "check": "particle_conservation",
+            "source_role": "statistics",
+            "observed": true,
+            "reference": true,
+            "unit": "1",
+            "absolute_error": 0,
+            "tolerance": 0,
+            "verdict": "pass",
+            "initial_population": 10000.0,
+            "positive_integer_counts": true,
+            "constant_population": true,
+            "prescribed_population": 10000,
+            "prescribed_population_satisfied": true
+          },
+          {
+            "check": "absolute_normalized_emittance_error_x",
+            "source_role": "statistics",
+            "observed": 2.534009534613435,
+            "reference": 0,
+            "unit": "%",
+            "absolute_error": 2.534009534613435,
+            "tolerance": 5.0,
+            "verdict": "pass",
+            "reference_emittance_m": 1.9499077745582878e-07,
+            "measured_emittance_at_peak_m": 1.900496925634812e-07,
+            "peak_s_m": 0.001839551775589052,
+            "samples": 1087,
+            "evaluated_samples": 1087,
+            "complete_history": true,
+            "definition_basis": "verified native OPALX normalized RMS SDDS column",
+            "history_interval_m": [
+              0.001839551775589052,
+              1.999592780065321
+            ]
+          },
+          {
+            "check": "envelope_rms_error_x",
+            "source_role": "statistics",
+            "observed": 1.3534007207190155,
+            "reference": 0,
+            "unit": "%",
+            "absolute_error": 1.3534007207190155,
+            "tolerance": 3.0,
+            "verdict": "pass",
+            "comparison_interval_m": [
+              0.002,
+              1.998
+            ],
+            "grid_points": 999,
+            "cell_fraction_compared": 0.998,
+            "statistics_or_curve_interval_m": [
+              0.001839551775589052,
+              1.999592780065321
+            ],
+            "complete_cell_covered": false,
+            "comparison_grid_complete": true,
+            "coverage_accepted": true
+          },
+          {
+            "check": "absolute_normalized_emittance_error_y",
+            "source_role": "statistics",
+            "observed": 2.892407283158227,
+            "reference": 0,
+            "unit": "%",
+            "absolute_error": 2.892407283158227,
+            "tolerance": 5.0,
+            "verdict": "pass",
+            "reference_emittance_m": 2.8757495117229734e-07,
+            "measured_emittance_at_peak_m": 2.792571123400511e-07,
+            "peak_s_m": 1.999592780065321,
+            "samples": 1087,
+            "evaluated_samples": 1087,
+            "complete_history": true,
+            "definition_basis": "verified native OPALX normalized RMS SDDS column",
+            "history_interval_m": [
+              0.001839551775589052,
+              1.999592780065321
+            ]
+          },
+          {
+            "check": "envelope_rms_error_y",
+            "source_role": "statistics",
+            "observed": 1.3193861369044118,
+            "reference": 0,
+            "unit": "%",
+            "absolute_error": 1.3193861369044118,
+            "tolerance": 3.0,
+            "verdict": "pass",
+            "comparison_interval_m": [
+              0.002,
+              1.998
+            ],
+            "grid_points": 999,
+            "cell_fraction_compared": 0.998,
+            "statistics_or_curve_interval_m": [
+              0.001839551775589052,
+              1.999592780065321
+            ],
+            "complete_cell_covered": false,
+            "comparison_grid_complete": true,
+            "coverage_accepted": true
+          }
+        ]
+      },
+      {
+        "case": "n10000-fit-1116",
+        "group": "fit",
+        "seed": 1116,
+        "statistics_sha256": "85f045f64928fb2866bf5c32bbd073c4e88aabc5f7aaead080bf15d3ea772881",
+        "input_sha256": "bc00030a32ed5870f92737519de4305f7aab839956ffd3324d81779feecee3c0",
+        "population": 10000.0,
+        "samples": 1087,
+        "statistics_interval_m": [
+          0.001839551775589052,
+          1.999592780065321
+        ],
+        "x_pct": 3.4756310347729746,
+        "x_peak_s_m": 0.001839551775589052,
+        "envelope_x_pct": 1.7120998255942899,
+        "y_pct": 2.165883352040854,
+        "y_peak_s_m": 1.508432455983036,
+        "envelope_y_pct": 0.8251718188429633,
+        "joint_pct": 3.4756310347729746,
+        "absolute_emittance_pass": true,
+        "combined_tracking_physics_pass": true,
+        "primary_checks": [
+          {
+            "check": "tracking_distance_error",
+            "source_role": "statistics",
+            "observed": -0.00040721993467895956,
+            "reference": 0,
+            "unit": "m",
+            "absolute_error": 0.00040721993467895956,
+            "tolerance": 0.05,
+            "verdict": "pass"
+          },
+          {
+            "check": "tracking_coverage",
+            "source_role": "statistics",
+            "observed": true,
+            "reference": true,
+            "unit": "1",
+            "absolute_error": 0,
+            "tolerance": 0,
+            "verdict": "pass",
+            "requirements": {
+              "two_distinct_samples": true,
+              "finite_coordinates": true,
+              "strictly_increasing": true,
+              "entrance_within_window": true,
+              "maximum_gap_within_limit": true,
+              "sufficient_envelope_stations": true
+            },
+            "statistics_samples": 1087,
+            "first_statistics_s_m": 0.001839551775589052,
+            "last_statistics_s_m": 1.999592780065321,
+            "maximum_gap_m": 0.0018395517755900315,
+            "diagnostic": ""
+          },
+          {
+            "check": "particle_conservation",
+            "source_role": "statistics",
+            "observed": true,
+            "reference": true,
+            "unit": "1",
+            "absolute_error": 0,
+            "tolerance": 0,
+            "verdict": "pass",
+            "initial_population": 10000.0,
+            "positive_integer_counts": true,
+            "constant_population": true,
+            "prescribed_population": 10000,
+            "prescribed_population_satisfied": true
+          },
+          {
+            "check": "absolute_normalized_emittance_error_x",
+            "source_role": "statistics",
+            "observed": 3.4756310347729746,
+            "reference": 0,
+            "unit": "%",
+            "absolute_error": 3.4756310347729746,
+            "tolerance": 5.0,
+            "verdict": "pass",
+            "reference_emittance_m": 1.9499077745582878e-07,
+            "measured_emittance_at_peak_m": 1.882136174796289e-07,
+            "peak_s_m": 0.001839551775589052,
+            "samples": 1087,
+            "evaluated_samples": 1087,
+            "complete_history": true,
+            "definition_basis": "verified native OPALX normalized RMS SDDS column",
+            "history_interval_m": [
+              0.001839551775589052,
+              1.999592780065321
+            ]
+          },
+          {
+            "check": "envelope_rms_error_x",
+            "source_role": "statistics",
+            "observed": 1.7120998255942899,
+            "reference": 0,
+            "unit": "%",
+            "absolute_error": 1.7120998255942899,
+            "tolerance": 3.0,
+            "verdict": "pass",
+            "comparison_interval_m": [
+              0.002,
+              1.998
+            ],
+            "grid_points": 999,
+            "cell_fraction_compared": 0.998,
+            "statistics_or_curve_interval_m": [
+              0.001839551775589052,
+              1.999592780065321
+            ],
+            "complete_cell_covered": false,
+            "comparison_grid_complete": true,
+            "coverage_accepted": true
+          },
+          {
+            "check": "absolute_normalized_emittance_error_y",
+            "source_role": "statistics",
+            "observed": 2.165883352040854,
+            "reference": 0,
+            "unit": "%",
+            "absolute_error": 2.165883352040854,
+            "tolerance": 5.0,
+            "verdict": "pass",
+            "reference_emittance_m": 2.8757495117229734e-07,
+            "measured_emittance_at_peak_m": 2.813464131802169e-07,
+            "peak_s_m": 1.508432455983036,
+            "samples": 1087,
+            "evaluated_samples": 1087,
+            "complete_history": true,
+            "definition_basis": "verified native OPALX normalized RMS SDDS column",
+            "history_interval_m": [
+              0.001839551775589052,
+              1.999592780065321
+            ]
+          },
+          {
+            "check": "envelope_rms_error_y",
+            "source_role": "statistics",
+            "observed": 0.8251718188429633,
+            "reference": 0,
+            "unit": "%",
+            "absolute_error": 0.8251718188429633,
+            "tolerance": 3.0,
+            "verdict": "pass",
+            "comparison_interval_m": [
+              0.002,
+              1.998
+            ],
+            "grid_points": 999,
+            "cell_fraction_compared": 0.998,
+            "statistics_or_curve_interval_m": [
+              0.001839551775589052,
+              1.999592780065321
+            ],
+            "complete_cell_covered": false,
+            "comparison_grid_complete": true,
+            "coverage_accepted": true
+          }
+        ]
+      },
+      {
+        "case": "n10000-fit-1117",
+        "group": "fit",
+        "seed": 1117,
+        "statistics_sha256": "684d7cb01412065636c3bec24273ae2699ce555c71f7c244ba9ae13bba6781fd",
+        "input_sha256": "e28b40e99ce507ad338992ab928706c0aa66a32421f6b77f94e926b2db3fc53e",
+        "population": 10000.0,
+        "samples": 1087,
+        "statistics_interval_m": [
+          0.001839551775589052,
+          1.999592780065321
+        ],
+        "x_pct": 2.0026919603766347,
+        "x_peak_s_m": 0.4893207723066839,
+        "envelope_x_pct": 0.4836637420466717,
+        "y_pct": 2.6199284678080637,
+        "y_peak_s_m": 0.001839551775589052,
+        "envelope_y_pct": 1.1579270312513825,
+        "joint_pct": 2.6199284678080637,
+        "absolute_emittance_pass": true,
+        "combined_tracking_physics_pass": true,
+        "primary_checks": [
+          {
+            "check": "tracking_distance_error",
+            "source_role": "statistics",
+            "observed": -0.00040721993467895956,
+            "reference": 0,
+            "unit": "m",
+            "absolute_error": 0.00040721993467895956,
+            "tolerance": 0.05,
+            "verdict": "pass"
+          },
+          {
+            "check": "tracking_coverage",
+            "source_role": "statistics",
+            "observed": true,
+            "reference": true,
+            "unit": "1",
+            "absolute_error": 0,
+            "tolerance": 0,
+            "verdict": "pass",
+            "requirements": {
+              "two_distinct_samples": true,
+              "finite_coordinates": true,
+              "strictly_increasing": true,
+              "entrance_within_window": true,
+              "maximum_gap_within_limit": true,
+              "sufficient_envelope_stations": true
+            },
+            "statistics_samples": 1087,
+            "first_statistics_s_m": 0.001839551775589052,
+            "last_statistics_s_m": 1.999592780065321,
+            "maximum_gap_m": 0.0018395517755900315,
+            "diagnostic": ""
+          },
+          {
+            "check": "particle_conservation",
+            "source_role": "statistics",
+            "observed": true,
+            "reference": true,
+            "unit": "1",
+            "absolute_error": 0,
+            "tolerance": 0,
+            "verdict": "pass",
+            "initial_population": 10000.0,
+            "positive_integer_counts": true,
+            "constant_population": true,
+            "prescribed_population": 10000,
+            "prescribed_population_satisfied": true
+          },
+          {
+            "check": "absolute_normalized_emittance_error_x",
+            "source_role": "statistics",
+            "observed": 2.0026919603766347,
+            "reference": 0,
+            "unit": "%",
+            "absolute_error": 2.0026919603766347,
+            "tolerance": 5.0,
+            "verdict": "pass",
+            "reference_emittance_m": 1.9499077745582878e-07,
+            "measured_emittance_at_peak_m": 1.91085712832245e-07,
+            "peak_s_m": 0.4893207723066839,
+            "samples": 1087,
+            "evaluated_samples": 1087,
+            "complete_history": true,
+            "definition_basis": "verified native OPALX normalized RMS SDDS column",
+            "history_interval_m": [
+              0.001839551775589052,
+              1.999592780065321
+            ]
+          },
+          {
+            "check": "envelope_rms_error_x",
+            "source_role": "statistics",
+            "observed": 0.4836637420466717,
+            "reference": 0,
+            "unit": "%",
+            "absolute_error": 0.4836637420466717,
+            "tolerance": 3.0,
+            "verdict": "pass",
+            "comparison_interval_m": [
+              0.002,
+              1.998
+            ],
+            "grid_points": 999,
+            "cell_fraction_compared": 0.998,
+            "statistics_or_curve_interval_m": [
+              0.001839551775589052,
+              1.999592780065321
+            ],
+            "complete_cell_covered": false,
+            "comparison_grid_complete": true,
+            "coverage_accepted": true
+          },
+          {
+            "check": "absolute_normalized_emittance_error_y",
+            "source_role": "statistics",
+            "observed": 2.6199284678080637,
+            "reference": 0,
+            "unit": "%",
+            "absolute_error": 2.6199284678080637,
+            "tolerance": 5.0,
+            "verdict": "pass",
+            "reference_emittance_m": 2.8757495117229734e-07,
+            "measured_emittance_at_peak_m": 2.800406931602492e-07,
+            "peak_s_m": 0.001839551775589052,
+            "samples": 1087,
+            "evaluated_samples": 1087,
+            "complete_history": true,
+            "definition_basis": "verified native OPALX normalized RMS SDDS column",
+            "history_interval_m": [
+              0.001839551775589052,
+              1.999592780065321
+            ]
+          },
+          {
+            "check": "envelope_rms_error_y",
+            "source_role": "statistics",
+            "observed": 1.1579270312513825,
+            "reference": 0,
+            "unit": "%",
+            "absolute_error": 1.1579270312513825,
+            "tolerance": 3.0,
+            "verdict": "pass",
+            "comparison_interval_m": [
+              0.002,
+              1.998
+            ],
+            "grid_points": 999,
+            "cell_fraction_compared": 0.998,
+            "statistics_or_curve_interval_m": [
+              0.001839551775589052,
+              1.999592780065321
+            ],
+            "complete_cell_covered": false,
+            "comparison_grid_complete": true,
+            "coverage_accepted": true
+          }
+        ]
+      },
+      {
+        "case": "n10000-fit-1118",
+        "group": "fit",
+        "seed": 1118,
+        "statistics_sha256": "880766fefe874d25d406e9310971f5b146be2840363eb1e430a5abfed5f48840",
+        "input_sha256": "7ebbaf20ce71b5b938cc1ae8f8e08164f5633e20d0dbfca811a19aa5c9e8d8d4",
+        "population": 10000.0,
+        "samples": 1087,
+        "statistics_interval_m": [
+          0.00183955177558905,
+          1.999592780065321
+        ],
+        "x_pct": 2.371279622044742,
+        "x_peak_s_m": 1.50107424888068,
+        "envelope_x_pct": 1.1871438390859288,
+        "y_pct": 3.6044860090125974,
+        "y_peak_s_m": 0.00183955177558905,
+        "envelope_y_pct": 2.2617950599533496,
+        "joint_pct": 3.6044860090125974,
+        "absolute_emittance_pass": true,
+        "combined_tracking_physics_pass": true,
+        "primary_checks": [
+          {
+            "check": "tracking_distance_error",
+            "source_role": "statistics",
+            "observed": -0.00040721993467895956,
+            "reference": 0,
+            "unit": "m",
+            "absolute_error": 0.00040721993467895956,
+            "tolerance": 0.05,
+            "verdict": "pass"
+          },
+          {
+            "check": "tracking_coverage",
+            "source_role": "statistics",
+            "observed": true,
+            "reference": true,
+            "unit": "1",
+            "absolute_error": 0,
+            "tolerance": 0,
+            "verdict": "pass",
+            "requirements": {
+              "two_distinct_samples": true,
+              "finite_coordinates": true,
+              "strictly_increasing": true,
+              "entrance_within_window": true,
+              "maximum_gap_within_limit": true,
+              "sufficient_envelope_stations": true
+            },
+            "statistics_samples": 1087,
+            "first_statistics_s_m": 0.00183955177558905,
+            "last_statistics_s_m": 1.999592780065321,
+            "maximum_gap_m": 0.0018395517755900315,
+            "diagnostic": ""
+          },
+          {
+            "check": "particle_conservation",
+            "source_role": "statistics",
+            "observed": true,
+            "reference": true,
+            "unit": "1",
+            "absolute_error": 0,
+            "tolerance": 0,
+            "verdict": "pass",
+            "initial_population": 10000.0,
+            "positive_integer_counts": true,
+            "constant_population": true,
+            "prescribed_population": 10000,
+            "prescribed_population_satisfied": true
+          },
+          {
+            "check": "absolute_normalized_emittance_error_x",
+            "source_role": "statistics",
+            "observed": 2.371279622044742,
+            "reference": 0,
+            "unit": "%",
+            "absolute_error": 2.371279622044742,
+            "tolerance": 5.0,
+            "verdict": "pass",
+            "reference_emittance_m": 1.9499077745582878e-07,
+            "measured_emittance_at_peak_m": 1.903670008851521e-07,
+            "peak_s_m": 1.50107424888068,
+            "samples": 1087,
+            "evaluated_samples": 1087,
+            "complete_history": true,
+            "definition_basis": "verified native OPALX normalized RMS SDDS column",
+            "history_interval_m": [
+              0.00183955177558905,
+              1.999592780065321
+            ]
+          },
+          {
+            "check": "envelope_rms_error_x",
+            "source_role": "statistics",
+            "observed": 1.1871438390859288,
+            "reference": 0,
+            "unit": "%",
+            "absolute_error": 1.1871438390859288,
+            "tolerance": 3.0,
+            "verdict": "pass",
+            "comparison_interval_m": [
+              0.002,
+              1.998
+            ],
+            "grid_points": 999,
+            "cell_fraction_compared": 0.998,
+            "statistics_or_curve_interval_m": [
+              0.00183955177558905,
+              1.999592780065321
+            ],
+            "complete_cell_covered": false,
+            "comparison_grid_complete": true,
+            "coverage_accepted": true
+          },
+          {
+            "check": "absolute_normalized_emittance_error_y",
+            "source_role": "statistics",
+            "observed": 3.6044860090125974,
+            "reference": 0,
+            "unit": "%",
+            "absolute_error": 3.6044860090125974,
+            "tolerance": 5.0,
+            "verdict": "pass",
+            "reference_emittance_m": 2.8757495117229734e-07,
+            "measured_emittance_at_peak_m": 2.772093522918671e-07,
+            "peak_s_m": 0.00183955177558905,
+            "samples": 1087,
+            "evaluated_samples": 1087,
+            "complete_history": true,
+            "definition_basis": "verified native OPALX normalized RMS SDDS column",
+            "history_interval_m": [
+              0.00183955177558905,
+              1.999592780065321
+            ]
+          },
+          {
+            "check": "envelope_rms_error_y",
+            "source_role": "statistics",
+            "observed": 2.2617950599533496,
+            "reference": 0,
+            "unit": "%",
+            "absolute_error": 2.2617950599533496,
+            "tolerance": 3.0,
+            "verdict": "pass",
+            "comparison_interval_m": [
+              0.002,
+              1.998
+            ],
+            "grid_points": 999,
+            "cell_fraction_compared": 0.998,
+            "statistics_or_curve_interval_m": [
+              0.00183955177558905,
+              1.999592780065321
+            ],
+            "complete_cell_covered": false,
+            "comparison_grid_complete": true,
+            "coverage_accepted": true
+          }
+        ]
+      },
+      {
+        "case": "n10000-fit-1119",
+        "group": "fit",
+        "seed": 1119,
+        "statistics_sha256": "0106f9583019638bc832b51fe530db03b796def013e7a162aad4e2afc70fc544",
+        "input_sha256": "d35bab1c30636b22fcd7f923c903ba4c95988d5cbbda87dc732bfd6fcfe32b84",
+        "population": 10000.0,
+        "samples": 1087,
+        "statistics_interval_m": [
+          0.001839551775589047,
+          1.99959278006532
+        ],
+        "x_pct": 2.8875250380077766,
+        "x_peak_s_m": 0.4948394276334507,
+        "envelope_x_pct": 1.2173757846391537,
+        "y_pct": 1.7206433886184702,
+        "y_peak_s_m": 0.003679103551178094,
+        "envelope_y_pct": 1.285007047704825,
+        "joint_pct": 2.8875250380077766,
+        "absolute_emittance_pass": true,
+        "combined_tracking_physics_pass": true,
+        "primary_checks": [
+          {
+            "check": "tracking_distance_error",
+            "source_role": "statistics",
+            "observed": -0.0004072199346800698,
+            "reference": 0,
+            "unit": "m",
+            "absolute_error": 0.0004072199346800698,
+            "tolerance": 0.05,
+            "verdict": "pass"
+          },
+          {
+            "check": "tracking_coverage",
+            "source_role": "statistics",
+            "observed": true,
+            "reference": true,
+            "unit": "1",
+            "absolute_error": 0,
+            "tolerance": 0,
+            "verdict": "pass",
+            "requirements": {
+              "two_distinct_samples": true,
+              "finite_coordinates": true,
+              "strictly_increasing": true,
+              "entrance_within_window": true,
+              "maximum_gap_within_limit": true,
+              "sufficient_envelope_stations": true
+            },
+            "statistics_samples": 1087,
+            "first_statistics_s_m": 0.001839551775589047,
+            "last_statistics_s_m": 1.99959278006532,
+            "maximum_gap_m": 0.0018395517755900315,
+            "diagnostic": ""
+          },
+          {
+            "check": "particle_conservation",
+            "source_role": "statistics",
+            "observed": true,
+            "reference": true,
+            "unit": "1",
+            "absolute_error": 0,
+            "tolerance": 0,
+            "verdict": "pass",
+            "initial_population": 10000.0,
+            "positive_integer_counts": true,
+            "constant_population": true,
+            "prescribed_population": 10000,
+            "prescribed_population_satisfied": true
+          },
+          {
+            "check": "absolute_normalized_emittance_error_x",
+            "source_role": "statistics",
+            "observed": 2.8875250380077766,
+            "reference": 0,
+            "unit": "%",
+            "absolute_error": 2.8875250380077766,
+            "tolerance": 5.0,
+            "verdict": "pass",
+            "reference_emittance_m": 1.9499077745582878e-07,
+            "measured_emittance_at_peak_m": 1.893603699349857e-07,
+            "peak_s_m": 0.4948394276334507,
+            "samples": 1087,
+            "evaluated_samples": 1087,
+            "complete_history": true,
+            "definition_basis": "verified native OPALX normalized RMS SDDS column",
+            "history_interval_m": [
+              0.001839551775589047,
+              1.99959278006532
+            ]
+          },
+          {
+            "check": "envelope_rms_error_x",
+            "source_role": "statistics",
+            "observed": 1.2173757846391537,
+            "reference": 0,
+            "unit": "%",
+            "absolute_error": 1.2173757846391537,
+            "tolerance": 3.0,
+            "verdict": "pass",
+            "comparison_interval_m": [
+              0.002,
+              1.998
+            ],
+            "grid_points": 999,
+            "cell_fraction_compared": 0.998,
+            "statistics_or_curve_interval_m": [
+              0.001839551775589047,
+              1.99959278006532
+            ],
+            "complete_cell_covered": false,
+            "comparison_grid_complete": true,
+            "coverage_accepted": true
+          },
+          {
+            "check": "absolute_normalized_emittance_error_y",
+            "source_role": "statistics",
+            "observed": 1.7206433886184702,
+            "reference": 0,
+            "unit": "%",
+            "absolute_error": 1.7206433886184702,
+            "tolerance": 5.0,
+            "verdict": "pass",
+            "reference_emittance_m": 2.8757495117229734e-07,
+            "measured_emittance_at_peak_m": 2.826268117876284e-07,
+            "peak_s_m": 0.003679103551178094,
+            "samples": 1087,
+            "evaluated_samples": 1087,
+            "complete_history": true,
+            "definition_basis": "verified native OPALX normalized RMS SDDS column",
+            "history_interval_m": [
+              0.001839551775589047,
+              1.99959278006532
+            ]
+          },
+          {
+            "check": "envelope_rms_error_y",
+            "source_role": "statistics",
+            "observed": 1.285007047704825,
+            "reference": 0,
+            "unit": "%",
+            "absolute_error": 1.285007047704825,
+            "tolerance": 3.0,
+            "verdict": "pass",
+            "comparison_interval_m": [
+              0.002,
+              1.998
+            ],
+            "grid_points": 999,
+            "cell_fraction_compared": 0.998,
+            "statistics_or_curve_interval_m": [
+              0.001839551775589047,
+              1.99959278006532
+            ],
+            "complete_cell_covered": false,
+            "comparison_grid_complete": true,
+            "coverage_accepted": true
+          }
+        ]
+      }
+    ],
+    "holdout": [
+      {
+        "case": "n10000-holdout-2101",
+        "group": "holdout",
+        "seed": 2101,
+        "statistics_sha256": "802e60e7c6bd10345269cede3d57e0050d339fce504ae016201845cadeb6efae",
+        "input_sha256": "141e67203494d61e6360ece33984a2390114b1bb9a4c91ec3779286c5f0c25aa",
+        "population": 10000.0,
+        "samples": 1087,
+        "statistics_interval_m": [
+          0.001839551775589048,
+          1.99959278006532
+        ],
+        "x_pct": 1.5639983373570643,
+        "x_peak_s_m": 0.001839551775589048,
+        "envelope_x_pct": 1.2881872441382087,
+        "y_pct": 2.794708950721092,
+        "y_peak_s_m": 0.5040371865113961,
+        "envelope_y_pct": 2.1337986770116837,
+        "joint_pct": 2.794708950721092,
+        "absolute_emittance_pass": true,
+        "combined_tracking_physics_pass": true,
+        "primary_checks": [
+          {
+            "check": "tracking_distance_error",
+            "source_role": "statistics",
+            "observed": -0.0004072199346800698,
+            "reference": 0,
+            "unit": "m",
+            "absolute_error": 0.0004072199346800698,
+            "tolerance": 0.05,
+            "verdict": "pass"
+          },
+          {
+            "check": "tracking_coverage",
+            "source_role": "statistics",
+            "observed": true,
+            "reference": true,
+            "unit": "1",
+            "absolute_error": 0,
+            "tolerance": 0,
+            "verdict": "pass",
+            "requirements": {
+              "two_distinct_samples": true,
+              "finite_coordinates": true,
+              "strictly_increasing": true,
+              "entrance_within_window": true,
+              "maximum_gap_within_limit": true,
+              "sufficient_envelope_stations": true
+            },
+            "statistics_samples": 1087,
+            "first_statistics_s_m": 0.001839551775589048,
+            "last_statistics_s_m": 1.99959278006532,
+            "maximum_gap_m": 0.0018395517755900315,
+            "diagnostic": ""
+          },
+          {
+            "check": "particle_conservation",
+            "source_role": "statistics",
+            "observed": true,
+            "reference": true,
+            "unit": "1",
+            "absolute_error": 0,
+            "tolerance": 0,
+            "verdict": "pass",
+            "initial_population": 10000.0,
+            "positive_integer_counts": true,
+            "constant_population": true,
+            "prescribed_population": 10000,
+            "prescribed_population_satisfied": true
+          },
+          {
+            "check": "absolute_normalized_emittance_error_x",
+            "source_role": "statistics",
+            "observed": 1.5639983373570643,
+            "reference": 0,
+            "unit": "%",
+            "absolute_error": 1.5639983373570643,
+            "tolerance": 5.0,
+            "verdict": "pass",
+            "reference_emittance_m": 1.9499077745582878e-07,
+            "measured_emittance_at_peak_m": 1.9194112493842e-07,
+            "peak_s_m": 0.001839551775589048,
+            "samples": 1087,
+            "evaluated_samples": 1087,
+            "complete_history": true,
+            "definition_basis": "verified native OPALX normalized RMS SDDS column",
+            "history_interval_m": [
+              0.001839551775589048,
+              1.99959278006532
+            ]
+          },
+          {
+            "check": "envelope_rms_error_x",
+            "source_role": "statistics",
+            "observed": 1.2881872441382087,
+            "reference": 0,
+            "unit": "%",
+            "absolute_error": 1.2881872441382087,
+            "tolerance": 3.0,
+            "verdict": "pass",
+            "comparison_interval_m": [
+              0.002,
+              1.998
+            ],
+            "grid_points": 999,
+            "cell_fraction_compared": 0.998,
+            "statistics_or_curve_interval_m": [
+              0.001839551775589048,
+              1.99959278006532
+            ],
+            "complete_cell_covered": false,
+            "comparison_grid_complete": true,
+            "coverage_accepted": true
+          },
+          {
+            "check": "absolute_normalized_emittance_error_y",
+            "source_role": "statistics",
+            "observed": 2.794708950721092,
+            "reference": 0,
+            "unit": "%",
+            "absolute_error": 2.794708950721092,
+            "tolerance": 5.0,
+            "verdict": "pass",
+            "reference_emittance_m": 2.8757495117229734e-07,
+            "measured_emittance_at_peak_m": 2.795380682718533e-07,
+            "peak_s_m": 0.5040371865113961,
+            "samples": 1087,
+            "evaluated_samples": 1087,
+            "complete_history": true,
+            "definition_basis": "verified native OPALX normalized RMS SDDS column",
+            "history_interval_m": [
+              0.001839551775589048,
+              1.99959278006532
+            ]
+          },
+          {
+            "check": "envelope_rms_error_y",
+            "source_role": "statistics",
+            "observed": 2.1337986770116837,
+            "reference": 0,
+            "unit": "%",
+            "absolute_error": 2.1337986770116837,
+            "tolerance": 3.0,
+            "verdict": "pass",
+            "comparison_interval_m": [
+              0.002,
+              1.998
+            ],
+            "grid_points": 999,
+            "cell_fraction_compared": 0.998,
+            "statistics_or_curve_interval_m": [
+              0.001839551775589048,
+              1.99959278006532
+            ],
+            "complete_cell_covered": false,
+            "comparison_grid_complete": true,
+            "coverage_accepted": true
+          }
+        ]
+      },
+      {
+        "case": "n10000-holdout-2102",
+        "group": "holdout",
+        "seed": 2102,
+        "statistics_sha256": "da154df631f81a87571d837ecba0edd78cbf2b05bd6c3fe5e9796c5867a9b5c5",
+        "input_sha256": "d6038d788b981a0afc75e7f10bffe7712e7b39d3071214b47a2f0de7f0e3d0d4",
+        "population": 10000.0,
+        "samples": 1087,
+        "statistics_interval_m": [
+          0.001839551775589049,
+          1.999592780065321
+        ],
+        "x_pct": 1.4339942095364044,
+        "x_peak_s_m": 0.4966789794090402,
+        "envelope_x_pct": 0.23223286185112846,
+        "y_pct": 3.010477500604025,
+        "y_peak_s_m": 1.504753352431858,
+        "envelope_y_pct": 1.5907925557142735,
+        "joint_pct": 3.010477500604025,
+        "absolute_emittance_pass": true,
+        "combined_tracking_physics_pass": true,
+        "primary_checks": [
+          {
+            "check": "tracking_distance_error",
+            "source_role": "statistics",
+            "observed": -0.00040721993467895956,
+            "reference": 0,
+            "unit": "m",
+            "absolute_error": 0.00040721993467895956,
+            "tolerance": 0.05,
+            "verdict": "pass"
+          },
+          {
+            "check": "tracking_coverage",
+            "source_role": "statistics",
+            "observed": true,
+            "reference": true,
+            "unit": "1",
+            "absolute_error": 0,
+            "tolerance": 0,
+            "verdict": "pass",
+            "requirements": {
+              "two_distinct_samples": true,
+              "finite_coordinates": true,
+              "strictly_increasing": true,
+              "entrance_within_window": true,
+              "maximum_gap_within_limit": true,
+              "sufficient_envelope_stations": true
+            },
+            "statistics_samples": 1087,
+            "first_statistics_s_m": 0.001839551775589049,
+            "last_statistics_s_m": 1.999592780065321,
+            "maximum_gap_m": 0.0018395517755900315,
+            "diagnostic": ""
+          },
+          {
+            "check": "particle_conservation",
+            "source_role": "statistics",
+            "observed": true,
+            "reference": true,
+            "unit": "1",
+            "absolute_error": 0,
+            "tolerance": 0,
+            "verdict": "pass",
+            "initial_population": 10000.0,
+            "positive_integer_counts": true,
+            "constant_population": true,
+            "prescribed_population": 10000,
+            "prescribed_population_satisfied": true
+          },
+          {
+            "check": "absolute_normalized_emittance_error_x",
+            "source_role": "statistics",
+            "observed": 1.4339942095364044,
+            "reference": 0,
+            "unit": "%",
+            "absolute_error": 1.4339942095364044,
+            "tolerance": 5.0,
+            "verdict": "pass",
+            "reference_emittance_m": 1.9499077745582878e-07,
+            "measured_emittance_at_peak_m": 1.921946209979822e-07,
+            "peak_s_m": 0.4966789794090402,
+            "samples": 1087,
+            "evaluated_samples": 1087,
+            "complete_history": true,
+            "definition_basis": "verified native OPALX normalized RMS SDDS column",
+            "history_interval_m": [
+              0.001839551775589049,
+              1.999592780065321
+            ]
+          },
+          {
+            "check": "envelope_rms_error_x",
+            "source_role": "statistics",
+            "observed": 0.23223286185112846,
+            "reference": 0,
+            "unit": "%",
+            "absolute_error": 0.23223286185112846,
+            "tolerance": 3.0,
+            "verdict": "pass",
+            "comparison_interval_m": [
+              0.002,
+              1.998
+            ],
+            "grid_points": 999,
+            "cell_fraction_compared": 0.998,
+            "statistics_or_curve_interval_m": [
+              0.001839551775589049,
+              1.999592780065321
+            ],
+            "complete_cell_covered": false,
+            "comparison_grid_complete": true,
+            "coverage_accepted": true
+          },
+          {
+            "check": "absolute_normalized_emittance_error_y",
+            "source_role": "statistics",
+            "observed": 3.010477500604025,
+            "reference": 0,
+            "unit": "%",
+            "absolute_error": 3.010477500604025,
+            "tolerance": 5.0,
+            "verdict": "pass",
+            "reference_emittance_m": 2.8757495117229734e-07,
+            "measured_emittance_at_peak_m": 2.789175719698823e-07,
+            "peak_s_m": 1.504753352431858,
+            "samples": 1087,
+            "evaluated_samples": 1087,
+            "complete_history": true,
+            "definition_basis": "verified native OPALX normalized RMS SDDS column",
+            "history_interval_m": [
+              0.001839551775589049,
+              1.999592780065321
+            ]
+          },
+          {
+            "check": "envelope_rms_error_y",
+            "source_role": "statistics",
+            "observed": 1.5907925557142735,
+            "reference": 0,
+            "unit": "%",
+            "absolute_error": 1.5907925557142735,
+            "tolerance": 3.0,
+            "verdict": "pass",
+            "comparison_interval_m": [
+              0.002,
+              1.998
+            ],
+            "grid_points": 999,
+            "cell_fraction_compared": 0.998,
+            "statistics_or_curve_interval_m": [
+              0.001839551775589049,
+              1.999592780065321
+            ],
+            "complete_cell_covered": false,
+            "comparison_grid_complete": true,
+            "coverage_accepted": true
+          }
+        ]
+      },
+      {
+        "case": "n10000-holdout-2103",
+        "group": "holdout",
+        "seed": 2103,
+        "statistics_sha256": "024fa50f3c0f1a202291ade2513b5d15370379c1dfc3aa379d57b3e7f744f4cd",
+        "input_sha256": "5d35ef8165af8eadd1213bb7e2d1d9565e6fd2d7978ed2af2b655c1f45893f6f",
+        "population": 10000.0,
+        "samples": 1087,
+        "statistics_interval_m": [
+          0.001839551775589051,
+          1.999592780065321
+        ],
+        "x_pct": 3.7440957111653517,
+        "x_peak_s_m": 0.4985185311846292,
+        "envelope_x_pct": 1.974427215840295,
+        "y_pct": 2.892213039621472,
+        "y_peak_s_m": 0.001839551775589051,
+        "envelope_y_pct": 1.2550763473869917,
+        "joint_pct": 3.7440957111653517,
+        "absolute_emittance_pass": true,
+        "combined_tracking_physics_pass": true,
+        "primary_checks": [
+          {
+            "check": "tracking_distance_error",
+            "source_role": "statistics",
+            "observed": -0.00040721993467895956,
+            "reference": 0,
+            "unit": "m",
+            "absolute_error": 0.00040721993467895956,
+            "tolerance": 0.05,
+            "verdict": "pass"
+          },
+          {
+            "check": "tracking_coverage",
+            "source_role": "statistics",
+            "observed": true,
+            "reference": true,
+            "unit": "1",
+            "absolute_error": 0,
+            "tolerance": 0,
+            "verdict": "pass",
+            "requirements": {
+              "two_distinct_samples": true,
+              "finite_coordinates": true,
+              "strictly_increasing": true,
+              "entrance_within_window": true,
+              "maximum_gap_within_limit": true,
+              "sufficient_envelope_stations": true
+            },
+            "statistics_samples": 1087,
+            "first_statistics_s_m": 0.001839551775589051,
+            "last_statistics_s_m": 1.999592780065321,
+            "maximum_gap_m": 0.0018395517755900315,
+            "diagnostic": ""
+          },
+          {
+            "check": "particle_conservation",
+            "source_role": "statistics",
+            "observed": true,
+            "reference": true,
+            "unit": "1",
+            "absolute_error": 0,
+            "tolerance": 0,
+            "verdict": "pass",
+            "initial_population": 10000.0,
+            "positive_integer_counts": true,
+            "constant_population": true,
+            "prescribed_population": 10000,
+            "prescribed_population_satisfied": true
+          },
+          {
+            "check": "absolute_normalized_emittance_error_x",
+            "source_role": "statistics",
+            "observed": 3.7440957111653517,
+            "reference": 0,
+            "unit": "%",
+            "absolute_error": 3.7440957111653517,
+            "tolerance": 5.0,
+            "verdict": "pass",
+            "reference_emittance_m": 1.9499077745582878e-07,
+            "measured_emittance_at_peak_m": 1.876901361199371e-07,
+            "peak_s_m": 0.4985185311846292,
+            "samples": 1087,
+            "evaluated_samples": 1087,
+            "complete_history": true,
+            "definition_basis": "verified native OPALX normalized RMS SDDS column",
+            "history_interval_m": [
+              0.001839551775589051,
+              1.999592780065321
+            ]
+          },
+          {
+            "check": "envelope_rms_error_x",
+            "source_role": "statistics",
+            "observed": 1.974427215840295,
+            "reference": 0,
+            "unit": "%",
+            "absolute_error": 1.974427215840295,
+            "tolerance": 3.0,
+            "verdict": "pass",
+            "comparison_interval_m": [
+              0.002,
+              1.998
+            ],
+            "grid_points": 999,
+            "cell_fraction_compared": 0.998,
+            "statistics_or_curve_interval_m": [
+              0.001839551775589051,
+              1.999592780065321
+            ],
+            "complete_cell_covered": false,
+            "comparison_grid_complete": true,
+            "coverage_accepted": true
+          },
+          {
+            "check": "absolute_normalized_emittance_error_y",
+            "source_role": "statistics",
+            "observed": 2.892213039621472,
+            "reference": 0,
+            "unit": "%",
+            "absolute_error": 2.892213039621472,
+            "tolerance": 5.0,
+            "verdict": "pass",
+            "reference_emittance_m": 2.8757495117229734e-07,
+            "measured_emittance_at_peak_m": 2.792576709358071e-07,
+            "peak_s_m": 0.001839551775589051,
+            "samples": 1087,
+            "evaluated_samples": 1087,
+            "complete_history": true,
+            "definition_basis": "verified native OPALX normalized RMS SDDS column",
+            "history_interval_m": [
+              0.001839551775589051,
+              1.999592780065321
+            ]
+          },
+          {
+            "check": "envelope_rms_error_y",
+            "source_role": "statistics",
+            "observed": 1.2550763473869917,
+            "reference": 0,
+            "unit": "%",
+            "absolute_error": 1.2550763473869917,
+            "tolerance": 3.0,
+            "verdict": "pass",
+            "comparison_interval_m": [
+              0.002,
+              1.998
+            ],
+            "grid_points": 999,
+            "cell_fraction_compared": 0.998,
+            "statistics_or_curve_interval_m": [
+              0.001839551775589051,
+              1.999592780065321
+            ],
+            "complete_cell_covered": false,
+            "comparison_grid_complete": true,
+            "coverage_accepted": true
+          }
+        ]
+      },
+      {
+        "case": "n10000-holdout-2104",
+        "group": "holdout",
+        "seed": 2104,
+        "statistics_sha256": "9bc36db4abf1a638e9d0a659dd9f52fdc7ae585705163abf1b91375c95267e37",
+        "input_sha256": "eda28cd535f94b2ff5c435915651855357510b473b9d494c608cb27f1aa237e0",
+        "population": 10000.0,
+        "samples": 1087,
+        "statistics_interval_m": [
+          0.001839551775589052,
+          1.999592780065321
+        ],
+        "x_pct": 1.9871304652110178,
+        "x_peak_s_m": 0.001839551775589052,
+        "envelope_x_pct": 0.8237639423454625,
+        "y_pct": 2.8089110492755087,
+        "y_peak_s_m": 0.5003580829602183,
+        "envelope_y_pct": 1.5760231812328949,
+        "joint_pct": 2.8089110492755087,
+        "absolute_emittance_pass": true,
+        "combined_tracking_physics_pass": true,
+        "primary_checks": [
+          {
+            "check": "tracking_distance_error",
+            "source_role": "statistics",
+            "observed": -0.00040721993467895956,
+            "reference": 0,
+            "unit": "m",
+            "absolute_error": 0.00040721993467895956,
+            "tolerance": 0.05,
+            "verdict": "pass"
+          },
+          {
+            "check": "tracking_coverage",
+            "source_role": "statistics",
+            "observed": true,
+            "reference": true,
+            "unit": "1",
+            "absolute_error": 0,
+            "tolerance": 0,
+            "verdict": "pass",
+            "requirements": {
+              "two_distinct_samples": true,
+              "finite_coordinates": true,
+              "strictly_increasing": true,
+              "entrance_within_window": true,
+              "maximum_gap_within_limit": true,
+              "sufficient_envelope_stations": true
+            },
+            "statistics_samples": 1087,
+            "first_statistics_s_m": 0.001839551775589052,
+            "last_statistics_s_m": 1.999592780065321,
+            "maximum_gap_m": 0.0018395517755900315,
+            "diagnostic": ""
+          },
+          {
+            "check": "particle_conservation",
+            "source_role": "statistics",
+            "observed": true,
+            "reference": true,
+            "unit": "1",
+            "absolute_error": 0,
+            "tolerance": 0,
+            "verdict": "pass",
+            "initial_population": 10000.0,
+            "positive_integer_counts": true,
+            "constant_population": true,
+            "prescribed_population": 10000,
+            "prescribed_population_satisfied": true
+          },
+          {
+            "check": "absolute_normalized_emittance_error_x",
+            "source_role": "statistics",
+            "observed": 1.9871304652110178,
+            "reference": 0,
+            "unit": "%",
+            "absolute_error": 1.9871304652110178,
+            "tolerance": 5.0,
+            "verdict": "pass",
+            "reference_emittance_m": 1.9499077745582878e-07,
+            "measured_emittance_at_peak_m": 1.911160563126522e-07,
+            "peak_s_m": 0.001839551775589052,
+            "samples": 1087,
+            "evaluated_samples": 1087,
+            "complete_history": true,
+            "definition_basis": "verified native OPALX normalized RMS SDDS column",
+            "history_interval_m": [
+              0.001839551775589052,
+              1.999592780065321
+            ]
+          },
+          {
+            "check": "envelope_rms_error_x",
+            "source_role": "statistics",
+            "observed": 0.8237639423454625,
+            "reference": 0,
+            "unit": "%",
+            "absolute_error": 0.8237639423454625,
+            "tolerance": 3.0,
+            "verdict": "pass",
+            "comparison_interval_m": [
+              0.002,
+              1.998
+            ],
+            "grid_points": 999,
+            "cell_fraction_compared": 0.998,
+            "statistics_or_curve_interval_m": [
+              0.001839551775589052,
+              1.999592780065321
+            ],
+            "complete_cell_covered": false,
+            "comparison_grid_complete": true,
+            "coverage_accepted": true
+          },
+          {
+            "check": "absolute_normalized_emittance_error_y",
+            "source_role": "statistics",
+            "observed": 2.8089110492755087,
+            "reference": 0,
+            "unit": "%",
+            "absolute_error": 2.8089110492755087,
+            "tolerance": 5.0,
+            "verdict": "pass",
+            "reference_emittance_m": 2.8757495117229734e-07,
+            "measured_emittance_at_peak_m": 2.7949722659387e-07,
+            "peak_s_m": 0.5003580829602183,
+            "samples": 1087,
+            "evaluated_samples": 1087,
+            "complete_history": true,
+            "definition_basis": "verified native OPALX normalized RMS SDDS column",
+            "history_interval_m": [
+              0.001839551775589052,
+              1.999592780065321
+            ]
+          },
+          {
+            "check": "envelope_rms_error_y",
+            "source_role": "statistics",
+            "observed": 1.5760231812328949,
+            "reference": 0,
+            "unit": "%",
+            "absolute_error": 1.5760231812328949,
+            "tolerance": 3.0,
+            "verdict": "pass",
+            "comparison_interval_m": [
+              0.002,
+              1.998
+            ],
+            "grid_points": 999,
+            "cell_fraction_compared": 0.998,
+            "statistics_or_curve_interval_m": [
+              0.001839551775589052,
+              1.999592780065321
+            ],
+            "complete_cell_covered": false,
+            "comparison_grid_complete": true,
+            "coverage_accepted": true
+          }
+        ]
+      },
+      {
+        "case": "n10000-holdout-2105",
+        "group": "holdout",
+        "seed": 2105,
+        "statistics_sha256": "b4df4a916e1f437e539c18f311f803ae577d20baeadebc0f62e02bdd589d59a9",
+        "input_sha256": "7b9e5e8d5efb5bc917791e10d78cc01b76e6e7d017b955e46942258c1e05ddf1",
+        "population": 10000.0,
+        "samples": 1087,
+        "statistics_interval_m": [
+          0.001839551775589049,
+          1.99959278006532
+        ],
+        "x_pct": 1.5096645451189272,
+        "x_peak_s_m": 0.4985185311846289,
+        "envelope_x_pct": 0.27214749610300376,
+        "y_pct": 1.861975653888448,
+        "y_peak_s_m": 0.4985185311846289,
+        "envelope_y_pct": 1.0365569650670299,
+        "joint_pct": 1.861975653888448,
+        "absolute_emittance_pass": true,
+        "combined_tracking_physics_pass": true,
+        "primary_checks": [
+          {
+            "check": "tracking_distance_error",
+            "source_role": "statistics",
+            "observed": -0.0004072199346800698,
+            "reference": 0,
+            "unit": "m",
+            "absolute_error": 0.0004072199346800698,
+            "tolerance": 0.05,
+            "verdict": "pass"
+          },
+          {
+            "check": "tracking_coverage",
+            "source_role": "statistics",
+            "observed": true,
+            "reference": true,
+            "unit": "1",
+            "absolute_error": 0,
+            "tolerance": 0,
+            "verdict": "pass",
+            "requirements": {
+              "two_distinct_samples": true,
+              "finite_coordinates": true,
+              "strictly_increasing": true,
+              "entrance_within_window": true,
+              "maximum_gap_within_limit": true,
+              "sufficient_envelope_stations": true
+            },
+            "statistics_samples": 1087,
+            "first_statistics_s_m": 0.001839551775589049,
+            "last_statistics_s_m": 1.99959278006532,
+            "maximum_gap_m": 0.0018395517755900315,
+            "diagnostic": ""
+          },
+          {
+            "check": "particle_conservation",
+            "source_role": "statistics",
+            "observed": true,
+            "reference": true,
+            "unit": "1",
+            "absolute_error": 0,
+            "tolerance": 0,
+            "verdict": "pass",
+            "initial_population": 10000.0,
+            "positive_integer_counts": true,
+            "constant_population": true,
+            "prescribed_population": 10000,
+            "prescribed_population_satisfied": true
+          },
+          {
+            "check": "absolute_normalized_emittance_error_x",
+            "source_role": "statistics",
+            "observed": 1.5096645451189272,
+            "reference": 0,
+            "unit": "%",
+            "absolute_error": 1.5096645451189272,
+            "tolerance": 5.0,
+            "verdict": "pass",
+            "reference_emittance_m": 1.9499077745582878e-07,
+            "measured_emittance_at_peak_m": 1.920470708223264e-07,
+            "peak_s_m": 0.4985185311846289,
+            "samples": 1087,
+            "evaluated_samples": 1087,
+            "complete_history": true,
+            "definition_basis": "verified native OPALX normalized RMS SDDS column",
+            "history_interval_m": [
+              0.001839551775589049,
+              1.99959278006532
+            ]
+          },
+          {
+            "check": "envelope_rms_error_x",
+            "source_role": "statistics",
+            "observed": 0.27214749610300376,
+            "reference": 0,
+            "unit": "%",
+            "absolute_error": 0.27214749610300376,
+            "tolerance": 3.0,
+            "verdict": "pass",
+            "comparison_interval_m": [
+              0.002,
+              1.998
+            ],
+            "grid_points": 999,
+            "cell_fraction_compared": 0.998,
+            "statistics_or_curve_interval_m": [
+              0.001839551775589049,
+              1.99959278006532
+            ],
+            "complete_cell_covered": false,
+            "comparison_grid_complete": true,
+            "coverage_accepted": true
+          },
+          {
+            "check": "absolute_normalized_emittance_error_y",
+            "source_role": "statistics",
+            "observed": 1.861975653888448,
+            "reference": 0,
+            "unit": "%",
+            "absolute_error": 1.861975653888448,
+            "tolerance": 5.0,
+            "verdict": "pass",
+            "reference_emittance_m": 2.8757495117229734e-07,
+            "measured_emittance_at_peak_m": 2.822203755947876e-07,
+            "peak_s_m": 0.4985185311846289,
+            "samples": 1087,
+            "evaluated_samples": 1087,
+            "complete_history": true,
+            "definition_basis": "verified native OPALX normalized RMS SDDS column",
+            "history_interval_m": [
+              0.001839551775589049,
+              1.99959278006532
+            ]
+          },
+          {
+            "check": "envelope_rms_error_y",
+            "source_role": "statistics",
+            "observed": 1.0365569650670299,
+            "reference": 0,
+            "unit": "%",
+            "absolute_error": 1.0365569650670299,
+            "tolerance": 3.0,
+            "verdict": "pass",
+            "comparison_interval_m": [
+              0.002,
+              1.998
+            ],
+            "grid_points": 999,
+            "cell_fraction_compared": 0.998,
+            "statistics_or_curve_interval_m": [
+              0.001839551775589049,
+              1.99959278006532
+            ],
+            "complete_cell_covered": false,
+            "comparison_grid_complete": true,
+            "coverage_accepted": true
+          }
+        ]
+      },
+      {
+        "case": "n10000-holdout-2106",
+        "group": "holdout",
+        "seed": 2106,
+        "statistics_sha256": "06aef3886bb26ffcdaf0b9879c97ad93ff0ebb9ae1efe0b7cd5c039ae78a0c71",
+        "input_sha256": "c995f2cec847dac69cabc96742cafe7fea39b9e25cbbb22c715040ec3b6a3b9b",
+        "population": 10000.0,
+        "samples": 1087,
+        "statistics_interval_m": [
+          0.001839551775589051,
+          1.999592780065321
+        ],
+        "x_pct": 1.3612124713145768,
+        "x_peak_s_m": 0.5021976347358074,
+        "envelope_x_pct": 0.19077305434635194,
+        "y_pct": 2.2518250462323586,
+        "y_peak_s_m": 0.9915184070425034,
+        "envelope_y_pct": 1.385801254691031,
+        "joint_pct": 2.2518250462323586,
+        "absolute_emittance_pass": true,
+        "combined_tracking_physics_pass": true,
+        "primary_checks": [
+          {
+            "check": "tracking_distance_error",
+            "source_role": "statistics",
+            "observed": -0.00040721993467895956,
+            "reference": 0,
+            "unit": "m",
+            "absolute_error": 0.00040721993467895956,
+            "tolerance": 0.05,
+            "verdict": "pass"
+          },
+          {
+            "check": "tracking_coverage",
+            "source_role": "statistics",
+            "observed": true,
+            "reference": true,
+            "unit": "1",
+            "absolute_error": 0,
+            "tolerance": 0,
+            "verdict": "pass",
+            "requirements": {
+              "two_distinct_samples": true,
+              "finite_coordinates": true,
+              "strictly_increasing": true,
+              "entrance_within_window": true,
+              "maximum_gap_within_limit": true,
+              "sufficient_envelope_stations": true
+            },
+            "statistics_samples": 1087,
+            "first_statistics_s_m": 0.001839551775589051,
+            "last_statistics_s_m": 1.999592780065321,
+            "maximum_gap_m": 0.0018395517755900315,
+            "diagnostic": ""
+          },
+          {
+            "check": "particle_conservation",
+            "source_role": "statistics",
+            "observed": true,
+            "reference": true,
+            "unit": "1",
+            "absolute_error": 0,
+            "tolerance": 0,
+            "verdict": "pass",
+            "initial_population": 10000.0,
+            "positive_integer_counts": true,
+            "constant_population": true,
+            "prescribed_population": 10000,
+            "prescribed_population_satisfied": true
+          },
+          {
+            "check": "absolute_normalized_emittance_error_x",
+            "source_role": "statistics",
+            "observed": 1.3612124713145768,
+            "reference": 0,
+            "unit": "%",
+            "absolute_error": 1.3612124713145768,
+            "tolerance": 5.0,
+            "verdict": "pass",
+            "reference_emittance_m": 1.9499077745582878e-07,
+            "measured_emittance_at_peak_m": 1.923365386751868e-07,
+            "peak_s_m": 0.5021976347358074,
+            "samples": 1087,
+            "evaluated_samples": 1087,
+            "complete_history": true,
+            "definition_basis": "verified native OPALX normalized RMS SDDS column",
+            "history_interval_m": [
+              0.001839551775589051,
+              1.999592780065321
+            ]
+          },
+          {
+            "check": "envelope_rms_error_x",
+            "source_role": "statistics",
+            "observed": 0.19077305434635194,
+            "reference": 0,
+            "unit": "%",
+            "absolute_error": 0.19077305434635194,
+            "tolerance": 3.0,
+            "verdict": "pass",
+            "comparison_interval_m": [
+              0.002,
+              1.998
+            ],
+            "grid_points": 999,
+            "cell_fraction_compared": 0.998,
+            "statistics_or_curve_interval_m": [
+              0.001839551775589051,
+              1.999592780065321
+            ],
+            "complete_cell_covered": false,
+            "comparison_grid_complete": true,
+            "coverage_accepted": true
+          },
+          {
+            "check": "absolute_normalized_emittance_error_y",
+            "source_role": "statistics",
+            "observed": 2.2518250462323586,
+            "reference": 0,
+            "unit": "%",
+            "absolute_error": 2.2518250462323586,
+            "tolerance": 5.0,
+            "verdict": "pass",
+            "reference_emittance_m": 2.8757495117229734e-07,
+            "measured_emittance_at_peak_m": 2.810992663951091e-07,
+            "peak_s_m": 0.9915184070425034,
+            "samples": 1087,
+            "evaluated_samples": 1087,
+            "complete_history": true,
+            "definition_basis": "verified native OPALX normalized RMS SDDS column",
+            "history_interval_m": [
+              0.001839551775589051,
+              1.999592780065321
+            ]
+          },
+          {
+            "check": "envelope_rms_error_y",
+            "source_role": "statistics",
+            "observed": 1.385801254691031,
+            "reference": 0,
+            "unit": "%",
+            "absolute_error": 1.385801254691031,
+            "tolerance": 3.0,
+            "verdict": "pass",
+            "comparison_interval_m": [
+              0.002,
+              1.998
+            ],
+            "grid_points": 999,
+            "cell_fraction_compared": 0.998,
+            "statistics_or_curve_interval_m": [
+              0.001839551775589051,
+              1.999592780065321
+            ],
+            "complete_cell_covered": false,
+            "comparison_grid_complete": true,
+            "coverage_accepted": true
+          }
+        ]
+      },
+      {
+        "case": "n10000-holdout-2107",
+        "group": "holdout",
+        "seed": 2107,
+        "statistics_sha256": "298c1a82ff34c14656141592bdb093d5449575ae87409fabe2f706f2bf2f05ae",
+        "input_sha256": "2dc38022cfaa16760220a5b5afd8a42a945acd214ab084e4272824e5d09d9ce7",
+        "population": 10000.0,
+        "samples": 1087,
+        "statistics_interval_m": [
+          0.001839551775589049,
+          1.999592780065321
+        ],
+        "x_pct": 3.41225517060304,
+        "x_peak_s_m": 0.4874812205310948,
+        "envelope_x_pct": 1.4033882251580536,
+        "y_pct": 2.9559525134219777,
+        "y_peak_s_m": 0.001839551775589049,
+        "envelope_y_pct": 2.0034450900015313,
+        "joint_pct": 3.41225517060304,
+        "absolute_emittance_pass": true,
+        "combined_tracking_physics_pass": true,
+        "primary_checks": [
+          {
+            "check": "tracking_distance_error",
+            "source_role": "statistics",
+            "observed": -0.00040721993467895956,
+            "reference": 0,
+            "unit": "m",
+            "absolute_error": 0.00040721993467895956,
+            "tolerance": 0.05,
+            "verdict": "pass"
+          },
+          {
+            "check": "tracking_coverage",
+            "source_role": "statistics",
+            "observed": true,
+            "reference": true,
+            "unit": "1",
+            "absolute_error": 0,
+            "tolerance": 0,
+            "verdict": "pass",
+            "requirements": {
+              "two_distinct_samples": true,
+              "finite_coordinates": true,
+              "strictly_increasing": true,
+              "entrance_within_window": true,
+              "maximum_gap_within_limit": true,
+              "sufficient_envelope_stations": true
+            },
+            "statistics_samples": 1087,
+            "first_statistics_s_m": 0.001839551775589049,
+            "last_statistics_s_m": 1.999592780065321,
+            "maximum_gap_m": 0.0018395517755900315,
+            "diagnostic": ""
+          },
+          {
+            "check": "particle_conservation",
+            "source_role": "statistics",
+            "observed": true,
+            "reference": true,
+            "unit": "1",
+            "absolute_error": 0,
+            "tolerance": 0,
+            "verdict": "pass",
+            "initial_population": 10000.0,
+            "positive_integer_counts": true,
+            "constant_population": true,
+            "prescribed_population": 10000,
+            "prescribed_population_satisfied": true
+          },
+          {
+            "check": "absolute_normalized_emittance_error_x",
+            "source_role": "statistics",
+            "observed": 3.41225517060304,
+            "reference": 0,
+            "unit": "%",
+            "absolute_error": 3.41225517060304,
+            "tolerance": 5.0,
+            "verdict": "pass",
+            "reference_emittance_m": 1.9499077745582878e-07,
+            "measured_emittance_at_peak_m": 1.883371945698932e-07,
+            "peak_s_m": 0.4874812205310948,
+            "samples": 1087,
+            "evaluated_samples": 1087,
+            "complete_history": true,
+            "definition_basis": "verified native OPALX normalized RMS SDDS column",
+            "history_interval_m": [
+              0.001839551775589049,
+              1.999592780065321
+            ]
+          },
+          {
+            "check": "envelope_rms_error_x",
+            "source_role": "statistics",
+            "observed": 1.4033882251580536,
+            "reference": 0,
+            "unit": "%",
+            "absolute_error": 1.4033882251580536,
+            "tolerance": 3.0,
+            "verdict": "pass",
+            "comparison_interval_m": [
+              0.002,
+              1.998
+            ],
+            "grid_points": 999,
+            "cell_fraction_compared": 0.998,
+            "statistics_or_curve_interval_m": [
+              0.001839551775589049,
+              1.999592780065321
+            ],
+            "complete_cell_covered": false,
+            "comparison_grid_complete": true,
+            "coverage_accepted": true
+          },
+          {
+            "check": "absolute_normalized_emittance_error_y",
+            "source_role": "statistics",
+            "observed": 2.9559525134219777,
+            "reference": 0,
+            "unit": "%",
+            "absolute_error": 2.9559525134219777,
+            "tolerance": 5.0,
+            "verdict": "pass",
+            "reference_emittance_m": 2.8757495117229734e-07,
+            "measured_emittance_at_peak_m": 2.790743721751478e-07,
+            "peak_s_m": 0.001839551775589049,
+            "samples": 1087,
+            "evaluated_samples": 1087,
+            "complete_history": true,
+            "definition_basis": "verified native OPALX normalized RMS SDDS column",
+            "history_interval_m": [
+              0.001839551775589049,
+              1.999592780065321
+            ]
+          },
+          {
+            "check": "envelope_rms_error_y",
+            "source_role": "statistics",
+            "observed": 2.0034450900015313,
+            "reference": 0,
+            "unit": "%",
+            "absolute_error": 2.0034450900015313,
+            "tolerance": 3.0,
+            "verdict": "pass",
+            "comparison_interval_m": [
+              0.002,
+              1.998
+            ],
+            "grid_points": 999,
+            "cell_fraction_compared": 0.998,
+            "statistics_or_curve_interval_m": [
+              0.001839551775589049,
+              1.999592780065321
+            ],
+            "complete_cell_covered": false,
+            "comparison_grid_complete": true,
+            "coverage_accepted": true
+          }
+        ]
+      },
+      {
+        "case": "n10000-holdout-2108",
+        "group": "holdout",
+        "seed": 2108,
+        "statistics_sha256": "6d6c2448f82606784851cda5e42477fcb7708e26b2829c6d914e83d0f39f9c25",
+        "input_sha256": "4c3ad1a9deb462ba848abcbf34accb90956217ab9c07e61a6ba23edf778af799",
+        "population": 10000.0,
+        "samples": 1087,
+        "statistics_interval_m": [
+          0.001839551775589044,
+          1.99959278006532
+        ],
+        "x_pct": 3.033752106118426,
+        "x_peak_s_m": 0.5113953936137524,
+        "envelope_x_pct": 1.3578624829850339,
+        "y_pct": 3.3287755416394282,
+        "y_peak_s_m": 0.001839551775589044,
+        "envelope_y_pct": 1.9034366744227824,
+        "joint_pct": 3.3287755416394282,
+        "absolute_emittance_pass": true,
+        "combined_tracking_physics_pass": true,
+        "primary_checks": [
+          {
+            "check": "tracking_distance_error",
+            "source_role": "statistics",
+            "observed": -0.0004072199346800698,
+            "reference": 0,
+            "unit": "m",
+            "absolute_error": 0.0004072199346800698,
+            "tolerance": 0.05,
+            "verdict": "pass"
+          },
+          {
+            "check": "tracking_coverage",
+            "source_role": "statistics",
+            "observed": true,
+            "reference": true,
+            "unit": "1",
+            "absolute_error": 0,
+            "tolerance": 0,
+            "verdict": "pass",
+            "requirements": {
+              "two_distinct_samples": true,
+              "finite_coordinates": true,
+              "strictly_increasing": true,
+              "entrance_within_window": true,
+              "maximum_gap_within_limit": true,
+              "sufficient_envelope_stations": true
+            },
+            "statistics_samples": 1087,
+            "first_statistics_s_m": 0.001839551775589044,
+            "last_statistics_s_m": 1.99959278006532,
+            "maximum_gap_m": 0.0018395517755900315,
+            "diagnostic": ""
+          },
+          {
+            "check": "particle_conservation",
+            "source_role": "statistics",
+            "observed": true,
+            "reference": true,
+            "unit": "1",
+            "absolute_error": 0,
+            "tolerance": 0,
+            "verdict": "pass",
+            "initial_population": 10000.0,
+            "positive_integer_counts": true,
+            "constant_population": true,
+            "prescribed_population": 10000,
+            "prescribed_population_satisfied": true
+          },
+          {
+            "check": "absolute_normalized_emittance_error_x",
+            "source_role": "statistics",
+            "observed": 3.033752106118426,
+            "reference": 0,
+            "unit": "%",
+            "absolute_error": 3.033752106118426,
+            "tolerance": 5.0,
+            "verdict": "pass",
+            "reference_emittance_m": 1.9499077745582878e-07,
+            "measured_emittance_at_peak_m": 1.890752406380259e-07,
+            "peak_s_m": 0.5113953936137524,
+            "samples": 1087,
+            "evaluated_samples": 1087,
+            "complete_history": true,
+            "definition_basis": "verified native OPALX normalized RMS SDDS column",
+            "history_interval_m": [
+              0.001839551775589044,
+              1.99959278006532
+            ]
+          },
+          {
+            "check": "envelope_rms_error_x",
+            "source_role": "statistics",
+            "observed": 1.3578624829850339,
+            "reference": 0,
+            "unit": "%",
+            "absolute_error": 1.3578624829850339,
+            "tolerance": 3.0,
+            "verdict": "pass",
+            "comparison_interval_m": [
+              0.002,
+              1.998
+            ],
+            "grid_points": 999,
+            "cell_fraction_compared": 0.998,
+            "statistics_or_curve_interval_m": [
+              0.001839551775589044,
+              1.99959278006532
+            ],
+            "complete_cell_covered": false,
+            "comparison_grid_complete": true,
+            "coverage_accepted": true
+          },
+          {
+            "check": "absolute_normalized_emittance_error_y",
+            "source_role": "statistics",
+            "observed": 3.3287755416394282,
+            "reference": 0,
+            "unit": "%",
+            "absolute_error": 3.3287755416394282,
+            "tolerance": 5.0,
+            "verdict": "pass",
+            "reference_emittance_m": 2.8757495117229734e-07,
+            "measured_emittance_at_peak_m": 2.780022265337924e-07,
+            "peak_s_m": 0.001839551775589044,
+            "samples": 1087,
+            "evaluated_samples": 1087,
+            "complete_history": true,
+            "definition_basis": "verified native OPALX normalized RMS SDDS column",
+            "history_interval_m": [
+              0.001839551775589044,
+              1.99959278006532
+            ]
+          },
+          {
+            "check": "envelope_rms_error_y",
+            "source_role": "statistics",
+            "observed": 1.9034366744227824,
+            "reference": 0,
+            "unit": "%",
+            "absolute_error": 1.9034366744227824,
+            "tolerance": 3.0,
+            "verdict": "pass",
+            "comparison_interval_m": [
+              0.002,
+              1.998
+            ],
+            "grid_points": 999,
+            "cell_fraction_compared": 0.998,
+            "statistics_or_curve_interval_m": [
+              0.001839551775589044,
+              1.99959278006532
+            ],
+            "complete_cell_covered": false,
+            "comparison_grid_complete": true,
+            "coverage_accepted": true
+          }
+        ]
+      },
+      {
+        "case": "n10000-holdout-2109",
+        "group": "holdout",
+        "seed": 2109,
+        "statistics_sha256": "4617c1f9e4ad097f33a6b290fc042f34eacbd81e63150686d90ac80931f6c989",
+        "input_sha256": "93ed1b5dbcfebe24fa1430cf60690968eaa36ada9f4584bc79f36415b0cc840d",
+        "population": 10000.0,
+        "samples": 1087,
+        "statistics_interval_m": [
+          0.001839551775589047,
+          1.99959278006532
+        ],
+        "x_pct": 2.871057368706509,
+        "x_peak_s_m": 0.00551865532676714,
+        "envelope_x_pct": 0.6184186885370918,
+        "y_pct": 3.7159815417795117,
+        "y_peak_s_m": 0.003679103551178094,
+        "envelope_y_pct": 2.497080544107264,
+        "joint_pct": 3.7159815417795117,
+        "absolute_emittance_pass": true,
+        "combined_tracking_physics_pass": true,
+        "primary_checks": [
+          {
+            "check": "tracking_distance_error",
+            "source_role": "statistics",
+            "observed": -0.0004072199346800698,
+            "reference": 0,
+            "unit": "m",
+            "absolute_error": 0.0004072199346800698,
+            "tolerance": 0.05,
+            "verdict": "pass"
+          },
+          {
+            "check": "tracking_coverage",
+            "source_role": "statistics",
+            "observed": true,
+            "reference": true,
+            "unit": "1",
+            "absolute_error": 0,
+            "tolerance": 0,
+            "verdict": "pass",
+            "requirements": {
+              "two_distinct_samples": true,
+              "finite_coordinates": true,
+              "strictly_increasing": true,
+              "entrance_within_window": true,
+              "maximum_gap_within_limit": true,
+              "sufficient_envelope_stations": true
+            },
+            "statistics_samples": 1087,
+            "first_statistics_s_m": 0.001839551775589047,
+            "last_statistics_s_m": 1.99959278006532,
+            "maximum_gap_m": 0.0018395517755900315,
+            "diagnostic": ""
+          },
+          {
+            "check": "particle_conservation",
+            "source_role": "statistics",
+            "observed": true,
+            "reference": true,
+            "unit": "1",
+            "absolute_error": 0,
+            "tolerance": 0,
+            "verdict": "pass",
+            "initial_population": 10000.0,
+            "positive_integer_counts": true,
+            "constant_population": true,
+            "prescribed_population": 10000,
+            "prescribed_population_satisfied": true
+          },
+          {
+            "check": "absolute_normalized_emittance_error_x",
+            "source_role": "statistics",
+            "observed": 2.871057368706509,
+            "reference": 0,
+            "unit": "%",
+            "absolute_error": 2.871057368706509,
+            "tolerance": 5.0,
+            "verdict": "pass",
+            "reference_emittance_m": 1.9499077745582878e-07,
+            "measured_emittance_at_peak_m": 1.893924803713851e-07,
+            "peak_s_m": 0.00551865532676714,
+            "samples": 1087,
+            "evaluated_samples": 1087,
+            "complete_history": true,
+            "definition_basis": "verified native OPALX normalized RMS SDDS column",
+            "history_interval_m": [
+              0.001839551775589047,
+              1.99959278006532
+            ]
+          },
+          {
+            "check": "envelope_rms_error_x",
+            "source_role": "statistics",
+            "observed": 0.6184186885370918,
+            "reference": 0,
+            "unit": "%",
+            "absolute_error": 0.6184186885370918,
+            "tolerance": 3.0,
+            "verdict": "pass",
+            "comparison_interval_m": [
+              0.002,
+              1.998
+            ],
+            "grid_points": 999,
+            "cell_fraction_compared": 0.998,
+            "statistics_or_curve_interval_m": [
+              0.001839551775589047,
+              1.99959278006532
+            ],
+            "complete_cell_covered": false,
+            "comparison_grid_complete": true,
+            "coverage_accepted": true
+          },
+          {
+            "check": "absolute_normalized_emittance_error_y",
+            "source_role": "statistics",
+            "observed": 3.7159815417795117,
+            "reference": 0,
+            "unit": "%",
+            "absolute_error": 3.7159815417795117,
+            "tolerance": 5.0,
+            "verdict": "pass",
+            "reference_emittance_m": 2.8757495117229734e-07,
+            "measured_emittance_at_peak_m": 2.768887190679533e-07,
+            "peak_s_m": 0.003679103551178094,
+            "samples": 1087,
+            "evaluated_samples": 1087,
+            "complete_history": true,
+            "definition_basis": "verified native OPALX normalized RMS SDDS column",
+            "history_interval_m": [
+              0.001839551775589047,
+              1.99959278006532
+            ]
+          },
+          {
+            "check": "envelope_rms_error_y",
+            "source_role": "statistics",
+            "observed": 2.497080544107264,
+            "reference": 0,
+            "unit": "%",
+            "absolute_error": 2.497080544107264,
+            "tolerance": 3.0,
+            "verdict": "pass",
+            "comparison_interval_m": [
+              0.002,
+              1.998
+            ],
+            "grid_points": 999,
+            "cell_fraction_compared": 0.998,
+            "statistics_or_curve_interval_m": [
+              0.001839551775589047,
+              1.99959278006532
+            ],
+            "complete_cell_covered": false,
+            "comparison_grid_complete": true,
+            "coverage_accepted": true
+          }
+        ]
+      },
+      {
+        "case": "n10000-holdout-2110",
+        "group": "holdout",
+        "seed": 2110,
+        "statistics_sha256": "ddd557e1bd1e8ea1ad2fad65477d7d2ef3c8e868cb5a6dfa7aca14000fe42119",
+        "input_sha256": "0a54ed70e0675de9aa88a981718f0fc88eecdcc103e803833ca7ab59b77c97f8",
+        "population": 10000.0,
+        "samples": 1087,
+        "statistics_interval_m": [
+          0.001839551775589051,
+          1.999592780065321
+        ],
+        "x_pct": 2.1474745906802983,
+        "x_peak_s_m": 0.9859997517157362,
+        "envelope_x_pct": 0.5767007487501501,
+        "y_pct": 2.7986459130550423,
+        "y_peak_s_m": 0.003679103551178102,
+        "envelope_y_pct": 0.6837654871855394,
+        "joint_pct": 2.7986459130550423,
+        "absolute_emittance_pass": true,
+        "combined_tracking_physics_pass": true,
+        "primary_checks": [
+          {
+            "check": "tracking_distance_error",
+            "source_role": "statistics",
+            "observed": -0.00040721993467895956,
+            "reference": 0,
+            "unit": "m",
+            "absolute_error": 0.00040721993467895956,
+            "tolerance": 0.05,
+            "verdict": "pass"
+          },
+          {
+            "check": "tracking_coverage",
+            "source_role": "statistics",
+            "observed": true,
+            "reference": true,
+            "unit": "1",
+            "absolute_error": 0,
+            "tolerance": 0,
+            "verdict": "pass",
+            "requirements": {
+              "two_distinct_samples": true,
+              "finite_coordinates": true,
+              "strictly_increasing": true,
+              "entrance_within_window": true,
+              "maximum_gap_within_limit": true,
+              "sufficient_envelope_stations": true
+            },
+            "statistics_samples": 1087,
+            "first_statistics_s_m": 0.001839551775589051,
+            "last_statistics_s_m": 1.999592780065321,
+            "maximum_gap_m": 0.0018395517755900315,
+            "diagnostic": ""
+          },
+          {
+            "check": "particle_conservation",
+            "source_role": "statistics",
+            "observed": true,
+            "reference": true,
+            "unit": "1",
+            "absolute_error": 0,
+            "tolerance": 0,
+            "verdict": "pass",
+            "initial_population": 10000.0,
+            "positive_integer_counts": true,
+            "constant_population": true,
+            "prescribed_population": 10000,
+            "prescribed_population_satisfied": true
+          },
+          {
+            "check": "absolute_normalized_emittance_error_x",
+            "source_role": "statistics",
+            "observed": 2.1474745906802983,
+            "reference": 0,
+            "unit": "%",
+            "absolute_error": 2.1474745906802983,
+            "tolerance": 5.0,
+            "verdict": "pass",
+            "reference_emittance_m": 1.9499077745582878e-07,
+            "measured_emittance_at_peak_m": 1.908034000557949e-07,
+            "peak_s_m": 0.9859997517157362,
+            "samples": 1087,
+            "evaluated_samples": 1087,
+            "complete_history": true,
+            "definition_basis": "verified native OPALX normalized RMS SDDS column",
+            "history_interval_m": [
+              0.001839551775589051,
+              1.999592780065321
+            ]
+          },
+          {
+            "check": "envelope_rms_error_x",
+            "source_role": "statistics",
+            "observed": 0.5767007487501501,
+            "reference": 0,
+            "unit": "%",
+            "absolute_error": 0.5767007487501501,
+            "tolerance": 3.0,
+            "verdict": "pass",
+            "comparison_interval_m": [
+              0.002,
+              1.998
+            ],
+            "grid_points": 999,
+            "cell_fraction_compared": 0.998,
+            "statistics_or_curve_interval_m": [
+              0.001839551775589051,
+              1.999592780065321
+            ],
+            "complete_cell_covered": false,
+            "comparison_grid_complete": true,
+            "coverage_accepted": true
+          },
+          {
+            "check": "absolute_normalized_emittance_error_y",
+            "source_role": "statistics",
+            "observed": 2.7986459130550423,
+            "reference": 0,
+            "unit": "%",
+            "absolute_error": 2.7986459130550423,
+            "tolerance": 5.0,
+            "verdict": "pass",
+            "reference_emittance_m": 2.8757495117229734e-07,
+            "measured_emittance_at_peak_m": 2.795267465543438e-07,
+            "peak_s_m": 0.003679103551178102,
+            "samples": 1087,
+            "evaluated_samples": 1087,
+            "complete_history": true,
+            "definition_basis": "verified native OPALX normalized RMS SDDS column",
+            "history_interval_m": [
+              0.001839551775589051,
+              1.999592780065321
+            ]
+          },
+          {
+            "check": "envelope_rms_error_y",
+            "source_role": "statistics",
+            "observed": 0.6837654871855394,
+            "reference": 0,
+            "unit": "%",
+            "absolute_error": 0.6837654871855394,
+            "tolerance": 3.0,
+            "verdict": "pass",
+            "comparison_interval_m": [
+              0.002,
+              1.998
+            ],
+            "grid_points": 999,
+            "cell_fraction_compared": 0.998,
+            "statistics_or_curve_interval_m": [
+              0.001839551775589051,
+              1.999592780065321
+            ],
+            "complete_cell_covered": false,
+            "comparison_grid_complete": true,
+            "coverage_accepted": true
+          }
+        ]
+      }
+    ],
+    "control": [
+      {
+        "case": "n10000-control-3101",
+        "group": "control",
+        "seed": 3101,
+        "statistics_sha256": "2ddc33d33fab98d047eacf1e46b0ff2863cebac8447b3770e263346dcd760c89",
+        "input_sha256": "e4bbd80c3098f5e070b36156d7d409c5f12f709295db3ceabef5329bda5fd091",
+        "population": 10000.0,
+        "samples": 1087,
+        "statistics_interval_m": [
+          0.001839551775589049,
+          1.99959278006532
+        ],
+        "x_pct": 2.271560368460479,
+        "x_peak_s_m": 0.001839551775589049,
+        "envelope_x_pct": 42.614088482429075,
+        "y_pct": 2.0546348834446837,
+        "y_peak_s_m": 0.5095558418381634,
+        "envelope_y_pct": 1.1026086235602424,
+        "joint_pct": 2.271560368460479,
+        "absolute_emittance_pass": true,
+        "combined_tracking_physics_pass": false,
+        "primary_checks": [
+          {
+            "check": "tracking_distance_error",
+            "source_role": "statistics",
+            "observed": -0.0004072199346800698,
+            "reference": 0,
+            "unit": "m",
+            "absolute_error": 0.0004072199346800698,
+            "tolerance": 0.05,
+            "verdict": "pass"
+          },
+          {
+            "check": "tracking_coverage",
+            "source_role": "statistics",
+            "observed": true,
+            "reference": true,
+            "unit": "1",
+            "absolute_error": 0,
+            "tolerance": 0,
+            "verdict": "pass",
+            "requirements": {
+              "two_distinct_samples": true,
+              "finite_coordinates": true,
+              "strictly_increasing": true,
+              "entrance_within_window": true,
+              "maximum_gap_within_limit": true,
+              "sufficient_envelope_stations": true
+            },
+            "statistics_samples": 1087,
+            "first_statistics_s_m": 0.001839551775589049,
+            "last_statistics_s_m": 1.99959278006532,
+            "maximum_gap_m": 0.0018395517755900315,
+            "diagnostic": ""
+          },
+          {
+            "check": "particle_conservation",
+            "source_role": "statistics",
+            "observed": true,
+            "reference": true,
+            "unit": "1",
+            "absolute_error": 0,
+            "tolerance": 0,
+            "verdict": "pass",
+            "initial_population": 10000.0,
+            "positive_integer_counts": true,
+            "constant_population": true,
+            "prescribed_population": 10000,
+            "prescribed_population_satisfied": true
+          },
+          {
+            "check": "absolute_normalized_emittance_error_x",
+            "source_role": "statistics",
+            "observed": 2.271560368460479,
+            "reference": 0,
+            "unit": "%",
+            "absolute_error": 2.271560368460479,
+            "tolerance": 5.0,
+            "verdict": "pass",
+            "reference_emittance_m": 1.9499077745582878e-07,
+            "measured_emittance_at_peak_m": 1.905614442329892e-07,
+            "peak_s_m": 0.001839551775589049,
+            "samples": 1087,
+            "evaluated_samples": 1087,
+            "complete_history": true,
+            "definition_basis": "verified native OPALX normalized RMS SDDS column",
+            "history_interval_m": [
+              0.001839551775589049,
+              1.99959278006532
+            ]
+          },
+          {
+            "check": "envelope_rms_error_x",
+            "source_role": "statistics",
+            "observed": 42.614088482429075,
+            "reference": 0,
+            "unit": "%",
+            "absolute_error": 42.614088482429075,
+            "tolerance": 3.0,
+            "verdict": "fail",
+            "comparison_interval_m": [
+              0.002,
+              1.998
+            ],
+            "grid_points": 999,
+            "cell_fraction_compared": 0.998,
+            "statistics_or_curve_interval_m": [
+              0.001839551775589049,
+              1.99959278006532
+            ],
+            "complete_cell_covered": false,
+            "comparison_grid_complete": true,
+            "coverage_accepted": true
+          },
+          {
+            "check": "absolute_normalized_emittance_error_y",
+            "source_role": "statistics",
+            "observed": 2.0546348834446837,
+            "reference": 0,
+            "unit": "%",
+            "absolute_error": 2.0546348834446837,
+            "tolerance": 5.0,
+            "verdict": "pass",
+            "reference_emittance_m": 2.8757495117229734e-07,
+            "measured_emittance_at_peak_m": 2.816663359094623e-07,
+            "peak_s_m": 0.5095558418381634,
+            "samples": 1087,
+            "evaluated_samples": 1087,
+            "complete_history": true,
+            "definition_basis": "verified native OPALX normalized RMS SDDS column",
+            "history_interval_m": [
+              0.001839551775589049,
+              1.99959278006532
+            ]
+          },
+          {
+            "check": "envelope_rms_error_y",
+            "source_role": "statistics",
+            "observed": 1.1026086235602424,
+            "reference": 0,
+            "unit": "%",
+            "absolute_error": 1.1026086235602424,
+            "tolerance": 3.0,
+            "verdict": "pass",
+            "comparison_interval_m": [
+              0.002,
+              1.998
+            ],
+            "grid_points": 999,
+            "cell_fraction_compared": 0.998,
+            "statistics_or_curve_interval_m": [
+              0.001839551775589049,
+              1.99959278006532
+            ],
+            "complete_cell_covered": false,
+            "comparison_grid_complete": true,
+            "coverage_accepted": true
+          }
+        ]
+      }
+    ]
+  },
+  "distributions": {
+    "fit": {
+      "x_pct": {
+        "minimum": 0.8032441351284891,
+        "mean": 2.72181636328875,
+        "median": 2.6798200269672168,
+        "std_sample": 0.9808541705105556,
+        "percentile_95": 4.257089479425394,
+        "maximum": 4.572071059272497
+      },
+      "y_pct": {
+        "minimum": 1.0388843645706691,
+        "mean": 2.671574212173911,
+        "median": 2.6199284678080637,
+        "std_sample": 0.9574103740399661,
+        "percentile_95": 4.166772315531353,
+        "maximum": 4.7849321898122295
+      },
+      "joint_pct": {
+        "minimum": 1.6770690915554276,
+        "mean": 3.2620325800759726,
+        "median": 3.3395297530833146,
+        "std_sample": 0.8599557731320044,
+        "percentile_95": 4.59335717232647,
+        "maximum": 4.7849321898122295
+      }
+    },
+    "holdout": {
+      "x_pct": {
+        "minimum": 1.3612124713145768,
+        "mean": 2.3064634975811615,
+        "median": 2.067302527945658,
+        "std_sample": 0.8885301763893864,
+        "percentile_95": 3.594767467912311,
+        "maximum": 3.7440957111653517
+      },
+      "y_pct": {
+        "minimum": 1.861975653888448,
+        "mean": 2.8419466750238866,
+        "median": 2.8505620444484903,
+        "std_sample": 0.5119299454710472,
+        "percentile_95": 3.541738841716474,
+        "maximum": 3.7159815417795117
+      },
+      "joint_pct": {
+        "minimum": 1.861975653888448,
+        "mean": 2.972765207896381,
+        "median": 2.909694274939767,
+        "std_sample": 0.6065490876116576,
+        "percentile_95": 3.7314443349417235,
+        "maximum": 3.7440957111653517
+      }
+    }
+  },
+  "holdout": {
+    "absolute_emittance_passes": 10,
+    "combined_physics_passes": 10,
+    "total": 10,
+    "acceptance_rate": 1.0,
+    "exact_95pct_acceptance_interval": [
+      0.6915028921812393,
+      1.0
+    ]
+  },
+  "control_combined_rejected": true,
+  "source_sha256": {
+    "analytic-optics.json": "50e167d144aa742afeb3136d41ef98e4b9036ffaf72f521b81d5a538ba22a9de",
+    "sources.json": "4a830aa5a9070ae1227af82b52ec6b924538e31e86ce1c4bca549bc08a52e156",
+    "batch.json": "e2bab55a035cccdfa3aaac08cfb74c0e38f658f2a5df84c3bfb7f1e3acfa80a8",
+    "original-report.json": "027b9bd9859867eff8aeee7e55abe44f52282b8926a72cce853a5fcbea40dc9b",
+    "scorer": "e56e03cdc2589cfd1b125bc8ce7e057a4f618ad52ebff1e20cdb30aff6ca1ab7",
+    "interpolation": "46911547d6ab567150f40fa0e9e9146381d2ad22907aa29d60a2e43046d2839b",
+    "comparison": "310b018d986d84f434778e0f553c609a8d50baa2486d9d5eddba32bf1ac87139",
+    "calibration_script": "0748f9cb6a138cdd223abc88596ae0283ea9509f84ec3fb8ec51c3acfc959666"
+  },
+  "normalized_emittance_reference_m": {
+    "x": 1.9499077745582878e-07,
+    "y": 2.8757495117229734e-07
+  },
+  "limitations": [
+    "19 fitting seeds and 10 holdouts provide limited population confidence.",
+    "Tested at 10000 particles, the archived generator, cadence and pinned OPALX image; validity does not automatically extend to other vague-FODO populations or different estimators.",
+    "Reversing the entrance correlation can preserve emittance magnitude; the control must fail the combined criteria, not necessarily this metric alone.",
+    "Targets are nominal analytic emittances; finite sampling and generator truncation contribute to measured errors."
+  ]
+}

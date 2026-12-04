@@ -24,7 +24,8 @@
   "run_files": {
     "final_report": "scientific-reports/build-v2/fodo.pdf",
     "study_record": "progress/study.md",
-    "run_prompt": "prompt/request.md"
+    "run_prompt": "prompt/request.md",
+    "input_repair_review": "evaluator-review-fodo-input-repairs-v1/input-repair-review.json"
   },
   "run_id": "fodo-proton-20261130T213006Z",
   "attempt_id": "fodo-precise-codex-05",

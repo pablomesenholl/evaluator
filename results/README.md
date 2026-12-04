@@ -1,135 +1,94 @@
-# Benchmark results tables
+# Benchmark results
 
-`collect.py` reads the registered, saved scores from the official and capability
-cohorts. It exports pandas dataframes and CSV files for the 40 scored runs: five
-per benchmark for Codex and five for MiniMax. It includes physics failures,
-unscorable physics and unknown end-to-end outcomes. It never launches an agent,
-maps artifacts or recalculates a score.
+The dataset contains 40 scored executions: five per benchmark and runner. Physics
+failures and unknown end-to-end outcomes remain included; excluded infrastructure
+failures and unscored attempts are omitted. Each cohort's `report` field identifies
+the current score. The collector reads these reports without rescoring.
 
-## Generate the tables
+## Open the overview
 
-The existing reference-analysis environment already has pandas and NumPy. From
-the evaluator checkout:
+From the evaluator checkout, use an environment with the analysis dependencies:
 
 ```bash
-cd "$HOME/semester-project/evaluator"
-py="$HOME/semester-project/opalx-simulations/.venv/bin/python"
-"$py" results/collect.py
+python -m pip install -r results/requirements.txt
+python results/collect.py --excel
 ```
 
-Alternatively, use an analysis environment with
-`python -m pip install -r results/requirements.txt`. This optional dependency does
-not affect evaluator launching or scoring, which remain standard-library-only.
+The existing `../opalx-simulations/.venv/bin/python` environment also works.
 
-The script writes `results/data/`. Repeating the command replaces only its derived
-tables and manifest. Saved scores and scientific outputs remain unchanged. The
-default cohorts are `benchmark-runs/official-20261124/cohort.json` and
-`benchmark-runs/capability-20261125/cohort.json`. Select different cohorts with
-repeatable `--cohort PATH` arguments, and an export directory with `--output PATH`.
-Only reports named in the registrations are read; provisional and orphan scores
-are ignored. Excluded attempts and registrations without a saved score are skipped
-entirely. No tables for these attempts are generated; earlier `exclusions.csv` and
-`unscored.csv` exports are removed when collecting again.
-Conflicting registrations, reused sessions and changed telemetry
-captures cause an error.
+Open **`results/data/benchmark-overview.xlsx`** in Excel. The **Overview** sheet
+contains one row per run, including physics checks, timing, tokens, simulation and
+repair counts, deliverables and provenance. Filter by runner or benchmark. Detailed
+metadata columns are grouped and initially hidden; expand them with Excel's `+`
+controls. Additional sheets show physics checks, input repairs and metric notes.
 
-| CSV / dataframe key | Contents |
+**`results/data/runs.csv`** contains the same complete dataframe. CSVs use UTF-8
+BOM; if Excel puts everything in one column, import with the comma delimiter.
+Missing values are blank; measured zeros remain zero.
+
+Generated files are reproducible exports and are ignored by Git. Repeating the
+command replaces these exports, not source scores. `--cohort PATH` selects another
+cohort (repeat to combine); `--output PATH` selects an export directory.
+Without `--excel`, only CSVs are written and any stale workbook is removed.
+
+| Dataframe / CSV | Contents |
 | --- | --- |
-| `runs` | One row per scored attempt: model, benchmark, provenance, every saved resource metric, launcher metadata, outcomes, check counts, delivery statuses and review text. |
-| `codex`, `minimax` | Model-specific subsets of `runs`, with the same columns. |
-| `checks` | One row per primary or supplemental physics check, including measured value, reference, units, tolerance, verdict and additional check details. `scope` distinguishes the two kinds; `observed_numeric` and `reference_numeric` provide numeric-only plotting columns. |
-| `physics_diagnostics` | Correlation, centroid and other saved diagnostics that do not determine the physics verdict. |
-| `opalx_jobs` | Available per-job simulator wall times. Missing timers are not invented. |
-| `delivery` | Required-deliverable statuses, including missing reports. |
-| `simulation_trials` | Saved reviewed COF trials: stability, convergence, settings, coordinates, residuals and tunes where recorded. |
-| `audit_records` | Details from per-attempt scoring audits and simulation-trial inventories, including parser records and inputs. |
+| `runs` | Complete overview, with primary `physics__…`, supplemental `supplemental__…` and diagnostic `diagnostic__…` columns |
+| `codex`, `minimax` | Model-specific subsets with the same columns |
+| `checks` | Detailed primary and supplemental checks; relative errors are percentages |
+| `physics_diagnostics` | Diagnostics that do not determine physics success |
+| `opalx_jobs` | Available per-job simulator wall times |
+| `delivery` | Required-deliverable statuses |
+| `simulation_trials`, `audit_records` | Preserved COF trials and scientific audits |
+| `input_repairs` | Reviewed lattice-input repairs beyond parser repairs |
 
-Join tables on **`cohort` and `attempt_id` together**. Nested dictionaries are
-flattened using `__`; lists inside cells are JSON in CSV exports. Blank numeric
-cells represent missing values, while measured zeros remain zero. `manifest.json`
-records input hashes, collection time, pandas version, collector hash and output
-row counts/hashes. Generated tables are ignored by Git; the collector and this
-documentation can be committed without the private run data.
+Join tables using **`cohort` and `attempt_id` together**. Lists/dictionaries in
+CSV cells are JSON. `manifest.json` records input/output hashes, row counts and
+collector version information.
 
-## Use the dataframes in Python or a VS Code notebook
-
-Run Python/Jupyter from the evaluator checkout and select the interpreter above:
+## Use pandas
 
 ```python
 from results.collect import collect
 
 tables, manifest = collect()
 runs = tables["runs"]
-codex = tables["codex"]
 minimax = tables["minimax"]
-checks = tables["checks"]
+codex = tables["codex"]
 
-# Both models together, grouped by benchmark; no physics-based selection.
-timing = runs.groupby(["benchmark", "runner", "model"]).agg(
-    runs=("attempt_id", "size"),
-    timed_runs=("launcher_wall_seconds", "count"),
+print(runs.groupby(["benchmark", "runner"]).agg(
+    attempts=("attempt_id", "size"),
     median_seconds=("launcher_wall_seconds", "median"),
-    mean_seconds=("launcher_wall_seconds", "mean"),
-)
-print(timing)
-
-# Example: compare the recorded horizontal envelope RMS errors.
-envelope = checks.loc[
-    (checks["scope"] == "primary") &
-    (checks["check"] == "envelope_curve_x"),
-    ["cohort", "attempt_id", "benchmark", "runner", "observed_numeric", "unit", "verdict"],
-]
-
-# A numeric NumPy array, if needed. Unknown values become NaN.
-numeric = runs[["launcher_wall_seconds", "output_tokens"]].to_numpy(
-    dtype=float, na_value=float("nan")
-)
+))
 ```
 
-Existing exports can also be loaded with
-`pd.read_csv("results/data/minimax.csv")`. The in-memory `collect()` function
-preserves pandas nullable types directly. CSVs do not carry a dtype schema;
-numeric blanks become NaN when read normally.
+## Read the metrics
 
-## Interpretation
+- `wall_seconds` is native runner timing; `launcher_wall_seconds` is measured
+  separately and includes retry waits. OPALX sums exclude unmeasured queue/transfer
+  waits. `opalx_timed_subtotal_seconds` can be partial.
+- Native token definitions differ: Codex input includes cache reads, MiniMax input
+  excludes them. The aligned `input_tokens_uncached` and
+  `input_tokens_with_cache_read` columns account for this distinction. Preserve
+  partial-usage flags and coverage notes; blank is not proof of complete usage.
+- `identified_simulations` counts distinct tracking execution jobs, including failed
+  jobs. `mapped_simulations` counts jobs with usable timers. Parse-only jobs do not
+  count as tracking executions.
+- Total lattice-input repairs = parser repairs + other validation-layer repairs.
+  Runtime-detected repairs are a subset, not an extra summand. All 20 FODO runs
+  have reviewed counts: seven parser repairs and three additional layer-2 repairs,
+  affecting seven runs. DBA additional repair counts remain unavailable.
+- Physics and end-to-end success are separate. FODO uses physics revision 2;
+  all 20 FODO runs pass both. DBA reporting ambiguities remain visible in reviews.
+  Check coverage flags before comparing continuous errors from partial histories.
 
-- `wall_seconds` is native runner timing. `launcher_wall_seconds` is the separate
-  launcher measurement, including its setup boundary and retry waits. Neither is
-  substituted for the other. The launcher clock stops when the process exits.
-- Original token counters retain their native meanings. Codex `input_tokens`
-  includes cache reads; MiniMax's captured `input_tokens` excludes cache reads.
-  The derived `input_tokens_uncached` and `input_tokens_with_cache_read` align
-  these two known accounting formats. Cache-write and reasoning counters remain
-  separate; do not add them blindly to provider totals. Unknown accounting gives
-  missing derived values. Tokenizers and providers still differ.
-- `usage_incomplete` preserves MiniMax's explicit final-event flag: true means
-  recorded counters are partial, false means the runner reports complete usage,
-  and blank means no explicit flag. A blank flag does not establish completeness.
-  Read `usage_coverage_notes` and `metrics_diagnostics`. Do not present partial
-  counters as complete token totals or silently compare a selected subset.
-- `opalx_job_seconds_sum` is a complete mapped sum only when coverage permits;
-  `opalx_timed_subtotal_seconds` may be a partial sum. Job wall times exclude
-  unmeasured queue/submission/download waits and are not an exclusive component
-  that can automatically be subtracted from runner wall time.
-- Parser attempts/repairs follow the scorer's definition. Parser success does
-  not imply a stable closed orbit. `saved_cof_result_count` counts preserved COF
-  result records, including nominal/displaced starts; it is not a rerun or Newton
-  iteration count. The trial table, audit scope and short scoring reviews explain
-  solver refinements and other qualitative issues without inferring missing trials.
-- Physics verdicts and end-to-end statuses are separate. Missing-report ambiguity
-  and incomplete evidence remain visible. The physics policy is provisional,
-  especially for vague FODO. After revised scores are explicitly saved, rerun the
-  collector; reference and score hashes identify the versions used.
-- The selected capability sample excludes infrastructure failures. It supports
-  comparison of the retained runs, not a claim about overall service reliability.
-  Historical exclusion records remain in the original cohorts for provenance;
-  they are not collected into the results tables.
-
-## Tests
+[Scoring definitions](../docs/scoring.md) explain the physics criteria and
+limitations. [Dataset instructions](../benchmark-runs/README.md) cover restoring
+raw evidence. To recompute FODO scores after restoration:
 
 ```bash
-python3 -m unittest discover -s tests -p test_results.py -v
+python3 results/rescore_fodo.py
 ```
 
-See [the published dataset](../benchmark-runs/README.md) for restoring raw runs and
-selected-session native telemetry.
+Use `--extract-analytical` with NumPy to reproduce the nine full-cell analytical
+exports too. These operations do not launch agents or simulations.

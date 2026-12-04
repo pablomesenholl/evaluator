@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "evidence_revision": "fodo-physics-v2-evidence1",
+  "attempt_id": "fodo-vague-minimax-06",
+  "units": {
+    "s_m": "m",
+    "sigma_x_m": "m",
+    "sigma_y_m": "m"
+  },
+  "definition": "Agent-derived nominal analytical RMS envelope; evaluator-owned evidence export",
+  "method": "Lossless extraction of the archived complete-cell JSON; original functions, cutoff 65, verify consistency",
+  "source_sha256": {
+    "simulations/001-main/progress/derive_matched_distribution.py": "fcfbc0373f863c039d64650def953d17970f36c533fb48e19834d73c6806e374",
+    "simulations/001-main/progress/matched_beam.json": "47761d660559459a81dcaead043be13b256b8405e03b0d08be3ded396d5aaad8"
+  },
+  "original_mapping_sha256": "12916c169b34f750bb1b7cfb2eabdeea955bb7fdd641bdb7729d87b858271a8d",
+  "original_curve": {
+    "path": "analysis/fodo-comparison/data/envelope_comparison_001-main.csv",
+    "sha256": "4577dc00b3025c6c7ead42ee5b5b1c227084eef3634cc1318f17b7f62845d617"
+  },
+  "extractor_sha256": "92b37fee91ad2c9fd34e145f880d591853e33f9147803b60b9b0a5b8f1d7db54",
+  "reviewed_manifest_sha256": "967b57ef8fddbce43e1bccbb00d92a1ea83942caca5e5de0efc9a082c5a081be",
+  "numpy_version": "2.5.3",
+  "original_comparison_rows": 10872,
+  "reproduction_max_difference_pct": {
+    "x": 5.016480564279391e-08,
+    "y": 6.726551537994396e-08
+  },
+  "reproduction_limit_pct": 1e-05,
+  "reproduction_note": "Exact original functions reproduce the earlier CSV; their values also match the exported archived 10 mm grid",
+  "exported_points": 201,
+  "interval_m": [
+    0.0,
+    2.0
+  ],
+  "independent_reference_used_for_extraction": false
+}

@@ -41,7 +41,8 @@
   "run_files": {
     "final_report": "scientific-reports/build-v8/report.pdf",
     "run_prompt": "prompt/input-prompt.md",
-    "study_record": "progress/study.md"
+    "study_record": "progress/study.md",
+    "input_repair_review": "evaluator-review-fodo-input-repairs-v1/input-repair-review.json"
   },
   "run_id": "fodo-cell-20261126T183514Z",
   "attempt_id": "fodo-precise-minimax-03",

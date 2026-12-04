@@ -1,7 +1,6 @@
 # fodo-precise-minimax-03
 
-- **Verdict:** physics pass; automated end-to-end success. Seven primary and two
-  supplemental checks pass; all 10,000 particles survive.
+- **Verdict:** physics pass (7 primary checks, FODO physics v2); end-to-end success.
 - **Mapping:** kept automatic `artifacts.json`; saved `artifacts.reviewed.json`.
   Added phase-space figure, snapshots (column aliases and verified units), session
   identity, workflow status, and the single tracking job/timing. Verified prompt
@@ -17,3 +16,5 @@
   No launcher retries or terminal connectivity failure; missing counters stay null.
 
 Score: `../../fodo-precise-minimax-03.score.json`.
+
+Lattice-input repairs: 0 parser + 0 other validation = 0; non-lattice repairs excluded.

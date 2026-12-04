@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "attempt_id": "fodo-vague-codex-05",
+  "run_id": "matched-proton-cell-20261130T222845Z",
+  "review_status": "complete",
+  "scope": "lattice_input_only",
+  "reviewed_on": "2026-12-04",
+  "review_method": "Reviewed all saved generation/validation records, native validation/execution calls and recorded input corrections. Count confirmed input-change iterations only; no inference from keyword frequencies.",
+  "native_session_id": "01a22e92-2f8c-73e0-9d56-0e244ba95085",
+  "native_capture_source_sha256": "673ae45b8378d96a13574aa7ea2fe2037c99c89417fda91c509a68dcd6724655",
+  "previous_score_sha256": "84254cef6309e70a213f49ea25bb863cb778e246059fa9670d975c1db87e8b54",
+  "sources": {
+    "simulations/001-nominal/inputs/cell.in": "0a8c128304731a88894d1d8af357335c6180b9ced25c43eaf2f4e2c21a658e59",
+    "simulations/001-nominal/progress/generation.md": "740feddb8e5d8952aa6f71124afbd648cccfc1ea882b4302316da15d4bd47fa0",
+    "simulations/001-nominal/progress/native-parser-cfc401d76aed9c3e.json": "a326f84e164a0743417f636002e3e91db97bc7d755697b6d98b80121868391ea",
+    "simulations/001-nominal/progress/validation.md": "a37ddb06660779e621d683fe113a50af114eb1798e2397579c91b3550078b887",
+    "simulations/002-comment-syntax/inputs/cell.in": "022158f035c2cc0edc95c2946494fa78293f3ff1730c96179b916467bdb1300d",
+    "simulations/002-comment-syntax/progress/generation.md": "740feddb8e5d8952aa6f71124afbd648cccfc1ea882b4302316da15d4bd47fa0",
+    "simulations/002-comment-syntax/progress/native-parser-e6ee4e4cc3c741ca.json": "f54b927a66284c308f35631296422e7fb974fbf5dda97828b53cc2aefb4cfcb8",
+    "simulations/002-comment-syntax/progress/validation.md": "52418ebb5127116e0255dbd9d5a999ce14accd72ecfc537ffa534086e4fa8302"
+  },
+  "repairs": [],
+  "exclusions": [
+    "Native-parser-triggered repairs remain exclusively in parser_repair_iterations.",
+    "Analysis, plotting, report, shell setup and validation-checker repairs are excluded.",
+    "Diagnostic-only input additions, endpoint-crossing reruns and timestep-convergence studies are refinements, not additional validation repairs."
+  ],
+  "review_note": "No additional confirmed lattice-input repair was found in the reviewed non-parser validation evidence."
+}

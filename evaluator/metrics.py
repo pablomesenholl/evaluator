@@ -8,6 +8,10 @@ from .artifacts import digest, json_object
 COUNTERS = ("input_including_cache_tokens", "input_tokens", "output_tokens", "cached_tokens", "cache_write_tokens", "reasoning_tokens", "total_tokens",
             "model_requests", "model_responses", "tool_calls", "tool_errors")
 BAD = (ValueError, OSError, KeyError, TypeError, OverflowError)
+INPUT_REPAIR_FIELDS = ("validation_layer2_input_repair_iterations", "validation_layer3_input_repair_iterations",
+                       "validation_layer4_input_repair_iterations", "other_validation_input_repair_iterations",
+                       "runtime_detected_input_repair_iterations", "other_validation_repaired_inputs",
+                       "total_lattice_input_repair_iterations", "lattice_input_required_repair")
 
 
 def number(value, key, integer=False):
@@ -83,6 +87,56 @@ def parser_result(data):
 
 class CaptureMismatch(ValueError):
     """A valid telemetry record belongs to a different attempt."""
+
+
+def input_repair_metrics(artifacts, parser_repairs, ident):
+    """Count explicitly reviewed lattice-input changes; never infer them from text hits.
+
+    Layer 1 is already covered by parser_chains. Layers 2–4 need reviewed evidence
+    because their checks can be ad hoc. A reviewed empty event list establishes zero;
+    an absent/incomplete review does not. Original inputs and histories stay untouched.
+    """
+    review = json_object(artifacts.read("input_repair_review"))
+    if (review.get("schema_version") != 1 or review.get("review_status") != "complete"
+            or review.get("scope") != "lattice_input_only" or review.get("run_id") != artifacts.root.name
+            or (ident is not None and review.get("attempt_id") != ident)):
+        raise ValueError("need a completed lattice-input review for this run/attempt")
+    sources, events = review.get("sources"), review.get("repairs")
+    if not isinstance(sources, dict) or not sources or not isinstance(events, list):
+        raise ValueError("input repair review needs evidence sources and a repairs list")
+    for i, (path, expected) in enumerate(sources.items()):
+        if digest(artifacts.read_run_file(f"input_repair_evidence/{i}", path)) != expected:
+            raise ValueError(f"input repair evidence changed: {path}")
+    seen, lineages, layers = set(), set(), {2: 0, 3: 0, 4: 0}
+    runtime = 0
+    for event in events:
+        if not isinstance(event, dict):
+            raise ValueError("invalid input repair event")
+        key, layer = event.get("id"), event.get("layer")
+        evidence, affected = event.get("evidence"), event.get("affected_inputs")
+        before, after = event.get("before_digest"), event.get("after_digest")
+        if (not isinstance(key, str) or not key or key in seen or type(layer) is not int or layer not in layers
+                or event.get("kind") != "lattice_input_change" or event.get("parser_repair_already_counted") is not False
+                or event.get("detected_at") not in ("validation", "runtime")
+                or not isinstance(event.get("input_lineage"), str) or not event["input_lineage"]
+                or not isinstance(evidence, list) or not evidence or any(p not in sources for p in evidence)
+                or not isinstance(affected, list) or not affected or any(p not in sources for p in affected)
+                or not all(isinstance(v, str) and re.fullmatch(r"[0-9a-f]{64}", v) for v in (before, after))
+                or before == after):
+            raise ValueError("input repairs need unique layer-2/3/4 events, changed digests and bound evidence; parser repairs cannot be counted twice")
+        seen.add(key)
+        lineages.add(event["input_lineage"])
+        layers[layer] += 1
+        runtime += int(event["detected_at"] == "runtime")
+    total = parser_repairs + len(events) if parser_repairs is not None else None
+    return dict(validation_layer2_input_repair_iterations=layers[2],
+                validation_layer3_input_repair_iterations=layers[3],
+                validation_layer4_input_repair_iterations=layers[4],
+                other_validation_input_repair_iterations=len(events),
+                runtime_detected_input_repair_iterations=runtime,
+                other_validation_repaired_inputs=len(lineages),
+                total_lattice_input_repair_iterations=total,
+                lattice_input_required_repair=int(total > 0) if total is not None else None)
 
 
 def verify_capture(record, ident, provenance):
@@ -201,6 +255,12 @@ def collect(artifacts, mapping, telemetry, session, *, ident=None, provenance=No
                            parser_repair_iterations=repairs)
         except BAD as exc:
             diagnostics.append(f"parser_chains: {exc}")
+    if artifacts.has("input_repair_review"):
+        metrics.update(dict.fromkeys(INPUT_REPAIR_FIELDS))
+        try:
+            metrics.update(input_repair_metrics(artifacts, metrics["parser_repair_iterations"], ident))
+        except BAD as exc:
+            diagnostics.append(f"input_repair_review: {exc}")
     coverage = {"identified": metrics["identified_simulations"], "timed": metrics["mapped_simulations"],
                 "basis": "execution_records" if inventory is not None else
                          ("declared_mapping" if timings is not None else "unavailable"),

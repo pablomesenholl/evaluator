@@ -6,7 +6,7 @@ from pathlib import Path
 import tempfile
 import unittest
 
-from evaluator.cli import DEFAULT_REFERENCE, main, score
+from evaluator.cli import DEFAULT_REFERENCE, HISTORICAL_REFERENCE, main, score
 from evaluator.mapping import BENCHMARK, discover
 
 
@@ -40,7 +40,7 @@ class MappingTests(unittest.TestCase):
     def run_score(self):
         mapping, _ = discover(self.root)
         self.mapping.write_text(json.dumps(mapping))
-        return score(self.root, self.mapping)
+        return score(self.root, self.mapping, reference_path=HISTORICAL_REFERENCE)
 
     def test_generate_score_and_protect_existing_mapping(self):
         args = ["map", "--run", str(self.root), "--output", str(self.mapping)]
@@ -50,7 +50,7 @@ class MappingTests(unittest.TestCase):
             self.assertEqual(main(args + ["--workflow-status", "failed"]), 2)
             self.assertEqual(self.mapping.read_bytes(), original)
             self.assertEqual(main(args + ["--output", str(self.root / "generated.json")]), 2)
-        result = score(self.root, self.mapping)
+        result = score(self.root, self.mapping, reference_path=HISTORICAL_REFERENCE)
         self.assertEqual(result["physics_verdict"], "pass")
         self.assertEqual(len(result["checks"]), 7)
         self.assertEqual(result["sources"]["statistics"]["columns"]["emit_ny"], "emit_y_mm_mrad")

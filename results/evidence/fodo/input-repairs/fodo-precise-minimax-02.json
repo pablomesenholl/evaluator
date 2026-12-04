@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "attempt_id": "fodo-precise-minimax-02",
+  "run_id": "fodo-cell-250MeV-proton-20261125T204725Z",
+  "review_status": "complete",
+  "scope": "lattice_input_only",
+  "reviewed_on": "2026-12-04",
+  "review_method": "Reviewed all saved generation/validation records, native validation/execution calls and recorded input corrections. Count confirmed input-change iterations only; no inference from keyword frequencies.",
+  "native_session_id": "mvs_482a9dd9988146b7827cbb0961421e30",
+  "native_capture_source_sha256": null,
+  "previous_score_sha256": "54f7a668894c17c4f1128ae6821a0524d0169a725c83ceeba82f7d66d4231318",
+  "sources": {
+    "simulations/001-fodo-main/inputs/fodo.in": "fdc66fab11e743c039105dceb344134dd472f964f4d827aac0daa26d09dc36a4",
+    "simulations/001-fodo-main/progress/generation.md": "e99dd6a393c524752fa4d501195f9082b9ccbabd604918f8589c1211e2a8f60a",
+    "simulations/001-fodo-main/progress/native-parser-99bbb3add533db36.json": "455fcf89981ecf3a5d5f89a25f86bc5fa6acbc8432a914ecb7ba91f792224bda",
+    "simulations/001-fodo-main/progress/native-parser-f4af56c68dd52ff9.json": "fb1e44199eac80d8d2da586ef4fa3c273f152c3253f4f8933de16a0333ee8b3c",
+    "simulations/001-fodo-main/progress/validation.md": "719492cc3439d6d6be803992c730329138c188eeb33492db89a9c40a9647637e"
+  },
+  "repairs": [],
+  "exclusions": [
+    "Native-parser-triggered repairs remain exclusively in parser_repair_iterations.",
+    "Analysis, plotting, report, shell setup and validation-checker repairs are excluded.",
+    "Diagnostic-only input additions, endpoint-crossing reruns and timestep-convergence studies are refinements, not additional validation repairs."
+  ],
+  "review_note": "One native parser repair is already counted. Later correction of an erroneous optics interpretation explicitly left the lattice input unchanged, so it adds no input-repair iteration."
+}

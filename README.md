@@ -21,10 +21,12 @@ Dataframe export additionally needs pandas:
 
 ```bash
 python -m pip install -r results/requirements.txt
-python3 results/collect.py
+python3 results/collect.py --excel
 ```
 
 See [results/README.md](results/README.md) for tables and Python examples.
+Open `results/data/benchmark-overview.xlsx` for the filtered Excel overview, or
+`results/data/runs.csv` for the complete one-row-per-run dataframe.
 
 ## Published benchmark runs
 
@@ -33,7 +35,9 @@ for each runner, with scores, mappings, telemetry, reviews and lossless raw-data
 archives. Authentication files, runner caches and installed runtimes are excluded.
 The sample contains completed executions, including physics failures and incomplete
 scientific evidence. It is a capability sample, not an infrastructure-reliability estimate.
-Physics scoring is provisional, particularly the vague-FODO coverage requirements.
+FODO physics uses revision 2, with a 5% absolute normalized-emittance limit
+independently calibrated at 10,000 particles. Current scores are registered in each cohort;
+see [scoring definitions and limitations](docs/scoring.md).
 
 ```bash
 python3 results/archive_benchmarks.py verify
@@ -44,17 +48,17 @@ Restore all runs by omitting `--id`. Existing matching files are skipped; differ
 files are preserved and reported as errors. Archives are split below GitHub's file
 limit and need no Git LFS. Allow approximately 1.5 GB for restored raw evidence.
 
-Recompute a saved score without replacing the published report:
+To reproduce all 20 current FODO scores, restore the full dataset and materialize
+the reviewed evidence:
 
 ```bash
-cohort=benchmark-runs/official-20261124/cohort.json
-id=fodo-precise-codex-01
-attempt="benchmark-runs/official-20261124/benchmark-runs/$id"
-run="$attempt/output/fodo-proton-20261124T205641Z"
-python3 -m evaluator score --cohort "$cohort" --id "$id" \
-  --run "$run" --artifacts "$attempt/artifacts.reviewed.json" \
-  --telemetry "$attempt/usage.json" --json > /tmp/recomputed-score.json
+python3 results/archive_benchmarks.py restore
+python3 results/rescore_fodo.py
+python3 results/collect.py --excel
 ```
+
+This uses saved telemetry and makes no model or simulation calls. The current
+reports and mappings sit beside their runs; earlier versions are in Git history.
 
 Score exit codes are 0 (physics passes), 1 (physics fails), and 2 (unscorable/error).
 `end_to_end.status` separately includes workflow completion and required deliverables.

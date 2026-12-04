@@ -114,3 +114,30 @@ class AttemptTests(unittest.TestCase):
         delivery["final_report"]["status"] = "present"
         self.assertEqual(cohort.outcome(checks, delivery, "completed")["status"], "success")
         self.assertEqual(cohort.outcome(checks, delivery, "completed", "failed")["status"], "failed")
+
+    def test_manifest_completion_aliases_preserve_original_status_and_legacy_policy(self):
+        checks = [{"verdict": "pass"}]
+        for status in ("success", " SUCCESS ", "Complete", "completed", "PASS", "pass"):
+            with self.subTest(status=status):
+                delivery = {"manifest": {"status": "present", "reported_analysis_status": status}}
+                self.assertEqual(cohort.outcome(checks, delivery, "completed")["status"], "success")
+                self.assertEqual(delivery["manifest"]["reported_analysis_status"], status)
+        delivery = {"manifest": {"status": "present", "reported_analysis_status": "success"}}
+        self.assertEqual(cohort.outcome(checks, delivery, "completed", completion_policy="manifest-status-v1")["status"], "unknown")
+
+    def test_success_alias_never_bypasses_missing_evidence_or_known_failures(self):
+        delivery = {"manifest": {"status": "present", "reported_analysis_status": "success"}}
+        self.assertEqual(cohort.outcome([{"verdict": "fail"}], delivery, "completed")["status"], "failed")
+        self.assertEqual(cohort.outcome([{"verdict": "unscorable"}], delivery, "completed")["status"], "unknown")
+        self.assertEqual(cohort.outcome([{"verdict": "pass"}], delivery, None)["status"], "unknown")
+        self.assertEqual(cohort.outcome([{"verdict": "pass"}], delivery, "completed", "failed")["status"], "failed")
+        delivery["final_report"] = {"status": "unavailable"}
+        self.assertEqual(cohort.outcome([{"verdict": "pass"}], delivery, "completed")["status"], "unknown")
+
+    def test_unknown_and_failed_manifest_statuses_do_not_become_success(self):
+        for status in (None, "", "finished", "ok", {"status": "success"}):
+            delivery = {"manifest": {"status": "present", "reported_analysis_status": status}}
+            self.assertEqual(cohort.outcome([{"verdict": "pass"}], delivery, "completed")["status"], "unknown")
+        for status in ("FAILED", " Cancelled ", "incomplete"):
+            delivery = {"manifest": {"status": "present", "reported_analysis_status": status}}
+            self.assertEqual(cohort.outcome([{"verdict": "pass"}], delivery, "completed")["status"], "failed")

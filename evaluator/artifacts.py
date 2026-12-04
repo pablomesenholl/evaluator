@@ -74,7 +74,7 @@ class Artifacts:
             raise ValueError(f"{role}: empty file {source['path']}")
         return data
 
-    def table(self, role, fields):
+    def table(self, role, fields, *, validate_history=True, allow_nonfinite=False):
         raw = self.read(role)
         metadata_role = role + "_metadata"
         if self.has(metadata_role) or role not in self.units:
@@ -117,12 +117,12 @@ class Artifacts:
             for field, name in names.items():
                 try:
                     value = float(row[name]) * factors[field]
-                    if not math.isfinite(value):
+                    if not allow_nonfinite and not math.isfinite(value):
                         raise ValueError
                 except ValueError:
                     raise ValueError(f"{role}: invalid {name} at line {reader.line_num}") from None
                 result[field].append(value)
-        if len(result["s"]) < 2 or any(b <= a for a, b in zip(result["s"], result["s"][1:])):
+        if validate_history and (len(result["s"]) < 2 or any(b <= a for a, b in zip(result["s"], result["s"][1:]))):
             raise ValueError(f"{role}: need at least two rows with strictly increasing path length s")
         self.sources[role].setdefault("columns", {}).update(names)
         return result

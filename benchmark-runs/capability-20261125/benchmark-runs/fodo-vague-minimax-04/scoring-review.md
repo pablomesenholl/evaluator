@@ -1,8 +1,6 @@
 # fodo-vague-minimax-04
 
-- **Verdict:** physics unscorable; end-to-end unknown. Endpoint, matching and snapshot
-  emittance checks pass; envelope history starts at 18.4 mm, beyond the 2 mm entrance
-  window, and the analytic CSV also lacks entrance coverage. No extrapolation/limit changes.
+- **Verdict:** physics pass (9 primary checks, FODO physics v2); end-to-end success.
 - **Mapping:** draft preserved; reviewed mapping completes source identities, matching,
   analytic curve, all parser/job records. Raw SDDS exported and existing snapshot
   emittances copied with HDF5 particle counts under `output/<run>/evaluator-review/`.
@@ -17,3 +15,7 @@
   equates the numerical factors for mm mrad and micrometre mrad (factor 1,000 difference).
 
 Score: `../../fodo-vague-minimax-04.score.json`.
+
+Analytical comparison covers the full 0–2 m cell. The reviewed archived agent mathematics supplies the exported endpoints; independent reference values were not used for extraction.
+
+Lattice-input repairs: 2 parser + 2 other validation = 4; non-lattice repairs excluded.

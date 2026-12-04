@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "evidence_revision": "fodo-physics-v2-evidence1",
+  "attempt_id": "fodo-vague-codex-02",
+  "units": {
+    "s_m": "m",
+    "sigma_x_m": "m",
+    "sigma_y_m": "m"
+  },
+  "definition": "Agent-derived nominal analytical RMS envelope; evaluator-owned evidence export",
+  "method": "Original transfer functions, cutoff 25, and archived nominal covariance; no rematching or fitting",
+  "source_sha256": {
+    "simulations/002-comment-syntax/progress/generate.py": "b68c95940741cb31b6ec59a4de1d146a38391c5f2f283ded64651eced06df99c",
+    "simulations/002-comment-syntax/progress/match.json": "80433e139f52560a9c2fbf64202875884d2fe4a599409d7059de98ee03d8d192"
+  },
+  "original_mapping_sha256": "8d01c8e2697769aba7b9759641a7bacb3b8508fb7c2de50dfa1e6ab8651fff75",
+  "original_curve": {
+    "path": "simulations/002-comment-syntax/analysis/001-linear-comparison/data/envelopes.csv",
+    "sha256": "e9129ec4692242d35b0b5e76378c835cad58fe511100e184d5059e9900d68039"
+  },
+  "extractor_sha256": "92b37fee91ad2c9fd34e145f880d591853e33f9147803b60b9b0a5b8f1d7db54",
+  "reviewed_manifest_sha256": "967b57ef8fddbce43e1bccbb00d92a1ea83942caca5e5de0efc9a082c5a081be",
+  "numpy_version": "2.5.3",
+  "original_comparison_rows": 5436,
+  "reproduction_max_difference_pct": {
+    "x": 0.0,
+    "y": 0.0
+  },
+  "reproduction_limit_pct": 1e-05,
+  "reproduction_note": "Same calculation/archived interpolation and saved numerical precision",
+  "exported_points": 1001,
+  "interval_m": [
+    0.0,
+    2.0
+  ],
+  "independent_reference_used_for_extraction": false
+}

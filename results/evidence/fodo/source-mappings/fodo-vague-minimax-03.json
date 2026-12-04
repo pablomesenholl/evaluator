@@ -1,0 +1,73 @@
+{
+  "analysis_root": "simulations/001-matched/analysis/001-optics-comparison",
+  "benchmark": "fodo-no-spacecharge-vague",
+  "files": {
+    "manifest": "manifest.json",
+    "analytic_curve": "data/envelope_comparison.csv",
+    "snapshots": "data/snapshot_observables.csv"
+  },
+  "opalx_inventory_incomplete": false,
+  "parser_chains": [
+    [
+      "simulations/001-matched/progress/native-parser-628e21059e1b45d2.json"
+    ]
+  ],
+  "run_files": {
+    "final_report": "scientific-reports/build-final/report.pdf",
+    "run_prompt": "prompt/input-prompt.md",
+    "study_record": "progress/study.md",
+    "matching": "evaluator-review/matching.json",
+    "statistics": "evaluator-review/statistics.csv",
+    "statistics_metadata": "evaluator-review/statistics.csv.metadata.json"
+  },
+  "run_id": "fodo-cell-20261126T103218Z",
+  "columns": {
+    "statistics": {
+      "s": "s",
+      "numParticles": "numParticles",
+      "rms_x": "rms_x",
+      "rms_y": "rms_y",
+      "mean_x": "mean_x",
+      "mean_y": "mean_y",
+      "xpx": "xpx",
+      "ypy": "ypy",
+      "emit_nx": "emit_x",
+      "emit_ny": "emit_y"
+    },
+    "analytic_curve": {
+      "s": "s_m",
+      "rms_x": "rms_x_analytic_nominal_m",
+      "rms_y": "rms_y_analytic_nominal_m"
+    },
+    "snapshots": {
+      "s": "s_m",
+      "emit_nx": "emit_nx_m",
+      "emit_ny": "emit_ny_m",
+      "num_particles": "num_particles"
+    }
+  },
+  "units": {
+    "analytic_curve": {
+      "s_m": "m",
+      "rms_x_analytic_nominal_m": "m",
+      "rms_y_analytic_nominal_m": "m"
+    },
+    "snapshots": {
+      "s_m": "m",
+      "emit_nx_m": "m",
+      "emit_ny_m": "m",
+      "num_particles": "1"
+    }
+  },
+  "emittance_source": "statistics",
+  "opalx_jobs": [
+    "c06b731495d39078"
+  ],
+  "opalx_timings": {
+    "c06b731495d39078": "simulations/001-matched/results/timing.dat"
+  },
+  "attempt_id": "fodo-vague-minimax-03",
+  "runner": "minimax",
+  "session_id": "mvs_e1116191c74f4f58aaa65314b75ae540",
+  "workflow_status": "completed"
+}

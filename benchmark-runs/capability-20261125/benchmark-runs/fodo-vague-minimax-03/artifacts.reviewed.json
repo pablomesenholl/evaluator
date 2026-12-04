@@ -3,7 +3,6 @@
   "benchmark": "fodo-no-spacecharge-vague",
   "files": {
     "manifest": "manifest.json",
-    "analytic_curve": "data/envelope_comparison.csv",
     "snapshots": "data/snapshot_observables.csv"
   },
   "opalx_inventory_incomplete": false,
@@ -18,7 +17,10 @@
     "study_record": "progress/study.md",
     "matching": "evaluator-review/matching.json",
     "statistics": "evaluator-review/statistics.csv",
-    "statistics_metadata": "evaluator-review/statistics.csv.metadata.json"
+    "statistics_metadata": "evaluator-review/statistics.csv.metadata.json",
+    "analytic_curve": "evaluator-review-fodo-physics-v2-evidence1/analytic-envelope.csv",
+    "analytic_curve_metadata": "evaluator-review-fodo-physics-v2-evidence1/analytic-envelope.metadata.json",
+    "input_repair_review": "evaluator-review-fodo-input-repairs-v1/input-repair-review.json"
   },
   "run_id": "fodo-cell-20261126T103218Z",
   "columns": {
@@ -36,8 +38,8 @@
     },
     "analytic_curve": {
       "s": "s_m",
-      "rms_x": "rms_x_analytic_nominal_m",
-      "rms_y": "rms_y_analytic_nominal_m"
+      "rms_x": "sigma_x_m",
+      "rms_y": "sigma_y_m"
     },
     "snapshots": {
       "s": "s_m",
@@ -47,11 +49,6 @@
     }
   },
   "units": {
-    "analytic_curve": {
-      "s_m": "m",
-      "rms_x_analytic_nominal_m": "m",
-      "rms_y_analytic_nominal_m": "m"
-    },
     "snapshots": {
       "s_m": "m",
       "emit_nx_m": "m",

@@ -1,0 +1,73 @@
+{
+  "analysis_root": "simulations/001-main/analysis/001-analytic-compare",
+  "benchmark": "fodo-no-spacecharge-vague",
+  "files": {
+    "manifest": "manifest.json",
+    "statistics": "data/statistics.csv",
+    "statistics_metadata": "data/statistics.csv.metadata.json",
+    "snapshots": "data/snapshot_observables.csv",
+    "analytic_curve": "data/envelope_comparison.csv"
+  },
+  "opalx_inventory_incomplete": false,
+  "run_files": {
+    "run_prompt": "prompt/input-prompt.md",
+    "study_record": "progress/study.md",
+    "matching": "evaluator-review/matching.json",
+    "final_report": "scientific-reports/build-v6/report.pdf"
+  },
+  "run_id": "fodo-cell-250mev-20261126T214309Z",
+  "columns": {
+    "statistics": {
+      "s": "s",
+      "numParticles": "numParticles",
+      "rms_x": "rms_x",
+      "rms_y": "rms_y",
+      "mean_x": "mean_x",
+      "mean_y": "mean_y",
+      "xpx": "xpx",
+      "ypy": "ypy",
+      "emit_nx": "emit_x",
+      "emit_ny": "emit_y"
+    },
+    "analytic_curve": {
+      "s": "s_m",
+      "rms_x": "rms_x_analytic_nominal_m",
+      "rms_y": "rms_y_analytic_nominal_m"
+    }
+  },
+  "units": {
+    "analytic_curve": {
+      "s_m": "m",
+      "rms_x_analytic_nominal_m": "m",
+      "rms_y_analytic_nominal_m": "m"
+    },
+    "snapshots": {
+      "s": "m",
+      "emit_nx": "m",
+      "emit_ny": "m",
+      "num_particles": "1"
+    }
+  },
+  "emittance_source": "statistics",
+  "parser_chains": [
+    [
+      "simulations/001-main/progress/native-parser-97db9e247f6d0a38.json",
+      "simulations/001-main/progress/native-parser-7ae64adade28da20.json"
+    ],
+    [
+      "simulations/002-dt-convergence/progress/native-parser-c4f1b8eaad15cdac.json"
+    ]
+  ],
+  "opalx_jobs": [
+    "df48ec8d5f4e9abe",
+    "48cbbce9e16bbd0a"
+  ],
+  "opalx_timings": {
+    "df48ec8d5f4e9abe": "simulations/001-main/progress/opalx-simulation-df48ec8d5f4e9abe.log",
+    "48cbbce9e16bbd0a": "simulations/002-dt-convergence/progress/opalx-simulation-48cbbce9e16bbd0a.log"
+  },
+  "attempt_id": "fodo-vague-minimax-05",
+  "runner": "minimax",
+  "session_id": "mvs_4c4e81d2b3b64a649d5c3736ea992399",
+  "workflow_status": "completed"
+}

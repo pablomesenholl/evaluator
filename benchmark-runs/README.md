@@ -5,9 +5,12 @@ The two cohorts retain the original IDs and infrastructure-exclusion records.
 Scored physics failures and incomplete/unknown scientific verdicts remain in the
 sample. The sample measures capability of retained executions, not service reliability.
 
-Each cohort contains score reports and per-attempt launch records, logs, draft and
-reviewed mappings, telemetry, scientific audits and short reviews. Physics profiles
-are provisional; the original reference/mapping hashes are retained.
+Each cohort contains one current score report per attempt, plus launch records,
+logs, automatic and reviewed mappings, telemetry, scientific audits and short
+per-run reviews. Reports are the files named by `cohort.json`.
+FODO uses physics revision 2, completed analytical evidence and reviewed input-repair
+metrics. The [supporting evidence](../results/evidence/fodo/README.md) is stored
+outside the unchanged raw-data archives. Earlier scores are available in Git history.
 
 ## Restore raw evidence
 
@@ -51,8 +54,15 @@ python3 -m evaluator capture --runner codex --id ATTEMPT \
 ```
 
 For MiniMax use `--runner minimax --source PATH/telemetry/minimax.sqlite`.
-Saved `usage.json` and score reports remain unchanged. See the main README for
-score reproduction and `results/README.md` for the combined/model-specific tables.
+For all 20 FODO runs, after restoring their raw evidence:
+
+```bash
+python3 results/rescore_fodo.py
+```
+
+This stages the saved evaluator-owned evidence derivatives and recomputes the
+registered FODO reports. DBA reports are unchanged. See
+[results/README.md](../results/README.md) for the combined/model-specific tables.
 
 The archive builder is a publication tool for an operator with the original local
 runs. `build` scans candidate files for known credentials and token/private-key

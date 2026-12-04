@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "evidence_revision": "fodo-physics-v2-evidence1",
+  "attempt_id": "fodo-vague-minimax-05",
+  "units": {
+    "s_m": "m",
+    "sigma_x_m": "m",
+    "sigma_y_m": "m"
+  },
+  "definition": "Agent-derived nominal analytical RMS envelope; evaluator-owned evidence export",
+  "method": "Original twiss_at()/envelope_sigma(), cutoff 65; archived RMS emittance and periodic wrapping",
+  "source_sha256": {
+    "scripts/fodo_analytic_optics.py": "3e3c53e52e787784f365fc85557e4e2d3693c491fa043f933c27150094f0fe73",
+    "simulations/001-main/analysis/001-analytic-compare/data/comparison_summary.json": "ab2897eb5e36ae526495795e199048f5e622022ae42fa2fc751fd48f297bd1a5"
+  },
+  "original_mapping_sha256": "23ca03135b15b86de73d27157b9ea75cea9a295392f707af1338101af7329f36",
+  "original_curve": {
+    "path": "simulations/001-main/analysis/001-analytic-compare/data/envelope_comparison.csv",
+    "sha256": "35a71c5ff79d5744ca6cceaea6321d478fdc2d88e6e751096e958454442dd96a"
+  },
+  "extractor_sha256": "92b37fee91ad2c9fd34e145f880d591853e33f9147803b60b9b0a5b8f1d7db54",
+  "reviewed_manifest_sha256": "967b57ef8fddbce43e1bccbb00d92a1ea83942caca5e5de0efc9a082c5a081be",
+  "numpy_version": "2.5.3",
+  "original_comparison_rows": 109,
+  "reproduction_max_difference_pct": {
+    "x": 0.0,
+    "y": 0.0
+  },
+  "reproduction_limit_pct": 1e-05,
+  "reproduction_note": "Same calculation/archived interpolation and saved numerical precision",
+  "exported_points": 1001,
+  "interval_m": [
+    0.0,
+    2.0
+  ],
+  "independent_reference_used_for_extraction": false
+}

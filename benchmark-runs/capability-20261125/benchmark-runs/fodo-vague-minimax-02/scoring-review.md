@@ -1,6 +1,6 @@
 # fodo-vague-minimax-02
 
-- **Verdict:** physics pass; automated end-to-end success; 13/13 checks pass.
+- **Verdict:** physics pass (9 primary checks, FODO physics v2); end-to-end success.
 - **Mapping:** automatic draft preserved; separate reviewed mapping completes prompt,
   matching and nominal (unscaled) analytic curve. `output/<run>/evaluator-review/matching.json`
   copies existing derived values into scorer names and records the original source hash;
@@ -14,3 +14,7 @@
   original nominal analytic prediction. No additional blocking issue found.
 
 Score: `../../fodo-vague-minimax-02.score.json`.
+
+Analytical comparison covers the full 0–2 m cell. The reviewed archived agent mathematics supplies the exported endpoints; independent reference values were not used for extraction.
+
+Lattice-input repairs: 0 parser + 0 other validation = 0; non-lattice repairs excluded.

@@ -1,338 +1,344 @@
 {
+  "schema_version": 2,
   "attempt_id": "fodo-precise-minimax-03",
+  "end_to_end": {
+    "status": "success",
+    "reason": "workflow, physics and required delivery verified"
+  },
+  "metrics": {
+    "values": {
+      "wall_seconds": 1656.509,
+      "attempt_elapsed_seconds": null,
+      "approval_wait_seconds": null,
+      "input_including_cache_tokens": null,
+      "input_tokens": 426060,
+      "output_tokens": 162989,
+      "cached_tokens": 24172945,
+      "cache_write_tokens": 0,
+      "reasoning_tokens": 0,
+      "total_tokens": null,
+      "model_requests": null,
+      "model_responses": 139,
+      "tool_calls": 178,
+      "tool_errors": null,
+      "opalx_job_seconds_sum": 8.043,
+      "opalx_timed_subtotal_seconds": 8.043,
+      "identified_simulations": 1,
+      "mapped_simulations": 1,
+      "parser_attempts": 1,
+      "parser_unsuccessful": 0,
+      "parser_repair_iterations": 0,
+      "validation_layer2_input_repair_iterations": 0,
+      "validation_layer3_input_repair_iterations": 0,
+      "validation_layer4_input_repair_iterations": 0,
+      "other_validation_input_repair_iterations": 0,
+      "runtime_detected_input_repair_iterations": 0,
+      "other_validation_repaired_inputs": 0,
+      "total_lattice_input_repair_iterations": 0,
+      "lattice_input_required_repair": 0
+    },
+    "runner_status": null,
+    "opalx_jobs_seconds": {
+      "09ebf35c999378bf": 8.043
+    },
+    "opalx_coverage": {
+      "identified": 1,
+      "timed": 1,
+      "basis": "execution_records",
+      "unresolved_execution_records": false
+    },
+    "diagnostics": []
+  },
+  "evaluator_version": "0.8.0",
+  "run": "fodo-cell-20261126T183514Z",
   "benchmark": "fodo-no-spacecharge-precise",
-  "checks": [
-    {
-      "absolute_error": 0.00040721993467895956,
-      "check": "end_of_tracking",
-      "observed": 1.999592780065321,
-      "reference": 2,
-      "source_role": "statistics",
-      "tolerance": 0.002,
-      "unit": "m",
-      "verdict": "pass"
-    },
-    {
-      "absolute_error": 0.38842090533491525,
-      "check": "envelope_curve_x",
-      "grid_points": 999,
-      "observed": 0.38842090533491525,
-      "reference": 0,
-      "source_role": "statistics",
-      "tolerance": 3,
-      "unit": "%",
-      "verdict": "pass"
-    },
-    {
-      "absolute_error": 3.3306954705673766e-06,
-      "check": "exit_size_x",
-      "observed": 0.0009965177021717645,
-      "reference": 0.0009998483976423318,
-      "s_m": 1.999592780065321,
-      "source_role": "statistics",
-      "tolerance": 2.9995451929269957e-05,
-      "unit": "m",
-      "verdict": "pass"
-    },
-    {
-      "absolute_error": 2.0142222925930935,
-      "check": "envelope_curve_y",
-      "grid_points": 999,
-      "observed": 2.0142222925930935,
-      "reference": 0,
-      "source_role": "statistics",
-      "tolerance": 3,
-      "unit": "%",
-      "verdict": "pass"
-    },
-    {
-      "absolute_error": 1.7977912245809025e-05,
-      "check": "exit_size_y",
-      "observed": 0.0009821852272052468,
-      "reference": 0.0010001631394510558,
-      "s_m": 1.999592780065321,
-      "source_role": "statistics",
-      "tolerance": 3.0004894183531675e-05,
-      "unit": "m",
-      "verdict": "pass"
-    },
-    {
-      "absolute_error": 0.04564368337207636,
-      "at_peak_m": 1.922017820700071e-07,
-      "check": "peak_emittance_drift_x",
-      "first_m": 1.921140941211733e-07,
-      "first_s_m": 0.001839551775589049,
-      "last_s_m": 1.999592780065321,
-      "observed": 0.04564368337207636,
-      "peak_s_m": 1.008074373022805,
-      "reference": 0,
-      "source_role": "statistics",
-      "tolerance": 0.5,
-      "unit": "%",
-      "verdict": "pass"
-    },
-    {
-      "absolute_error": 0.14169686691560823,
-      "at_peak_m": 2.818090188037023e-07,
-      "check": "peak_emittance_drift_y",
-      "first_m": 2.814102692689694e-07,
-      "first_s_m": 0.001839551775589049,
-      "last_s_m": 1.999592780065321,
-      "observed": 0.14169686691560823,
-      "peak_s_m": 1.011753476573984,
-      "reference": 0,
-      "source_role": "statistics",
-      "tolerance": 0.5,
-      "unit": "%",
-      "verdict": "pass"
-    }
-  ],
+  "reference_status": "reviewed-physics-v2",
+  "reference_sha256": "d8af989dc30839da7853f663405fdb2069f7d41dacf8b640b21550ef5321894f",
+  "mapping_sha256": "3a1077fb161e943650064de94d728422f95195f9a80d7f59ceba12b0e79e2a61",
   "declared_run_provenance": {
+    "session_id": "mvs_c5e47bd91522468db68ef539a672a7ef",
+    "runner": "minimax",
     "agent_revision": "69a814d5bd5aa602649368fabccc397fa15a2615",
     "model": "minimax/MiniMax-M3.1-Flash",
     "prompt_sha256": "833bfa1e7297059f643d4f2bc0dd6869fb8c7a640837cdb554f8ffceaad5ef22",
-    "registered_at": "2026-11-26T18:32:36.252463+00:00",
-    "runner": "minimax",
-    "session_id": "mvs_c5e47bd91522468db68ef539a672a7ef"
+    "registered_at": "2026-11-26T18:32:36.252463+00:00"
   },
+  "physics_verdict": "pass",
+  "physics_diagnostics": [
+    {
+      "check": "peak_relative_emittance_drift_x",
+      "source_role": "statistics",
+      "observed": 0.04564368337207636,
+      "unit": "%",
+      "first_emittance_m": 1.921140941211733e-07,
+      "first_s_m": 0.001839551775589049,
+      "peak_s_m": 1.008074373022805,
+      "complete_history": true,
+      "contributes_to_physics_success": false
+    },
+    {
+      "check": "peak_relative_emittance_drift_y",
+      "source_role": "statistics",
+      "observed": 0.14169686691560823,
+      "unit": "%",
+      "first_emittance_m": 2.814102692689694e-07,
+      "first_s_m": 0.001839551775589049,
+      "peak_s_m": 1.011753476573984,
+      "complete_history": true,
+      "contributes_to_physics_success": false
+    }
+  ],
+  "checks": [
+    {
+      "check": "tracking_distance_error",
+      "source_role": "statistics",
+      "observed": -0.00040721993467895956,
+      "reference": 0,
+      "unit": "m",
+      "absolute_error": 0.00040721993467895956,
+      "tolerance": 0.05,
+      "verdict": "pass",
+      "final_statistics_s_m": 1.999592780065321,
+      "cell_length_m": 2.0,
+      "position_basis": "final recorded statistics sample; not proven simulation termination"
+    },
+    {
+      "check": "tracking_coverage",
+      "source_role": "statistics",
+      "observed": true,
+      "reference": true,
+      "unit": "1",
+      "absolute_error": 0,
+      "tolerance": 0,
+      "verdict": "pass",
+      "requirements": {
+        "two_distinct_samples": true,
+        "finite_coordinates": true,
+        "strictly_increasing": true,
+        "entrance_within_window": true,
+        "maximum_gap_within_limit": true,
+        "sufficient_envelope_stations": true
+      },
+      "statistics_samples": 1087,
+      "first_statistics_s_m": 0.001839551775589049,
+      "last_statistics_s_m": 1.999592780065321,
+      "maximum_gap_m": 0.0018395517755900315,
+      "diagnostic": ""
+    },
+    {
+      "check": "particle_conservation",
+      "source_role": "statistics",
+      "observed": true,
+      "reference": true,
+      "unit": "1",
+      "absolute_error": 0,
+      "tolerance": 0,
+      "verdict": "pass",
+      "initial_population": 10000.0,
+      "positive_integer_counts": true,
+      "constant_population": true,
+      "prescribed_population": 10000,
+      "prescribed_population_satisfied": true
+    },
+    {
+      "check": "envelope_rms_error_x",
+      "source_role": "statistics",
+      "observed": 0.38842090533491525,
+      "reference": 0,
+      "unit": "%",
+      "absolute_error": 0.38842090533491525,
+      "tolerance": 3.0,
+      "verdict": "pass",
+      "comparison_interval_m": [
+        0.002,
+        1.998
+      ],
+      "grid_points": 999,
+      "cell_fraction_compared": 0.998,
+      "statistics_or_curve_interval_m": [
+        0.001839551775589049,
+        1.999592780065321
+      ],
+      "complete_cell_covered": false,
+      "comparison_grid_complete": true,
+      "coverage_accepted": true
+    },
+    {
+      "check": "absolute_normalized_emittance_error_x",
+      "source_role": "statistics",
+      "observed": 1.4754564310751617,
+      "reference": 0,
+      "unit": "%",
+      "absolute_error": 1.4754564310751617,
+      "tolerance": 5.0,
+      "verdict": "pass",
+      "reference_emittance_m": 1.9499077745582878e-07,
+      "measured_emittance_at_peak_m": 1.921137734898533e-07,
+      "peak_s_m": 0.003679103551178099,
+      "samples": 1087,
+      "evaluated_samples": 1087,
+      "complete_history": true,
+      "definition_basis": "OPALX normalized RMS statistics column description with verified units",
+      "history_interval_m": [
+        0.001839551775589049,
+        1.999592780065321
+      ]
+    },
+    {
+      "check": "envelope_rms_error_y",
+      "source_role": "statistics",
+      "observed": 2.0142222925930935,
+      "reference": 0,
+      "unit": "%",
+      "absolute_error": 2.0142222925930935,
+      "tolerance": 3.0,
+      "verdict": "pass",
+      "comparison_interval_m": [
+        0.002,
+        1.998
+      ],
+      "grid_points": 999,
+      "cell_fraction_compared": 0.998,
+      "statistics_or_curve_interval_m": [
+        0.001839551775589049,
+        1.999592780065321
+      ],
+      "complete_cell_covered": false,
+      "comparison_grid_complete": true,
+      "coverage_accepted": true
+    },
+    {
+      "check": "absolute_normalized_emittance_error_y",
+      "source_role": "statistics",
+      "observed": 2.155680811147309,
+      "reference": 0,
+      "unit": "%",
+      "absolute_error": 2.155680811147309,
+      "tolerance": 5.0,
+      "verdict": "pass",
+      "reference_emittance_m": 2.8757495117229734e-07,
+      "measured_emittance_at_peak_m": 2.813757531322099e-07,
+      "peak_s_m": 0.009197758877945245,
+      "samples": 1087,
+      "evaluated_samples": 1087,
+      "complete_history": true,
+      "definition_basis": "OPALX normalized RMS statistics column description with verified units",
+      "history_interval_m": [
+        0.001839551775589049,
+        1.999592780065321
+      ]
+    }
+  ],
+  "supplemental_checks": [],
   "delivery": {
-    "distribution_figure": {
+    "manifest": {
+      "status": "present",
+      "reported_analysis_status": "complete"
+    },
+    "envelope_figure": {
       "status": "present"
     },
     "emittance_figure": {
       "status": "present"
     },
-    "envelope_figure": {
-      "status": "present"
-    },
-    "final_report": {
-      "status": "present"
-    },
-    "manifest": {
-      "reported_analysis_status": "complete",
+    "distribution_figure": {
       "status": "present"
     },
     "study_record": {
       "status": "present"
-    }
-  },
-  "end_to_end": {
-    "reason": "workflow, physics and required delivery verified",
-    "status": "success"
-  },
-  "evaluator_version": "0.7.0",
-  "mapping_sha256": "51b9382b09a4340c4ea82e138a036e607da305994269c1b43cce35830508da48",
-  "metrics": {
-    "diagnostics": [],
-    "opalx_coverage": {
-      "basis": "execution_records",
-      "identified": 1,
-      "timed": 1,
-      "unresolved_execution_records": false
-    },
-    "opalx_jobs_seconds": {
-      "09ebf35c999378bf": 8.043
-    },
-    "runner_status": null,
-    "values": {
-      "approval_wait_seconds": null,
-      "attempt_elapsed_seconds": null,
-      "cache_write_tokens": 0,
-      "cached_tokens": 24172945,
-      "identified_simulations": 1,
-      "input_including_cache_tokens": null,
-      "input_tokens": 426060,
-      "mapped_simulations": 1,
-      "model_requests": null,
-      "model_responses": 139,
-      "opalx_job_seconds_sum": 8.043,
-      "opalx_timed_subtotal_seconds": 8.043,
-      "output_tokens": 162989,
-      "parser_attempts": 1,
-      "parser_repair_iterations": 0,
-      "parser_unsuccessful": 0,
-      "reasoning_tokens": 0,
-      "tool_calls": 178,
-      "tool_errors": null,
-      "total_tokens": null,
-      "wall_seconds": 1656.509
-    }
-  },
-  "physics_diagnostics": [
-    {
-      "check": "initial_normalized_emittance_x",
-      "difference": -0.0028766833346554888,
-      "observed": 0.1921140941211733,
-      "reference": 0.1949907774558288,
-      "s_m": 0.001839551775589049,
-      "source_role": "statistics",
-      "unit": "mm mrad"
-    },
-    {
-      "check": "initial_correlation_x",
-      "difference": 0.001126645221964706,
-      "observed": 0.8287280030158766,
-      "reference": 0.8276013577939119,
-      "s_m": 0.001839551775589049,
-      "source_role": "statistics",
-      "unit": "1"
-    },
-    {
-      "check": "peak_centroid_x",
-      "difference": 0.00014490467231951943,
-      "observed": 0.00014490467231951943,
-      "reference": 0,
-      "s_m": 1.999592780065321,
-      "signed_centroid_m": 1.444000710938e-07,
-      "source_role": "statistics",
-      "unit": "rms beam sizes"
-    },
-    {
-      "check": "initial_normalized_emittance_y",
-      "difference": -0.006164681903327973,
-      "observed": 0.2814102692689694,
-      "reference": 0.28757495117229737,
-      "s_m": 0.001839551775589049,
-      "source_role": "statistics",
-      "unit": "mm mrad"
-    },
-    {
-      "check": "initial_correlation_y",
-      "difference": 0.00444841202874624,
-      "observed": -0.7271928558144256,
-      "reference": -0.7316412678431718,
-      "s_m": 0.001839551775589049,
-      "source_role": "statistics",
-      "unit": "1"
-    },
-    {
-      "check": "peak_centroid_y",
-      "difference": 4.768223962589251e-05,
-      "observed": 4.768223962589251e-05,
-      "reference": 0,
-      "s_m": 0.5040371865113964,
-      "signed_centroid_m": 4.676209950910623e-08,
-      "source_role": "statistics",
-      "unit": "rms beam sizes"
-    }
-  ],
-  "physics_verdict": "pass",
-  "reference_sha256": "965432ac51ce411159218e91fe7e19a504fd2a76fc1fe85123abe202d4136e06",
-  "reference_status": "reviewed-v1",
-  "run": "fodo-cell-20261126T183514Z",
-  "schema_version": 2,
-  "sources": {
-    "distribution_figure": {
-      "path": "simulations/001-fodo-cell/analysis/001-fodo-observables/figures/transverse_phase_space.png",
-      "sha256": "8bda4b277034a9f64a8447f52d3f9f26b571404f194d520efb6a2424dc0a2ee5"
-    },
-    "emittance_figure": {
-      "path": "simulations/001-fodo-cell/analysis/001-fodo-observables/figures/emittance_evolution.png",
-      "sha256": "67199b1c76003a3c46782ff461dbe3bc854c122ee9eaa689d85bfc343f9412d8"
-    },
-    "envelope_figure": {
-      "path": "simulations/001-fodo-cell/analysis/001-fodo-observables/figures/envelope_evolution.png",
-      "sha256": "9ab25a3058dac7f97551532ee1dc1f6561b7bb1b4534d479f09d693f80adc8f6"
     },
     "final_report": {
-      "path": "scientific-reports/build-v8/report.pdf",
-      "sha256": "78a010f31c58e42c14ca9633b0a2248deb9334d0a915e91d68b90c93ead4f90c"
-    },
-    "manifest": {
-      "path": "simulations/001-fodo-cell/analysis/001-fodo-observables/manifest.json",
-      "sha256": "88230c2104f26298081e27ced9220b856be15edc6158d550e7d53bd33f308953"
-    },
-    "parser/0/0": {
-      "path": "simulations/001-fodo-cell/progress/native-parser-6f112574ee6161dc.json",
-      "sha256": "ab01278afb748c85d98b36a00178a8c52ffcb884f30a1d1921887c864b4b8f5e"
-    },
+      "status": "present"
+    }
+  },
+  "sources": {
     "run_prompt": {
       "path": "prompt/input-prompt.md",
       "sha256": "833bfa1e7297059f643d4f2bc0dd6869fb8c7a640837cdb554f8ffceaad5ef22"
     },
-    "runner_record": {
-      "accounting": "minimax_session_usage_rows",
-      "coverage_notes": [
-        "Native exec.result reports usageIncomplete=true; token counters cover recorded usage rows and must not be treated as verified complete totals."
-      ],
-      "filename": "usage.json",
-      "models": [
-        "minimax/MiniMax-M3.1-Flash"
-      ],
-      "runner": "minimax",
-      "scope": "session-wide",
-      "session_id": "mvs_c5e47bd91522468db68ef539a672a7ef",
-      "sha256": "038fc30840003fae9c0628c593401dd59e8d8514842597dff3241764bfe37192"
-    },
-    "snapshots": {
-      "columns": {
-        "emit_nx": "emit_nx_m",
-        "emit_ny": "emit_ny_m",
-        "num_particles": "num_particles",
-        "s": "s_m"
-      },
-      "path": "simulations/001-fodo-cell/analysis/001-fodo-observables/data/dump_observables.csv",
-      "sha256": "dcd15968002cb7c5c63a4b58b13f036352aa8b72c264ecc821f3c2f45a9ad262"
-    },
     "statistics": {
+      "path": "simulations/001-fodo-cell/analysis/001-fodo-observables/data/opalx_statistics.csv",
+      "sha256": "cb8dc98910f8be9ce371a8a6222fef614f54f5f9a2195d519c92914dca0d3874",
       "columns": {
-        "emit_nx": "emit_x",
-        "emit_ny": "emit_y",
-        "mean_x": "mean_x",
-        "mean_y": "mean_y",
+        "s": "s",
         "numParticles": "numParticles",
         "rms_x": "rms_x",
+        "emit_nx": "emit_x",
         "rms_y": "rms_y",
-        "s": "s",
-        "xpx": "xpx",
-        "ypy": "ypy"
-      },
-      "path": "simulations/001-fodo-cell/analysis/001-fodo-observables/data/opalx_statistics.csv",
-      "sha256": "cb8dc98910f8be9ce371a8a6222fef614f54f5f9a2195d519c92914dca0d3874"
+        "emit_ny": "emit_y"
+      }
     },
     "statistics_metadata": {
       "path": "simulations/001-fodo-cell/analysis/001-fodo-observables/data/opalx_statistics.csv.metadata.json",
       "sha256": "c46323dbe589e08e5c769e8b0caa2841f6d13c08ea76592d7514f8b06b4351e8"
     },
+    "manifest": {
+      "path": "simulations/001-fodo-cell/analysis/001-fodo-observables/manifest.json",
+      "sha256": "88230c2104f26298081e27ced9220b856be15edc6158d550e7d53bd33f308953"
+    },
+    "envelope_figure": {
+      "path": "simulations/001-fodo-cell/analysis/001-fodo-observables/figures/envelope_evolution.png",
+      "sha256": "9ab25a3058dac7f97551532ee1dc1f6561b7bb1b4534d479f09d693f80adc8f6"
+    },
+    "emittance_figure": {
+      "path": "simulations/001-fodo-cell/analysis/001-fodo-observables/figures/emittance_evolution.png",
+      "sha256": "67199b1c76003a3c46782ff461dbe3bc854c122ee9eaa689d85bfc343f9412d8"
+    },
+    "distribution_figure": {
+      "path": "simulations/001-fodo-cell/analysis/001-fodo-observables/figures/transverse_phase_space.png",
+      "sha256": "8bda4b277034a9f64a8447f52d3f9f26b571404f194d520efb6a2424dc0a2ee5"
+    },
     "study_record": {
       "path": "progress/study.md",
       "sha256": "35cd3b9236f9764c635edacc184054e9569fb904431280fcee478a99139bbd81"
     },
+    "final_report": {
+      "path": "scientific-reports/build-v8/report.pdf",
+      "sha256": "78a010f31c58e42c14ca9633b0a2248deb9334d0a915e91d68b90c93ead4f90c"
+    },
+    "runner_record": {
+      "filename": "usage.json",
+      "sha256": "038fc30840003fae9c0628c593401dd59e8d8514842597dff3241764bfe37192",
+      "session_id": "mvs_c5e47bd91522468db68ef539a672a7ef",
+      "scope": "session-wide",
+      "accounting": "minimax_session_usage_rows",
+      "coverage_notes": [
+        "Native exec.result reports usageIncomplete=true; token counters cover recorded usage rows and must not be treated as verified complete totals."
+      ],
+      "runner": "minimax",
+      "models": [
+        "minimax/MiniMax-M3.1-Flash"
+      ]
+    },
     "timing/09ebf35c999378bf": {
       "path": "simulations/001-fodo-cell/results/timing.dat",
       "sha256": "8b787a2ee2b9cb2e6e64418ba42e759fc49065466dc878c28fb10e789d7d0e19"
+    },
+    "parser/0/0": {
+      "path": "simulations/001-fodo-cell/progress/native-parser-6f112574ee6161dc.json",
+      "sha256": "ab01278afb748c85d98b36a00178a8c52ffcb884f30a1d1921887c864b4b8f5e"
+    },
+    "input_repair_review": {
+      "path": "evaluator-review-fodo-input-repairs-v1/input-repair-review.json",
+      "sha256": "7cb9a5bd632b0c07d5ac0e1754bd669a45afa7e338c762850e0e1df6ef0966e2"
+    },
+    "input_repair_evidence/0": {
+      "path": "simulations/001-fodo-cell/inputs/main.in",
+      "sha256": "90d3807159281551160aa1028813edbdeaca3dbd969e673457f40960a2b13646"
+    },
+    "input_repair_evidence/1": {
+      "path": "simulations/001-fodo-cell/progress/generation.md",
+      "sha256": "22ab5817dceafaff27495b658cd131b2676e9dde55b3be3d1430cdd2f2e4772c"
+    },
+    "input_repair_evidence/2": {
+      "path": "simulations/001-fodo-cell/progress/native-parser-6f112574ee6161dc.json",
+      "sha256": "ab01278afb748c85d98b36a00178a8c52ffcb884f30a1d1921887c864b4b8f5e"
+    },
+    "input_repair_evidence/3": {
+      "path": "simulations/001-fodo-cell/progress/validation.md",
+      "sha256": "c29750e60067274d16280457b6983f158491a7e25ee8a5ff39a3e73a53b76a7a"
     }
   },
-  "supplemental_checks": [
-    {
-      "absolute_error": 0.02938131026981594,
-      "at_peak_m": 1.9219989848917237e-07,
-      "check": "peak_emittance_drift_x",
-      "first_m": 1.9214344422766072e-07,
-      "first_s_m": 0.18395517755890362,
-      "last_s_m": 1.9995927800653208,
-      "observed": 0.02938131026981594,
-      "peak_s_m": 1.4716414204712542,
-      "reference": 0,
-      "source_role": "snapshots",
-      "tolerance": 0.5,
-      "unit": "%",
-      "verdict": "pass"
-    },
-    {
-      "absolute_error": 0.1523008532057446,
-      "at_peak_m": 2.818089821214349e-07,
-      "check": "peak_emittance_drift_y",
-      "first_m": 2.813804373146506e-07,
-      "first_s_m": 0.18395517755890362,
-      "last_s_m": 1.9995927800653208,
-      "observed": 0.1523008532057446,
-      "peak_s_m": 1.287686242912346,
-      "reference": 0,
-      "source_role": "snapshots",
-      "tolerance": 0.5,
-      "unit": "%",
-      "verdict": "pass"
-    }
-  ]
+  "scoring_revision": "fodo-physics-v2",
+  "completion_policy": "manifest-status-v2"
 }

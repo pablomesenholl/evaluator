@@ -5,7 +5,7 @@ import unittest
 
 from evaluator import dba, lattice, vague
 from evaluator.artifacts import Artifacts
-from evaluator.cli import DEFAULT_REFERENCE
+from evaluator.cli import DEFAULT_REFERENCE, HISTORICAL_REFERENCE
 from evaluator.mapping import discover
 
 
@@ -44,8 +44,8 @@ class BenchmarkTests(unittest.TestCase):
         self.assertEqual(by_name["matched_reported_qx"]["verdict"], "pass")
 
     def test_vague_derivation_is_independent_of_measured_statistics(self):
-        reference = json.loads(DEFAULT_REFERENCE.read_text())
-        reference.update(json.loads(DEFAULT_REFERENCE.with_name("fodo-vague.json").read_text()))
+        reference = json.loads(HISTORICAL_REFERENCE.read_text())
+        reference.update(json.loads(HISTORICAL_REFERENCE.with_name("fodo-vague-v1.json").read_text()))
         path = self.root / "derivation.json"
         path.write_text(json.dumps({"x":{"sigma_p_mc":0.000348922, "rho":-0.829278},
                                     "y":{"sigma_p_mc":0.000423738, "rho":-0.734451}}))

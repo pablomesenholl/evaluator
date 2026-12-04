@@ -6,6 +6,7 @@ from datetime import datetime, timezone
 import hashlib
 import json
 from pathlib import Path
+import sys
 
 try:
     import pandas as pd
@@ -15,12 +16,14 @@ except ImportError as exc:
 
 
 ROOT = Path(__file__).resolve().parents[1]
+if not __package__:
+    sys.path.insert(0, str(ROOT))
 DEFAULT_COHORTS = [ROOT / "benchmark-runs" / name / "cohort.json"
                    for name in ("official-20261124", "capability-20261125")]
 IDENTITY = ("cohort", "attempt_id", "benchmark", "runner", "model")
 TABLES = ("runs", "checks", "physics_diagnostics", "opalx_jobs", "delivery",
-          "simulation_trials", "audit_records")
-
+          "simulation_trials", "audit_records", "input_repairs")
+FODO_REVISION = "fodo-physics-v2"
 
 def sha256(path):
     with path.open("rb") as stream:
@@ -102,9 +105,10 @@ def collect(cohorts=None):
             if key in attempts:
                 raise ValueError(f"Duplicate registration: {key}")
             attempts.add(key)
-            score_path = (cohort.parent / entry["report"]).resolve() if entry.get("report") else None
-            if score_path is None or not score_path.exists():
+            original = (cohort.parent / entry["report"]).resolve() if entry.get("report") else None
+            if original is None or not original.exists():
                 continue
+            score_path = original
             score = read_json(score_path)
             record(score_path)
             if score.get("schema_version") != 2 or "end_to_end" not in score:
@@ -148,6 +152,9 @@ def collect(cohorts=None):
                    "score_path": str(score_path), "score_sha256": inputs[str(score_path)],
                    "attempt_path": str(attempt), "run_id": score.get("run"),
                    "evaluator_version": score.get("evaluator_version"),
+                   "scoring_revision": score.get("scoring_revision", "historical"),
+                   "completion_policy": score.get("completion_policy", "manifest-status-v1"),
+                   "completion_review": score.get("completion_review"),
                    "reference_sha256": score.get("reference_sha256"),
                    "reference_status": score.get("reference_status"),
                    "mapping_sha256": score.get("mapping_sha256"),
@@ -185,6 +192,41 @@ def collect(cohorts=None):
                 rows["checks"].extend({**check, **identity, "scope": scope, "check_index": i}
                                       for i, check in enumerate(checks))
             rows["physics_diagnostics"].extend({**item, **identity} for item in score.get("physics_diagnostics", []))
+            for diagnostic in score.get("physics_diagnostics", []):
+                for field, value in diagnostic.items():
+                    if field != "check":
+                        row["diagnostic__" + diagnostic["check"] + "__" + field] = value
+            for check in score.get("supplemental_checks", []):
+                for field in ("observed", "reference", "unit", "tolerance", "verdict"):
+                    row["supplemental__" + check["check"] + "__" + field] = check.get(field)
+            # The main run dataframe also contains every primary physics result.
+            # Long-form checks retain the full detailed evidence for audit/plots.
+            names = set()
+            for check in score.get("checks", []):
+                name = check["check"]
+                if name in names:
+                    raise ValueError(f"{score_path}: duplicate primary check {name}")
+                names.add(name)
+                for field in ("observed", "reference", "unit", "tolerance", "verdict"):
+                    row["physics__" + name + "__" + field] = check.get(field)
+            if score.get("scoring_revision") == FODO_REVISION:
+                for check in score["checks"]:
+                    name = check["check"]
+                    if check.get("unit") in ("%", "m"):
+                        suffix = "_pct" if check["unit"] == "%" else "_m"
+                        row[name + suffix] = check.get("observed")
+                    if name == "tracking_distance_error":
+                        row["final_statistics_s_m"] = check.get("final_statistics_s_m")
+                    if name == "particle_conservation":
+                        row["initial_particle_population"] = check.get("initial_population")
+                    if name == "tracking_coverage":
+                        row["tracking_coverage_verdict"] = check["verdict"]
+                        row["maximum_statistics_gap_m"] = check.get("maximum_gap_m")
+                    if "rms_error" in name:
+                        for field in ("comparison_interval_m", "grid_points", "cell_fraction_compared", "coverage_accepted"):
+                            row[name + "_" + field] = check.get(field)
+                    if "absolute_normalized_emittance_error" in name:
+                        row[name + "_peak_s_m"] = check.get("peak_s_m")
             rows["opalx_jobs"].extend({**identity, "job_id": job, "wall_seconds": seconds}
                                       for job, seconds in metrics.get("opalx_jobs_seconds", {}).items())
             for role, data in score.get("delivery", {}).items():
@@ -195,6 +237,17 @@ def collect(cohorts=None):
                 record(review_path)
                 row["scoring_review"] = review_path.read_text(encoding="utf-8")
                 row["scoring_review_path"] = str(review_path)
+                row["scoring_review_revision"] = score.get("scoring_revision", "original")
+            if score.get("sources", {}).get("input_repair_review"):
+                review_path = ROOT / "results/evidence/fodo/input-repairs" / (ident + ".json")
+                review = optional(review_path)
+                if (not review or inputs[str(review_path)] != score["sources"]["input_repair_review"]["sha256"]
+                        or review.get("attempt_id") != ident):
+                    raise ValueError(f"{ident}: missing or changed reviewed input-repair evidence")
+                row["input_repair_review_status"] = review["review_status"]
+                row["input_repair_review_path"] = str(review_path)
+                row["input_repair_review_note"] = review.get("review_note")
+                rows["input_repairs"].extend({**event, **identity} for event in review["repairs"])
             trials = optional(attempt / "simulation-trials.json")
             if "cof_results" in trials:
                 results = trials["cof_results"]
@@ -228,17 +281,17 @@ def collect(cohorts=None):
         tables[name] = frame.convert_dtypes()
     for runner in ("codex", "minimax"):
         tables[runner] = tables["runs"].loc[tables["runs"]["runner"] == runner].copy()
-    manifest = {"generated_at": datetime.now(timezone.utc).isoformat(),
+    manifest = {"generated_at": datetime.now(timezone.utc).isoformat(), "score_selection": "registered_reports",
                 "collector_sha256": sha256(Path(__file__).resolve()),
                 "pandas_version": pd.__version__, "input_sha256": inputs,
                 "selection": "All registered schema-v2 scores; no physics or delivery filtering. "
                              "Excluded and unscored attempts are ignored and never exported. "
                              "This selected capability sample does not estimate infrastructure reliability.",
-                "physics_policy": "Saved verdicts and reference hashes are provisional; no rescoring performed."}
+                "physics_policy": "Registered score reports; each report identifies its physics revision. No rescoring performed."}
     return tables, manifest
 
 
-def export(tables, manifest, output):
+def export(tables, manifest, output, *, excel=False):
     """Replace derived CSVs; structured cell values use JSON, missing values blank."""
     output = Path(output)
     output.mkdir(parents=True, exist_ok=True)
@@ -253,8 +306,16 @@ def export(tables, manifest, output):
                 csv[column] = csv[column].map(lambda value: json.dumps(value, ensure_ascii=False)
                                              if isinstance(value, (dict, list)) else value)
         path = output / (name + ".csv")
-        csv.to_csv(path, index=False)
+        csv.to_csv(path, index=False, encoding="utf-8-sig")
         manifest["tables"][name] = {"rows": len(frame), "sha256": sha256(path)}
+    workbook = output / "benchmark-overview.xlsx"
+    if excel:
+        from results.spreadsheet import write_workbook
+        write_workbook(tables, workbook)
+        manifest["excel"] = {"filename": workbook.name, "sha256": sha256(workbook), "overview_rows": len(tables["runs"])}
+    else:
+        # Do not leave an outdated derived workbook beside freshly exported CSVs.
+        workbook.unlink(missing_ok=True)
     (output / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
 
 
@@ -263,10 +324,11 @@ def main(argv=None):
     parser.add_argument("--cohort", action="append", type=Path,
                         help="Cohort JSON; repeat to combine. Defaults to the two official/capability cohorts.")
     parser.add_argument("--output", type=Path, default=ROOT / "results/data", help="Derived CSV directory")
+    parser.add_argument("--excel", action="store_true", help="Also write the formatted Excel overview (needs openpyxl)")
     args = parser.parse_args(argv)
     try:
         tables, manifest = collect(args.cohort)
-        export(tables, manifest, args.output)
+        export(tables, manifest, args.output, excel=args.excel)
     except (OSError, ValueError, KeyError, TypeError) as exc:
         parser.exit(2, f"Results collection failed: {exc}\n")
     counts = tables["runs"].groupby(["runner", "model", "benchmark"]).size().rename("scored_runs")

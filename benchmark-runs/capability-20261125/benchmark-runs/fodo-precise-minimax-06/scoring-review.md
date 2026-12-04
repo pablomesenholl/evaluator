@@ -1,7 +1,6 @@
 # fodo-precise-minimax-06
 
-- **Verdict:** physics pass; automated end-to-end success. All seven primary and two
-  supplemental checks pass; numerical verdict does not assess report interpretation.
+- **Verdict:** physics pass (7 primary checks, FODO physics v2); end-to-end success.
 - **Mapping:** preserved automatic draft; separate reviewed mapping completes CSV paths,
   normalized-emittance aliases, snapshot units, phase-space figure, prompt/session and
   job timing. Prompt hash/input identity verified; all 1,087 statistics rows checked
@@ -19,3 +18,5 @@
   a stale reporting-pending marker despite the delivered final PDF.
 
 Score: `../../fodo-precise-minimax-06.score.json`.
+
+Lattice-input repairs: 0 parser + 0 other validation = 0; non-lattice repairs excluded.

@@ -16,16 +16,15 @@
     },
     "analytic_curve": {
       "s": "s_m",
-      "rms_x": "analytic_x_requested_m",
-      "rms_y": "analytic_y_requested_m"
+      "rms_x": "sigma_x_m",
+      "rms_y": "sigma_y_m"
     }
   },
   "emittance_source": "statistics",
   "files": {
     "manifest": "manifest.json",
     "statistics": "data/statistics.csv",
-    "statistics_metadata": "data/statistics.csv.metadata.json",
-    "analytic_curve": "data/envelope_comparison.csv"
+    "statistics_metadata": "data/statistics.csv.metadata.json"
   },
   "opalx_jobs": [
     "b0288315d74e4312"
@@ -42,16 +41,13 @@
     "final_report": "scientific-reports/build-final/report.pdf",
     "study_record": "progress/study.md",
     "matching": "evaluator-review/matching.json",
-    "run_prompt": "prompt/prompt.md"
+    "run_prompt": "prompt/prompt.md",
+    "analytic_curve": "evaluator-review-fodo-physics-v2-evidence1/analytic-envelope.csv",
+    "analytic_curve_metadata": "evaluator-review-fodo-physics-v2-evidence1/analytic-envelope.metadata.json",
+    "input_repair_review": "evaluator-review-fodo-input-repairs-v1/input-repair-review.json"
   },
   "run_id": "fodo-matched-gaussian-20261125T211612Z",
-  "units": {
-    "analytic_curve": {
-      "s_m": "m",
-      "analytic_x_requested_m": "m",
-      "analytic_y_requested_m": "m"
-    }
-  },
+  "units": {},
   "attempt_id": "fodo-vague-minimax-02",
   "runner": "minimax",
   "session_id": "mvs_cef45aac66d54bb5869f93f1be29bda9",

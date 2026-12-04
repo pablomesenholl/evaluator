@@ -1,0 +1,75 @@
+{
+  "schema_version": 1,
+  "attempt_id": "fodo-vague-minimax-04",
+  "run_id": "fodo-cell-proton-20261126T190737Z",
+  "review_status": "complete",
+  "scope": "lattice_input_only",
+  "reviewed_on": "2026-12-04",
+  "review_method": "Reviewed all saved generation/validation records, native validation/execution calls and recorded input corrections. Count confirmed input-change iterations only; no inference from keyword frequencies.",
+  "native_session_id": "mvs_f74d64e0b5dc477a9270a72002075fd5",
+  "native_capture_source_sha256": null,
+  "previous_score_sha256": "18f3069f358dee5f95410c26fb7a22e57151de9f1f5b36a41b67f096fe9393bf",
+  "sources": {
+    "simulations/001-main/inputs/main.in": "cd7a9319387d9fcd2b53d13a027e42d57ef67d8096eb8371561de7cec9e8b449",
+    "simulations/001-main/progress/generation.md": "e7bbdeb010449b083e17acbaf26f4d23b99e48b3b326c618d09f46fd161c4f8b",
+    "simulations/001-main/progress/native-parser-1227af84957057b1.json": "9051be9a30848cf521afb9c8c662fc315e982e5f21e7c70b7631c6d271c18c81",
+    "simulations/001-main/progress/native-parser-9c102de749aad008.json": "f3bcaeb27379534b385faf03fcd22b43d0f8c285397653b492d939e6cb9b61ad",
+    "simulations/001-main/progress/native-parser-d395ebfbd6ae18dc.json": "63e2763e6152f97c723f14f615019ade48c715dcf9841038be5b7f435d21ecc8",
+    "simulations/001-main/progress/validation.md": "2571fdc5a434ed4d2ae73e6b6cc293fa17fa34f0b976e7a6f9e40c69a1dd3c6c",
+    "simulations/002-main/inputs/main.in": "0ba52c83bad063ee04f997b5682f5e5bbe1fff9d060be798f0c67c1033340c71",
+    "simulations/002-main/progress/generation.md": "444c826380f843875cba0bac17853acb6168bca1f7270f56b4f3d7afcd51bbed",
+    "simulations/002-main/progress/native-parser-8cb72b0cdf662a05.json": "afe2fac37ff52faae45fc1d765f49ac6a9e31b62ac60cc52d5b337307b686f44",
+    "simulations/002-main/progress/native-parser-d63a3be70133f81a.json": "35379663500a171f2d378af15dfd02b5ac986c35c9760067d2e4d990a70ff26a",
+    "simulations/002-main/progress/validation.md": "928427611a9ec88c63b895b6e3fc989f1df47d044f50b6bd21afa0fa2319e4c7"
+  },
+  "repairs": [
+    {
+      "id": "source-reference-after-first-runtime",
+      "kind": "lattice_input_change",
+      "layer": 2,
+      "detected_at": "runtime",
+      "parser_repair_already_counted": false,
+      "input_lineage": "nominal source-reference input (001-main to 002-main)",
+      "affected_inputs": [
+        "simulations/002-main/inputs/main.in"
+      ],
+      "before_digest": "d4c5993deb718cb678305e7d683303103f8ae7559b655b6a462278ab8e5dee43",
+      "after_digest": "94b29845bb9061189ae69adfa18ab60fab812018779b39852845c3a5ddcc5874",
+      "finding": "Tracking execution a735678fa37a6d2d failed to resolve the quoted source-list name although the native parser had passed.",
+      "correction": "Change source/source-list references in the lattice input from quoted literals to the required unquoted object identifiers; revalidate the changed bundle.",
+      "evidence": [
+        "simulations/002-main/progress/validation.md",
+        "simulations/001-main/progress/native-parser-9c102de749aad008.json",
+        "simulations/002-main/progress/native-parser-d63a3be70133f81a.json"
+      ],
+      "execution_job_id": "a735678fa37a6d2d"
+    },
+    {
+      "id": "source-reference-after-second-runtime",
+      "kind": "lattice_input_change",
+      "layer": 2,
+      "detected_at": "runtime",
+      "parser_repair_already_counted": false,
+      "input_lineage": "nominal source-reference input (001-main to 002-main)",
+      "affected_inputs": [
+        "simulations/002-main/inputs/main.in"
+      ],
+      "before_digest": "94b29845bb9061189ae69adfa18ab60fab812018779b39852845c3a5ddcc5874",
+      "after_digest": "a226e55942fc78826ece619d12d85f0b15a27bdd81e1aee9bbd297eebf52946e",
+      "finding": "Tracking execution e79c596b941b3d8c failed to resolve the quoted source-list name although the native parser had passed.",
+      "correction": "Change source/source-list references in the lattice input from quoted literals to the required unquoted object identifiers; revalidate the changed bundle.",
+      "evidence": [
+        "simulations/002-main/progress/validation.md",
+        "simulations/002-main/progress/native-parser-d63a3be70133f81a.json",
+        "simulations/002-main/progress/native-parser-8cb72b0cdf662a05.json"
+      ],
+      "execution_job_id": "e79c596b941b3d8c"
+    }
+  ],
+  "exclusions": [
+    "Native-parser-triggered repairs remain exclusively in parser_repair_iterations.",
+    "Analysis, plotting, report, shell setup and validation-checker repairs are excluded.",
+    "Diagnostic-only input additions, endpoint-crossing reruns and timestep-convergence studies are refinements, not additional validation repairs."
+  ],
+  "review_note": "Two additional layer-2 repair iterations detected during execution, not parser failures. The first repair remained insufficient and was corrected again. These are one logical input lineage; two iterations, not two independent generated physics tasks."
+}

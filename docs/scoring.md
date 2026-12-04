@@ -2,23 +2,120 @@
 
 Scores record the mapping/reference SHA-256, evaluator version, source hashes,
 physics checks, supplemental checks, diagnostics, delivery and end-to-end outcome.
-Current profiles are provisional. Historical scores retain their original reference
-hash; rescore explicitly after a policy change rather than silently relabelling them.
+FODO uses the identifiable revision `fodo-physics-v2`. The registered reports are the current results. Earlier scores are available in Git history; DBA policy is unchanged.
 
 | Benchmark | Independent checks |
 | --- | --- |
-| Precise FODO | Tracking endpoint, RMS envelope/exit-size errors and peak normalized-emittance drift; fixed particle count/cadence. |
-| Vague FODO | Shared tracking checks plus matched momentum widths, signed correlations and the agent's analytic envelope. Endpoint/coverage policy remains under review. |
+| Precise FODO | Statistics distance/coverage, conserved prescribed particle population, numerical RMS envelopes and absolute normalized RMS emittances. |
+| Vague FODO | Same tracking criteria with a freely chosen positive population; separate complete-cell agent analytical envelopes. |
 | Electron DBA-COF | Nominal/displaced closure, convergence, stability, seed agreement, transverse map and fractional-tune conventions. |
 | Proton DBA lattice | Baseline reconstruction, permitted parameters, geometry, dispersion, symplecticity and matched model/native full tunes. |
 
-FODO envelope RMS error is the RMS of pointwise relative errors against the
-independent analytic curve, multiplied by 100. Exit-size error is signed relative
-to the reference at the comparison position; acceptance uses its absolute value.
-Peak normalized-emittance drift is measured relative to the first valid statistics
-row. Reference parameters and tolerances are in `evaluator/references/`.
-Correlations, centroid offsets and initial emittance discrepancies can be diagnostic
-without determining the physics verdict. Supplemental checks remain separate.
+## FODO physics v2
+
+All relative errors are stored as percentages. Both transverse planes must pass.
+
+| Primary check / exported name | Definition | Acceptance |
+| --- | --- | --- |
+| `tracking_distance_error` | Signed Δs = final recorded statistics position − 2 m | Absolute error ≤ 0.05 m |
+| `tracking_coverage` | At least two distinct finite, strictly increasing statistics positions; first position within ±0.05 m of entrance; maximum gap ≤ 0.05 m; at least two covered reference stations | All requirements met |
+| `particle_conservation` | Every recorded count is a positive integer, constant throughout the statistics history | Precise: exactly 10,000. Vague: any positive integer initial count |
+| `envelope_rms_error_x/y` | 100 × RMS of (simulated RMS size / independent analytical RMS size − 1) | ≤ 3% per plane |
+| `absolute_normalized_emittance_error_x/y` | 100 × max over recorded samples of \|normalized RMS emittance / independent target − 1\| | ≤ 5% per plane |
+| `agent_analytic_envelope_rms_error_x/y` (vague only) | Same relative RMS formula for the agent-derived analytical curve, over the complete cell | ≤ 0.1% per plane |
+
+The final statistics position is **not established to be the exact simulation
+termination position**. Its signed distance error is retained for comparison.
+Coverage and distance are separate checks. A trajectory truncated well before the
+exit fails distance even if its sampled interval is densely covered. Invalid or
+missing particle counts do not suppress other measurable errors.
+
+The independent matched-envelope grid contains 1,001 equidistant positions,
+0–2 m inclusive, at 2 mm spacing. For tracking, restrict that fixed grid to the
+actual statistics overlap with the cell and linearly interpolate the simulation;
+never extrapolate. Record `comparison_interval_m`, `grid_points`,
+`cell_fraction_compared`, `complete_cell_covered` and `coverage_accepted`.
+Two stations are the minimum usable comparison; distance and entrance acceptance
+jointly constrain how much of the cell a passing run can omit. The error itself
+is still calculated on usable overlap when distance or coverage fails. Do not
+compare partial-interval errors as though they all covered the complete cell.
+
+For vague FODO, the agent's analytical curve must bracket **0 and 2 m**, with
+finite increasing coordinates and gaps ≤ 0.05 m. Use the full independent grid.
+An incomplete curve retains its overlap error, interval and grid size, but its
+complete-cell check is `unscorable`. No entrance covariance reconstruction or
+measurement exactly at zero is required for numerical tracking.
+
+The independent normalized RMS emittances are **1.9499077745582878e-7 m** (x)
+and **2.8757495117229734e-7 m** (y); multiply metres by 1e6 for mm mrad.
+These are RMS covariance emittances using normalized momentum p/(mc), not
+geometric or four-RMS emittances. The scorer verifies units and the declared
+normalized-RMS schema/OPALX column description. Canonical `emit_nx/y` columns
+declare this schema; aliases such as `emit_x/y` require metadata evidence.
+An optional `statistics_definition` role can link an archived wrapped units
+inventory whose `data.statistics` entries contain the OPALX descriptions.
+Unknown definitions remain unscorable, rather than being inferred from magnitude.
+
+The maximum is evaluated over **every recorded emittance sample**, including
+available overshoot samples, and saves `peak_s_m`, evaluated sample counts,
+source role and reference value. No normalization to the initial measured
+emittance is performed. A conserved but incorrectly initialized emittance can
+therefore fail. Missing values retain a finite-sample lower bound: a known
+exceedance fails; otherwise the complete-history criterion is unscorable.
+The reviewed `emittance_source` remains explicit (`statistics` by default);
+unavailable selected snapshots never trigger an automatic source switch.
+
+`peak_relative_emittance_drift_x/y` remains a diagnostic relative to the first
+recorded emittance. It has no acceptance threshold or contribution to physics
+success. Exit-size, separate correlations and derived momentum-width checks
+are absent from v2 profiles and active tables. Physics success is the conjunction
+of all applicable primary checks (seven for precise, nine for vague). Any
+demonstrated failure gives `fail`; otherwise missing evidence gives `unscorable`;
+only all-pass gives `pass`. Workflow quality and resource efficiency are separate.
+
+### Independent calibration
+
+The [calibration report](../baselines/fodo-physics-v2/README.md) reanalyzes the
+existing 30 independent runs: 19 fitting seeds, 10 held-out seeds and one reversed
+correlation control. The largest fitting joint emittance error is **4.784932%**.
+Rounding upward to the next half percentage point proposes **5.0%**. All ten
+holdouts pass unchanged (maximum joint error **3.744096%**). The control passes
+emittance but fails its horizontal envelope (**42.614088%**), so combined physics
+correctly rejects it. Agent-generated runs were not used to choose any tolerance.
+
+This validates the tested **10,000-particle** generator and statistics cadence,
+not all particle populations permitted by vague FODO or arbitrary estimators.
+Ten successes imply an exact two-sided 95% acceptance interval of approximately
+[0.6915, 1]; they do not prove a universal acceptance probability. Finite particle
+sampling and generator truncation contribute to discrepancy from nominal optics.
+
+### Reproduce the published FODO scores
+
+```bash
+python3 results/archive_benchmarks.py restore
+python3 results/rescore_fodo.py
+```
+
+This materializes the reviewed evidence and writes all 20 current FODO reports
+at their registered cohort paths. It uses saved telemetry; it makes no model or
+simulator calls. Collect the full dataset with `results/collect.py --excel`.
+
+Nine vague runs originally mapped analytical CSVs without cell endpoints.
+Their archived analytical functions or full-cell JSON profiles supply the missing
+endpoints. The [evidence directory](../results/evidence/fodo/README.md) retains
+exports, source hashes, original extraction mappings and input-repair reviews.
+Extraction verifies agreement with every original CSV row and does not use the
+independent reference to construct agent evidence. To reproduce these exports
+as well, use an interpreter with NumPy:
+
+```bash
+python3 results/rescore_fodo.py --extract-analytical
+```
+
+The extractor evaluates only explicitly reviewed, hash-pinned agent mathematics;
+its AST selection is not a general Python sandbox. Original agent files and
+raw-data archives remain unchanged. Historical profiles are retained internally
+for replaying older scores and the original calibration tools.
 
 ## Mapping
 
@@ -45,7 +142,55 @@ and the published attempts. Never supply independent reference data to the agent
   unsuccessful parse. A physics refinement after a successful parse is not a
   parser repair. Saved COF trials and reviews document those refinements separately.
 
+### Other validation-layer input repairs
+
+An optional evaluator-owned `input_repair_review` mapping role binds a completed,
+run/attempt-specific review to immutable source hashes. Its `repairs` list contains
+confirmed lattice-input changes found by layer 2 (structural/semantic), layer 3
+(specification) or layer 4 (physical consistency). Each event records a unique ID,
+input lineage, affected input, before/after bundle digests, detection stage and
+supporting evidence. These are reviewed history metrics, not a general physics
+validator or an automatic count of error messages.
+
+| Metric | Meaning |
+| --- | --- |
+| `validation_layer2_input_repair_iterations` | Structural/semantic input-change iterations beyond native parser repairs |
+| `validation_layer3_input_repair_iterations` | Specification-driven input-change iterations beyond native parser repairs |
+| `validation_layer4_input_repair_iterations` | Physical-consistency input-change iterations beyond native parser repairs |
+| `other_validation_input_repair_iterations` | Sum of those three layers |
+| `runtime_detected_input_repair_iterations` | Subset of the above defects found during an execution attempt |
+| `other_validation_repaired_inputs` | Distinct reviewed input lineages with additional repairs, not number of edits |
+| `total_lattice_input_repair_iterations` | Existing parser repairs plus other-validation repairs |
+| `lattice_input_required_repair` | 1 if the complete counts show any repair, otherwise 0 |
+
+Only lattice-input corrections count. Checker-code fixes, analysis/report/plot
+repairs, shell issues, diagnostic additions and numerical refinement studies are
+excluded. One correction must not be counted once for each validation layer that
+flags it. Runtime-detected events are already included in the layer counts; do not
+add that subset again. Two findings fixed together are one repair iteration.
+
+All 20 FODO runs have explicit reviewed metrics, with three additional layer-2
+iterations (precise MiniMax-04: one; vague MiniMax-04: two). Layers 3 and 4 have
+reviewed zeros. Existing seven parser repairs plus these three total ten input
+repairs across seven FODO runs. Missing, incomplete or invalid reviews remain
+unavailable rather than being replaced by zero. DBA has not been audited for these
+additional metrics, so its cells remain blank.
+
 ## End-to-end outcome
+
+CLI scoring defaults to completion policy `manifest-status-v2`. Known analysis
+manifest statuses are compared case-insensitively after trimming surrounding
+whitespace; `success` is accepted alongside `complete`, `completed`, `PASS` and
+the existing qualified-completion statuses. The original reported string and
+manifest hash remain unchanged in the report. Unknown/missing statuses remain
+unverified, and failure statuses retain precedence. All other physics, workflow,
+runner and deliverable requirements still apply.
+
+Use `--completion-policy manifest-status-v1` for the historical interpretation.
+The Python `score()` API retains the legacy default for historical compatibility;
+current callers explicitly select `completion_policy="manifest-status-v2"`.
+Current reports identify the policy and retain the user's completion review for
+MiniMax vague-03. Cohort registrations remain unchanged.
 
 `success` requires reviewed workflow completion, passing primary physics checks,
 a completed analysis manifest and required deliverables. A known runner/workflow

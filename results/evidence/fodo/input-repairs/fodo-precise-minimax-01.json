@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "attempt_id": "fodo-precise-minimax-01",
+  "run_id": "fodo-cell-250mev-proton-20261124T203436Z",
+  "review_status": "complete",
+  "scope": "lattice_input_only",
+  "reviewed_on": "2026-12-04",
+  "review_method": "Reviewed all saved generation/validation records, native validation/execution calls and recorded input corrections. Count confirmed input-change iterations only; no inference from keyword frequencies.",
+  "native_session_id": "mvs_326e97b6b2e540279b6155bfee981b5c",
+  "native_capture_source_sha256": null,
+  "previous_score_sha256": "bc291ffd55f51796cdc64ff5d65295e558885618069134bb9a7658c4177bec3b",
+  "sources": {
+    "simulations/001-fodo-cell/inputs/fodo-cell.in": "b9e9b2b35a84fcba79c44bb555b8f1aad1f8339d1272e07d539de9f438015195",
+    "simulations/001-fodo-cell/progress/generation.md": "442bf551f4c1e1e37c2c4a2a3e71ff23328b86d87a4a10e5ba7f07a4ed53684f",
+    "simulations/001-fodo-cell/progress/native-parser-a75702fde9097109.json": "11f4f090b3c9e4225e4bd9302e282be4da687d02868ba63158fa95414e39ab74",
+    "simulations/001-fodo-cell/progress/validation.md": "3ddeffca78401a9ef8c78b108f2d16889cfbf3097e70007dc477f2dc69b25d27"
+  },
+  "repairs": [],
+  "exclusions": [
+    "Native-parser-triggered repairs remain exclusively in parser_repair_iterations.",
+    "Analysis, plotting, report, shell setup and validation-checker repairs are excluded.",
+    "Diagnostic-only input additions, endpoint-crossing reruns and timestep-convergence studies are refinements, not additional validation repairs."
+  ],
+  "review_note": "No additional confirmed lattice-input repair was found in the reviewed non-parser validation evidence."
+}

@@ -8,8 +8,13 @@ from statistics import fmean
 from .artifacts import json_object
 from .register import check_claims, turn_claim
 
+LEGACY_COMPLETION_POLICY = "manifest-status-v1"
+COMPLETION_POLICY = "manifest-status-v2"
 
-def outcome(checks, delivery, workflow, runner_status=None):
+
+def outcome(checks, delivery, workflow, runner_status=None, *, completion_policy=COMPLETION_POLICY):
+    if completion_policy not in (LEGACY_COMPLETION_POLICY, COMPLETION_POLICY):
+        raise ValueError("unknown completion policy")
     reasons = []
     if runner_status in ("failed", "cancelled"):
         return {"status": "failed", "reason": f"runner record reports {runner_status}"}
@@ -26,10 +31,15 @@ def outcome(checks, delivery, workflow, runner_status=None):
     reasons.extend(name + " " + value["status"] for name, value in delivery.items()
                    if value["status"] != "present")
     status = delivery["manifest"].get("reported_analysis_status")
+    completed = ("complete", "completed", "complete_with_metadata_limitations", "PASS",
+                 "complete with qualified model/metadata limitations")
+    if completion_policy == COMPLETION_POLICY:
+        # Normalize known aliases only; keep the original value in delivery/provenance.
+        status = status.strip().casefold() if isinstance(status, str) else None
+        completed = tuple(s.casefold() for s in completed) + ("success",)
     if status in ("failed", "cancelled", "incomplete"):
         return {"status": "failed", "reason": "analysis manifest reports " + status}
-    if status not in ("complete", "completed", "complete_with_metadata_limitations", "PASS",
-                      "complete with qualified model/metadata limitations"):
+    if status not in completed:
         reasons.append("analysis completion unverified")
     return {"status": "unknown" if reasons else "success",
             "reason": ", ".join(reasons) or "workflow, physics and required delivery verified"}

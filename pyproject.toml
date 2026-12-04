@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "accelerator-run-evaluator"
-version = "0.7.0"
+version = "0.8.0"
 description = "Offline scoring of saved accelerator-agent analyses"
 requires-python = ">=3.10"
 readme = "README.md"
@@ -16,4 +16,4 @@ evaluator = "evaluator.cli:main"
 packages = ["evaluator"]
 
 [tool.setuptools.package-data]
-evaluator = ["references/*.json", "minimax_retry.mjs"]
+evaluator = ["references/*.json", "references/historical/*.json", "minimax_retry.mjs"]

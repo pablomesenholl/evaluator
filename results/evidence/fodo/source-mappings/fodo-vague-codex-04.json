@@ -1,0 +1,74 @@
+{
+  "benchmark": "fodo-no-spacecharge-vague",
+  "run_id": "fodo-proton-20261130T155441Z",
+  "analysis_root": ".",
+  "attempt_id": "fodo-vague-codex-04",
+  "runner": "codex",
+  "session_id": "01a22d29-69e3-71a3-bd6a-f44cdb95eb4a",
+  "workflow_status": "completed",
+  "emittance_source": "statistics",
+  "files": {
+    "manifest": "simulations/001-nominal/analysis/001-linear-optics/manifest.json",
+    "statistics": "evaluator-review/statistics.csv",
+    "statistics_metadata": "evaluator-review/statistics.csv.metadata.json",
+    "snapshots": "evaluator-review/snapshots.csv",
+    "matching": "evaluator-review/matching.json",
+    "analytic_curve": "simulations/001-nominal/analysis/001-linear-optics/data/envelope.csv"
+  },
+  "run_files": {
+    "run_prompt": "prompt/request.md",
+    "study_record": "progress/study.md",
+    "final_report": "scientific-reports/build-v2/report.pdf"
+  },
+  "columns": {
+    "statistics": {
+      "s": "s",
+      "rms_x": "rms_x",
+      "rms_y": "rms_y",
+      "numParticles": "numParticles",
+      "mean_x": "mean_x",
+      "mean_y": "mean_y",
+      "xpx": "xpx",
+      "ypy": "ypy",
+      "emit_nx": "emit_x",
+      "emit_ny": "emit_y"
+    },
+    "analytic_curve": {
+      "s": "s_m",
+      "rms_x": "x_periodic_m",
+      "rms_y": "y_periodic_m"
+    }
+  },
+  "units": {
+    "snapshots": {
+      "s": "m",
+      "time": "s",
+      "num_particles": "1",
+      "emit_nx": "m",
+      "emit_ny": "m"
+    },
+    "analytic_curve": {
+      "s_m": "m",
+      "x_periodic_m": "m",
+      "y_periodic_m": "m"
+    }
+  },
+  "opalx_jobs": [
+    "f9e1600b28fe567d"
+  ],
+  "opalx_timings": {
+    "f9e1600b28fe567d": "simulations/001-nominal/progress/tracking-backend.log"
+  },
+  "opalx_inventory_incomplete": false,
+  "parser_chains": [
+    [
+      "simulations/001-nominal/progress/native-parser-b8f4887d56aff612.json"
+    ]
+  ],
+  "review_notes": [
+    "Automatic draft preserved (or manual initial draft explicitly labelled after discovery failure).",
+    "Scored statistics and supplemental snapshots exported by evaluator from existing raw outputs, not attributed to the agent. See export-provenance.json.",
+    "Original nominal periodic analytic CSV columns used, not the sampled-covariance or finite-bunch prediction.",
+    "All raw snapshots retained, including sparse cadence; current reference coverage rules remain in force."
+  ]
+}

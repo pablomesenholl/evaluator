@@ -1,6 +1,0 @@
-{
-  "attempts": [
-    {"id": "dba-cof-20261112T132958Z", "report": "../dba-score.json"},
-    {"id": "fodo-no-spacecharge-precise-20261117T212000Z", "report": "../fodo-score.json"}
-  ]
-}

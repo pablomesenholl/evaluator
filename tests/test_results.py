@@ -25,6 +25,9 @@ class ResultsTests(unittest.TestCase):
         path.write_text(json.dumps(data), encoding="utf-8")
         return path
 
+    def collect(self, cohorts):
+        return collect(cohorts)
+
     def cohort(self, name, runner="codex", verdict="pass", partial=None):
         root = self.root / name
         ident = "attempt-01"
@@ -66,7 +69,7 @@ class ResultsTests(unittest.TestCase):
     def test_combines_models_without_filtering_physics_failures(self):
         codex = self.cohort("official", verdict="fail")
         minimax = self.cohort("capability", runner="minimax", partial=True)
-        tables, manifest = collect([codex, minimax])
+        tables, manifest = self.collect([codex, minimax])
         self.assertEqual(len(tables["runs"]), 2)
         self.assertEqual(len(tables["codex"]), 1)
         self.assertEqual(len(tables["minimax"]), 1)
@@ -80,7 +83,12 @@ class ResultsTests(unittest.TestCase):
         self.assertEqual(row.launcher_wall_seconds, 15)
         self.assertEqual(row.saved_cof_result_count, 2)
         self.assertEqual(row.saved_cof_not_stable_count, 1)
+        self.assertEqual(row['physics__envelope_curve_x__observed'], 0)
+        self.assertEqual(row['physics__envelope_curve_x__verdict'], 'fail')
+        self.assertEqual(row['diagnostic__correlation__observed'], .8)
+        self.assertEqual(row['supplemental__snapshot__verdict'], 'unscorable')
         self.assertIn("repaired", row.scoring_review)
+        self.assertEqual(row.scoring_review_revision, "original")
         self.assertEqual(len(tables["checks"]), 4)
         self.assertEqual(set(tables["checks"].scope), {"primary", "supplemental"})
         self.assertEqual(len(tables["simulation_trials"]), 4)
@@ -89,7 +97,7 @@ class ResultsTests(unittest.TestCase):
 
     def test_missing_values_zero_and_csv_roundtrip(self):
         cohort = self.cohort("official", runner="minimax", partial=False)
-        tables, manifest = collect([cohort])
+        tables, manifest = self.collect([cohort])
         row = tables["runs"].iloc[0]
         self.assertTrue(pd.isna(row.output_tokens))
         self.assertTrue(pd.isna(row.opalx_job_seconds_sum))
@@ -116,7 +124,7 @@ class ResultsTests(unittest.TestCase):
         roster["attempts"].append(missing)
         roster["excluded_attempts"] = [dict(registration=dict(missing, id="removed"), reason="network timeout")]
         self.write(cohort, roster)
-        tables, _ = collect([cohort])
+        tables, _ = self.collect([cohort])
         self.assertEqual(len(tables["runs"]), 1)
         self.assertNotIn("exclusions", tables)
         self.assertNotIn("unscored", tables)
@@ -129,10 +137,10 @@ class ResultsTests(unittest.TestCase):
         roster["attempts"][0]["model"] = "different"
         self.write(cohort, roster)
         with self.assertRaisesRegex(ValueError, "model differs"):
-            collect([cohort])
+            self.collect([cohort])
         cohort = self.cohort("official")
         with self.assertRaisesRegex(ValueError, "Duplicate registration"):
-            collect([cohort, cohort])
+            self.collect([cohort, cohort])
         other = self.cohort("other")
         for filename in ["attempt.score.json", "benchmark-runs/attempt-01/launch.json"]:
             path = other.parent / filename
@@ -141,19 +149,19 @@ class ResultsTests(unittest.TestCase):
             target["session_id"] = "official"
             self.write(path, data)
         with self.assertRaisesRegex(ValueError, "duplicate score or native session"):
-            collect([cohort, other])
+            self.collect([cohort, other])
 
     def test_detects_changed_capture_and_mismatched_native_session(self):
         cohort = self.cohort("official", runner="minimax", partial=True)
         usage = cohort.parent / "benchmark-runs/attempt-01/usage.json"
         usage.write_text(usage.read_text() + "\n")
         with self.assertRaisesRegex(ValueError, "capture changed since scoring"):
-            collect([cohort])
+            self.collect([cohort])
         cohort = self.cohort("official", runner="minimax", partial=True)
         stdout = cohort.parent / "benchmark-runs/attempt-01/stdout.log"
         stdout.write_text(stdout.read_text().replace('"sessionId": "official"', '"sessionId": "other"'))
         with self.assertRaisesRegex(ValueError, "native session differs"):
-            collect([cohort])
+            self.collect([cohort])
 
     def test_unknown_cache_accounting_stays_missing(self):
         self.assertEqual(token_columns(dict(input_tokens=100, cached_tokens=20), "unknown"),
@@ -168,11 +176,34 @@ class ResultsTests(unittest.TestCase):
         score = json.loads(path.read_text())
         score["checks"].append(dict(check="stable", verdict="pass", observed=True, reference=True))
         self.write(path, score)
-        tables, _ = collect([cohort])
+        tables, _ = self.collect([cohort])
         checks = tables["checks"].set_index("check")
         self.assertEqual(checks.loc["envelope_curve_x", "observed_numeric"], 0)
         self.assertTrue(pd.isna(checks.loc["stable", "observed_numeric"]))
         self.assertTrue(checks.loc["stable", "observed"])
+
+    def test_registered_report_is_authoritative_and_old_score_copies_are_ignored(self):
+        cohort = self.cohort("official")
+        path = cohort.parent / "attempt.score.json"
+        score = json.loads(path.read_text())
+        score["scoring_revision"] = "fodo-physics-v2"
+        score["completion_policy"] = "manifest-status-v2"
+        score["checks"] = [dict(check="tracking_distance_error", observed=-.003, unit="m", verdict="pass"),
+                           dict(check="absolute_normalized_emittance_error_x", observed=2.5, unit="%", peak_s_m=.5, verdict="pass")]
+        self.write(path, score)
+        self.write(cohort.parent / "scores-obsolete" / path.name, dict(score, physics_verdict="fail"))
+        tables, manifest = collect([cohort])
+        row = tables["runs"].iloc[0]
+        self.assertEqual(row.scoring_revision, "fodo-physics-v2")
+        self.assertEqual(row.tracking_distance_error_m, -.003)
+        self.assertEqual(row.absolute_normalized_emittance_error_x_pct, 2.5)
+        self.assertEqual(row.absolute_normalized_emittance_error_x_peak_s_m, .5)
+        self.assertEqual(row.completion_policy, "manifest-status-v2")
+        self.assertEqual(row.score_path, str(path))
+        self.assertEqual(row.physics_verdict, "pass")
+        self.assertEqual(manifest["score_selection"], "registered_reports")
+        self.assertEqual(row.scoring_review_revision, "fodo-physics-v2")
+        self.assertFalse(tables["checks"]["check"].str.contains("exit_size").any())
 
 
 if __name__ == "__main__":

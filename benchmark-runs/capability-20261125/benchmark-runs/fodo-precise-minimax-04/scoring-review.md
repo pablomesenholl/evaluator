@@ -1,7 +1,6 @@
 # fodo-precise-minimax-04
 
-- **Verdict:** physics pass; automated end-to-end success. Seven primary and two
-  supplemental checks pass; all 10,000 particles survive.
+- **Verdict:** physics pass (7 primary checks, FODO physics v2); end-to-end success.
 - **Mapping:** preserved automatic `artifacts.json`; completed `artifacts.reviewed.json`
   with statistics, normalized-emittance aliases, all-dump `observables.csv` and metadata,
   prompt/session identity, workflow status and the three ordered parser records.
@@ -20,3 +19,5 @@
   Only one tracking execution is evidenced, despite the final message saying re-executed.
 
 Score: `../../fodo-precise-minimax-04.score.json`.
+
+Lattice-input repairs: 0 parser + 1 other validation = 1; non-lattice repairs excluded.

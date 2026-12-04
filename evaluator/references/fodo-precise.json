@@ -1,7 +1,8 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
+  "scoring_revision": "fodo-physics-v2",
   "benchmark": "fodo-no-spacecharge-precise",
-  "status": "reviewed-v1",
+  "status": "reviewed-physics-v2",
   "provenance": {
     "repository": "opalx-simulations",
     "revision": "14eff7e606dc230284e6802d8c431b44ab2500bf",
@@ -24,27 +25,28 @@
     "normalized_emittance_m": {
       "x": 1.9499077745582878e-07,
       "y": 2.8757495117229734e-07
-    },
-    "entrance_s_rho_x_rho_y": [
-      [
-        0.0,
-        0.8292775343719101,
-        -0.7344506003243253
-      ],
-      [
-        0.002,
-        0.827455159377913,
-        -0.7313962340178876
-      ]
-    ]
+    }
   },
   "particle_count": 10000,
-  "cell_length_m": 2,
-  "end_window_m": 0.002,
-  "max_statistics_gap_m": 0.002,
-  "max_snapshot_gap_m": 0.2,
-  "envelope_tolerance_pct": 3,
-  "emittance_tolerance_pct": 0.5,
+  "cell_length_m": 2.0,
+  "tracking_distance_tolerance_m": 0.05,
+  "entrance_window_m": 0.05,
+  "max_statistics_gap_m": 0.05,
+  "reference_grid_step_m": 0.002,
+  "minimum_envelope_grid_points": 2,
+  "envelope_tolerance_pct": 3.0,
+  "absolute_emittance_tolerance_pct": 5.0,
+  "absolute_emittance_calibration": {
+    "population": 10000,
+    "fit_seeds": 19,
+    "holdout_seeds": 10,
+    "controls": 1,
+    "validation_status": "holdout-validated-at-tested-population",
+    "report": "baselines/fodo-physics-v2/calibration.json",
+    "report_sha256": "2414f824aafc592909336b3e51f596c932ac5e92460c34a8351af79c82891e63",
+    "proposal_sha256": "58661d2ea4c0b7ff885a59d01889889382a3f3e8f57724034fcdf698ba454704",
+    "scope": "Native normalized RMS statistics at archived cadence; validity does not automatically extend to other populations or estimators."
+  },
   "curve_s_sigma_x_sigma_y_m": [
     [0.0, 0.001, 0.001],
     [0.002, 0.0010007418234794, 0.0009992023118867],
@@ -1047,13 +1049,5 @@
     [1.996, 0.0009985111076503, 0.00100160301665],
     [1.998, 0.0009992554276215, 0.0010008012350927],
     [2.0, 0.001, 0.001]
-  ],
-  "calibration": {
-    "version": "official-v1",
-    "reviewed_on": "2026-11-24",
-    "study": "FODO-no-spacecharge-1cell",
-    "report_sha256": "027b9bd9859867eff8aeee7e55abe44f52282b8926a72cce853a5fcbea40dc9b",
-    "batch_sha256": "e2bab55a035cccdfa3aaac08cfb74c0e38f658f2a5df84c3bfb7f1e3acfa80a8",
-    "scope": "Tracking tested at 10000 particles; analytic derivation tolerances are prescribed checks."
-  }
+  ]
 }

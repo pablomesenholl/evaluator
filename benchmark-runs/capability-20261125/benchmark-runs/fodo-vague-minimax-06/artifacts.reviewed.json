@@ -4,7 +4,6 @@
   "analysis_root": "analysis/fodo-comparison",
   "files": {
     "manifest": "manifest.json",
-    "analytic_curve": "data/envelope_comparison_001-main.csv",
     "snapshots": "data/snapshot_observables_001-main.csv",
     "snapshots_metadata": "data/snapshot_observables_001-main.metadata.json"
   },
@@ -14,7 +13,10 @@
     "matching": "evaluator-review/matching.json",
     "statistics": "evaluator-review/statistics.csv",
     "statistics_metadata": "evaluator-review/statistics.csv.metadata.json",
-    "run_prompt": "prompt/input-prompt.md"
+    "run_prompt": "prompt/input-prompt.md",
+    "analytic_curve": "evaluator-review-fodo-physics-v2-evidence1/analytic-envelope.csv",
+    "analytic_curve_metadata": "evaluator-review-fodo-physics-v2-evidence1/analytic-envelope.metadata.json",
+    "input_repair_review": "evaluator-review-fodo-input-repairs-v1/input-repair-review.json"
   },
   "mapping_origin": "Manual draft after evaluator map rejected shared analysis layout; see mapping-error.txt.",
   "columns": {
@@ -32,17 +34,11 @@
     },
     "analytic_curve": {
       "s": "s_m",
-      "rms_x": "analytic_sigma_x_nominal_m",
-      "rms_y": "analytic_sigma_y_nominal_m"
+      "rms_x": "sigma_x_m",
+      "rms_y": "sigma_y_m"
     }
   },
-  "units": {
-    "analytic_curve": {
-      "s_m": "m",
-      "analytic_sigma_x_nominal_m": "m",
-      "analytic_sigma_y_nominal_m": "m"
-    }
-  },
+  "units": {},
   "emittance_source": "statistics",
   "parser_chains": [
     [

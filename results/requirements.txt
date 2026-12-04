@@ -1,2 +1,3 @@
 # Analysis only; evaluator launching and scoring remain standard-library-only.
 pandas>=2.0,<4
+openpyxl>=3.1,<4

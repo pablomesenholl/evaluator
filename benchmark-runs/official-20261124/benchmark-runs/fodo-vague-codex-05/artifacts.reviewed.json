@@ -18,7 +18,8 @@
   "run_files": {
     "run_prompt": "prompt/request.md",
     "study_record": "progress/study.md",
-    "final_report": "scientific-reports/build-v1/matched-proton-cell.pdf"
+    "final_report": "scientific-reports/build-v1/matched-proton-cell.pdf",
+    "input_repair_review": "evaluator-review-fodo-input-repairs-v1/input-repair-review.json"
   },
   "columns": {
     "statistics": {

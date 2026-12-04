@@ -8,11 +8,12 @@ import sys
 import sqlite3
 from pathlib import Path
 
-from . import __version__, capture, cohort, dba, fodo, lattice, turns, vague, mapping as automap, metrics, register
+from . import __version__, capture, cohort, dba, fodo, fodo_v2, lattice, turns, vague, mapping as automap, metrics, register
 from .artifacts import Artifacts, digest, json_object
 from .checks import unavailable
 
 DEFAULT_REFERENCE = Path(__file__).parent / "references" / "fodo-precise.json"
+HISTORICAL_REFERENCE = DEFAULT_REFERENCE.parent / "historical" / "fodo-precise-v1.json"
 FIGURES = ("envelope_figure", "emittance_figure", "distribution_figure")
 INPUT_ERRORS = (KeyError, ValueError, OSError, TypeError, OverflowError, csv.Error, RecursionError, sqlite3.Error)
 
@@ -49,7 +50,12 @@ def fodo_checks(artifacts, reference, primary):
     return checks, supplemental
 
 
-def score(run, mapping_path, reference_path=None, telemetry=None, session=None, registration=None):
+def score(run, mapping_path, reference_path=None, telemetry=None, session=None, registration=None,
+          *, completion_policy=cohort.LEGACY_COMPLETION_POLICY):
+    """Score artifacts; the Python default preserves frozen historical replays.
+
+    CLI scoring and current review scripts select COMPLETION_POLICY explicitly.
+    """
     mapping, mapping_hash = read_config(mapping_path)
     if "run_id" in mapping and mapping["run_id"] != run.resolve().name:
         raise ValueError(f"artifact mapping belongs to {mapping['run_id']!r}, selected run is {run.resolve().name!r}")
@@ -73,7 +79,8 @@ def score(run, mapping_path, reference_path=None, telemetry=None, session=None, 
     if benchmark not in profiles or (requested and requested != benchmark):
         raise ValueError("benchmark and reference are incompatible")
     if benchmark == automap.VAGUE:
-        shared, shared_hash = read_config(DEFAULT_REFERENCE)
+        shared_path = DEFAULT_REFERENCE if reference.get("scoring_revision") == fodo_v2.REVISION else HISTORICAL_REFERENCE
+        shared, shared_hash = read_config(shared_path)
         if reference.get("shared_optics_sha256") != shared_hash:
             raise ValueError("vague FODO profile requires the specified independent envelope reference")
         reference = {**shared, **reference}
@@ -117,17 +124,20 @@ def score(run, mapping_path, reference_path=None, telemetry=None, session=None, 
         checks = lattice.score(artifacts, reference, mapping.get("cof_simulation"))
         figures = ()
     else:
-        fodo.validate_reference(reference)
-        legacy_source = "snapshots" if artifacts.has("snapshots") else "statistics"
-        checks, supplemental = fodo_checks(artifacts, reference, mapping.get("emittance_source", legacy_source))
-        diagnostics = fodo.phase_space_diagnostics(artifacts, reference, checks)
         figures = FIGURES if benchmark == automap.BENCHMARK else ()
-        if benchmark == automap.VAGUE:
-            for calculate in (vague.matching, vague.analytic_curve):
-                try:
-                    checks.extend(calculate(artifacts, reference))
-                except INPUT_ERRORS + (KeyError, IndexError) as exc:
-                    checks.append(unavailable(calculate.__name__, calculate.__name__, exc))
+        if reference.get("scoring_revision") == fodo_v2.REVISION:
+            checks, supplemental, diagnostics = fodo_v2.score(artifacts, reference, mapping.get("emittance_source", "statistics"))
+        else:
+            fodo.validate_reference(reference)
+            legacy_source = "snapshots" if artifacts.has("snapshots") else "statistics"
+            checks, supplemental = fodo_checks(artifacts, reference, mapping.get("emittance_source", legacy_source))
+            diagnostics = fodo.phase_space_diagnostics(artifacts, reference, checks)
+            if benchmark == automap.VAGUE:
+                for calculate in (vague.matching, vague.analytic_curve):
+                    try:
+                        checks.extend(calculate(artifacts, reference))
+                    except INPUT_ERRORS + (KeyError, IndexError) as exc:
+                        checks.append(unavailable(calculate.__name__, calculate.__name__, exc))
     delivery = {}
     for role in ("manifest", *figures, "study_record", "final_report"):
         if not artifacts.has(role):
@@ -147,18 +157,25 @@ def score(run, mapping_path, reference_path=None, telemetry=None, session=None, 
             delivery[role] = {"status": "unavailable", "diagnostic": str(exc)}
 
     verdicts = {item["verdict"] for item in checks}
-    verdict = next(v for v in ("unscorable", "fail", "pass") if v in verdicts)
+    order = ("fail", "unscorable", "pass") if reference.get("scoring_revision") == fodo_v2.REVISION else ("unscorable", "fail", "pass")
+    verdict = next(v for v in order if v in verdicts)
     measurements = metrics.collect(artifacts, mapping, telemetry, session, ident=ident, provenance=provenance)
     if registration and registration.get("turn_claim"):
         if register.turn_claim(artifacts.sources.get("runner_record", {})) != registration["turn_claim"]:
             raise ValueError("score requires telemetry for the registered turns")
-    end_to_end = cohort.outcome(checks, delivery, workflow, measurements["runner_status"])
-    return dict(schema_version=2, attempt_id=ident, end_to_end=end_to_end,
+    end_to_end = cohort.outcome(checks, delivery, workflow, measurements["runner_status"],
+                                completion_policy=completion_policy)
+    report = dict(schema_version=2, attempt_id=ident, end_to_end=end_to_end,
                 metrics=measurements, evaluator_version=__version__, run=run.resolve().name,
                 benchmark=reference["benchmark"], reference_status=reference.get("status", "unspecified"),
                 reference_sha256=reference_hash, mapping_sha256=mapping_hash,
                 declared_run_provenance=provenance,
                 physics_verdict=verdict, physics_diagnostics=diagnostics, checks=checks, supplemental_checks=supplemental, delivery=delivery, sources=artifacts.sources)
+    if benchmark.startswith("fodo-"):
+        report["scoring_revision"] = reference.get("scoring_revision", "fodo-physics-v1")
+    if completion_policy != cohort.LEGACY_COMPLETION_POLICY:
+        report["completion_policy"] = completion_policy
+    return report
 
 
 def display(report):
@@ -168,7 +185,7 @@ def display(report):
         return
     print(f"Benchmark {report['benchmark']} ({report['reference_status']} reference)")
     for item in report["checks"] + report["supplemental_checks"]:
-        if "diagnostic" in item:
+        if item.get("diagnostic"):
             detail = item["diagnostic"]
         else:
             detail = (f"{item['observed']:.6g} {item['unit']}  "
@@ -178,8 +195,11 @@ def display(report):
     for item in report["physics_diagnostics"]:
         detail = item.get("diagnostic")
         if detail is None:
-            detail = (f"{item['observed']:.6g} {item['unit']} at {item['s_m']:.6g} m "
-                      f"(analytic {item['reference']:.6g}, difference {item['difference']:+.4g})")
+            if "contributes_to_physics_success" in item:
+                detail = f"{item['observed']:.6g} {item['unit']} at {item['peak_s_m']} m (diagnostic only)"
+            else:
+                detail = (f"{item['observed']:.6g} {item['unit']} at {item['s_m']:.6g} m "
+                          f"(analytic {item['reference']:.6g}, difference {item['difference']:+.4g})")
         print(f"  diagnostic {item['check']:25} {detail}")
     for name, info in report["delivery"].items():
         detail = info.get("diagnostic", info.get("reported_analysis_status", ""))
@@ -234,6 +254,8 @@ def main(argv=None):
     cmd.add_argument("--run", type=Path, required=True, help="saved run directory")
     cmd.add_argument("--artifacts", type=Path, required=True, help="evaluator-owned JSON file mapping")
     cmd.add_argument("--reference", type=Path, help="replacement benchmark reference JSON")
+    cmd.add_argument("--completion-policy", choices=(cohort.COMPLETION_POLICY, cohort.LEGACY_COMPLETION_POLICY),
+                     default=cohort.COMPLETION_POLICY, help="Manifest status interpretation; v1 replays historical outcomes")
     cmd.add_argument("--json", action="store_true", help="write a reproducible JSON report to stdout")
     cmd.add_argument("--telemetry", type=Path, help="post-run runner usage and timing JSON")
     cmd.add_argument("--telemetry-session", help="session key in an exported MiniMax audit")
@@ -392,7 +414,8 @@ def main(argv=None):
         if bool(args.cohort) != bool(args.id):
             raise ValueError("use --cohort and --id together")
         item = register.entry(args.cohort, args.id) if args.cohort else None
-        report = score(args.run, args.artifacts, args.reference, args.telemetry, args.telemetry_session, item)
+        report = score(args.run, args.artifacts, args.reference, args.telemetry, args.telemetry_session, item,
+                       completion_policy=args.completion_policy)
         if args.save:
             register.record_claim(args.cohort, args.id, report["sources"].get("runner_record", {}), report)
     except INPUT_ERRORS as exc:
