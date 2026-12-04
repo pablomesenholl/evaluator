@@ -10,3 +10,5 @@
 Score: `../../dba-lattice-codex-01.score.json`.
 
 - Input-repair audit: 0 parser + 0 additional = 0 lattice-input repair iterations. No numerical refinement study observed.
+
+- Physics v3: baseline LD/g consistency is diagnostic; baseline tunes are compared directly. Canonical matrix errors (baseline/matched): 1.180e-09/1.202e-09 (limit 1e-8). Physics remains pass.

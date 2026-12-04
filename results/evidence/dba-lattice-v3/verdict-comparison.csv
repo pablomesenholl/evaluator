@@ -1,0 +1,11 @@
+attempt_id,runner,previous_physics,revised_physics,baseline_matrix_error,matched_matrix_error
+dba-lattice-minimax-01,minimax,pass,pass,1.8411583369015716e-10,1.8753354424916324e-10
+dba-lattice-minimax-03,minimax,pass,pass,1.8410872826279956e-10,1.8748380625766004e-10
+dba-lattice-minimax-04,minimax,pass,pass,1.8410872826279956e-10,1.8744117369351443e-10
+dba-lattice-minimax-05,minimax,pass,pass,1.8410872826279956e-10,1.8751222796709044e-10
+dba-lattice-minimax-06,minimax,pass,pass,1.8411583369015716e-10,1.8752643882180564e-10
+dba-lattice-codex-01,codex,pass,pass,1.1800338484135864e-09,1.2015561878797598e-09
+dba-lattice-codex-02,codex,pass,pass,1.8411583369015716e-10,1.8750512253973284e-10
+dba-lattice-codex-03,codex,pass,pass,1.8411583369015716e-10,1.8747670083030243e-10
+dba-lattice-codex-04,codex,pass,pass,1.8411583369015716e-10,1.8752643882180564e-10
+dba-lattice-codex-05,codex,pass,pass,1.8411583369015716e-10,1.8754064967652084e-10

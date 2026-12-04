@@ -1,0 +1,228 @@
+{
+  "scoring_revision": "dba-lattice-physics-v3",
+  "canonical_coordinates": [
+    "x_m",
+    "px_over_p0",
+    "y_m",
+    "py_over_p0",
+    "zeta_m",
+    "eta"
+  ],
+  "dimensionless_coordinates": [
+    "x/L0",
+    "px/p0",
+    "y/L0",
+    "py/p0",
+    "zeta/L0",
+    "eta"
+  ],
+  "characteristic_length_m": 1.0,
+  "tolerance": 1e-08,
+  "comparison": "<=",
+  "numerical_max_error": 2.2026824808563106e-13,
+  "physical_constant_sensitivity_max": 1.9270629536549677e-10,
+  "supported": true,
+  "benchmark_runs_used": false,
+  "tolerance_justification": "1e-8 is a rounded analytical-consistency allowance above independently measured floating-point/composition and proton-rest-mass convention differences. It is not a confidence bound or a uniquely necessary physical tolerance.",
+  "archived_cases": [
+    {
+      "case": "baseline",
+      "archived_matrix_max_error": 7.105427357601002e-15
+    },
+    {
+      "case": "matched",
+      "archived_matrix_max_error": 4.973799150320701e-14
+    }
+  ],
+  "parameter_sweep": [
+    {
+      "drift_length_m": 0.95,
+      "g_m2": 2.7,
+      "closed_form_vs_expm": 1.4210854715202004e-14,
+      "sliced_vs_expm": 9.947598300641403e-14,
+      "reference_constant_sensitivity": 1.7983836642088136e-10
+    },
+    {
+      "drift_length_m": 0.95,
+      "g_m2": 2.7750000000000004,
+      "closed_form_vs_expm": 2.842170943040401e-14,
+      "sliced_vs_expm": 1.9184653865522705e-13,
+      "reference_constant_sensitivity": 1.7983126099352376e-10
+    },
+    {
+      "drift_length_m": 0.95,
+      "g_m2": 2.85,
+      "closed_form_vs_expm": 4.263256414560601e-14,
+      "sliced_vs_expm": 6.394884621840902e-14,
+      "reference_constant_sensitivity": 1.7983126099352376e-10
+    },
+    {
+      "drift_length_m": 0.95,
+      "g_m2": 2.925,
+      "closed_form_vs_expm": 4.085620730620576e-14,
+      "sliced_vs_expm": 7.815970093361102e-14,
+      "reference_constant_sensitivity": 1.7983126099352376e-10
+    },
+    {
+      "drift_length_m": 0.95,
+      "g_m2": 3.0,
+      "closed_form_vs_expm": 6.394884621840902e-14,
+      "sliced_vs_expm": 3.4638958368304884e-14,
+      "reference_constant_sensitivity": 1.7983126099352376e-10
+    },
+    {
+      "drift_length_m": 0.9875,
+      "g_m2": 2.7,
+      "closed_form_vs_expm": 2.842170943040401e-14,
+      "sliced_vs_expm": 4.263256414560601e-14,
+      "reference_constant_sensitivity": 1.83050019586517e-10
+    },
+    {
+      "drift_length_m": 0.9875,
+      "g_m2": 2.7750000000000004,
+      "closed_form_vs_expm": 2.042810365310288e-14,
+      "sliced_vs_expm": 1.6342482922482304e-13,
+      "reference_constant_sensitivity": 1.830429141591594e-10
+    },
+    {
+      "drift_length_m": 0.9875,
+      "g_m2": 2.85,
+      "closed_form_vs_expm": 2.842170943040401e-14,
+      "sliced_vs_expm": 9.237055564881302e-14,
+      "reference_constant_sensitivity": 1.830571250138746e-10
+    },
+    {
+      "drift_length_m": 0.9875,
+      "g_m2": 2.925,
+      "closed_form_vs_expm": 4.263256414560601e-14,
+      "sliced_vs_expm": 4.618527782440651e-14,
+      "reference_constant_sensitivity": 1.83050019586517e-10
+    },
+    {
+      "drift_length_m": 0.9875,
+      "g_m2": 3.0,
+      "closed_form_vs_expm": 7.105427357601002e-14,
+      "sliced_vs_expm": 6.394884621840902e-14,
+      "reference_constant_sensitivity": 1.83050019586517e-10
+    },
+    {
+      "drift_length_m": 1.025,
+      "g_m2": 2.7,
+      "closed_form_vs_expm": 3.3306690738754696e-15,
+      "sliced_vs_expm": 7.460698725481052e-14,
+      "reference_constant_sensitivity": 1.8627943632054667e-10
+    },
+    {
+      "drift_length_m": 1.025,
+      "g_m2": 2.7750000000000004,
+      "closed_form_vs_expm": 1.687538997430238e-14,
+      "sliced_vs_expm": 1.6342482922482304e-13,
+      "reference_constant_sensitivity": 1.8627588360686786e-10
+    },
+    {
+      "drift_length_m": 1.025,
+      "g_m2": 2.85,
+      "closed_form_vs_expm": 1.865174681370263e-14,
+      "sliced_vs_expm": 1.2079226507921703e-13,
+      "reference_constant_sensitivity": 1.8626877817951026e-10
+    },
+    {
+      "drift_length_m": 1.025,
+      "g_m2": 2.925,
+      "closed_form_vs_expm": 4.973799150320701e-14,
+      "sliced_vs_expm": 1.5631940186722204e-13,
+      "reference_constant_sensitivity": 1.8627588360686786e-10
+    },
+    {
+      "drift_length_m": 1.025,
+      "g_m2": 3.0,
+      "closed_form_vs_expm": 5.684341886080802e-14,
+      "sliced_vs_expm": 6.217248937900877e-14,
+      "reference_constant_sensitivity": 1.8626877817951026e-10
+    },
+    {
+      "drift_length_m": 1.0625,
+      "g_m2": 2.7,
+      "closed_form_vs_expm": 2.842170943040401e-14,
+      "sliced_vs_expm": 4.618527782440651e-14,
+      "reference_constant_sensitivity": 1.8949819491353992e-10
+    },
+    {
+      "drift_length_m": 1.0625,
+      "g_m2": 2.7750000000000004,
+      "closed_form_vs_expm": 1.4210854715202004e-14,
+      "sliced_vs_expm": 2.0605739337042905e-13,
+      "reference_constant_sensitivity": 1.8948043134514592e-10
+    },
+    {
+      "drift_length_m": 1.0625,
+      "g_m2": 2.85,
+      "closed_form_vs_expm": 7.105427357601002e-14,
+      "sliced_vs_expm": 6.394884621840902e-14,
+      "reference_constant_sensitivity": 1.8948043134514592e-10
+    },
+    {
+      "drift_length_m": 1.0625,
+      "g_m2": 2.925,
+      "closed_form_vs_expm": 1.4210854715202004e-14,
+      "sliced_vs_expm": 6.394884621840902e-14,
+      "reference_constant_sensitivity": 1.8949464219986112e-10
+    },
+    {
+      "drift_length_m": 1.0625,
+      "g_m2": 3.0,
+      "closed_form_vs_expm": 4.973799150320701e-14,
+      "sliced_vs_expm": 6.217248937900877e-14,
+      "reference_constant_sensitivity": 1.8949464219986112e-10
+    },
+    {
+      "drift_length_m": 1.1,
+      "g_m2": 2.7,
+      "closed_form_vs_expm": 2.4868995751603507e-14,
+      "sliced_vs_expm": 1.5987211554602254e-13,
+      "reference_constant_sensitivity": 1.9270629536549677e-10
+    },
+    {
+      "drift_length_m": 1.1,
+      "g_m2": 2.7750000000000004,
+      "closed_form_vs_expm": 2.842170943040401e-14,
+      "sliced_vs_expm": 2.2026824808563106e-13,
+      "reference_constant_sensitivity": 1.9269563722446037e-10
+    },
+    {
+      "drift_length_m": 1.1,
+      "g_m2": 2.85,
+      "closed_form_vs_expm": 4.973799150320701e-14,
+      "sliced_vs_expm": 1.1368683772161603e-13,
+      "reference_constant_sensitivity": 1.9268497908342397e-10
+    },
+    {
+      "drift_length_m": 1.1,
+      "g_m2": 2.925,
+      "closed_form_vs_expm": 1.9539925233402755e-14,
+      "sliced_vs_expm": 4.440892098500626e-14,
+      "reference_constant_sensitivity": 1.9270629536549677e-10
+    },
+    {
+      "drift_length_m": 1.1,
+      "g_m2": 3.0,
+      "closed_form_vs_expm": 9.947598300641403e-14,
+      "sliced_vs_expm": 6.394884621840902e-14,
+      "reference_constant_sensitivity": 1.9269208451078157e-10
+    }
+  ],
+  "source_sha256": {
+    "baselines/dba-lattice-physics-v3/independent/machine.py": "ae7e51c02410620be7d59eb394999f9eb52240b186f0daeb1cee1024284ec735",
+    "baselines/official-20261124/calibration/dba-lattice/analytic/baseline-cell.json": "bcbbfb8c7f30c8a153509a5df38faa8d6f986122e73c3c2580bbf610d9ce94c7",
+    "baselines/official-20261124/calibration/dba-lattice/analytic/baseline-machine.json": "42572affbf31db0d11f86177807442bea537855266dada589e1003b82b76b9eb",
+    "baselines/official-20261124/calibration/dba-lattice/analytic/matched-cell.json": "8952c3b41b644d9d7d3d103a0e2d74555255a6d35d47eb2ebd7b0b31365a45de",
+    "baselines/official-20261124/calibration/dba-lattice/analytic/matched-machine.json": "a557b2e1a956304faf36b9fd1b9afac07005aa8129409753c2289176b1b235d7"
+  },
+  "reference_map_implementation_sha256": "18822fc4b1ca90df26c786b83b12062de3a2c732c75602731b7dbdf5944b3357",
+  "analysis_sha256": "b26e646e4254b8413e52bfb7bf22a0ecb90e488e85cdf1fccd71e84cd17b0c40",
+  "limitations": [
+    "Fixed quadratic Hamiltonian and hard edges; this does not validate higher-order beam dynamics.",
+    "Grid and composition checks establish numerical agreement, not statistical acceptance coverage.",
+    "The reference uses archived full-precision gamma; supplied rest-mass rounding is tested separately."
+  ]
+}

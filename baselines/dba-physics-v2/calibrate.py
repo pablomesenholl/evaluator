@@ -40,7 +40,7 @@ def analyze():
     manifest = load(DIRECTORY / "sources.json")
     rows, seeds, coordinates, inputs, references = [], [], {}, {}, {}
     for name in ("dba-cof", "dba-lattice"):
-        ref = load(ROOT / "evaluator/references" / (name + ".json"))
+        ref = load(ROOT / "evaluator/references" / ("historical/dba-lattice-v2.json" if name == "dba-lattice" else name + ".json"))
         dba_v2.validate_reference(ref)
         historical_path = ROOT / "evaluator/references/historical" / (name + "-v1.json")
         historical = load(historical_path)

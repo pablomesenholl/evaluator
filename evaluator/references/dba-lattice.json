@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
   "benchmark": "dba-lattice",
-  "status": "reviewed-v2",
+  "status": "reviewed-v3",
   "provenance": {
     "dba-lattice/model/machine.json": "dbb7ca03a7ec857cf53b8c5a1735fb5073489d91e5a4dd5966eaaa8808b04362",
     "dba-lattice/model/cell.json": "19ff08956edc1dd10edf9413d15f719c0a9a72149e943581b0d41d17aedfa858",
@@ -27,7 +27,57 @@
       1.6895363970202109
     ],
     "drift_length_m": 1.0,
-    "g_m2": 2.84
+    "g_m2": 2.84,
+    "canonical_one_turn_map": [
+      [
+        0.12600375219119733,
+        -7.676481077646275,
+        0.0,
+        0.0,
+        0.0,
+        8.160905086420422
+      ],
+      [
+        0.12819976294860994,
+        0.12600375219119733,
+        0.0,
+        0.0,
+        0.0,
+        -1.197060170622241
+      ],
+      [
+        0.0,
+        0.0,
+        -0.37083133620191633,
+        -1.6336909963010937,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.5279358961048853,
+        -0.37083133620191633,
+        0.0,
+        0.0
+      ],
+      [
+        1.1970601706222415,
+        -8.160905086420426,
+        0.0,
+        0.0,
+        1.0,
+        -42.13902286576583
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ]
   },
   "calibration": {
     "version": "official-v1",
@@ -37,7 +87,7 @@
     "batch_sha256": "6c9c917c8d50d66b55f7580e34e6e9b159536f6dd20518040205f9dcfa94a58c",
     "scope": "Independent hard-edge zero-current analytic model and native OPALX checks."
   },
-  "scoring_revision": "dba-lattice-physics-v2",
+  "scoring_revision": "dba-lattice-physics-v3",
   "characteristic_length_m": 1.0,
   "design_p_mc": 0.07304823084391622,
   "closure_tolerance": 1e-07,
@@ -66,5 +116,20 @@
     "path": "baselines/dba-physics-v2/calibration.json",
     "report_sha256": "1ddeb5d6569c46ed7e77ed7f6a2124db77f8e30ba6895268cdb77221cb635d57",
     "scope": "Six independent electron cases, three seed pairs and two independent proton cases; prescribed criterion, no tolerance fitting"
+  },
+  "matrix_tolerance": 1e-08,
+  "gamma0": 1.002664472308372,
+  "canonical_coordinates": [
+    "x_m",
+    "px_over_p0",
+    "y_m",
+    "py_over_p0",
+    "zeta_m",
+    "eta"
+  ],
+  "matrix_validation": {
+    "path": "baselines/dba-lattice-physics-v3/calibration.json",
+    "sha256": "43c354f13759952b307573d6fb7d3c6ec3fff0a09baddf45f7a9c3e82c2bec3e",
+    "benchmark_runs_used": false
   }
 }

@@ -82,8 +82,9 @@ print(runs.groupby(["benchmark", "runner"]).agg(
   three additional layer-2 repairs, affecting four runs. Numerical refinements
   remain separate; see the [DBA repair audit](evidence/dba/input-repairs/README.md).
 - Physics and end-to-end success are separate. FODO uses physics revision 2;
-  all 20 FODO runs pass both. DBA v2 has six primary categories per benchmark;
-  dispersion is diagnostic only. All 20 DBA runs pass physics, while reporting
+  all 20 FODO runs pass both. DBA COF v2 has six primary categories;
+  DBA lattice v3 has seven, including canonical matrix accuracy. Dispersion and
+  baseline parameter consistency are diagnostic only. All 20 DBA runs pass physics, while reporting
   ambiguities remain visible in end-to-end outcomes and reviews.
   Check coverage flags before comparing continuous errors from partial histories.
 

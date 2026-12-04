@@ -74,7 +74,7 @@ def load_data():
     if set(counts.index) != expected or not counts.eq(5).all():
         raise ValueError("Expected exactly five retained runs per benchmark and runner")
     revisions = {BENCHMARKS[0]: "fodo-physics-v2", BENCHMARKS[1]: "fodo-physics-v2",
-                 "dba-cof": "dba-cof-physics-v2", "dba-lattice": "dba-lattice-physics-v2"}
+                 "dba-cof": "dba-cof-physics-v2", "dba-lattice": "dba-lattice-physics-v3"}
     for benchmark, revision in revisions.items():
         if not runs.loc[runs.benchmark == benchmark, "scoring_revision"].eq(revision).all():
             raise ValueError(f"Mixed or outdated scoring revisions for {benchmark}")

@@ -10,3 +10,5 @@
 Score: `../../dba-lattice-minimax-04.score.json`.
 
 - Input-repair audit: 0 parser + 0 additional = 0 lattice-input repair iterations. Numerical refinements are recorded separately and excluded.
+
+- Physics v3: baseline LD/g consistency is diagnostic; baseline tunes are compared directly. Canonical matrix errors (baseline/matched): 1.841e-10/1.874e-10 (limit 1e-8). Physics remains pass.

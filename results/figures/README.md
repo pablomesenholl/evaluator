@@ -28,6 +28,9 @@ follow the independent FODO analytical and DBA periodic-optics/tune-matching plo
 in `opalx-simulations`. Codex (`gpt-6.2-sol`) is blue/circles;
 MiniMax (`MiniMax-M3.1-Flash`) is orange/diamonds (squares rotated by 45 degrees).
 
+DBA lattice reports use `dba-lattice-physics-v3`; other benchmark scoring
+revisions are unchanged. The plotted native tune metric retains its definition.
+
 ## Figures and definitions
 
 | File stem | Definition |

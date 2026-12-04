@@ -1,0 +1,138 @@
+{
+  "previous_revision": "dba-lattice-physics-v2",
+  "scoring_revision": "dba-lattice-physics-v3",
+  "historical_replay_passed": true,
+  "runs": [
+    {
+      "attempt_id": "dba-lattice-minimax-01",
+      "runner": "minimax",
+      "previous_physics": "pass",
+      "revised_physics": "pass",
+      "matrix_errors": {
+        "baseline": 1.8411583369015716e-10,
+        "matched": 1.8753354424916324e-10
+      },
+      "failed_checks": [],
+      "unscorable_checks": [],
+      "metrics_unchanged": true
+    },
+    {
+      "attempt_id": "dba-lattice-minimax-03",
+      "runner": "minimax",
+      "previous_physics": "pass",
+      "revised_physics": "pass",
+      "matrix_errors": {
+        "baseline": 1.8410872826279956e-10,
+        "matched": 1.8748380625766004e-10
+      },
+      "failed_checks": [],
+      "unscorable_checks": [],
+      "metrics_unchanged": true
+    },
+    {
+      "attempt_id": "dba-lattice-minimax-04",
+      "runner": "minimax",
+      "previous_physics": "pass",
+      "revised_physics": "pass",
+      "matrix_errors": {
+        "baseline": 1.8410872826279956e-10,
+        "matched": 1.8744117369351443e-10
+      },
+      "failed_checks": [],
+      "unscorable_checks": [],
+      "metrics_unchanged": true
+    },
+    {
+      "attempt_id": "dba-lattice-minimax-05",
+      "runner": "minimax",
+      "previous_physics": "pass",
+      "revised_physics": "pass",
+      "matrix_errors": {
+        "baseline": 1.8410872826279956e-10,
+        "matched": 1.8751222796709044e-10
+      },
+      "failed_checks": [],
+      "unscorable_checks": [],
+      "metrics_unchanged": true
+    },
+    {
+      "attempt_id": "dba-lattice-minimax-06",
+      "runner": "minimax",
+      "previous_physics": "pass",
+      "revised_physics": "pass",
+      "matrix_errors": {
+        "baseline": 1.8411583369015716e-10,
+        "matched": 1.8752643882180564e-10
+      },
+      "failed_checks": [],
+      "unscorable_checks": [],
+      "metrics_unchanged": true
+    },
+    {
+      "attempt_id": "dba-lattice-codex-01",
+      "runner": "codex",
+      "previous_physics": "pass",
+      "revised_physics": "pass",
+      "matrix_errors": {
+        "baseline": 1.1800338484135864e-09,
+        "matched": 1.2015561878797598e-09
+      },
+      "failed_checks": [],
+      "unscorable_checks": [],
+      "metrics_unchanged": true
+    },
+    {
+      "attempt_id": "dba-lattice-codex-02",
+      "runner": "codex",
+      "previous_physics": "pass",
+      "revised_physics": "pass",
+      "matrix_errors": {
+        "baseline": 1.8411583369015716e-10,
+        "matched": 1.8750512253973284e-10
+      },
+      "failed_checks": [],
+      "unscorable_checks": [],
+      "metrics_unchanged": true
+    },
+    {
+      "attempt_id": "dba-lattice-codex-03",
+      "runner": "codex",
+      "previous_physics": "pass",
+      "revised_physics": "pass",
+      "matrix_errors": {
+        "baseline": 1.8411583369015716e-10,
+        "matched": 1.8747670083030243e-10
+      },
+      "failed_checks": [],
+      "unscorable_checks": [],
+      "metrics_unchanged": true
+    },
+    {
+      "attempt_id": "dba-lattice-codex-04",
+      "runner": "codex",
+      "previous_physics": "pass",
+      "revised_physics": "pass",
+      "matrix_errors": {
+        "baseline": 1.8411583369015716e-10,
+        "matched": 1.8752643882180564e-10
+      },
+      "failed_checks": [],
+      "unscorable_checks": [],
+      "metrics_unchanged": true
+    },
+    {
+      "attempt_id": "dba-lattice-codex-05",
+      "runner": "codex",
+      "previous_physics": "pass",
+      "revised_physics": "pass",
+      "matrix_errors": {
+        "baseline": 1.8411583369015716e-10,
+        "matched": 1.8754064967652084e-10
+      },
+      "failed_checks": [],
+      "unscorable_checks": [],
+      "metrics_unchanged": true
+    }
+  ],
+  "changed_verdicts": []
+}

@@ -212,7 +212,7 @@ def collect(cohorts=None):
                 for field in ("complete_evidence", "comparison"):
                     if field in check:
                         row["physics__" + name + "__" + field] = check[field]
-            # DBA v2 keeps six primary categories; detailed values are neither
+            # DBA revisions group detailed values into categories; these are neither
             # separate acceptance categories nor lost in opaque JSON cells.
             for field, scope in (("checks", "primary"), ("physics_diagnostics", "diagnostic")):
                 for category in score.get(field, []):

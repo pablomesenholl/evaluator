@@ -34,7 +34,7 @@ class Evidence:
 class DbaV2Tests(unittest.TestCase):
     def setUp(self):
         self.cof_ref = load(REFERENCES / "dba-cof.json")
-        self.lattice_ref = load(REFERENCES / "dba-lattice.json")
+        self.lattice_ref = load(REFERENCES / "historical/dba-lattice-v2.json")
         self.cases = dict(nominal="nominal", displaced="displaced")
         scale = [1., self.cof_ref["design_p_mc"]] * 2
         native_map = [[v * scale[i] / scale[j] for j, v in enumerate(row)] for i, row in enumerate(self.cof_ref["slope_map"])]
@@ -248,12 +248,12 @@ class DbaV2Tests(unittest.TestCase):
                 files[role] = path.name
             mapping = root / "artifacts.json"
             mapping.write_text(json.dumps(dict(benchmark="dba-lattice", files=files)))
-            report = score(root, mapping)
+            report = score(root, mapping, reference_path=REFERENCES / "historical/dba-lattice-v2.json")
             self.assertEqual(report["physics_verdict"], "fail")
             self.assertEqual(report["scoring_revision"], "dba-lattice-physics-v2")
             files.pop("baseline")
             mapping.write_text(json.dumps(dict(benchmark="dba-lattice", files=files)))
-            report = score(root, mapping)
+            report = score(root, mapping, reference_path=REFERENCES / "historical/dba-lattice-v2.json")
             with contextlib.redirect_stdout(io.StringIO()) as output:
                 display(report)
             self.assertIn("unscorable", output.getvalue())
@@ -292,14 +292,14 @@ class DbaV2Tests(unittest.TestCase):
         self.assertEqual(len(manifest["attempts"]), 20)
         for entry in manifest["attempts"]:
             report = load(ROOT / entry["score"])
-            self.assertEqual(len(report["checks"]), 6)
+            self.assertEqual(len(report["checks"]), 7 if report["benchmark"] == "dba-lattice" else 6)
             self.assertEqual(report["physics_verdict"], "pass")
-            self.assertEqual(report["scoring_revision"], dba_v2.REVISIONS[report["benchmark"]])
+            self.assertEqual(report["scoring_revision"], "dba-lattice-physics-v3" if report["benchmark"] == "dba-lattice" else dba_v2.REVISIONS[report["benchmark"]])
             self.assertEqual(report["mapping_sha256"], entry["mapping_sha256"])
             self.assertEqual(report["previous_score"]["sha256"], entry["original_score_sha256"])
             self.assertEqual(hashlib.sha256((ROOT / entry["mapping"]).read_bytes()).hexdigest(), entry["mapping_sha256"])
             if report["benchmark"] == "dba-lattice":
-                self.assertEqual([d["check"] for d in report["physics_diagnostics"]], ["periodic_horizontal_dispersion_error"])
+                self.assertEqual([d["check"] for d in report["physics_diagnostics"]], ["periodic_horizontal_dispersion_error", "baseline_parameter_consistency"])
 
     def test_geometry_and_matrix_limits_keep_the_prescribed_boundary_conventions(self):
         self.lattice_roles["matched"]["geometry"] = dict(position_closure_m=1e-7, tangent_closure_norm=1e-7)

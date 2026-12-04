@@ -67,6 +67,10 @@ def materialize_review(item, run, mapping):
 
 def rescore():
     manifest = load(DIRECTORY / "sources.json")
+    revision_directory = ROOT / "results/evidence/dba-lattice-v3"
+    revision_sources = load(revision_directory / "sources.json")
+    previous_lattice = {item["id"]: item for item in revision_sources["attempts"]}
+    lattice_comparison = []
     rows, pending, preserved = [], [], {}
     # Record all FODO reports: this command must leave them byte-for-byte intact.
     for cohort in ROOT.glob("benchmark-runs/*/cohort.json"):
@@ -110,6 +114,26 @@ def rescore():
                 raise ValueError(f"Historical replay differs: {item['id']}/{field}")
         materialize_review(item, run, mapping_data)
         new = score(run, mapping, telemetry=telemetry, registration=entry, completion_policy=policy)
+        if entry["benchmark"] == "dba-lattice":
+            previous = previous_lattice[item["id"]]
+            raw = subprocess.check_output(["git", "show", revision_sources["previous_commit"] + ":" + item["score"]], cwd=ROOT)
+            if hashlib.sha256(raw).hexdigest() != previous["previous_score_sha256"]:
+                raise ValueError("Historical v2 lattice report changed")
+            v2 = json.loads(raw)
+            replay = score(run, mapping, reference_path=ROOT / "evaluator/references/historical/dba-lattice-v2.json",
+                           telemetry=telemetry, registration=entry, completion_policy=policy)
+            for field in ("checks", "physics_diagnostics", "metrics", "delivery", "end_to_end", "sources", "reference_sha256"):
+                if replay[field] != v2[field]:
+                    raise ValueError(f"Historical v2 replay differs: {item['id']}/{field}")
+            new["previous_physics_score"] = dict(path=item["score"], git_commit=revision_sources["previous_commit"],
+                                                 sha256=previous["previous_score_sha256"], scoring_revision=v2["scoring_revision"])
+            matrix_check = next(c for c in new["checks"] if c["check"] == "analytical_one_turn_matrix_error")
+            lattice_comparison.append(dict(attempt_id=item["id"], runner=entry["runner"],
+                previous_physics=v2["physics_verdict"], revised_physics=new["physics_verdict"],
+                matrix_errors={m["check"]:m["observed"] for m in matrix_check["measurements"]},
+                failed_checks=[c["check"] for c in new["checks"] if c["verdict"] == "fail"],
+                unscorable_checks=[c["check"] for c in new["checks"] if c["verdict"] == "unscorable"],
+                metrics_unchanged=new["metrics"] == v2["metrics"]))
         for field in ("delivery", "declared_run_provenance"):
             if new[field] != old[field]:
                 raise ValueError(f"Resource, workflow or delivery changed: {item['id']}/{field}")
@@ -151,6 +175,16 @@ def rescore():
     for path, report in pending:
         path.write_text(json.dumps(report, indent=2, allow_nan=False) + "\n")
     (DIRECTORY / "comparison.json").write_text(json.dumps(comparison, indent=2, allow_nan=False) + "\n")
+    (revision_directory / "comparison.json").write_text(json.dumps(dict(
+        previous_revision="dba-lattice-physics-v2", scoring_revision="dba-lattice-physics-v3",
+        historical_replay_passed=True, runs=lattice_comparison,
+        changed_verdicts=[r["attempt_id"] for r in lattice_comparison if r["previous_physics"] != r["revised_physics"]]), indent=2) + "\n")
+    with (revision_directory / "verdict-comparison.csv").open("w", newline="") as stream:
+        writer = csv.writer(stream, lineterminator="\n")
+        writer.writerow(["attempt_id", "runner", "previous_physics", "revised_physics", "baseline_matrix_error", "matched_matrix_error"])
+        for row in lattice_comparison:
+            writer.writerow([row[k] for k in ("attempt_id", "runner", "previous_physics", "revised_physics")]
+                            + [row["matrix_errors"][role] for role in ("baseline", "matched")])
     fields = ["attempt_id", "benchmark", "runner", "original_physics", "revised_physics",
               "original_end_to_end", "revised_end_to_end", "end_to_end_reason",
               "nominal_closure", "displaced_closure", "seed_agreement"]
