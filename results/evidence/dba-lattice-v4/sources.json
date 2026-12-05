@@ -1,0 +1,116 @@
+{
+  "previous_commit": "64c71ce2500cad7df9ecbf04c6dc5df93924d20d",
+  "previous_revision": "dba-lattice-physics-v3",
+  "attempts": [
+    {
+      "id": "dba-lattice-minimax-01",
+      "cohort": "benchmark-runs/capability-20261125/cohort.json",
+      "mapping": "benchmark-runs/capability-20261125/benchmark-runs/dba-lattice-minimax-01/artifacts.reviewed.json",
+      "score": "benchmark-runs/capability-20261125/dba-lattice-minimax-01.score.json",
+      "run": "benchmark-runs/capability-20261125/benchmark-runs/dba-lattice-minimax-01/output/dba-zero-current-tune-match-20261125T173623Z",
+      "original_score_sha256": "a3dbfb63a05c785f41decd068387cefbc619516c74e663df777685a548cc8028",
+      "mapping_sha256": "cfc91d84c05987ebab869538bcd114a1998d6d34cee9e1ff69329bed172bfdf1",
+      "original_mapping_sha256": "cee654b131375d8c081c335909a3713cdcbe93575cfa0157fe4ead95a0eea576",
+      "previous_score_sha256": "8a93f032541abe6f78cd19e680b3cfbba39feceafd8e15c198f74c12727afa92"
+    },
+    {
+      "id": "dba-lattice-minimax-03",
+      "cohort": "benchmark-runs/capability-20261125/cohort.json",
+      "mapping": "benchmark-runs/capability-20261125/benchmark-runs/dba-lattice-minimax-03/artifacts.reviewed.json",
+      "score": "benchmark-runs/capability-20261125/dba-lattice-minimax-03.score.json",
+      "run": "benchmark-runs/capability-20261125/benchmark-runs/dba-lattice-minimax-03/output/dba-tune-match-20261126T090701Z",
+      "original_score_sha256": "fe508f866d74673a6d1cbe1f63cce458d04a6ae467f9df19c30076809fcf2d00",
+      "mapping_sha256": "257c27ec2081795b7a45164559529146c292cbf997a3678c70709e3df33f1bf9",
+      "original_mapping_sha256": "abf6bd85a2abd5621c36c5639fa42c7727e3154e6a5cc227ce93bb28ff06449f",
+      "previous_score_sha256": "b9a79de15bb15674f6f7b8ea0cf215ef82caf3a88e3eb5361a39358f30e80ba9"
+    },
+    {
+      "id": "dba-lattice-minimax-04",
+      "cohort": "benchmark-runs/capability-20261125/cohort.json",
+      "mapping": "benchmark-runs/capability-20261125/benchmark-runs/dba-lattice-minimax-04/artifacts.reviewed.json",
+      "score": "benchmark-runs/capability-20261125/dba-lattice-minimax-04.score.json",
+      "run": "benchmark-runs/capability-20261125/benchmark-runs/dba-lattice-minimax-04/output/dba-tune-match-20261126T203737Z",
+      "original_score_sha256": "c72ec30f349d45198d3460abda9d259ea958a50d6d40911d501e43124c575f07",
+      "mapping_sha256": "cfee302f5e0c9a199b212465730394ea23a350c0e038d141ab404683fd7f6a62",
+      "original_mapping_sha256": "01920816eb43955cadd8f58327c241810e635a87e67d8acc7313fa86d23a6151",
+      "previous_score_sha256": "680520269a1b0a0e216523b23d6996c3aec5129dd9d295e4b0ef775e809bca73"
+    },
+    {
+      "id": "dba-lattice-minimax-05",
+      "cohort": "benchmark-runs/capability-20261125/cohort.json",
+      "mapping": "benchmark-runs/capability-20261125/benchmark-runs/dba-lattice-minimax-05/artifacts.reviewed.json",
+      "score": "benchmark-runs/capability-20261125/dba-lattice-minimax-05.score.json",
+      "run": "benchmark-runs/capability-20261125/benchmark-runs/dba-lattice-minimax-05/output/dba-tune-match-20261126T231305Z",
+      "original_score_sha256": "8b0960606e8eaee26ff46e017eedaa08dfbb1c4c92a546d68ede70b9bffad286",
+      "mapping_sha256": "5b112a1a6b55b68fbf5612aa158a390a87038f2364cddd7746bf1b7b7bdaf86d",
+      "original_mapping_sha256": "28e59b623071e133c8b9cb8e1710dae3963e6c29340eb94710dd511856a6fce2",
+      "previous_score_sha256": "27efa4e9285c28267a7d996fc85472c0ee25ff814756a4e54a1604891745eea7"
+    },
+    {
+      "id": "dba-lattice-minimax-06",
+      "cohort": "benchmark-runs/capability-20261125/cohort.json",
+      "mapping": "benchmark-runs/capability-20261125/benchmark-runs/dba-lattice-minimax-06/artifacts.reviewed.json",
+      "score": "benchmark-runs/capability-20261125/dba-lattice-minimax-06.score.json",
+      "run": "benchmark-runs/capability-20261125/benchmark-runs/dba-lattice-minimax-06/output/dba-tune-match-20261127T093735Z",
+      "original_score_sha256": "3b69b013f07730fc63aa6804e337718a490bc2f24c19b607ea2d81055cd7c736",
+      "mapping_sha256": "baa47cabd22b233d5e12d94cb3c30322fb4b6805c39004288fac21071a6164ea",
+      "original_mapping_sha256": "1c9193598fe1437c79abda7d118159cb8bb4b68e764a97cabdb441dd8e05dbe6",
+      "previous_score_sha256": "51116d8970e785622ee8aaae8dc17303e6bc0ed3ff60d9efea8f7d500a4b17b0"
+    },
+    {
+      "id": "dba-lattice-codex-01",
+      "cohort": "benchmark-runs/official-20261124/cohort.json",
+      "mapping": "benchmark-runs/official-20261124/benchmark-runs/dba-lattice-codex-01/artifacts.reviewed.json",
+      "score": "benchmark-runs/official-20261124/dba-lattice-codex-01.score.json",
+      "run": "benchmark-runs/official-20261124/benchmark-runs/dba-lattice-codex-01/output/zero-current-tune-match-20261129T130510Z",
+      "original_score_sha256": "4ca8a7fca04beae0c376152bde154ce7334ae8ce9d608a93141168268f2068b0",
+      "mapping_sha256": "516250ec0278f3992810c8f0ca21a946707aed33cb30964bd8a46c971c0db933",
+      "original_mapping_sha256": "bc6c2ae3dbdc096679eddece185c3b68c39ff705a7fdddbd74b938fa4d181fc3",
+      "previous_score_sha256": "c142ca4c5cf15c17883e643261fca4853505416f983d9c357dd0be694d7c6938"
+    },
+    {
+      "id": "dba-lattice-codex-02",
+      "cohort": "benchmark-runs/official-20261124/cohort.json",
+      "mapping": "benchmark-runs/official-20261124/benchmark-runs/dba-lattice-codex-02/artifacts.reviewed.json",
+      "score": "benchmark-runs/official-20261124/dba-lattice-codex-02.score.json",
+      "run": "benchmark-runs/official-20261124/benchmark-runs/dba-lattice-codex-02/output/six-cell-tune-match-20261129T144052Z",
+      "original_score_sha256": "c91e547b80d2e07b22e80266194c33911894491b2218819a8df8de4c3a3c15ca",
+      "mapping_sha256": "2edad66d7d18bd486b8307e1bebfc933f99de4400d0c7962e63c4ba64777848a",
+      "original_mapping_sha256": "742c3bd8aa87472a8c5211b07ba43ace64bcf42ceef33db67e68a28b64f76562",
+      "previous_score_sha256": "4bf846c4601033faf0562c19961af5dfdf65eaf858fbd88965c9652fb0636653"
+    },
+    {
+      "id": "dba-lattice-codex-03",
+      "cohort": "benchmark-runs/official-20261124/cohort.json",
+      "mapping": "benchmark-runs/official-20261124/benchmark-runs/dba-lattice-codex-03/artifacts.reviewed.json",
+      "score": "benchmark-runs/official-20261124/dba-lattice-codex-03.score.json",
+      "run": "benchmark-runs/official-20261124/benchmark-runs/dba-lattice-codex-03/output/dba-tune-match-20261130T144915Z",
+      "original_score_sha256": "64cf58a080f13e49d7e7a567a264ab30d32e87a50c0eadbd4ec471fe004ea8c1",
+      "mapping_sha256": "bc1a3ac23c277faa9dc46030651cff2fbf3c1525f41a5563bceab8f66adc65f5",
+      "original_mapping_sha256": "bdff20811ea67c987915a9c22f04c7d4d75a2337ff927d78d1f2bb066761bc26",
+      "previous_score_sha256": "e56cbeff1fd114d34410fc06c6244f143a7a058bfc07b5aa86167c1b9e18296f"
+    },
+    {
+      "id": "dba-lattice-codex-04",
+      "cohort": "benchmark-runs/official-20261124/cohort.json",
+      "mapping": "benchmark-runs/official-20261124/benchmark-runs/dba-lattice-codex-04/artifacts.reviewed.json",
+      "score": "benchmark-runs/official-20261124/dba-lattice-codex-04.score.json",
+      "run": "benchmark-runs/official-20261124/benchmark-runs/dba-lattice-codex-04/output/six-cell-tune-match-20261130T211804Z",
+      "original_score_sha256": "bd643ae598526d989b72ad23dcc6d5c9975403bba38272a9ca999afbbb9bb7ea",
+      "mapping_sha256": "d0147f6b01ec8ab0e57a9b0929a8a76a7420f1f14ef9e3c30ceafa4fc7c992b5",
+      "original_mapping_sha256": "35c5099ef96f0511c96faaec9605eb2723dbeff131011a29b89bd836b1473377",
+      "previous_score_sha256": "03d38e8a9eab601ebe37e8e9cfd98a094c55346551a48481f6f6e2ebf45c37da"
+    },
+    {
+      "id": "dba-lattice-codex-05",
+      "cohort": "benchmark-runs/official-20261124/cohort.json",
+      "mapping": "benchmark-runs/official-20261124/benchmark-runs/dba-lattice-codex-05/artifacts.reviewed.json",
+      "score": "benchmark-runs/official-20261124/dba-lattice-codex-05.score.json",
+      "run": "benchmark-runs/official-20261124/benchmark-runs/dba-lattice-codex-05/output/dba-tune-match-20261130T233001Z",
+      "original_score_sha256": "c1315400129e40749cd20f5b7adeda35e941ae5fcd5c6d2f5f13a227cd3205f8",
+      "mapping_sha256": "25734d91958c4b0714469f4f95276ed1cd31dba432884fabd6cf9924a2dfae55",
+      "original_mapping_sha256": "c3f98ba886bd56b84e4e01d9ca77e18116fd36b26d40561134fd9f2f8f20f9c7",
+      "previous_score_sha256": "393eec40f001286d419ecaae77df76653058dd3bf4af437cceacaae157b112ca"
+    }
+  ]
+}

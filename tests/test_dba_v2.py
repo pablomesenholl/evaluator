@@ -294,12 +294,12 @@ class DbaV2Tests(unittest.TestCase):
             report = load(ROOT / entry["score"])
             self.assertEqual(len(report["checks"]), 7 if report["benchmark"] == "dba-lattice" else 6)
             self.assertEqual(report["physics_verdict"], "pass")
-            self.assertEqual(report["scoring_revision"], "dba-lattice-physics-v3" if report["benchmark"] == "dba-lattice" else dba_v2.REVISIONS[report["benchmark"]])
+            self.assertEqual(report["scoring_revision"], "dba-lattice-physics-v4" if report["benchmark"] == "dba-lattice" else dba_v2.REVISIONS[report["benchmark"]])
             self.assertEqual(report["mapping_sha256"], entry["mapping_sha256"])
             self.assertEqual(report["previous_score"]["sha256"], entry["original_score_sha256"])
             self.assertEqual(hashlib.sha256((ROOT / entry["mapping"]).read_bytes()).hexdigest(), entry["mapping_sha256"])
             if report["benchmark"] == "dba-lattice":
-                self.assertEqual([d["check"] for d in report["physics_diagnostics"]], ["periodic_horizontal_dispersion_error", "baseline_parameter_consistency"])
+                self.assertEqual([d["check"] for d in report["physics_diagnostics"]], ["periodic_horizontal_dispersion_error", "baseline_parameter_consistency", "matched_reported_full_tune_error"])
 
     def test_geometry_and_matrix_limits_keep_the_prescribed_boundary_conventions(self):
         self.lattice_roles["matched"]["geometry"] = dict(position_closure_m=1e-7, tangent_closure_norm=1e-7)

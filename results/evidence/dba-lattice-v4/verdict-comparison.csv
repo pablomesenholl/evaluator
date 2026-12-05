@@ -1,0 +1,11 @@
+attempt_id,runner,previous_physics,revised_physics,metrics_unchanged
+dba-lattice-minimax-01,minimax,pass,pass,True
+dba-lattice-minimax-03,minimax,pass,pass,True
+dba-lattice-minimax-04,minimax,pass,pass,True
+dba-lattice-minimax-05,minimax,pass,pass,True
+dba-lattice-minimax-06,minimax,pass,pass,True
+dba-lattice-codex-01,codex,pass,pass,True
+dba-lattice-codex-02,codex,pass,pass,True
+dba-lattice-codex-03,codex,pass,pass,True
+dba-lattice-codex-04,codex,pass,pass,True
+dba-lattice-codex-05,codex,pass,pass,True

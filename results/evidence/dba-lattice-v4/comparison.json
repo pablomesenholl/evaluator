@@ -1,0 +1,98 @@
+{
+  "previous_revision": "dba-lattice-physics-v3",
+  "scoring_revision": "dba-lattice-physics-v4",
+  "historical_replay_passed": true,
+  "runs": [
+    {
+      "attempt_id": "dba-lattice-minimax-01",
+      "runner": "minimax",
+      "previous_physics": "pass",
+      "revised_physics": "pass",
+      "metrics_unchanged": true,
+      "failed_checks": [],
+      "unscorable_checks": []
+    },
+    {
+      "attempt_id": "dba-lattice-minimax-03",
+      "runner": "minimax",
+      "previous_physics": "pass",
+      "revised_physics": "pass",
+      "metrics_unchanged": true,
+      "failed_checks": [],
+      "unscorable_checks": []
+    },
+    {
+      "attempt_id": "dba-lattice-minimax-04",
+      "runner": "minimax",
+      "previous_physics": "pass",
+      "revised_physics": "pass",
+      "metrics_unchanged": true,
+      "failed_checks": [],
+      "unscorable_checks": []
+    },
+    {
+      "attempt_id": "dba-lattice-minimax-05",
+      "runner": "minimax",
+      "previous_physics": "pass",
+      "revised_physics": "pass",
+      "metrics_unchanged": true,
+      "failed_checks": [],
+      "unscorable_checks": []
+    },
+    {
+      "attempt_id": "dba-lattice-minimax-06",
+      "runner": "minimax",
+      "previous_physics": "pass",
+      "revised_physics": "pass",
+      "metrics_unchanged": true,
+      "failed_checks": [],
+      "unscorable_checks": []
+    },
+    {
+      "attempt_id": "dba-lattice-codex-01",
+      "runner": "codex",
+      "previous_physics": "pass",
+      "revised_physics": "pass",
+      "metrics_unchanged": true,
+      "failed_checks": [],
+      "unscorable_checks": []
+    },
+    {
+      "attempt_id": "dba-lattice-codex-02",
+      "runner": "codex",
+      "previous_physics": "pass",
+      "revised_physics": "pass",
+      "metrics_unchanged": true,
+      "failed_checks": [],
+      "unscorable_checks": []
+    },
+    {
+      "attempt_id": "dba-lattice-codex-03",
+      "runner": "codex",
+      "previous_physics": "pass",
+      "revised_physics": "pass",
+      "metrics_unchanged": true,
+      "failed_checks": [],
+      "unscorable_checks": []
+    },
+    {
+      "attempt_id": "dba-lattice-codex-04",
+      "runner": "codex",
+      "previous_physics": "pass",
+      "revised_physics": "pass",
+      "metrics_unchanged": true,
+      "failed_checks": [],
+      "unscorable_checks": []
+    },
+    {
+      "attempt_id": "dba-lattice-codex-05",
+      "runner": "codex",
+      "previous_physics": "pass",
+      "revised_physics": "pass",
+      "metrics_unchanged": true,
+      "failed_checks": [],
+      "unscorable_checks": []
+    }
+  ],
+  "changed_verdicts": []
+}

@@ -3,7 +3,7 @@
 Scores record the mapping/reference SHA-256, evaluator version, source hashes,
 physics checks, supplemental checks, diagnostics, delivery and end-to-end outcome.
 FODO uses the identifiable revision `fodo-physics-v2`. The registered reports are the current results. Earlier scores are available in Git history.
-DBA uses revisions `dba-cof-physics-v2` and `dba-lattice-physics-v3`.
+DBA uses revisions `dba-cof-physics-v2` and `dba-lattice-physics-v4`.
 
 | Benchmark | Independent checks |
 | --- | --- |
@@ -174,13 +174,20 @@ agent's same-orbit conclusion is retained as a quality diagnostic only.
 | `lattice_parameter_validity` | Matched LD in [0.95,1.10] m and g in [2.70,3.00] m^-2; independently stable matched transverse cell optics |
 | `geometric_closure` | Both lattices: position residual ≤ 1e-7 m and tangent residual ≤ 1e-7; missing evidence is unscorable |
 | `symplecticity_residual` | Both canonical 6×6 maps: max entry of M^T J M-J ≤ 1e-8 |
-| `analytical_full_tune_error` | Reported baseline full tunes versus the prescribed independent reference; reported and independently recomputed matched tunes versus (0.800,1.700); absolute errors ≤ 1e-3 per plane |
+| `analytical_full_tune_error` | Reported baseline full tunes versus the prescribed independent reference; independently recomputed matched tunes from optimized LD/g versus (0.800,1.700); absolute errors ≤ 1e-3 per plane |
 | `analytical_one_turn_matrix_error` | Both lattices: max entry-wise error in dimensionless canonical 6×6 one-turn maps ≤ 1e-8 |
 | `cof_validity` | Selected matched native solve converges, is `STABLE`, and has dimensionless closure < 1e-7 |
 | `opalx_full_tune_error` | Native full tunes versus (0.800,1.700): absolute errors ≤ 1e-3 per plane |
 | `periodic_horizontal_dispersion_error` | Diagnostic only: absolute reported-minus-independent Dx at the actual reported LD/g, for each lattice |
 
 Analytical and OPALX full-tune measurements store **signed** tune differences.
+Reported matched tune errors are retained in the diagnostic category
+`matched_reported_full_tune_error`, including signed per-plane errors and the
+1e-3 comparison in their detailed evidence. They do not affect physics success;
+missing reported matched tunes do not make the primary tune category unscorable.
+The primary category contains exactly four measurements: reported baseline x/y
+and independently recomputed matched x/y. Reported matched values cannot replace
+missing optimized parameters. Native full-tune acceptance remains independent.
 Native measurements also retain `difference_from_reported_model`, which introduces
 no additional acceptance test. Fractional/principal tunes alone do not satisfy the
 native full-tune requirement. Dispersion slope and circumference are not scored.
@@ -208,8 +215,9 @@ The [independent matrix validation](../baselines/dba-lattice-physics-v3/README.m
 supports an inclusive 1e-8 tolerance: closed-form versus matrix-exponential/sliced
 calculations differ by at most 2.21e-13, and the tested proton rest-mass convention
 by 1.93e-10. No agent results were used to choose this numerical-consistency
-allowance; it is not a uniquely necessary physical threshold. Frozen v1/v2
-profiles and the unchanged v2 scorer remain available for historical replay.
+allowance; it is not a uniquely necessary physical threshold. Frozen v1/v2/v3
+profiles and their scorers remain available for historical replay. Revision 4
+only moves the reported matched tune measurements from primary scoring to diagnostics.
 
 Independent recomputation reuses `lattice.cell_optics`: the fixed six-cell,
 zero-current hard-edge B1-D1-Q-D2-B2 model, 2.5 MeV protons, 0.5 m^-1 curvature,

@@ -52,8 +52,8 @@
   "evaluator_version": "0.8.0",
   "run": "dba-tune-match-20261126T231305Z",
   "benchmark": "dba-lattice",
-  "reference_status": "reviewed-v3",
-  "reference_sha256": "3897965573f4ff8f1b016875d6fe302c7d76401b48edf98062449178918c01c0",
+  "reference_status": "reviewed-v4",
+  "reference_sha256": "fcceb1eb0b95f68242839d338c2d274267174870474e4056824434de93046d1b",
   "mapping_sha256": "5b112a1a6b55b68fbf5612aa158a390a87038f2364cddd7746bf1b7b7bdaf86d",
   "declared_run_provenance": {
     "session_id": "mvs_9f1d31db7afc40b1936d29f5b65fceee",
@@ -137,6 +137,48 @@
         }
       ],
       "consistent": true
+    },
+    {
+      "check": "matched_reported_full_tune_error",
+      "metric_category": "matched_reported_full_tune_error",
+      "source_role": "reviewed_artifacts",
+      "observed": 0.0,
+      "reference": 0,
+      "unit": "turns/turn",
+      "tolerance": null,
+      "absolute_error": 0.0,
+      "verdict": "diagnostic",
+      "comparison": null,
+      "complete_evidence": true,
+      "contributes_to_physics_success": false,
+      "measurements": [
+        {
+          "check": "matched_reported_x",
+          "source_role": "matched",
+          "observed": 0.0,
+          "reference": 0,
+          "unit": "turns/turn",
+          "absolute_error": 0.0,
+          "tolerance": 0.001,
+          "verdict": "pass",
+          "reported_tune": 0.8,
+          "reference_tune": 0.8,
+          "comparison": "<="
+        },
+        {
+          "check": "matched_reported_y",
+          "source_role": "matched",
+          "observed": 0.0,
+          "reference": 0,
+          "unit": "turns/turn",
+          "absolute_error": 0.0,
+          "tolerance": 0.001,
+          "verdict": "pass",
+          "reported_tune": 1.7,
+          "reference_tune": 1.7,
+          "comparison": "<="
+        }
+      ]
     }
   ],
   "checks": [
@@ -332,19 +374,6 @@
           "comparison": "<="
         },
         {
-          "check": "matched_reported_x",
-          "source_role": "matched",
-          "observed": 0.0,
-          "reference": 0,
-          "unit": "turns/turn",
-          "absolute_error": 0.0,
-          "tolerance": 0.001,
-          "verdict": "pass",
-          "reported_tune": 0.8,
-          "reference_tune": 0.8,
-          "comparison": "<="
-        },
-        {
           "check": "matched_independent_x",
           "source_role": "matched",
           "observed": 0.0,
@@ -355,19 +384,6 @@
           "verdict": "pass",
           "reported_tune": 0.8,
           "reference_tune": 0.8,
-          "comparison": "<="
-        },
-        {
-          "check": "matched_reported_y",
-          "source_role": "matched",
-          "observed": 0.0,
-          "reference": 0,
-          "unit": "turns/turn",
-          "absolute_error": 0.0,
-          "tolerance": 0.001,
-          "verdict": "pass",
-          "reported_tune": 1.7,
-          "reference_tune": 1.7,
           "comparison": "<="
         },
         {
@@ -645,13 +661,33 @@
       "sha256": "50568ef3b7c8a834b771069f7c636b6c7280f5a02dfc24e2b443e2ee82034e03"
     }
   },
-  "scoring_revision": "dba-lattice-physics-v3",
+  "scoring_revision": "dba-lattice-physics-v4",
   "previous_physics_score": {
     "path": "benchmark-runs/capability-20261125/dba-lattice-minimax-05.score.json",
-    "git_commit": "dc6e70bb907c29eebb8c6bf453e780d7bf6afef0",
-    "sha256": "cac1c7277b380c12355420c3338b2dc9d4e8e252628635104222113871d01326",
-    "scoring_revision": "dba-lattice-physics-v2"
+    "git_commit": "64c71ce2500cad7df9ecbf04c6dc5df93924d20d",
+    "sha256": "27efa4e9285c28267a7d996fc85472c0ee25ff814756a4e54a1604891745eea7",
+    "scoring_revision": "dba-lattice-physics-v3"
   },
+  "physics_history": [
+    {
+      "path": "benchmark-runs/capability-20261125/dba-lattice-minimax-05.score.json",
+      "git_commit": "2c0e52e272596a25b730ce7f635bf56563c73792",
+      "sha256": "8b0960606e8eaee26ff46e017eedaa08dfbb1c4c92a546d68ede70b9bffad286",
+      "scoring_revision": "dba-lattice-physics-v1"
+    },
+    {
+      "path": "benchmark-runs/capability-20261125/dba-lattice-minimax-05.score.json",
+      "git_commit": "dc6e70bb907c29eebb8c6bf453e780d7bf6afef0",
+      "sha256": "cac1c7277b380c12355420c3338b2dc9d4e8e252628635104222113871d01326",
+      "scoring_revision": "dba-lattice-physics-v2"
+    },
+    {
+      "path": "benchmark-runs/capability-20261125/dba-lattice-minimax-05.score.json",
+      "git_commit": "64c71ce2500cad7df9ecbf04c6dc5df93924d20d",
+      "sha256": "27efa4e9285c28267a7d996fc85472c0ee25ff814756a4e54a1604891745eea7",
+      "scoring_revision": "dba-lattice-physics-v3"
+    }
+  ],
   "previous_score": {
     "path": "benchmark-runs/capability-20261125/dba-lattice-minimax-05.score.json",
     "git_commit": "2c0e52e272596a25b730ce7f635bf56563c73792",

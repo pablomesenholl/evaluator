@@ -71,6 +71,10 @@ def rescore():
     revision_sources = load(revision_directory / "sources.json")
     previous_lattice = {item["id"]: item for item in revision_sources["attempts"]}
     lattice_comparison = []
+    latest_directory = ROOT / "results/evidence/dba-lattice-v4"
+    latest_sources = load(latest_directory / "sources.json")
+    previous_v3 = {item["id"]: item for item in latest_sources["attempts"]}
+    latest_comparison = []
     rows, pending, preserved = [], [], {}
     # Record all FODO reports: this command must leave them byte-for-byte intact.
     for cohort in ROOT.glob("benchmark-runs/*/cohort.json"):
@@ -127,13 +131,35 @@ def rescore():
                     raise ValueError(f"Historical v2 replay differs: {item['id']}/{field}")
             new["previous_physics_score"] = dict(path=item["score"], git_commit=revision_sources["previous_commit"],
                                                  sha256=previous["previous_score_sha256"], scoring_revision=v2["scoring_revision"])
-            matrix_check = next(c for c in new["checks"] if c["check"] == "analytical_one_turn_matrix_error")
-            lattice_comparison.append(dict(attempt_id=item["id"], runner=entry["runner"],
-                previous_physics=v2["physics_verdict"], revised_physics=new["physics_verdict"],
-                matrix_errors={m["check"]:m["observed"] for m in matrix_check["measurements"]},
+            v2_pointer = new["previous_physics_score"]
+            previous = previous_v3[item["id"]]
+            raw = subprocess.check_output(["git", "show", latest_sources["previous_commit"] + ":" + item["score"]], cwd=ROOT)
+            if hashlib.sha256(raw).hexdigest() != previous["previous_score_sha256"]:
+                raise ValueError("Historical v3 lattice report changed")
+            v3 = json.loads(raw)
+            replay_v3 = score(run, mapping, reference_path=ROOT / "evaluator/references/historical/dba-lattice-v3.json",
+                              telemetry=telemetry, registration=entry, completion_policy=policy)
+            for field in ("checks", "physics_diagnostics", "metrics", "delivery", "end_to_end", "sources", "reference_sha256"):
+                if replay_v3[field] != v3[field]:
+                    raise ValueError(f"Historical v3 replay differs: {item['id']}/{field}")
+            new["previous_physics_score"] = dict(path=item["score"], git_commit=latest_sources["previous_commit"],
+                                                 sha256=previous["previous_score_sha256"], scoring_revision=v3["scoring_revision"])
+            new["physics_history"] = [dict(path=item["score"], git_commit=manifest["original_commit"],
+                sha256=item["original_score_sha256"], scoring_revision="dba-lattice-physics-v1"),
+                v2_pointer, new["previous_physics_score"]]
+            latest_comparison.append(dict(attempt_id=item["id"], runner=entry["runner"],
+                previous_physics=v3["physics_verdict"], revised_physics=new["physics_verdict"],
+                metrics_unchanged=new["metrics"] == v3["metrics"],
                 failed_checks=[c["check"] for c in new["checks"] if c["verdict"] == "fail"],
-                unscorable_checks=[c["check"] for c in new["checks"] if c["verdict"] == "unscorable"],
-                metrics_unchanged=new["metrics"] == v2["metrics"]))
+                unscorable_checks=[c["check"] for c in new["checks"] if c["verdict"] == "unscorable"]))
+            # The saved v2-to-v3 comparison remains historical, independent of v4.
+            matrix_check = next(c for c in replay_v3["checks"] if c["check"] == "analytical_one_turn_matrix_error")
+            lattice_comparison.append(dict(attempt_id=item["id"], runner=entry["runner"],
+                previous_physics=v2["physics_verdict"], revised_physics=replay_v3["physics_verdict"],
+                matrix_errors={m["check"]:m["observed"] for m in matrix_check["measurements"]},
+                failed_checks=[c["check"] for c in replay_v3["checks"] if c["verdict"] == "fail"],
+                unscorable_checks=[c["check"] for c in replay_v3["checks"] if c["verdict"] == "unscorable"],
+                metrics_unchanged=replay_v3["metrics"] == v2["metrics"]))
         for field in ("delivery", "declared_run_provenance"):
             if new[field] != old[field]:
                 raise ValueError(f"Resource, workflow or delivery changed: {item['id']}/{field}")
@@ -175,6 +201,15 @@ def rescore():
     for path, report in pending:
         path.write_text(json.dumps(report, indent=2, allow_nan=False) + "\n")
     (DIRECTORY / "comparison.json").write_text(json.dumps(comparison, indent=2, allow_nan=False) + "\n")
+    (latest_directory / "comparison.json").write_text(json.dumps(dict(
+        previous_revision="dba-lattice-physics-v3", scoring_revision="dba-lattice-physics-v4",
+        historical_replay_passed=True, runs=latest_comparison,
+        changed_verdicts=[r["attempt_id"] for r in latest_comparison if r["previous_physics"] != r["revised_physics"]]), indent=2) + "\n")
+    with (latest_directory / "verdict-comparison.csv").open("w", newline="") as stream:
+        fields = ["attempt_id", "runner", "previous_physics", "revised_physics", "metrics_unchanged"]
+        writer = csv.DictWriter(stream, fields, extrasaction="ignore", lineterminator="\n")
+        writer.writeheader()
+        writer.writerows(latest_comparison)
     (revision_directory / "comparison.json").write_text(json.dumps(dict(
         previous_revision="dba-lattice-physics-v2", scoring_revision="dba-lattice-physics-v3",
         historical_replay_passed=True, runs=lattice_comparison,

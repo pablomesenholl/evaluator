@@ -10,6 +10,7 @@ from pathlib import Path
 
 from . import __version__, capture, cohort, dba, dba_v2, fodo, fodo_v2, lattice, turns, vague, mapping as automap, metrics, register
 from . import dba_lattice_v3
+from . import dba_lattice_v4
 from .artifacts import Artifacts, digest, json_object
 from .checks import unavailable
 
@@ -116,7 +117,11 @@ def score(run, mapping_path, reference_path=None, telemetry=None, session=None, 
             raise ValueError("archived run prompt differs from registered prompt")
     supplemental = []
     diagnostics = []
-    if benchmark == "dba-lattice" and reference.get("scoring_revision") == dba_lattice_v3.REVISION:
+    if benchmark == "dba-lattice" and reference.get("scoring_revision") == dba_lattice_v4.REVISION:
+        dba_lattice_v4.validate_reference(reference)
+        checks, diagnostics = dba_lattice_v4.score(artifacts, reference, mapping.get("cof_simulation"))
+        figures = ()
+    elif benchmark == "dba-lattice" and reference.get("scoring_revision") == dba_lattice_v3.REVISION:
         dba_lattice_v3.validate_reference(reference)
         checks, diagnostics = dba_lattice_v3.score(artifacts, reference, mapping.get("cof_simulation"))
         figures = ()
@@ -169,7 +174,7 @@ def score(run, mapping_path, reference_path=None, telemetry=None, session=None, 
             delivery[role] = {"status": "unavailable", "diagnostic": str(exc)}
 
     verdicts = {item["verdict"] for item in checks}
-    revised = reference.get("scoring_revision") in (fodo_v2.REVISION, dba_lattice_v3.REVISION, *dba_v2.REVISIONS.values())
+    revised = reference.get("scoring_revision") in (fodo_v2.REVISION, dba_lattice_v3.REVISION, dba_lattice_v4.REVISION, *dba_v2.REVISIONS.values())
     order = ("fail", "unscorable", "pass") if revised else ("unscorable", "fail", "pass")
     verdict = next(v for v in order if v in verdicts)
     measurements = metrics.collect(artifacts, mapping, telemetry, session, ident=ident, provenance=provenance)

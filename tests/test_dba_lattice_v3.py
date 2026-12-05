@@ -20,7 +20,7 @@ class LatticeV3Tests(unittest.TestCase):
         fixture = fixtures.DbaV2Tests()
         fixture.setUp()
         self.roles = copy.deepcopy(fixture.lattice_roles)
-        self.ref = load(ROOT / 'evaluator/references/dba-lattice.json')
+        self.ref = load(ROOT / 'evaluator/references/historical/dba-lattice-v3.json')
 
     def result(self):
         return v3.score(Evidence(self.roles), self.ref, None)
@@ -125,7 +125,7 @@ class LatticeV3Tests(unittest.TestCase):
             for role,data in self.roles.items():
                 path=root/(role+'.json');path.write_text(json.dumps(data));files[role]=path.name
             mapping=root/'artifacts.json';mapping.write_text(json.dumps(dict(benchmark='dba-lattice',files=files)))
-            current=score_run(root,mapping)
+            current=score_run(root,mapping,reference_path=ROOT/'evaluator/references/historical/dba-lattice-v3.json')
             self.assertEqual(current['scoring_revision'],v3.REVISION)
             self.assertEqual(current['physics_verdict'],'fail')
             historical=score_run(root,mapping,reference_path=ROOT/'evaluator/references/historical/dba-lattice-v2.json')
@@ -139,9 +139,9 @@ class LatticeV3Tests(unittest.TestCase):
         self.assertEqual(comparison['changed_verdicts'],[])
         for item in manifest['attempts']:
             report=load(ROOT/item['score'])
-            self.assertEqual(report['scoring_revision'],v3.REVISION)
+            self.assertEqual(report['scoring_revision'],'dba-lattice-physics-v4')
             self.assertEqual(report['physics_verdict'],'pass')
-            self.assertEqual(report['previous_physics_score']['sha256'],item['previous_score_sha256'])
+            self.assertEqual(report['physics_history'][1]['sha256'],item['previous_score_sha256'])
             matrix=next(c for c in report['checks'] if c['check']=='analytical_one_turn_matrix_error')
             self.assertEqual(len(matrix['measurements']),2)
             self.assertTrue(matrix['complete_evidence'])

@@ -1,9 +1,9 @@
 # DBA scoring and reviewed evidence
 
 Current reports are the files registered in the two benchmark cohorts. Their
-`scoring_revision` is `dba-cof-physics-v2` or `dba-lattice-physics-v3`. COF has six primary metric categories; lattice has
-seven, including canonical matrix accuracy. The [v3 comparison](../dba-lattice-v3/README.md)
-preserves the v2 results and records the ten-run update. Dispersion and baseline
+`scoring_revision` is `dba-cof-physics-v2` or `dba-lattice-physics-v4`. COF has six primary metric categories; lattice has
+seven, including canonical matrix accuracy. The [v4 comparison](../dba-lattice-v4/README.md)
+preserves the earlier results and records the ten-run update. Dispersion and baseline
 parameter consistency are diagnostic only.
 Per-case/plane measurements remain nested within the categories.
 

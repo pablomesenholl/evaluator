@@ -1,6 +1,8 @@
 # DBA tune-matching physics revision 3
 
-All ten retained DBA lattice runs use `dba-lattice-physics-v3`. **Physics remains
+Historical revision: current scores use [revision 4](../dba-lattice-v4/README.md).
+
+All ten retained DBA lattice runs were scored with `dba-lattice-physics-v3`. **Physics remains
 pass for 5/5 Codex and 5/5 MiniMax runs; no verdict changes.** Reporting and
 end-to-end classifications are unchanged and remain a separate issue.
 

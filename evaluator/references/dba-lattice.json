@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
   "benchmark": "dba-lattice",
-  "status": "reviewed-v3",
+  "status": "reviewed-v4",
   "provenance": {
     "dba-lattice/model/machine.json": "dbb7ca03a7ec857cf53b8c5a1735fb5073489d91e5a4dd5966eaaa8808b04362",
     "dba-lattice/model/cell.json": "19ff08956edc1dd10edf9413d15f719c0a9a72149e943581b0d41d17aedfa858",
@@ -87,7 +87,7 @@
     "batch_sha256": "6c9c917c8d50d66b55f7580e34e6e9b159536f6dd20518040205f9dcfa94a58c",
     "scope": "Independent hard-edge zero-current analytic model and native OPALX checks."
   },
-  "scoring_revision": "dba-lattice-physics-v3",
+  "scoring_revision": "dba-lattice-physics-v4",
   "characteristic_length_m": 1.0,
   "design_p_mc": 0.07304823084391622,
   "closure_tolerance": 1e-07,
@@ -131,5 +131,6 @@
     "path": "baselines/dba-lattice-physics-v3/calibration.json",
     "sha256": "43c354f13759952b307573d6fb7d3c6ec3fff0a09baddf45f7a9c3e82c2bec3e",
     "benchmark_runs_used": false
-  }
+  },
+  "matched_reported_tunes_role": "diagnostic"
 }
